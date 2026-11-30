@@ -473,3 +473,14 @@ Kept: Updated CLAUDE.md preserving example story, status names, design/a11y rule
 Changed: none
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-11-30 — Prompt S2 — none — Fix error shape, contract file list and preview command in CLAUDE.md
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Fix error shape (fields not details), numbered contract files list (01-auth.md to 10-admin.md), and preview command in CLAUDE.md; full text in brief.md Prompt S2.
+Commits: (committed in "docs: fix error shape, contract file names and preview command in CLAUDE.md")
+Checks run: git diff --stat 0dc672f; git diff 0dc672f -- docs/api mock: empty; npx prettier --check CLAUDE.md brief.md AI-LOG.md: PASS.
+Kept: Updated CLAUDE.md error shape, numbered contract files list, preview command, and confirmed entry template layout; logged Prompt S2 in brief.md and AI-LOG.md.
+Changed: none
+Rejected: none
+By hand: (person to fill in)

@@ -25,16 +25,16 @@ The PA#2 static pages live in `pa2/` and are frozen (tag `pa2`). Do not edit any
   - Mock server: `node mock/server.mjs`
   - Client dev: `npm run dev --prefix client` (or inside `client/`: `npm run dev`)
   - Client build: `npm run build --prefix client` (or inside `client/`: `npm run build`)
-  - Client preview: `npx vite preview --prefix client` (or inside `client/`: `npx vite preview`)
+  - Client preview: cd client; npm run build; npx vite preview
   - Lint & format: `npm run lint`, `npm run format:check`
 
 ## Contract first (`docs/api/`)
 
 - `docs/api/` is the contract between client and mock.
 - Base path `/api`, header `Authorization: Bearer <token>`.
-- One error shape for the whole API: `{ "error": { "code", "message", "details" } }`, `message` in Vietnamese.
+- One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
 - `docs/api/README.md` specifies base path, auth header, error format, HTTP status codes, and an endpoint index table: method, path, allowed roles, and the file describing it.
-- One file per resource (`docs/api/auth.md`, `docs/api/bookings.md`...). For each endpoint: who may call, path/query params, request body types/limits/required fields, success response, and error responses (`400` with field errors, `401`, `403`, `404`, `409`).
+- One file per resource, numbered because examples are sent in alphabetical order: 01-auth.md, 02-catalog.md, 03-chat.md, 04-schedule.md, 05-bookings.md, 06-payments.md, 07-reminders.md, 08-jobs.md, 09-photos.md, 10-admin.md. For each endpoint: who may call, path/query params, request body types/limits/required fields, success response, and error responses (`400` with field errors, `401`, `403`, `404`, `409`).
 - Examples we can send: each endpoint has at least one example fenced as `http` (request block followed by response block). Token syntax: `Authorization: Bearer {{token:linh}}`.
 - `## Changes` section at the end of each file: date, what changed, and why.
 - Changing an endpoint requires updating `docs/api/` first, committing it before front-end code, and logging it under `## Changes`.

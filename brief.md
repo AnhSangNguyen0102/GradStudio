@@ -94,3 +94,21 @@ Rules for the log:
 - If the person rejects or corrects your output during the conversation, log it under Changed or Rejected with their reason.
 - Never write a check as passed unless you ran it in this session and saw its output. Never guess what the person did by hand.
 - Commit brief.md and AI-LOG.md together with the task's last commit.
+
+## Prompt S2 — 2026-11-30 22:22
+
+Review of your CLAUDE.md found three mistakes. Fix them in CLAUDE.md only (plus brief.md and AI-LOG.md per the protocol):
+
+1. Error shape: the team contract uses "fields", not "details". Replace the error-shape line with:
+   One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
+2. Contract file names are numbered, because examples are sent in alphabetical order: 01-auth.md, 02-catalog.md, 03-chat.md, 04-schedule.md, 05-bookings.md, 06-payments.md, 07-reminders.md, 08-jobs.md, 09-photos.md, 10-admin.md. Replace "docs/api/auth.md, docs/api/bookings.md..." with this list.
+3. The preview command is wrong: vite has no --prefix option. Use: "cd client; npm run build; npx vite preview".
+
+Also open the "AI-LOG and brief protocol" section and make sure the entry template is a fenced md code block with each field on its own line:
+
+### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
+
+Tool / Asked for / Commits / Checks run / Kept / Changed / Rejected / By hand
+If it is broken or merged into one line, restore it exactly as in my previous message.
+
+Show me the diff of CLAUDE.md. Commit: "docs: fix error shape, contract file names and preview command in CLAUDE.md".
