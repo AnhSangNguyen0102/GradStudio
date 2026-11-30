@@ -449,3 +449,27 @@ Kept: Phong cách scrapbook / film-journal từ PA#2 (giấy kem, polaroid, wash
 Changed: Thêm màu nhấn terracotta (#A6461F) cho nút chính, badge highlight và số tiền thay thế màu nâu thương hiệu (#8B5A2B) vốn cùng họ màu với chữ; hợp nhất các biến CSS phân mảnh từ style.css và screen3.css thành một bộ design tokens duy nhất trong client/src/styles/tokens.css; bổ sung 3 kiểu khu vực (.section--paper, .section--kraft có mép xé CSS clip-path, .section--dark); tạo các component Button (hỗ trợ note khi disabled), Field (nối aria-describedby), StatusBadge (8 mã trạng thái, chỉ dùng màu trạng thái, kèm icon), Card và Badge ("highlight"); tạo trang /styleguide; viết scripts/check-contrast.js kiểm tra 19 cặp màu WCAG và scripts/check-scroll.js kiểm tra không cuộn ngang ở 360/768/1280px; định dạng lại codebase với prettier để thoả mãn npm run format:check.
 Rejected: Không dùng màu nhấn cho trạng thái; không dùng ảnh có mặt người thật.
 By hand: (person to fill in)
+
+## PA#3
+
+### 2026-11-30 — Prompt S0 — none — Audit repository against PA#3 requirements
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Audit this repository against the PA#3 requirements without making any changes (read-only checklist); full text in brief.md Prompt S0.
+Commits: none
+Checks run: git status; git branch -a: on branch pa3/contract-sang; git log dev..feat/design-tokens: 6 commits not merged into dev; client/package.json: react 19.3.1, react-router-dom 7.18.5 present; client/vite.config.js: /api proxy target port 3000, preview.proxy missing; git check-ignore -v client/dist: client/.gitignore:11:dist; Test-Path mock, mock/server.mjs, mock/data, docs/api: all False; CLAUDE.md: 11 conflicting rules identified; Test-Path FRONTEND.md, brief.md, AI-LOG.md, SELF_ASSESSMENT_REPORT.md: FRONTEND.md and SELF_ASSESSMENT_REPORT.md missing, brief.md still for PA#2, AI-LOG.md missing ## PA#3 heading.
+Kept: Delivered full 8-item audit checklist with file/line evidence and prioritised preparation steps as requested.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-11-30 — Prompt S1 — none — Update CLAUDE.md rules for PA#3
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Rewrite the project rules file CLAUDE.md for PA#3, reset brief.md with Prompts S0/S1, update AI-LOG.md with ## PA#3 heading, and commit; full text in brief.md Prompt S1.
+Commits: (committed in "docs: update CLAUDE.md rules for PA#3 (React + contract + mock)")
+Checks run: git diff --stat 6f78d9a; git diff 6f78d9a -- docs/api mock: empty; npm run format:check: PASS.
+Kept: Updated CLAUDE.md preserving example story, status names, design/a11y rules, spacing scale, git workflow, and adding NEVER list, How done is checked, PA#3 deliverables, and verbatim AI-LOG and brief protocol; brief.md reset with S0 and S1; AI-LOG.md updated with ## PA#3 heading.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
