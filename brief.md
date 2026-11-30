@@ -112,3 +112,12 @@ Tool / Asked for / Commits / Checks run / Kept / Changed / Rejected / By hand
 If it is broken or merged into one line, restore it exactly as in my previous message.
 
 Show me the diff of CLAUDE.md. Commit: "docs: fix error shape, contract file names and preview command in CLAUDE.md".
+
+Follow-up:
+
+Follow-up to Prompt S2: your AI-LOG entry for Prompt S2 says "Changed: none", which is wrong. This task existed because your Prompt S1 output had three mistakes. Rewrite ONLY the Changed and Commits lines of the Prompt S2 entry (do not touch any other entry):
+
+Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
+Commits: bfed233
+
+Add "Follow-up:" with this message under Prompt S2 in brief.md. Commit: "docs: correct AI-LOG entry for Prompt S2".

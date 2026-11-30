@@ -478,9 +478,9 @@ By hand: (person to fill in)
 
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: Fix error shape (fields not details), numbered contract files list (01-auth.md to 10-admin.md), and preview command in CLAUDE.md; full text in brief.md Prompt S2.
-Commits: (committed in "docs: fix error shape, contract file names and preview command in CLAUDE.md")
+Commits: bfed233
 Checks run: git diff --stat 0dc672f; git diff 0dc672f -- docs/api mock: empty; npx prettier --check CLAUDE.md brief.md AI-LOG.md: PASS.
 Kept: Updated CLAUDE.md error shape, numbered contract files list, preview command, and confirmed entry template layout; logged Prompt S2 in brief.md and AI-LOG.md.
-Changed: none
+Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
 Rejected: none
 By hand: (person to fill in)
