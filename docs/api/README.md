@@ -110,10 +110,19 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 | `PATCH` | `/api/bookings/{id}/reschedule`                  | `admin`                                                    | `05-bookings.md`  |
 | `PATCH` | `/api/bookings/{id}/cancel`                      | `admin`                                                    | `05-bookings.md`  |
 | `PATCH` | `/api/bookings/{id}/delivery-link`               | `admin`                                                    | `05-bookings.md`  |
-| `TODO`  | `TODO Huy: 06-payments.md …`                     | `TODO`                                                     | `06-payments.md`  |
-| `TODO`  | `TODO Huy: 07-reminders.md …`                    | `TODO`                                                     | `07-reminders.md` |
-| `TODO`  | `TODO Huy: 08-jobs.md …`                         | `TODO`                                                     | `08-jobs.md`      |
-| `TODO`  | `TODO Huy: 09-photos.md …`                       | `TODO`                                                     | `09-photos.md`    |
+| `GET`   | `/api/payments`                                  | `customer`, `admin`                                        | `06-payments.md`  |
+| `POST`  | `/api/payments`                                  | `customer`                                                 | `06-payments.md`  |
+| `GET`   | `/api/payments/{id}`                             | `customer` (owner), `admin`                                | `06-payments.md`  |
+| `POST`  | `/api/payments/{id}/complete`                    | `customer` (owner)                                         | `06-payments.md`  |
+| `GET`   | `/api/reminders`                                 | `customer` (owner), `admin`                                | `07-reminders.md` |
+| `PATCH` | `/api/reminders/{id}/read`                       | `customer` (owner)                                         | `07-reminders.md` |
+| `GET`   | `/api/jobs`                                      | `staff`, `admin`                                           | `08-jobs.md`      |
+| `GET`   | `/api/jobs/{id}`                                 | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `PATCH` | `/api/jobs/{id}`                                 | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `GET`   | `/api/bookings/{bookingId}/photos`               | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/photos`               | `staff` (assigned), `admin`                                | `09-photos.md`    |
+| `PUT`   | `/api/bookings/{bookingId}/photos/selection`     | `customer` (owner)                                         | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/receive`              | `customer` (owner)                                         | `09-photos.md`    |
 | `GET`   | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
 | `POST`  | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
 | `GET`   | `/api/settings`                                  | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
