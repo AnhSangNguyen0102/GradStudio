@@ -539,3 +539,36 @@ Kept: Created `docs/api/06-payments.md` (4 endpoints), `docs/api/07-reminders.md
 Changed: Initial drafts used `GS-1022`/`GS-1023`, `401 UNAUTHORIZED`, and Vietnamese booking status strings; after inspecting `origin/dev`'s `README.md`, `05-bookings.md`, and `StatusBadge.jsx`, updated `06`–`09` to use `401 UNAUTHENTICATED`, enum status codes (`PENDING_DEPOSIT`/`BOOKED`/`COMPLETED`, `UNPAID`/`DEPOSIT_PAID`/`FULLY_PAID`, `PENDING`/`IN_PROGRESS`/`DONE`), `{id}`/`{bookingId}` path parameters, and the exact seeded/created booking states from `05-bookings.md` (`GS-1024` starting in `PENDING_DEPOSIT` for G7–G8, `GS-1023` pre-seeded `BOOKED` + `FULLY_PAID` + `finalFileUrl` for `Nhận ảnh` in G9; avoided `GS-1022` because `05-bookings.md` cancels it under `u-ngoc`).
 Rejected: Writing mock or React code before merging and aligning the API contracts.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U2 — none — Revert brief.md back to origin/dev state
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: revert `brief.md` back one commit (before `Prompt U1` was appended in `4957b69`).
+Commits: (committed right after this entry)
+Checks run: `git diff origin/dev -- brief.md`: empty; `git diff origin/dev -- mock client`: empty.
+Kept: restored `brief.md` to `origin/dev` (`c66604b`) via `git checkout origin/dev -- brief.md` without rewriting pushed history.
+Changed: none.
+Rejected: the `Prompt U1` addition to `brief.md` from commit `4957b69`, removed at Huy's request.
+By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U3 — G7–G9 — Record Prompt U1 cleanly in brief.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: record a clean `Prompt U1` entry in `brief.md` for Huy's API contract work matching the `Prompt H1` style.
+Commits: (committed right after this entry)
+Checks run: `git diff -- docs/api mock client`: empty; verified `brief.md` preserves all earlier prompts (`S0`–`H1`) and appends `## Prompt U1` cleanly.
+Kept: added `## Prompt U1 — 2026-12-01 21:20` to `brief.md` combining Huy's original Vietnamese request and the `README.md`/`origin/dev` alignment context without minor git follow-ups.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U4 — none — Escape literal `<h1>` in brief.md for Markdown preview
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: fix the giant heading font in VS Code Markdown Preview of `brief.md` caused by the unescaped `<h1>` tag in Prompt S1.
+Commits: (committed right after this entry)
+Checks run: `git diff HEAD -- brief.md`: single inline-code wrap of `<h1>` on line 26; `git diff -- docs/api mock client`: empty.
+Kept: wrapped literal `<h1>` in backticks (`` `<h1>` ``) on line 26 of `brief.md` so Markdown Preview no longer treats it as an unclosed HTML `<h1>` element, without altering any wording.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

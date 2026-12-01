@@ -23,7 +23,7 @@ End with a short prioritised list of what must change before front-end work star
 
 Task: rewrite the project rules file CLAUDE.md for PA#3. Read docs/pa3-rubric.md first. Edit ONLY CLAUDE.md and AI-LOG.md.
 
-Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one <h1>, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
+Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one `<h1>`, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
 
 Replace everything about the old plan (Express on port 3000, Supabase, VNPay, Cloudinary, node-cron) with the PA#3 stack and rules:
 
@@ -201,10 +201,11 @@ I just merged Sang's contract branch into dev. Please read through all the conve
 
 ## Prompt U1 — 2026-12-01 21:20
 
-viết 4 file hợp đồng
+(Note: the original requests were written in Vietnamese for Huy's contract task and translated/grouped cleanly here.)
 
-Follow-up: push branch len di
+Original Vietnamese requests:
 
-Follow-up: @[/home/lehuy9742/Downloads/README (1).md]
+- "viết 4 file hợp đồng" (role assignment: `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md` covering G7–G9: test payment gateway, customer reminders with email status, staff jobs, preview upload limits, gallery selection up to package limit 30, 70% remainder payment, and Nhận ảnh)
+- Shared `docs/api/README.md` and merged `origin/dev` conventions (`01-auth.md`–`05-bookings.md`, `10-admin.md`, `CLAUDE.md`)
 
-Follow-up: (resolved GitHub merge conflict in AI-LOG.md against origin/dev and aligned contracts 06–09 with dev)
+Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `docs/api/07-reminders.md`, `docs/api/08-jobs.md`, `docs/api/09-photos.md`) following `docs/api/README.md` and `05-bookings.md`, replace the four `TODO Huy:` rows in `docs/api/README.md`, align error shape (`400 VALIDATION_ERROR` with `fields`, `401 UNAUTHENTICATED`, `409` status codes), enum status codes (`PENDING_DEPOSIT`, `BOOKED`, `COMPLETED`, `UNPAID`, `DEPOSIT_PAID`, `FULLY_PAID`, `PENDING`, `IN_PROGRESS`, `DONE`), upload limits (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), and seeded/created bookings (`GS-1023`, `GS-1024`) so `contract-check.mjs` executes top-to-bottom after `05-bookings.md`. Commit contracts before any `mock/` or `client/` code.
