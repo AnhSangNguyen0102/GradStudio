@@ -484,3 +484,14 @@ Kept: Updated CLAUDE.md error shape, numbered contract files list, preview comma
 Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S3 — G1, G2, G11 — Write docs/api/README.md contract entry point
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/README.md as the PA#3 API contract entry point with base path, auth, error shape, status codes, mock modes, example conventions, file list, endpoint table (01-auth, 02-catalog, 10-admin + TODO placeholders), and empty Changes section; full text in brief.md Prompt S3.
+Commits: (committed in "docs(api): add contract README with auth, error shape and endpoint table")
+Checks run: git diff --stat bbddca2 (AI-LOG.md, brief.md, plus untracked docs/api/README.md); git diff bbddca2 -- mock (empty); npx prettier --check docs/api/README.md brief.md AI-LOG.md (PASS).
+Kept: Created docs/api/README.md covering all 9 required sections, logged Prompt S3 in brief.md and AI-LOG.md.
+Changed: none (formatted docs/api/README.md and brief.md with Prettier before committing so format:check passes; emptied the initial "(none yet)" placeholder under ## Changes to match "empty for now").
+Rejected: none
+By hand: (person to fill in)

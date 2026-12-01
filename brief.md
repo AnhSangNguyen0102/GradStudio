@@ -121,3 +121,28 @@ Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used
 Commits: bfed233
 
 Add "Follow-up:" with this message under Prompt S2 in brief.md. Commit: "docs: correct AI-LOG entry for Prompt S2".
+
+## Prompt S3 — 2026-12-01 09:17
+
+Task: write docs/api/README.md, the entry point of the API contract for PA#3. Read docs/pa3-rubric.md section "The contract". Create ONLY docs/api/README.md and update AI-LOG.md.
+
+It must contain:
+
+1. Base path: /api. All requests and answers are JSON (Content-Type: application/json), except preview photo upload (multipart/form-data).
+2. Authentication: POST /api/auth/login returns a token. Every other protected request sends "Authorization: Bearer <token>". Tokens have the form "token-<userId>" (for example token-u-linh) so they survive a mock restart. Roles: customer, admin, staff, superadmin.
+3. One error shape for the whole API:
+   {"error": {"code": "VALIDATION_ERROR", "message": "Thông tin chưa hợp lệ", "fields": {"email": "Email không đúng định dạng"}}}
+   "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field. "message" is Vietnamese and safe to show to users.
+4. Status codes used: 200, 201, 204, 400 (VALIDATION_ERROR), 401 (UNAUTHENTICATED: missing/unknown token), 403 (FORBIDDEN: wrong role or not your data), 404 (NOT_FOUND), 409 (CONFLICT, with a specific code such as SLOT_CONFLICT, PROPOSAL_NOT_ACCEPTED, INVALID_STATUS), 500 (SERVER_ERROR, used by MOCK_MODE=error).
+5. Mock modes (normal, slow, error, empty) and what each does, copied from the rubric.
+6. How examples are written: request block then answer block, both fenced as http; "Authorization: Bearer {{token:linh}}" with names from the Demo accounts table in FRONTEND.md; "…" means "anything". Files are sent in alphabetical order to a fresh mock, so they are numbered.
+7. The file list, in order, with owner:
+   01-auth.md (Sang), 02-catalog.md (Sang), 03-chat.md (Hiếu), 04-schedule.md (Hiếu), 05-bookings.md (Hiếu), 06-payments.md (Huy), 07-reminders.md (Huy), 08-jobs.md (Huy), 09-photos.md (Huy), 10-admin.md (Sang).
+8. An endpoint table with columns: Method | Path | Roles | File. Fill ONLY the rows for 01-auth, 02-catalog and 10-admin:
+   - POST /api/auth/login (public), GET /api/auth/me (all signed-in), POST /api/auth/logout (all signed-in)
+   - GET /api/services, GET /api/packages, GET /api/packages/{id}, GET /api/extras, GET /api/samples, GET /api/reviews (all public)
+   - GET /api/admin/accounts, POST /api/admin/accounts (superadmin); GET /api/settings (all signed-in), PUT /api/settings (superadmin)
+     Leave a clearly marked placeholder row for each teammate file ("TODO Hiếu: 03-chat.md …").
+9. A "## Changes" section at the end (empty for now).
+
+Commit: "docs(api): add contract README with auth, error shape and endpoint table".
