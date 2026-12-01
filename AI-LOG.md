@@ -572,3 +572,14 @@ Kept: wrapped literal `<h1>` in backticks (`` `<h1>` ``) on line 26 of `brief.md
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U5 — G7–G9 — Format contracts 06, 08, 09 with Prettier for CI
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: fix the `npm run format:check` CI failure on `docs/api/06-payments.md`, `docs/api/08-jobs.md`, and `docs/api/09-photos.md`.
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS (`All matched files use Prettier code style!`); `git diff -- mock client`: empty.
+Kept: formatted `docs/api/06-payments.md`, `docs/api/08-jobs.md`, and `docs/api/09-photos.md` with Prettier (`npm run format`).
+Changed: `npm run format:check` failed in CI on the three contract files due to Markdown table column padding; ran `npm ci` + `npm run format` to match `.prettierrc` (`printWidth: 100`, `singleQuote: true`).
+Rejected: none.
+By hand: (person to fill in)

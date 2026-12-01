@@ -66,11 +66,11 @@ Create a payment session for a booking's 30% deposit (`deposit`) or 70% remainde
 - **Path / query parameters:** none.
 - **Request body (`application/json`):**
 
-| Field        | Type   | Required | Limits / rules                                                                    |
-| ------------ | ------ | -------- | --------------------------------------------------------------------------------- |
-| `bookingId`  | string | yes      | Non-empty booking code (e.g. `GS-1024`)                                           |
-| `phase`      | string | yes      | `"deposit"` or `"remainder"`                                                      |
-| `returnPath` | string | no       | Max 200 chars; must be an internal app path starting with `/` and not `//`        |
+| Field        | Type   | Required | Limits / rules                                                             |
+| ------------ | ------ | -------- | -------------------------------------------------------------------------- |
+| `bookingId`  | string | yes      | Non-empty booking code (e.g. `GS-1024`)                                    |
+| `phase`      | string | yes      | `"deposit"` or `"remainder"`                                               |
+| `returnPath` | string | no       | Max 200 chars; must be an internal app path starting with `/` and not `//` |
 
 - **Business rules:**
   - `phase: "deposit"` requires booking `status === "PENDING_DEPOSIT"` and `paymentStatus === "UNPAID"`.
@@ -259,9 +259,9 @@ Submit the simulated payment outcome from `/test-payment/{id}`:
   - `id` (string, required) — payment ID.
 - **Request body (`application/json`):**
 
-| Field     | Type   | Required | Limits / rules                                                              |
-| --------- | ------ | -------- | --------------------------------------------------------------------------- |
-| `outcome` | string | yes      | `"succeeded"` or `"failed"`                                                 |
+| Field     | Type   | Required | Limits / rules                                                               |
+| --------- | ------ | -------- | ---------------------------------------------------------------------------- |
+| `outcome` | string | yes      | `"succeeded"` or `"failed"`                                                  |
 | `reason`  | string | no       | Max 200 chars; used when `outcome === "failed"` (defaults to Vietnamese msg) |
 
 - **Success response (`200 OK`):**
