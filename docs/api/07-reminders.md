@@ -1,46 +1,29 @@
-# 07 · Reminders (`/api/reminders`)
+# 07 — Reminders (`/api/reminders`)
 
-Quản lý danh sách nhắc lịch trong tài khoản khách hàng (bước **G7**): hiển thị thời điểm gửi (theo cấu hình trước buổi chụp, mặc định 24 giờ trước mốc sớm nhất), các kênh thông báo và trạng thái gửi e-mail mà API báo cáo.
+See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
 
-- **Base path:** `/api`
-- **Xác thực:** `Authorization: Bearer <token>` (bắt buộc).
-- **Error shape chung:**
-  ```json
-  {
-    "error": {
-      "code": "STRING_CODE",
-      "message": "Mô tả lỗi dễ hiểu bằng tiếng Việt",
-      "fields": {
-        "fieldName": "Thông báo lỗi cụ thể cho trường (có ở lỗi 400)"
-      }
-    }
-  }
-  ```
+Covers PA#3 main-flow step **G7**: customer reminders listed in their account, each showing when it goes out (`scheduledAt`), its channels (`["in_app", "email"]`), and the email status reported by the API (`"Đã gửi"`, `"Chờ gửi"`, `"Gửi lỗi"`).
 
 ---
 
-## Bảng endpoint
+## `GET /api/reminders`
 
-| Method | Path | Roles | Mô tả |
-|---|---|---|---|
-| `GET` | `/api/reminders` | `customer`, `admin` | Lấy danh sách nhắc lịch của khách hàng |
-| `PATCH` | `/api/reminders/:id/read` | `customer` | Đánh dấu đã đọc nhắc lịch trong tài khoản |
+List reminders for the signed-in customer (or all reminders for `admin`).
 
----
-
-## 1. `GET /api/reminders`
-
-- **Ai được gọi:** `customer` (chỉ nhận nhắc lịch của chính mình), `admin` (xem tất cả).
+- **Who may call:** `customer` (owner only), `admin`.
 - **Query parameters:**
-  - `bookingId` (string, optional): lọc theo mã booking (VD `GS-1022`).
-- **Success (`200 OK`):**
-  - `reminders`: danh sách nhắc lịch. Ở `MOCK_MODE=empty`, `reminders` là `[]`.
-  - Mỗi phần tử gồm: `id`, `bookingId`, `bookingTitle`, `title`, `message`, `scheduledAt` (ISO datetime — thời gian nhắc lịch được gửi), `channels` (`["in_app", "email"]`), `emailStatus` (`"Đã gửi"` | `"Chờ gửi"` | `"Gửi lỗi"`), `sentAt` (`string | null`), `read` (`boolean`).
-- **Errors:**
-  - `401 UNAUTHENTICATED`: thiếu hoặc sai token.
-  - `403 FORBIDDEN`: `staff` không có quyền truy cập nhắc lịch khách hàng.
+  - `bookingId` (string, optional) — filter by booking code (e.g. `GS-1023`, `GS-1024`).
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `reminders`: array of reminder objects (`[]` in `MOCK_MODE=empty`).
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller is `staff` or `superadmin`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 1a — Khách hàng lấy danh sách nhắc lịch
+### Examples
+
+#### 200 OK (Customer Linh views her reminders)
 
 ```http
 GET /api/reminders
@@ -54,15 +37,15 @@ Content-Type: application/json
 {
   "reminders": [
     {
-      "id": "rem-1022-1",
-      "bookingId": "GS-1022",
-      "bookingTitle": "Chụp ảnh tốt nghiệp",
-      "title": "Nhắc lịch chụp & makeup ngày 28/10/2026",
-      "message": "Có mặt sớm 10 phút trước giờ makeup 13:00 với Mai tại Phòng B.",
-      "scheduledAt": "2026-10-27T13:00:00Z",
+      "id": "rem-1023-1",
+      "bookingId": "GS-1023",
+      "bookingTitle": "Gói Chân dung / CV",
+      "title": "Nhắc lịch chụp ngày 25/10/2026",
+      "message": "Lịch chụp Chân dung/CV với Tuấn tại Phòng B bắt đầu lúc 09:00.",
+      "scheduledAt": "2026-10-24T09:00:00Z",
       "channels": ["in_app", "email"],
       "emailStatus": "Đã gửi",
-      "sentAt": "2026-10-27T13:00:05Z",
+      "sentAt": "2026-10-24T09:00:04Z",
       "read": false
     },
     …
@@ -70,7 +53,7 @@ Content-Type: application/json
 }
 ```
 
-### Ví dụ 1b — Gọi không có token (`401`)
+#### 401 UNAUTHENTICATED
 
 ```http
 GET /api/reminders
@@ -83,12 +66,12 @@ Content-Type: application/json
 {
   "error": {
     "code": "UNAUTHENTICATED",
-    "message": "Vui lòng đăng nhập để xem nhắc lịch."
+    "message": "Vui lòng đăng nhập để xem nhắc lịch"
   }
 }
 ```
 
-### Ví dụ 1c — Nhân viên gọi endpoint nhắc lịch khách hàng (`403`)
+#### 403 FORBIDDEN (Staff cannot read customer reminders)
 
 ```http
 GET /api/reminders
@@ -102,30 +85,36 @@ Content-Type: application/json
 {
   "error": {
     "code": "FORBIDDEN",
-    "message": "Tài khoản nhân viên không có quyền xem nhắc lịch khách hàng."
+    "message": "Tài khoản nhân viên không có quyền xem nhắc lịch khách hàng"
   }
 }
 ```
 
 ---
 
-## 2. `PATCH /api/reminders/:id/read`
+## `PATCH /api/reminders/{id}/read`
 
-Đánh dấu một nhắc lịch trong tài khoản là đã đọc.
+Mark an in-app reminder as read by the customer.
 
-- **Ai được gọi:** `customer` (chủ sở hữu nhắc lịch).
-- **Path parameters:** `id` (string, required).
-- **Request body:** không yêu cầu (`{}` hoặc rỗng).
-- **Success (`200 OK`):** Trả về `{ "reminder": { ... } }` với `read: true`.
-- **Errors:**
-  - `401 UNAUTHENTICATED`
-  - `403 FORBIDDEN`: nhắc lịch thuộc khách hàng khác hoặc role không hợp lệ.
-  - `404 NOT_FOUND`: không tìm thấy nhắc lịch.
+- **Who may call:** `customer` (owner only).
+- **Path parameters:**
+  - `id` (string, required) — reminder ID.
+- **Query parameters:** none.
+- **Request body:** `{}` or empty.
+- **Success response (`200 OK`):**
+  - `reminder`: updated reminder object with `read: true`.
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — reminder belongs to another customer or wrong role.
+  - `404` `NOT_FOUND` — reminder does not exist.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 2a — Đánh dấu đã đọc thành công
+### Examples
+
+#### 200 OK
 
 ```http
-PATCH /api/reminders/rem-1022-1/read
+PATCH /api/reminders/rem-1023-1/read
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -138,21 +127,21 @@ Content-Type: application/json
 
 {
   "reminder": {
-    "id": "rem-1022-1",
-    "bookingId": "GS-1022",
-    "bookingTitle": "Chụp ảnh tốt nghiệp",
-    "title": "Nhắc lịch chụp & makeup ngày 28/10/2026",
-    "message": "Có mặt sớm 10 phút trước giờ makeup 13:00 với Mai tại Phòng B.",
-    "scheduledAt": "2026-10-27T13:00:00Z",
+    "id": "rem-1023-1",
+    "bookingId": "GS-1023",
+    "bookingTitle": "Gói Chân dung / CV",
+    "title": "Nhắc lịch chụp ngày 25/10/2026",
+    "message": "Lịch chụp Chân dung/CV với Tuấn tại Phòng B bắt đầu lúc 09:00.",
+    "scheduledAt": "2026-10-24T09:00:00Z",
     "channels": ["in_app", "email"],
     "emailStatus": "Đã gửi",
-    "sentAt": "2026-10-27T13:00:05Z",
+    "sentAt": "2026-10-24T09:00:04Z",
     "read": true
   }
 }
 ```
 
-### Ví dụ 2b — Nhắc lịch không tồn tại (`404`)
+#### 404 NOT_FOUND
 
 ```http
 PATCH /api/reminders/rem-not-found/read
@@ -169,13 +158,12 @@ Content-Type: application/json
 {
   "error": {
     "code": "NOT_FOUND",
-    "message": "Không tìm thấy nhắc lịch rem-not-found."
+    "message": "Không tìm thấy nhắc lịch rem-not-found"
   }
 }
 ```
 
----
-
 ## Changes
-- 2026-12-01: Initial contract for PA#3 customer reminders (G7).
-- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.
+
+- 2026-12-01: Initial contract for PA#3 customer reminders (`07-reminders.md`).
+- 2026-12-01: Aligned `rem-1023-1` seeded booking (`GS-1023`) and `401 UNAUTHENTICATED` with `README.md` and `05-bookings.md`.

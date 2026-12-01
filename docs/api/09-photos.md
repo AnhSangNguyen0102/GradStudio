@@ -1,55 +1,40 @@
-# 09 · Preview Photos & Delivery (`/api/bookings/:bookingId/photos`, `/receive`)
+# 09 — Preview Photos & Delivery (`/api/bookings/{bookingId}/photos`, `/receive`)
 
-Quản lý tải ảnh preview lên booking (bước **G8**), gallery chọn ảnh tối đa theo gói (bước **G9**), và xác nhận **Nhận ảnh** để hoàn thành booking (bước **G9**).
+See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
 
-- **Base path:** `/api`
-- **Xác thực:** `Authorization: Bearer <token>` (bắt buộc).
-- **Giới hạn tệp ảnh preview (client và server cùng kiểm tra):**
-  - Định dạng cho phép (`MIME type`): `image/jpeg`, `image/png`, `image/webp`.
-  - Dung lượng tối đa: **5 MB** (`5242880` bytes) mỗi tệp.
-  - Chú thích `caption`: tối đa **120** ký tự.
-- **Error shape chung:**
-  ```json
-  {
-    "error": {
-      "code": "STRING_CODE",
-      "message": "Mô tả lỗi dễ hiểu bằng tiếng Việt",
-      "fields": {
-        "fieldName": "Thông báo lỗi cụ thể cho trường (có ở lỗi 400)"
-      }
-    }
-  }
-  ```
+Covers PA#3 main-flow steps **G8** (staff upload low-res preview photos to a booking) and **G9** (customer opens the booking's gallery, selects up to `maxSelectable` photos, pays the remaining 70%, and presses `Nhận ảnh` once `finalFileUrl` is available).
+
+## Preview upload limits (enforced by both client and server)
+
+- Allowed MIME types: `image/jpeg`, `image/png`, `image/webp`.
+- Max file size: **5 MB** (`5242880` bytes) per file.
+- Optional `caption`: max **120** characters.
 
 ---
 
-## Bảng endpoint
+## `GET /api/bookings/{bookingId}/photos`
 
-| Method | Path | Roles | Mô tả |
-|---|---|---|---|
-| `GET` | `/api/bookings/:bookingId/photos` | `customer`, `staff`, `admin` | Lấy thông tin gallery và danh sách ảnh preview của booking |
-| `POST` | `/api/bookings/:bookingId/photos` | `staff`, `admin` | Tải ảnh preview lên booking (`multipart/form-data`) |
-| `PUT` | `/api/bookings/:bookingId/photos/selection` | `customer` | Lưu danh sách ảnh khách hàng chọn để chỉnh sửa |
-| `POST` | `/api/bookings/:bookingId/receive` | `customer` | Bấm `Nhận ảnh` khi đã trả 70% và có link file cuối → `Hoàn thành` |
+Return gallery summary and preview photos for a booking (steps **G8**, **G9**).
 
----
+- **Who may call:** `customer` (owner only), `staff` (assigned to a segment of this booking only), `admin`.
+- **Path parameters:**
+  - `bookingId` (string, required) — booking code (e.g. `GS-1023`, `GS-1024`).
+- **Query parameters:** none.
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `bookingId`, `bookingStatus` (`PENDING_DEPOSIT` | `BOOKED` | `COMPLETED` | `CANCELLED`), `paymentStatus` (`UNPAID` | `DEPOSIT_PAID` | `FULLY_PAID`), `packageName`, `maxSelectable` (integer from package `editedPhotos`, e.g. `30`), `selectedCount`, `selectionLocked`, `remainingAmount`, `finalFileUrl`, `finalFileNote`, and `photos` (`[]` in `MOCK_MODE=empty`).
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller does not own or is not assigned to `bookingId`.
+  - `404` `NOT_FOUND` — booking does not exist.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-## 1. `GET /api/bookings/:bookingId/photos`
+### Examples
 
-- **Ai được gọi:**
-  - `customer`: chỉ xem được booking của chính mình.
-  - `staff`: chỉ xem được booking mà mình có công việc được giao.
-  - `admin`: xem được mọi booking.
-- **Path parameters:** `bookingId` (string, required).
-- **Success (`200 OK`):**
-  - Trả về thông tin booking phục vụ gallery (`bookingId`, `bookingStatus`, `packageName`, `maxSelectable` — số ảnh tối đa gói cho phép như `30`, `selectedCount`, `selectionLocked`, `remainderAmount`, `remainderPaid`, `finalFileUrl`) và mảng `photos`.
-  - Ở `MOCK_MODE=empty`, `photos` là `[]` (thông tin booking bao quanh vẫn trả về đầy đủ).
-- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
-
-### Ví dụ 1a — Khách hàng xem gallery của booking `GS-1022`
+#### 200 OK (Customer Linh opens gallery for seeded booking GS-1023)
 
 ```http
-GET /api/bookings/GS-1022/photos
+GET /api/bookings/GS-1023/photos
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -58,22 +43,23 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "bookingId": "GS-1022",
-  "bookingStatus": "Đã đặt lịch",
-  "packageName": "Gói Tốt nghiệp Premium",
-  "maxSelectable": 30,
-  "selectedCount": 1,
+  "bookingId": "GS-1023",
+  "bookingStatus": "BOOKED",
+  "paymentStatus": "FULLY_PAID",
+  "packageName": "Gói Chân dung / CV",
+  "maxSelectable": 10,
+  "selectedCount": 2,
   "selectionLocked": false,
-  "remainderAmount": 1260000,
-  "remainderPaid": false,
-  "finalFileUrl": null,
+  "remainingAmount": 483000,
+  "finalFileUrl": "https://files.gradstudio.test/deliveries/GS-1023-final.zip",
+  "finalFileNote": "Đủ 10 ảnh chỉnh sửa độ phân giải cao. Link lưu trữ trong 30 ngày.",
   "photos": [
     {
-      "id": "ph-1022-1",
-      "bookingId": "GS-1022",
+      "id": "ph-1023-1",
+      "bookingId": "GS-1023",
       "url": "…",
       "filename": "preview-01.webp",
-      "caption": "Góc toàn cảnh Phòng B",
+      "caption": "Chân dung ánh sáng tự nhiên",
       "selected": true,
       "uploadedBy": "Tuấn",
       "createdAt": "…"
@@ -83,7 +69,7 @@ Content-Type: application/json
 }
 ```
 
-### Ví dụ 1b — Booking không tồn tại (`404`)
+#### 404 NOT_FOUND
 
 ```http
 GET /api/bookings/GS-9999/photos
@@ -97,34 +83,41 @@ Content-Type: application/json
 {
   "error": {
     "code": "NOT_FOUND",
-    "message": "Không tìm thấy booking GS-9999."
+    "message": "Không tìm thấy booking GS-9999"
   }
 }
 ```
 
 ---
 
-## 2. `POST /api/bookings/:bookingId/photos`
+## `POST /api/bookings/{bookingId}/photos`
 
-Nhân viên (hoặc Admin) tải ảnh preview độ phân giải thấp lên booking.
+Upload a preview photo to a booking (step **G8**).
 
-- **Ai được gọi:** `staff` (được phân công vào booking) hoặc `admin`.
-- **Path parameters:** `bookingId` (string, required).
+- **Who may call:** `staff` (assigned to this booking) or `admin`.
+- **Path parameters:**
+  - `bookingId` (string, required) — booking code.
 - **Request body (`multipart/form-data`):**
-  - `file` (file, required): ảnh `image/jpeg`, `image/png` hoặc `image/webp`, dung lượng `<= 5 MB` (`5242880` bytes).
-  - `caption` (string, optional, max 120 chars): mô tả ngắn cho ảnh.
-- **Success (`201 Created`):** Trả về `{ "photo": { ... } }`.
-- **Errors:**
-  - `400 VALIDATION_ERROR`: thiếu tệp `file`, sai định dạng (không phải JPEG/PNG/WebP), quá 5 MB, hoặc `caption` > 120 ký tự (`error.fields`).
-  - `401 UNAUTHENTICATED`
-  - `403 FORBIDDEN`: `customer` gọi hoặc `staff` không được giao việc trong booking này.
-  - `404 NOT_FOUND`: không tìm thấy booking.
-  - `409 CONFLICT`: booking chưa `Đã đặt lịch` (đang `Chờ cọc 30%`) hoặc đã `Hoàn thành`.
+  - `file` (file, required) — JPEG, PNG, or WebP, max `5 MB` (`5242880` bytes).
+  - `caption` (string, optional) — max `120` chars.
+- **Business rules:**
+  - Booking must be in `BOOKED` status; returns `409 INVALID_STATUS` if `PENDING_DEPOSIT`, `COMPLETED`, or `CANCELLED`.
+- **Success response (`201 Created`):**
+  - `photo`: created preview photo metadata.
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — missing `file`, unsupported file type, file > 5 MB, or `caption` > 120 chars (`fields`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — `customer` or unassigned `staff`.
+  - `404` `NOT_FOUND` — booking does not exist.
+  - `409` `INVALID_STATUS` — booking is not `BOOKED`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 2a — Nhân viên Tuấn tải ảnh preview hợp lệ (`201`)
+### Examples
+
+#### 201 Created (Staff Tuấn uploads preview photo to GS-1024)
 
 ```sh
-curl -i -X POST http://localhost:3001/api/bookings/GS-1022/photos \
+curl -i -X POST http://localhost:3001/api/bookings/GS-1024/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "caption=Chụp chân dung sân vườn" \
   -F "file=@{{file:preview-new.png:120KB}};type=image/png"
@@ -137,7 +130,7 @@ Content-Type: application/json
 {
   "photo": {
     "id": "…",
-    "bookingId": "GS-1022",
+    "bookingId": "GS-1024",
     "url": "…",
     "filename": "preview-new.png",
     "caption": "Chụp chân dung sân vườn",
@@ -148,10 +141,10 @@ Content-Type: application/json
 }
 ```
 
-### Ví dụ 2b — Sai loại tệp (`400`)
+#### 400 VALIDATION_ERROR (Wrong file type)
 
 ```sh
-curl -i -X POST http://localhost:3001/api/bookings/GS-1022/photos \
+curl -i -X POST http://localhost:3001/api/bookings/GS-1024/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "file=@{{file:not-an-image.pdf:20KB}};type=application/pdf"
 ```
@@ -163,18 +156,18 @@ Content-Type: application/json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Tệp ảnh preview không hợp lệ.",
+    "message": "Tệp ảnh preview chưa hợp lệ",
     "fields": {
-      "file": "Chỉ chấp nhận tệp ảnh JPEG, PNG hoặc WebP."
+      "file": "Chỉ chấp nhận tệp ảnh JPEG, PNG hoặc WebP"
     }
   }
 }
 ```
 
-### Ví dụ 2c — Quá dung lượng 5 MB (`400`)
+#### 400 VALIDATION_ERROR (File exceeds 5 MB)
 
 ```sh
-curl -i -X POST http://localhost:3001/api/bookings/GS-1022/photos \
+curl -i -X POST http://localhost:3001/api/bookings/GS-1024/photos \
   -H "Authorization: Bearer {{token:tuan}}" \
   -F "file=@{{file:too-big.png:6MB}};type=image/png"
 ```
@@ -186,9 +179,9 @@ Content-Type: application/json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Tệp ảnh preview vượt quá giới hạn dung lượng.",
+    "message": "Tệp ảnh preview vượt quá giới hạn dung lượng",
     "fields": {
-      "file": "Dung lượng ảnh không được vượt quá 5 MB."
+      "file": "Dung lượng ảnh không được vượt quá 5 MB"
     }
   }
 }
@@ -196,31 +189,42 @@ Content-Type: application/json
 
 ---
 
-## 3. `PUT /api/bookings/:bookingId/photos/selection`
+## `PUT /api/bookings/{bookingId}/photos/selection`
 
-Khách hàng lưu danh sách các ảnh đã chọn trong gallery để nhân viên hậu kỳ.
+Save the customer's chosen preview photos for editing (step **G9**).
 
-- **Ai được gọi:** `customer` (chủ sở hữu booking).
-- **Path parameters:** `bookingId` (string, required).
+- **Who may call:** `customer` (owner only).
+- **Path parameters:**
+  - `bookingId` (string, required) — booking code.
 - **Request body (`application/json`):**
-  - `photoIds` (array of strings, required): danh sách mã ảnh được chọn; tối thiểu **1** ảnh, tối đa **`maxSelectable`** ảnh (VD `30` với *Gói Tốt nghiệp Premium*), không trùng lặp, và mọi mã ảnh phải thuộc booking này.
-- **Success (`200 OK`):** Trả về `{ "bookingId", "selectedCount", "maxSelectable", "selectedPhotoIds" }`.
-- **Errors:**
-  - `400 VALIDATION_ERROR`: `photoIds` rỗng, vượt quá `maxSelectable`, chứa mã trùng hoặc mã không thuộc booking (`error.fields.photoIds`).
-  - `401 UNAUTHENTICATED`
-  - `403 FORBIDDEN`: không phải chủ sở hữu booking.
-  - `404 NOT_FOUND`: không tìm thấy booking.
-  - `409 CONFLICT`: booking chưa `Đã đặt lịch` hoặc đã `Hoàn thành`.
 
-### Ví dụ 3a — Lưu danh sách ảnh đã chọn hợp lệ
+| Field      | Type     | Required | Limits / rules                                                             |
+| ---------- | -------- | -------- | -------------------------------------------------------------------------- |
+| `photoIds` | string[] | yes      | 1 to `maxSelectable` unique photo IDs belonging to `bookingId`             |
+
+- **Business rules:**
+  - Booking must be `BOOKED` and not `selectionLocked`.
+- **Success response (`200 OK`):**
+  - `{ "bookingId", "selectedCount", "maxSelectable", "selectedPhotoIds" }`.
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — empty list, exceeds `maxSelectable`, duplicate IDs, or IDs not in `bookingId` (`fields.photoIds`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller does not own `bookingId`.
+  - `404` `NOT_FOUND` — booking does not exist.
+  - `409` `INVALID_STATUS` — booking is not `BOOKED`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Examples
+
+#### 200 OK (Customer Linh saves selection on GS-1023)
 
 ```http
-PUT /api/bookings/GS-1022/photos/selection
+PUT /api/bookings/GS-1023/photos/selection
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
 {
-  "photoIds": ["ph-1022-1", "ph-1022-2"]
+  "photoIds": ["ph-1023-1", "ph-1023-2"]
 }
 ```
 
@@ -229,17 +233,17 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "bookingId": "GS-1022",
+  "bookingId": "GS-1023",
   "selectedCount": 2,
-  "maxSelectable": 30,
-  "selectedPhotoIds": ["ph-1022-1", "ph-1022-2"]
+  "maxSelectable": 10,
+  "selectedPhotoIds": ["ph-1023-1", "ph-1023-2"]
 }
 ```
 
-### Ví dụ 3b — Danh sách chọn rỗng (`400`)
+#### 400 VALIDATION_ERROR (Empty selection)
 
 ```http
-PUT /api/bookings/GS-1022/photos/selection
+PUT /api/bookings/GS-1023/photos/selection
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -255,9 +259,9 @@ Content-Type: application/json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Danh sách ảnh chọn không hợp lệ.",
+    "message": "Danh sách ảnh chọn chưa hợp lệ",
     "fields": {
-      "photoIds": "Vui lòng chọn ít nhất 1 ảnh để chỉnh sửa."
+      "photoIds": "Vui lòng chọn ít nhất 1 ảnh để chỉnh sửa"
     }
   }
 }
@@ -265,27 +269,34 @@ Content-Type: application/json
 
 ---
 
-## 4. `POST /api/bookings/:bookingId/receive`
+## `POST /api/bookings/{bookingId}/receive`
 
-Khách hàng bấm **Nhận ảnh** sau khi đã thanh toán đủ 70% còn lại và Admin đã gắn `finalFileUrl`. Trạng thái booking chuyển sang `Hoàn thành`.
+Confirm receipt of the final edited photos (`Nhận ảnh`), transitioning the booking status to `COMPLETED` (`Hoàn thành`) (step **G9**).
 
-- **Ai được gọi:** `customer` (chủ sở hữu booking).
-- **Path parameters:** `bookingId` (string, required).
-- **Request body:** rỗng hoặc `{}`.
-- **Success (`200 OK`):** Trả về `{ "booking": { "id", "status": "Hoàn thành", "finalFileUrl", "receivedAt" } }`.
-- **Errors:**
-  - `401 UNAUTHENTICATED`
-  - `403 FORBIDDEN`: không phải chủ sở hữu booking.
-  - `404 NOT_FOUND`: không tìm thấy booking.
-  - `409 CONFLICT`:
-    - `REMAINDER_UNPAID`: khách chưa thanh toán 70% còn lại.
-    - `FINAL_FILE_NOT_READY`: Admin chưa cập nhật link file ảnh hoàn chỉnh (`finalFileUrl` là `null`).
-    - `ALREADY_COMPLETED`: booking đã ở trạng thái `Hoàn thành`.
+- **Who may call:** `customer` (owner only).
+- **Path parameters:**
+  - `bookingId` (string, required) — booking code.
+- **Query parameters:** none.
+- **Request body:** `{}` or empty.
+- **Business rules:**
+  - Requires `paymentStatus === "FULLY_PAID"` (returns `409 REMAINDER_UNPAID` otherwise).
+  - Requires `finalFileUrl` to be present (returns `409 FINAL_FILE_NOT_READY` otherwise).
+  - Booking must not already be `COMPLETED` or `CANCELLED` (returns `409 INVALID_STATUS`).
+- **Success response (`200 OK`):**
+  - `booking`: `{ "id", "status": "COMPLETED", "paymentStatus": "FULLY_PAID", "finalFileUrl", "receivedAt" }`.
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller does not own `bookingId`.
+  - `404` `NOT_FOUND` — booking does not exist.
+  - `409` `REMAINDER_UNPAID` / `FINAL_FILE_NOT_READY` / `INVALID_STATUS`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 4a — Chưa thanh toán 70% còn lại nên chưa thể Nhận ảnh (`409`)
+### Examples
+
+#### 409 REMAINDER_UNPAID (GS-1024 only has 30% deposit paid)
 
 ```http
-POST /api/bookings/GS-1022/receive
+POST /api/bookings/GS-1024/receive
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -299,15 +310,15 @@ Content-Type: application/json
 {
   "error": {
     "code": "REMAINDER_UNPAID",
-    "message": "Vui lòng thanh toán 70% còn lại trước khi nhận ảnh."
+    "message": "Vui lòng thanh toán 70% còn lại trước khi nhận ảnh"
   }
 }
 ```
 
-### Ví dụ 4b — Nhận ảnh thành công trên booking đã đủ điều kiện (`GS-1021`)
+#### 200 OK (Linh presses Nhận ảnh on GS-1023 after 70% paid and delivery link added)
 
 ```http
-POST /api/bookings/GS-1021/receive
+POST /api/bookings/GS-1023/receive
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -320,16 +331,16 @@ Content-Type: application/json
 
 {
   "booking": {
-    "id": "GS-1021",
-    "status": "Hoàn thành",
-    "finalFileUrl": "https://drive.gradstudio.test/gs-1021-final",
+    "id": "GS-1023",
+    "status": "COMPLETED",
+    "paymentStatus": "FULLY_PAID",
+    "finalFileUrl": "https://files.gradstudio.test/deliveries/GS-1023-final.zip",
     "receivedAt": "…"
   }
 }
 ```
 
----
-
 ## Changes
-- 2026-12-01: Initial contract for PA#3 preview upload (G8), photo gallery selection and final photo receipt (G9).
-- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.
+
+- 2026-12-01: Initial contract for PA#3 preview upload, gallery selection, and delivery receipt (`09-photos.md`).
+- 2026-12-01: Aligned `GS-1023`/`GS-1024` states, `BOOKED`/`COMPLETED`/`FULLY_PAID` codes, `401 UNAUTHENTICATED`, and `finalFileUrl` from `05-bookings.md` with `README.md` and `05-bookings.md`.

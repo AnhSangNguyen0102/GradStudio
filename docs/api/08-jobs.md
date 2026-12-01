@@ -1,47 +1,40 @@
-# 08 · Staff Jobs (`/api/jobs`)
+# 08 — Staff Jobs (`/api/jobs`)
 
-Quản lý danh sách công việc được giao cho nhân viên studio (makeup, chụp ảnh, chỉnh sửa ảnh) và cập nhật tiến độ công việc (bước **G8**).
+See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
 
-- **Base path:** `/api`
-- **Xác thực:** `Authorization: Bearer <token>` (bắt buộc).
-- **Error shape chung:**
-  ```json
-  {
-    "error": {
-      "code": "STRING_CODE",
-      "message": "Mô tả lỗi dễ hiểu bằng tiếng Việt",
-      "fields": {
-        "fieldName": "Thông báo lỗi cụ thể cho trường (có ở lỗi 400)"
-      }
-    }
-  }
-  ```
+Covers PA#3 main-flow step **G8**: studio staff (`mai`, `tuan`) view their assigned work (when, where, what they do) and update job progress.
+
+## Job `status` codes
+
+| Code          | Vietnamese display label | Meaning                         |
+| ------------- | ------------------------ | ------------------------------- |
+| `PENDING`     | `Chờ thực hiện`          | Assigned work not started yet   |
+| `IN_PROGRESS` | `Đang thực hiện`         | Staff is currently working on it |
+| `DONE`        | `Đã xong`                | Assigned task is finished       |
 
 ---
 
-## Bảng endpoint
+## `GET /api/jobs`
 
-| Method | Path | Roles | Mô tả |
-|---|---|---|---|
-| `GET` | `/api/jobs` | `staff`, `admin` | Lấy danh sách công việc được giao |
-| `GET` | `/api/jobs/:id` | `staff`, `admin` | Xem chi tiết một công việc |
-| `PATCH` | `/api/jobs/:id` | `staff`, `admin` | Cập nhật trạng thái hoặc ghi chú công việc |
+List assigned jobs. Staff (`mai`, `tuan`) see only their own assigned jobs; Admin sees all jobs.
 
----
-
-## 1. `GET /api/jobs`
-
-- **Ai được gọi:**
-  - `staff`: chỉ trả về các công việc được giao cho chính nhân viên đang đăng nhập (`mai`, `tuan`).
-  - `admin`: trả về tất cả công việc.
+- **Who may call:** `staff`, `admin`.
 - **Query parameters:**
-  - `status` (string, optional): `"Chờ thực hiện"` | `"Đang thực hiện"` | `"Đã xong"`.
-  - `bookingId` (string, optional): lọc theo mã booking.
-  - `staffId` (string, optional, chỉ `admin` dùng): lọc theo nhân viên.
-- **Success (`200 OK`):** Trả về `{ "jobs": [...] }`. Ở `MOCK_MODE=empty`, `jobs` là `[]`.
-- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nếu `customer` gọi).
+  - `status` (string, optional) — `PENDING`, `IN_PROGRESS`, or `DONE`.
+  - `bookingId` (string, optional) — filter by booking code.
+  - `staffId` (string, optional, `admin` only) — filter by staff user ID.
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `jobs`: array of job objects (`[]` in `MOCK_MODE=empty`).
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — invalid `status` filter (`fields.status`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller is not `staff` or `admin`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 1a — Nhân viên Mai xem danh sách việc của mình
+### Examples
+
+#### 200 OK (Staff Mai views her assigned jobs)
 
 ```http
 GET /api/jobs
@@ -55,23 +48,23 @@ Content-Type: application/json
 {
   "jobs": [
     {
-      "id": "job-1022-makeup",
-      "bookingId": "GS-1022",
-      "bookingStatus": "Đã đặt lịch",
+      "id": "job-1024-makeup",
+      "bookingId": "GS-1024",
+      "bookingStatus": "BOOKED",
       "customerName": "Nguyễn Thùy Linh",
       "packageName": "Gói Tốt nghiệp Premium",
-      "taskType": "makeup",
+      "taskType": "MAKEUP",
       "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
       "staffId": "u-mai",
       "staffName": "Mai",
-      "date": "2026-10-28",
+      "date": "2026-10-24",
       "startTime": "13:00",
       "endTime": "14:00",
-      "location": "Phòng trang điểm 1",
-      "notes": "Có mặt sớm 10 phút để chuẩn bị",
-      "status": "Chờ thực hiện",
-      "selectedPhotoCount": 2,
-      "previewPhotoCount": 4,
+      "location": "Khu vực Makeup",
+      "notes": "Khách chọn trang điểm nhẹ tông tự nhiên.",
+      "status": "PENDING",
+      "selectedPhotoCount": 0,
+      "previewPhotoCount": 0,
       "updatedAt": "…"
     },
     …
@@ -79,7 +72,7 @@ Content-Type: application/json
 }
 ```
 
-### Ví dụ 1b — Khách hàng gọi endpoint công việc nhân viên (`403`)
+#### 403 FORBIDDEN (Customer cannot view staff jobs)
 
 ```http
 GET /api/jobs
@@ -93,24 +86,36 @@ Content-Type: application/json
 {
   "error": {
     "code": "FORBIDDEN",
-    "message": "Chỉ nhân viên hoặc quản lý mới xem được danh sách công việc."
+    "message": "Chỉ nhân viên hoặc quản lý mới xem được danh sách công việc"
   }
 }
 ```
 
 ---
 
-## 2. `GET /api/jobs/:id`
+## `GET /api/jobs/{id}`
 
-- **Ai được gọi:** `staff` (chỉ việc của mình) hoặc `admin`.
-- **Path parameters:** `id` (string, required).
-- **Success (`200 OK`):** `{ "job": { ... } }`.
-- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nhân viên xem việc của người khác), `404 NOT_FOUND`.
+Return details of a single assigned job.
 
-### Ví dụ 2a — Xem chi tiết một công việc
+- **Who may call:** `staff` (assigned staff only), `admin`.
+- **Path parameters:**
+  - `id` (string, required) — job ID.
+- **Query parameters:** none.
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `job`: job object.
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — job is assigned to another staff member.
+  - `404` `NOT_FOUND` — job does not exist.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Examples
+
+#### 200 OK (Mai loads her job on GS-1024)
 
 ```http
-GET /api/jobs/job-1022-makeup
+GET /api/jobs/job-1024-makeup
 Authorization: Bearer {{token:mai}}
 ```
 
@@ -120,32 +125,32 @@ Content-Type: application/json
 
 {
   "job": {
-    "id": "job-1022-makeup",
-    "bookingId": "GS-1022",
-    "bookingStatus": "Đã đặt lịch",
+    "id": "job-1024-makeup",
+    "bookingId": "GS-1024",
+    "bookingStatus": "BOOKED",
     "customerName": "Nguyễn Thùy Linh",
     "packageName": "Gói Tốt nghiệp Premium",
-    "taskType": "makeup",
+    "taskType": "MAKEUP",
     "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
     "staffId": "u-mai",
     "staffName": "Mai",
-    "date": "2026-10-28",
+    "date": "2026-10-24",
     "startTime": "13:00",
     "endTime": "14:00",
-    "location": "Phòng trang điểm 1",
-    "notes": "Có mặt sớm 10 phút để chuẩn bị",
-    "status": "Chờ thực hiện",
-    "selectedPhotoCount": 2,
-    "previewPhotoCount": 4,
+    "location": "Khu vực Makeup",
+    "notes": "Khách chọn trang điểm nhẹ tông tự nhiên.",
+    "status": "PENDING",
+    "selectedPhotoCount": 0,
+    "previewPhotoCount": 0,
     "updatedAt": "…"
   }
 }
 ```
 
-### Ví dụ 2b — Nhân viên Tuấn xem việc của Mai (`403`)
+#### 403 FORBIDDEN (Tuấn tries to open Mai's job)
 
 ```http
-GET /api/jobs/job-1022-makeup
+GET /api/jobs/job-1024-makeup
 Authorization: Bearer {{token:tuan}}
 ```
 
@@ -156,39 +161,50 @@ Content-Type: application/json
 {
   "error": {
     "code": "FORBIDDEN",
-    "message": "Bạn không được phân công công việc này."
+    "message": "Bạn không được phân công công việc này"
   }
 }
 ```
 
 ---
 
-## 3. `PATCH /api/jobs/:id`
+## `PATCH /api/jobs/{id}`
 
-Cập nhật trạng thái thực hiện công việc và ghi chú tiến độ.
+Update a job's status and optional progress notes (step **G8**).
 
-- **Ai được gọi:** `staff` (chỉ việc được giao cho mình) hoặc `admin`.
-- **Path parameters:** `id` (string, required).
+- **Who may call:** `staff` (assigned staff only), `admin`.
+- **Path parameters:**
+  - `id` (string, required) — job ID.
 - **Request body (`application/json`):**
-  - `status` (string, required): một trong `"Chờ thực hiện"`, `"Đang thực hiện"`, `"Đã xong"`.
-  - `notes` (string, optional, max 500 chars): ghi chú cập nhật.
-- **Success (`200 OK`):** Trả về `{ "job": { ... } }` sau khi cập nhật.
-- **Errors:**
-  - `400 VALIDATION_ERROR`: `status` không thuộc danh sách hợp lệ hoặc `notes` vượt quá 500 ký tự (`error.fields`).
-  - `401 UNAUTHENTICATED`
-  - `403 FORBIDDEN`: nhân viên cập nhật việc của người khác hoặc không phải `staff`/`admin`.
-  - `404 NOT_FOUND`: không tìm thấy công việc.
-  - `409 CONFLICT`: booking gắn với công việc chưa ở trạng thái `Đã đặt lịch` (VD còn `Chờ cọc 30%`) hoặc đã `Hoàn thành`.
 
-### Ví dụ 3a — Nhân viên Mai cập nhật công việc thành `Đang thực hiện`
+| Field    | Type   | Required | Limits / rules                                  |
+| -------- | ------ | -------- | ----------------------------------------------- |
+| `status` | string | yes      | `"PENDING"`, `"IN_PROGRESS"`, or `"DONE"`       |
+| `notes`  | string | no       | Max 500 characters                              |
+
+- **Business rules:**
+  - Booking must be in `BOOKED` status; returns `409 INVALID_STATUS` if the booking is `PENDING_DEPOSIT`, `COMPLETED`, or `CANCELLED`.
+- **Success response (`200 OK`):**
+  - `job`: updated job object.
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — invalid `status` or `notes` > 500 chars (`fields`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — job assigned to someone else, or caller is not `staff`/`admin`.
+  - `404` `NOT_FOUND` — job does not exist.
+  - `409` `INVALID_STATUS` — linked booking is not `BOOKED`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Examples
+
+#### 200 OK (Mai updates job-1024-makeup to IN_PROGRESS)
 
 ```http
-PATCH /api/jobs/job-1022-makeup
+PATCH /api/jobs/job-1024-makeup
 Authorization: Bearer {{token:mai}}
 Content-Type: application/json
 
 {
-  "status": "Đang thực hiện",
+  "status": "IN_PROGRESS",
   "notes": "Đã đón khách tại phòng trang điểm."
 }
 ```
@@ -199,37 +215,37 @@ Content-Type: application/json
 
 {
   "job": {
-    "id": "job-1022-makeup",
-    "bookingId": "GS-1022",
-    "bookingStatus": "Đã đặt lịch",
+    "id": "job-1024-makeup",
+    "bookingId": "GS-1024",
+    "bookingStatus": "BOOKED",
     "customerName": "Nguyễn Thùy Linh",
     "packageName": "Gói Tốt nghiệp Premium",
-    "taskType": "makeup",
+    "taskType": "MAKEUP",
     "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
     "staffId": "u-mai",
     "staffName": "Mai",
-    "date": "2026-10-28",
+    "date": "2026-10-24",
     "startTime": "13:00",
     "endTime": "14:00",
-    "location": "Phòng trang điểm 1",
+    "location": "Khu vực Makeup",
     "notes": "Đã đón khách tại phòng trang điểm.",
-    "status": "Đang thực hiện",
-    "selectedPhotoCount": 2,
-    "previewPhotoCount": 4,
+    "status": "IN_PROGRESS",
+    "selectedPhotoCount": 0,
+    "previewPhotoCount": 0,
     "updatedAt": "…"
   }
 }
 ```
 
-### Ví dụ 3b — Trạng thái không hợp lệ (`400`)
+#### 400 VALIDATION_ERROR
 
 ```http
-PATCH /api/jobs/job-1022-makeup
+PATCH /api/jobs/job-1024-makeup
 Authorization: Bearer {{token:mai}}
 Content-Type: application/json
 
 {
-  "status": "Xong rồi"
+  "status": "XONG_ROI"
 }
 ```
 
@@ -240,15 +256,15 @@ Content-Type: application/json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Thông tin cập nhật công việc không hợp lệ.",
+    "message": "Thông tin cập nhật công việc chưa hợp lệ",
     "fields": {
-      "status": "Trạng thái phải là: Chờ thực hiện, Đang thực hiện hoặc Đã xong."
+      "status": "Trạng thái phải là PENDING, IN_PROGRESS hoặc DONE"
     }
   }
 }
 ```
 
-### Ví dụ 3c — Công việc không tồn tại (`404`)
+#### 404 NOT_FOUND
 
 ```http
 PATCH /api/jobs/job-missing
@@ -256,7 +272,7 @@ Authorization: Bearer {{token:mai}}
 Content-Type: application/json
 
 {
-  "status": "Đã xong"
+  "status": "DONE"
 }
 ```
 
@@ -267,13 +283,12 @@ Content-Type: application/json
 {
   "error": {
     "code": "NOT_FOUND",
-    "message": "Không tìm thấy công việc job-missing."
+    "message": "Không tìm thấy công việc job-missing"
   }
 }
 ```
 
----
-
 ## Changes
-- 2026-12-01: Initial contract for PA#3 staff assigned jobs (G8).
-- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.
+
+- 2026-12-01: Initial contract for PA#3 staff jobs (`08-jobs.md`).
+- 2026-12-01: Aligned `GS-1024`, `PENDING`/`IN_PROGRESS`/`DONE` status codes, `401 UNAUTHENTICATED`, and `409 INVALID_STATUS` with `README.md` and `05-bookings.md`.

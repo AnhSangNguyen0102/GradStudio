@@ -1,45 +1,36 @@
-# 06 · Payments (`/api/payments`)
+# 06 — Payments (`/api/payments`)
 
-Quản lý luồng thanh toán cọc 30% (bước **G7**) và thanh toán phần còn lại 70% (bước **G9**) qua cổng thanh toán thử nghiệm nội bộ (*test payment gateway*).
+See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
 
-- **Base path:** `/api`
-- **Xác thực:** `Authorization: Bearer <token>` (bắt buộc trên mọi endpoint trong tài liệu này).
-- **Error shape chung:**
-  ```json
-  {
-    "error": {
-      "code": "STRING_CODE",
-      "message": "Mô tả lỗi dễ hiểu bằng tiếng Việt",
-      "fields": {
-        "fieldName": "Thông báo lỗi cụ thể cho trường (có ở lỗi 400)"
-      }
-    }
-  }
-  ```
+Covers PA#3 main-flow steps **G7** (pay 30% deposit via internal test payment gateway route) and **G9** (pay remaining 70% via the same gateway flow).
+
+## Payment `phase` & `status`
+
+- `phase`: `"deposit"` (30% of `totalPrice`) | `"remainder"` (70% of `totalPrice`).
+- `status`: `"pending"` | `"succeeded"` | `"failed"`.
+- **Gateway redirect flow:** `POST /api/payments` returns `gatewayUrl` as an internal app route (`/test-payment/{id}` in PA#3; swapped to a real sandbox gateway URL in PA#4). On completion, `POST /api/payments/{id}/complete` returns `redirectUrl` back to `returnPath` with query params `?payment=succeeded|failed&paymentId={id}`.
 
 ---
 
-## Bảng endpoint
+## `GET /api/payments`
 
-| Method | Path | Roles | Mô tả |
-|---|---|---|---|
-| `GET` | `/api/payments` | `customer`, `admin` | Lấy danh sách giao dịch thanh toán |
-| `POST` | `/api/payments` | `customer` | Tạo phiên thanh toán (cọc 30% hoặc 70% còn lại) |
-| `GET` | `/api/payments/:id` | `customer`, `admin` | Lấy chi tiết một phiên thanh toán |
-| `POST` | `/api/payments/:id/complete` | `customer` | Ghi nhận kết quả từ cổng thanh toán thử (`succeeded` / `failed`) |
+List payment transactions (steps **G7**, **G9**, **G10**). Customers see only payments for their own bookings; Admin sees all payments.
 
----
-
-## 1. `GET /api/payments`
-
-- **Ai được gọi:** `customer` (chỉ thấy thanh toán thuộc booking của mình), `admin` (thấy tất cả).
+- **Who may call:** `customer`, `admin`.
 - **Query parameters:**
-  - `bookingId` (string, optional): lọc theo mã booking (VD `GS-1023`).
-- **Success (`200 OK`):** Trả về `{ "payments": [...] }`. Ở `MOCK_MODE=empty`, `payments` là `[]`.
-- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nếu `staff` gọi).
+  - `bookingId` (string, optional) — filter by booking code (e.g. `GS-1023`).
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `payments`: array of payment objects (`[]` in `MOCK_MODE=empty`).
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller is not `customer` or `admin`.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Example
 
 ```http
-GET /api/payments?bookingId=GS-1022
+GET /api/payments?bookingId=GS-1023
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -51,9 +42,9 @@ Content-Type: application/json
   "payments": [
     {
       "id": "…",
-      "bookingId": "GS-1022",
+      "bookingId": "GS-1023",
       "phase": "deposit",
-      "amount": 540000,
+      "amount": 207000,
       "status": "succeeded",
       "gatewayUrl": "…",
       "failureReason": null,
@@ -67,26 +58,36 @@ Content-Type: application/json
 
 ---
 
-## 2. `POST /api/payments`
+## `POST /api/payments`
 
-Tạo phiên thanh toán cho đợt cọc 30% (`deposit`) hoặc thanh toán phần còn lại 70% (`remainder`). Server tính `amount` dựa trên giá của booking và trả về `gatewayUrl` là route nội bộ của ứng dụng (VD `/test-payment/:id`) để FE chuyển hướng như cổng thanh toán thật.
+Create a payment session for a booking's 30% deposit (`deposit`) or 70% remainder (`remainder`). The server computes `amount` from the booking and returns `gatewayUrl` (`/test-payment/{id}`).
 
-- **Ai được gọi:** `customer` (chủ sở hữu booking).
+- **Who may call:** `customer` (owner of `bookingId`).
+- **Path / query parameters:** none.
 - **Request body (`application/json`):**
-  - `bookingId` (string, required, non-empty): mã booking (VD `"GS-1023"`).
-  - `phase` (string, required): `"deposit"` hoặc `"remainder"`.
-  - `returnPath` (string, optional, max 200 chars): đường dẫn nội bộ để quay về sau thanh toán; nếu truyền phải bắt đầu bằng `/` và không bắt đầu bằng `//` (mặc định `"/lich-chup-cua-toi"`).
-- **Success (`201 Created`):** Trả về đối tượng `payment` vừa tạo với `status: "pending"` và `gatewayUrl`.
-- **Errors:**
-  - `400 VALIDATION_ERROR`: thiếu hoặc sai định dạng `bookingId`, `phase`, hoặc `returnPath` trỏ ra ngoài ứng dụng (`fields` nêu lỗi từng trường).
-  - `401 UNAUTHENTICATED`: thiếu hoặc sai token.
-  - `403 FORBIDDEN`: tài khoản không phải `customer` hoặc booking thuộc khách hàng khác.
-  - `404 NOT_FOUND`: không tìm thấy booking.
-  - `409 CONFLICT`:
-    - `DEPOSIT_ALREADY_PAID` / `INVALID_BOOKING_STATUS`: gọi `deposit` khi booking không ở trạng thái `Chờ cọc 30%`.
-    - `REMAINDER_NOT_READY`: gọi `remainder` khi booking chưa `Đã đặt lịch` hoặc đã thanh toán đủ 70%.
 
-### Ví dụ 2a — Tạo phiên thanh toán cọc 30% thành công
+| Field        | Type   | Required | Limits / rules                                                                    |
+| ------------ | ------ | -------- | --------------------------------------------------------------------------------- |
+| `bookingId`  | string | yes      | Non-empty booking code (e.g. `GS-1024`)                                           |
+| `phase`      | string | yes      | `"deposit"` or `"remainder"`                                                      |
+| `returnPath` | string | no       | Max 200 chars; must be an internal app path starting with `/` and not `//`        |
+
+- **Business rules:**
+  - `phase: "deposit"` requires booking `status === "PENDING_DEPOSIT"` and `paymentStatus === "UNPAID"`.
+  - `phase: "remainder"` requires booking `status === "BOOKED"` and `paymentStatus === "DEPOSIT_PAID"`.
+- **Success response (`201 Created`):**
+  - `payment`: created payment session with `status: "pending"` and `gatewayUrl`.
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — missing/invalid `bookingId`, `phase`, or external `returnPath` (`fields`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller is not `customer` or does not own `bookingId`.
+  - `404` `NOT_FOUND` — booking does not exist.
+  - `409` `INVALID_STATUS` — booking status or payment status does not allow this payment phase.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Examples
+
+#### 201 Created (Linh creates deposit payment session for GS-1024)
 
 ```http
 POST /api/payments
@@ -94,7 +95,7 @@ Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
 {
-  "bookingId": "GS-1023",
+  "bookingId": "GS-1024",
   "phase": "deposit",
   "returnPath": "/lich-chup-cua-toi"
 }
@@ -106,19 +107,19 @@ Content-Type: application/json
 
 {
   "payment": {
-    "id": "pay-1023-deposit-1",
-    "bookingId": "GS-1023",
+    "id": "pay-1024-deposit-1",
+    "bookingId": "GS-1024",
     "phase": "deposit",
-    "amount": 207000,
+    "amount": 540000,
     "status": "pending",
-    "gatewayUrl": "/test-payment/pay-1023-deposit-1",
+    "gatewayUrl": "/test-payment/pay-1024-deposit-1",
     "returnPath": "/lich-chup-cua-toi",
     "createdAt": "…"
   }
 }
 ```
 
-### Ví dụ 2b — Lỗi validation (`400`)
+#### 400 VALIDATION_ERROR
 
 ```http
 POST /api/payments
@@ -139,17 +140,17 @@ Content-Type: application/json
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "Thông tin thanh toán không hợp lệ.",
+    "message": "Thông tin thanh toán chưa hợp lệ",
     "fields": {
-      "bookingId": "Vui lòng chọn booking cần thanh toán.",
-      "phase": "Loại thanh toán phải là deposit hoặc remainder.",
-      "returnPath": "Đường dẫn quay về phải là đường dẫn nội bộ bắt đầu bằng /."
+      "bookingId": "Vui lòng chọn booking cần thanh toán",
+      "phase": "Loại thanh toán phải là deposit hoặc remainder",
+      "returnPath": "Đường dẫn quay về phải là đường dẫn nội bộ bắt đầu bằng /"
     }
   }
 }
 ```
 
-### Ví dụ 2c — Booking không tồn tại (`404`)
+#### 404 NOT_FOUND
 
 ```http
 POST /api/payments
@@ -169,26 +170,36 @@ Content-Type: application/json
 {
   "error": {
     "code": "NOT_FOUND",
-    "message": "Không tìm thấy booking GS-9999."
+    "message": "Không tìm thấy booking GS-9999"
   }
 }
 ```
 
 ---
 
-## 3. `GET /api/payments/:id`
+## `GET /api/payments/{id}`
 
-Lấy chi tiết phiên thanh toán để hiển thị trang **Test payment gateway** (kể cả khi mở trực tiếp URL `/test-payment/:id` hoặc tải lại trang) và để đọc kết quả khi quay lại ứng dụng.
+Return details of one payment session so `/test-payment/{id}` renders on direct navigation or reload, and so the return screen can display the payment result.
 
-- **Ai được gọi:** `customer` (chủ sở hữu) hoặc `admin`.
-- **Path parameters:** `id` (string, required) — mã phiên thanh toán.
-- **Success (`200 OK`):** Trả về `{ "payment": { ... } }`.
-- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
+- **Who may call:** `customer` (owner only), `admin`.
+- **Path parameters:**
+  - `id` (string, required) — payment ID.
+- **Query parameters:** none.
+- **Request body:** none.
+- **Success response (`200 OK`):**
+  - `payment`: payment object with `bookingStatus`, `paymentStatus`, `packageName`, `failureReason`.
+- **Error responses:**
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller does not own this payment's booking.
+  - `404` `NOT_FOUND` — payment does not exist.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
-### Ví dụ 3a — Lấy phiên thanh toán hợp lệ
+### Examples
+
+#### 200 OK
 
 ```http
-GET /api/payments/pay-1023-deposit-1
+GET /api/payments/pay-1024-deposit-1
 Authorization: Bearer {{token:linh}}
 ```
 
@@ -198,13 +209,14 @@ Content-Type: application/json
 
 {
   "payment": {
-    "id": "pay-1023-deposit-1",
-    "bookingId": "GS-1023",
-    "packageName": "Gói Chân dung/CV",
+    "id": "pay-1024-deposit-1",
+    "bookingId": "GS-1024",
+    "packageName": "Gói Tốt nghiệp Premium",
     "phase": "deposit",
-    "amount": 207000,
+    "amount": 540000,
     "status": "pending",
-    "bookingStatus": "Chờ cọc 30%",
+    "bookingStatus": "PENDING_DEPOSIT",
+    "paymentStatus": "UNPAID",
     "failureReason": null,
     "returnPath": "/lich-chup-cua-toi",
     "createdAt": "…",
@@ -213,7 +225,7 @@ Content-Type: application/json
 }
 ```
 
-### Ví dụ 3b — Không tìm thấy phiên thanh toán (`404`)
+#### 404 NOT_FOUND
 
 ```http
 GET /api/payments/pay-does-not-exist
@@ -227,37 +239,47 @@ Content-Type: application/json
 {
   "error": {
     "code": "NOT_FOUND",
-    "message": "Không tìm thấy phiên thanh toán pay-does-not-exist."
+    "message": "Không tìm thấy phiên thanh toán pay-does-not-exist"
   }
 }
 ```
 
 ---
 
-## 4. `POST /api/payments/:id/complete`
+## `POST /api/payments/{id}/complete`
 
-Xử lý kết quả thanh toán từ cổng thanh toán thử:
-- Nếu `outcome = "failed"`: phiên thanh toán chuyển sang `"failed"`, lưu `failureReason`; trạng thái booking **không đổi** (vẫn là `Chờ cọc 30%` đối với cọc).
-- Nếu `outcome = "succeeded"` và `phase = "deposit"`: hệ thống kiểm tra lại lịch nhân sự/phòng trước khi giữ chỗ; nếu hợp lệ thì chuyển booking sang `Đã đặt lịch` và đánh dấu `depositPaid = true`.
-- Nếu `outcome = "succeeded"` và `phase = "remainder"`: đánh dấu `remainderPaid = true`.
+Submit the simulated payment outcome from `/test-payment/{id}`:
 
-- **Ai được gọi:** `customer` (chủ sở hữu).
-- **Path parameters:** `id` (string, required).
+- If `outcome === "failed"`: payment becomes `"failed"` with `failureReason`; booking remains `PENDING_DEPOSIT` / `UNPAID` (for `deposit`) or `DEPOSIT_PAID` (for `remainder`).
+- If `outcome === "succeeded"` and `phase === "deposit"`: server re-checks staff/room clashes for the booking's segments; if free, booking moves to `BOOKED` (`Đã đặt lịch`) with `paymentStatus: "DEPOSIT_PAID"` and creates a reminder.
+- If `outcome === "succeeded"` and `phase === "remainder"`: booking `paymentStatus` moves to `"FULLY_PAID"`.
+
+- **Who may call:** `customer` (owner only).
+- **Path parameters:**
+  - `id` (string, required) — payment ID.
 - **Request body (`application/json`):**
-  - `outcome` (string, required): `"succeeded"` hoặc `"failed"`.
-  - `reason` (string, optional, max 200 chars): lý do khi thất bại (mặc định `"Thanh toán thử thất bại: giao dịch bị từ chối."`).
-- **Success (`200 OK`):** Trả về `payment`, `bookingStatus`, và `redirectUrl` để quay về màn hình trước đó kèm tham số kết quả.
-- **Errors:**
-  - `400 VALIDATION_ERROR`: `outcome` không hợp lệ hoặc `reason` quá 200 ký tự.
-  - `401 UNAUTHENTICATED`: thiếu/sai token.
-  - `403 FORBIDDEN`: không phải chủ sở hữu booking.
-  - `404 NOT_FOUND`: không tìm thấy phiên thanh toán.
-  - `409 CONFLICT`: phiên thanh toán đã xử lý trước đó (`PAYMENT_ALREADY_COMPLETED`), hoặc trùng lịch tài nguyên khi xác nhận cọc (`RESOURCE_CLASH`, booking giữ nguyên `Chờ cọc 30%`).
 
-### Ví dụ 4a — Thanh toán cọc thất bại (giữ `Chờ cọc 30%`)
+| Field     | Type   | Required | Limits / rules                                                              |
+| --------- | ------ | -------- | --------------------------------------------------------------------------- |
+| `outcome` | string | yes      | `"succeeded"` or `"failed"`                                                 |
+| `reason`  | string | no       | Max 200 chars; used when `outcome === "failed"` (defaults to Vietnamese msg) |
+
+- **Success response (`200 OK`):**
+  - `payment`, `bookingStatus`, `paymentStatus`, and `redirectUrl`.
+- **Error responses:**
+  - `400` `VALIDATION_ERROR` — invalid `outcome` or `reason` > 200 chars (`fields`).
+  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `403` `FORBIDDEN` — caller does not own this payment.
+  - `404` `NOT_FOUND` — payment does not exist.
+  - `409` `INVALID_STATUS` / `SLOT_CONFLICT` — payment already completed, or resource clash detected when confirming deposit.
+  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
+
+### Examples
+
+#### 200 OK (Simulated failed deposit — GS-1024 stays `PENDING_DEPOSIT`)
 
 ```http
-POST /api/payments/pay-1023-deposit-1/complete
+POST /api/payments/pay-1024-deposit-1/complete
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -273,20 +295,21 @@ Content-Type: application/json
 
 {
   "payment": {
-    "id": "pay-1023-deposit-1",
-    "bookingId": "GS-1023",
+    "id": "pay-1024-deposit-1",
+    "bookingId": "GS-1024",
     "phase": "deposit",
-    "amount": 207000,
+    "amount": 540000,
     "status": "failed",
     "failureReason": "Thẻ thử nghiệm không đủ số dư.",
     "completedAt": "…"
   },
-  "bookingStatus": "Chờ cọc 30%",
-  "redirectUrl": "/lich-chup-cua-toi?payment=failed&paymentId=pay-1023-deposit-1"
+  "bookingStatus": "PENDING_DEPOSIT",
+  "paymentStatus": "UNPAID",
+  "redirectUrl": "/lich-chup-cua-toi?payment=failed&paymentId=pay-1024-deposit-1"
 }
 ```
 
-### Ví dụ 4b — Tạo lại phiên cọc và thanh toán thành công (`Đã đặt lịch`)
+#### 201 Created + 200 OK (Retry deposit & succeed — GS-1024 becomes `BOOKED`)
 
 ```http
 POST /api/payments
@@ -294,7 +317,7 @@ Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
 {
-  "bookingId": "GS-1023",
+  "bookingId": "GS-1024",
   "phase": "deposit",
   "returnPath": "/lich-chup-cua-toi"
 }
@@ -306,12 +329,12 @@ Content-Type: application/json
 
 {
   "payment": {
-    "id": "pay-1023-deposit-2",
-    "bookingId": "GS-1023",
+    "id": "pay-1024-deposit-2",
+    "bookingId": "GS-1024",
     "phase": "deposit",
-    "amount": 207000,
+    "amount": 540000,
     "status": "pending",
-    "gatewayUrl": "/test-payment/pay-1023-deposit-2",
+    "gatewayUrl": "/test-payment/pay-1024-deposit-2",
     "returnPath": "/lich-chup-cua-toi",
     "createdAt": "…"
   }
@@ -319,7 +342,7 @@ Content-Type: application/json
 ```
 
 ```http
-POST /api/payments/pay-1023-deposit-2/complete
+POST /api/payments/pay-1024-deposit-2/complete
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -334,23 +357,24 @@ Content-Type: application/json
 
 {
   "payment": {
-    "id": "pay-1023-deposit-2",
-    "bookingId": "GS-1023",
+    "id": "pay-1024-deposit-2",
+    "bookingId": "GS-1024",
     "phase": "deposit",
-    "amount": 207000,
+    "amount": 540000,
     "status": "succeeded",
     "failureReason": null,
     "completedAt": "…"
   },
-  "bookingStatus": "Đã đặt lịch",
-  "redirectUrl": "/lich-chup-cua-toi?payment=succeeded&paymentId=pay-1023-deposit-2"
+  "bookingStatus": "BOOKED",
+  "paymentStatus": "DEPOSIT_PAID",
+  "redirectUrl": "/lich-chup-cua-toi?payment=succeeded&paymentId=pay-1024-deposit-2"
 }
 ```
 
-### Ví dụ 4c — Thanh toán lại một phiên đã hoàn tất (`409`)
+#### 409 INVALID_STATUS (Completing an already finalized payment)
 
 ```http
-POST /api/payments/pay-1023-deposit-2/complete
+POST /api/payments/pay-1024-deposit-2/complete
 Authorization: Bearer {{token:linh}}
 Content-Type: application/json
 
@@ -365,14 +389,13 @@ Content-Type: application/json
 
 {
   "error": {
-    "code": "PAYMENT_ALREADY_COMPLETED",
-    "message": "Phiên thanh toán này đã được xử lý trước đó."
+    "code": "INVALID_STATUS",
+    "message": "Phiên thanh toán này đã được xử lý trước đó"
   }
 }
 ```
 
----
-
 ## Changes
-- 2026-12-01: Initial contract for PA#3 payment flows (G7 deposit, G9 remainder, test payment gateway).
-- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.
+
+- 2026-12-01: Initial contract for PA#3 payment flows (`06-payments.md`).
+- 2026-12-01: Aligned `GS-1023`/`GS-1024` IDs, `PENDING_DEPOSIT`/`BOOKED`/`DEPOSIT_PAID` codes, `401 UNAUTHENTICATED`, and `409 INVALID_STATUS` with `README.md` and `05-bookings.md`.

@@ -1,96 +1,210 @@
-# BRIEF – GradStudio (PA#2)
+# brief.md – PA#3 prompts
 
-Course CSC13008 · CQ2024/31 · HK1 2026–27. GradStudio is the class final project; PA#2–PA#6 are checked against the lecturer's brief. Where the authors' Vietnamese original or prototype differs from the brief, the brief wins.
+## Prompt S0 — 2026-11-30 21:50
 
-## 1. The problem
+Task: audit this repository against the PA#3 requirements. READ ONLY: do not create, edit, delete or commit anything.
 
-Photo studios advertise on social networks, then advise customers and settle appointments over Facebook or Zalo. Customers struggle to see packages, sample photos and reviews in one place, and forget times or changes. Managers risk double bookings across photographers, make-up artists, rooms and costumes. After the shoot, chosen photos and final-file links are scattered across messages.
+Read docs/pa3-rubric.md (the PA#3 rubric), brief.md (GradStudio brief), CLAUDE.md, README.md, client/ and any other top-level folders.
 
-GradStudio brings services, sample photos, reviews and advice onto one website and ties every step to one booking: agree a time in chat after the resources are checked, the customer reviews the appointment and pays a 30% deposit, gets reminders by email and in their account, then chooses and receives photos in the same booking.
+Report, as a checklist with "OK / MISSING / WRONG" and the file or line as evidence:
 
-## 2. Users
+1. Git: current branch, whether feat/design-tokens is merged into dev, list of local and remote branches.
+2. client/: Vite + React present? React Router installed? Which routes exist? Does client/src/styles/tokens.css and client/src/components/ (Button, Field, StatusBadge, Card, Badge) exist?
+3. client/vite.config.js: does /api proxy go to http://localhost:3001 in BOTH server.proxy and preview.proxy?
+4. .gitignore: is dist/ ignored? (PA#3 requires client/dist to be committed.)
+5. Is there a mock/ folder, mock/server.mjs, mock/data/? Is there docs/api/?
+6. CLAUDE.md: does it still describe the old plan (Express on port 3000, Supabase, VNPay, Cloudinary)? List every rule that conflicts with PA#3.
+7. Files the rubric requires at submission (FRONTEND.md, brief.md for PA#3, AI-LOG.md with a "## PA#3" heading, SELF_ASSESSMENT_REPORT.md): which exist, which are missing.
+8. Anything in client/src that writes main-flow data directly into components (hard-coded packages, bookings, names).
 
-| Role | Goals |
-|---|---|
-| Superadmin | Create and manage Admin accounts; system-wide settings (opening hours, when reminders go out). Takes no part in individual bookings. |
-| Customer (Khách hàng) | See packages, sample photos, reviews; ask or send a booking request; agree a shoot time; pay a 30% deposit; get reminders; choose photos to be edited; receive files. For a class yearbook, one representative manages the booking. |
-| Admin / studio manager | Turn a conversation into a booking; pick a time with no staff/room clash; assign and track shoots; change or cancel appointments; track payment status. |
-| Studio staff (Nhân viên) | Know when and where to shoot, do make-up or edit photos; update their work; add preview photos; finish the photos the customer chose. |
+End with a short prioritised list of what must change before front-end work starts. Do not fix anything.
 
-## 3. Main flow
+## Prompt S1 — 2026-11-30 22:04
 
-1. **Ask.** The customer views the portfolio, reviews, shoot types and packages. After signing in they chat with the studio or send a request (shoot type, preferred time, extras such as make-up or costume rental).
-2. **Check and agree.** The Admin advises on packages and prices. The system checks each staff member's calendar and each resource for exactly the time needed. On a clash it gives the reason and suggests another time. In chat the Admin proposes a new time and the customer agrees or declines there. The booking form cannot create a booking until the customer has agreed. The Admin then creates a booking linked to the conversation with status **Chờ cọc 30%**.
-3. **Deposit.** In "Lịch chụp của tôi" the customer reviews package, agreed times, price (1.800.000đ) and 30% deposit (540.000đ), then pays through an online gateway. They do not confirm the time a second time. Only when the deposit succeeds and the system re-checks the resources does the booking become **Đã đặt lịch**, which holds the slot, assigns staff and sets preparation milestones. Until then it does not hold the slot. Reminders go out by email and in the account 24 hours before the earliest milestone.
-4. **Shoot.** Staff prepare, run the shoot, update its status and put low-resolution previews in the booking gallery. The customer chooses the number of photos to edit that the package allows.
-5. **Finish.** After the shoot and photo choice, the customer pays the remaining 70% (1.260.000đ). Staff edit the chosen photos. When payment and photos are complete, the Admin adds the file link and the customer presses "Nhận ảnh". The booking becomes **Hoàn thành**.
+Task: rewrite the project rules file CLAUDE.md for PA#3. Read docs/pa3-rubric.md first. Edit ONLY CLAUDE.md and AI-LOG.md.
 
-### Example story (use identically on every page)
+Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one <h1>, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
 
-Linh wants a graduation shoot with make-up on Saturday 24/10/2026 at 09:00. Make-up artist Mai is busy 08:00–12:00, so the studio proposes make-up 13:00–14:00 with Mai and the shoot 14:00–16:00 with Tuấn in Phòng B. Linh agrees in chat. Admin Thảo creates booking **GS-1024**, package Gói Tốt nghiệp Premium (2 hours, 30 edited photos), shoot type Tốt nghiệp cá nhân, price 1.800.000đ, deposit 540.000đ, remaining 1.260.000đ.
+Replace everything about the old plan (Express on port 3000, Supabase, VNPay, Cloudinary, node-cron) with the PA#3 stack and rules:
 
-## 4. Scope
+- Stack: React + Vite in client/, React Router with BrowserRouter, plain CSS using client/src/styles/tokens.css, no form library, no CSS framework. No new npm dependency without asking the team first.
+- API: docs/api/ is the contract and the only source of truth. Base path /api, header "Authorization: Bearer <token>".
+- Mock: mock/server.mjs, Node built-in modules only, port 3001 (PORT env), MOCK_MODE = normal | slow | error | empty, data in mock/data/.
+- The client calls only relative paths (/api/...). Vite proxies /api to http://localhost:3001 in server.proxy and preview.proxy.
 
-**Building:** one studio with a catalogue of packages, extras, sample photos, reviews, and sample data for staff, rooms and costumes; Customer, Staff, Admin and Superadmin accounts; chat advice or customer requests, clash checks by person and resource, alternative times, booking creation, staff assignment, change/cancel; customers see their appointment and status, staff see their work, reminders by email and in the account; an online payment gateway for the 30% deposit and the remaining 70%, with payment status visible to customers and tracked by Admins; a preview gallery per booking where customers choose photos, staff update progress and deliver finals by link.
+Add a "NEVER" list that every assistant on the team must follow:
 
-**Not building:** a marketplace comparing or booking several studios; crawling prices, reviews or availability from outside sources; automatic sync of Zalo/Facebook messages, SMS reminders; a separate iOS/Android app (the website works on phones); several branches or studios; automatic AI photo editing or face recognition.
+- Never call an endpoint that is not in docs/api/. If one is missing, STOP and say so; do not invent it.
+- Never edit docs/api/ or mock/ unless the task explicitly says so. Never change the contract or the mock to match front-end code.
+- Never write main-flow data (packages, prices, conversations, bookings, staff, photos, names) into components: it all comes from the API.
+- Never ship a data screen without loading, error-with-Retry, and empty states.
+- Never use absolute URLs like http://localhost:3001 in client code.
+- Never add demo controls (role switchers, "simulate" buttons). Changing role = sign out and sign in.
+- Never claim a check passed without pasting its real output.
 
-## 5. PA#2 – the three pages
+Add a "How done is checked" section: walk steps G1–G11 with the demo accounts; restart the mock in normal, slow, error and empty modes and reopen each data screen; open every route directly after sign-in and after a reload; check 360, 768 and 1280 px; run contract-check against a fresh mock; W3C checker on rendered HTML of main screens.
 
-The team chooses layout, content, colours and file names (`index.html` is the first page). **Our team builds static HTML and CSS**: relative links, any CSS framework loaded as a local CSS file, and all content visible with JavaScript turned off (this is how static pages are marked).
+Add a short "PA#3 deliverables" list (client/dist committed, mock/, docs/api/, FRONTEND.md, brief.md, AI-LOG.md "## PA#3", SELF_ASSESSMENT_REPORT.md).
 
-### Screen 1 – Services and chat (customer)
-Introduces the studio and shows three services: Kỷ yếu lớp (từ 350.000đ/người), Tốt nghiệp (từ 1.800.000đ), Chân dung/CV (từ 690.000đ). The chat shows Linh's question "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?" and the studio's reply that it will check.
+Replace the old "## AI-LOG protocol" section of CLAUDE.md with the "AI-LOG and brief protocol" section that I paste at the end of this message, word for word.
 
-### Screen 2 – Advice and clash handling (Admin Thảo)
-Conversation list; chat with the "Booking mới" form below it; resource calendar with suggested times. State shown: **after Linh agrees** – 14:00 chosen, conversation **Đã chốt lịch**, "Tạo booking" enabled, and a note that 09:00 clashed because Mai is busy 08:00–12:00.
+Reset brief.md for PA#3: replace its whole content with the heading "# brief.md – PA#3 prompts" (the PA#2 version stays in git history). Then, following the new protocol, add:
 
-### Screen 3 – Review the appointment and pay the deposit (customer)
-GS-1024 waiting for the deposit: week view marking 24/10; timeline striking out 09:00 and showing make-up and the shoot; booking card "Đã thống nhất lịch · Chờ cọc 30%" with package, price, deposit, remainder and the button "Thanh toán cọc 30%".
+- "## Prompt S0" with the audit request from earlier in this conversation, word for word if you can see it; otherwise write "(person to paste Prompt S0)".
+- "## Prompt S1" with this request, word for word.
 
-### "Fix these" list (no page may show any of these problems)
-1. No photos of real people. Use illustrations or initials, or licensed images whose source is named in `PROTOTYPE.md`.
-2. No demo controls: Màn 1 / Màn 2 / Màn 3, Đặt lại demo, Mô phỏng phản hồi của Linh, Mô phỏng thanh toán. Move along the flow with real links and labels a user understands, and say who continues (e.g. "Studio staff: open this conversation").
-3. Actions with no next page (Thanh toán cọc 30%, sending a message, …) are disabled buttons with a short visible note. A link to `#` counts as leading nowhere. One state per page, shown when the page is opened directly.
-4. On Screen 2 the chat and the whole "Booking mới" form are readable by scrolling the page at every width (no column with its own scrollbar).
-5. The resource calendar never cuts off labels; every booking is readable at every width; a clash is not shown by colour or hatching alone.
-6. The Screen 1 chat does not float over and cover content; at 360 px it hides nothing.
-7. Screen 1 does not promise the studio holds the slot at the "Chốt lịch" step; the slot is held only after the deposit succeeds.
-8. Status names: conversations = Chưa trả lời, Đang tư vấn, Đã chốt lịch, Hoàn thành; bookings = Chờ cọc 30% (Screen 3 may show "Đã thống nhất lịch · Chờ cọc 30%"), Đã đặt lịch, Hoàn thành. Never "Đã xác nhận" for a conversation.
-9. Booking, Lịch studio, Tài nguyên, Nhân sự, Xem đường đi, Ảnh đã chọn and footer links either are removed or are shown plainly as not available yet.
-10. One story on all pages: names, times, package, prices and booking code follow the example.
+In AI-LOG.md: add a "## PA#3" heading at the end (keep every PA#2 entry above it untouched), then log Prompt S0 and Prompt S1 under it using the new entry format.
 
-### Technical requirements (from the PA#2 assignment)
-- Pages link to each other and work at 360, 768 and 1280 px with no sideways scrolling.
-- Semantic, valid HTML (0 errors in the W3C checker). A CSS framework is allowed.
-- Marks cover: what the pages do in a browser, what we told the assistant, and how we checked what it wrote.
+Commit: "docs: update CLAUDE.md rules for PA#3 (React + contract + mock)". Show me the full new CLAUDE.md.
 
-## 6. Product owners
+## AI-LOG and brief protocol (automatic – do this in EVERY task, without being asked)
 
-Nguyễn Nhật Vy, Trần Kim Yến and Nguyễn Thị Trúc Hằng decide how GradStudio behaves and what is in scope where the brief is silent. Ask under the post "GradStudio — questions for the product owners" in the course Facebook group, starting with `#WAD2431`; no private messages. Answers come within two working days and apply to every team; cite them in `docs/DECISIONS.md` when relied on. They do not decide marks, deadlines, rubrics or what PA#2 requires.
+Prompt prefixes: S = Sang, H = Hiếu, U = Huy. Ask the person who they are if you do not know.
 
-## 6b. Constraints for the assistant (every PA#2 task)
+At the START of every task:
 
-Added on 2026-11-11 for the final responsive pass; the same rules are in `CLAUDE.md`, which the assistant reads in every session.
+1. Append the person's request WORD FOR WORD to the end of brief.md, under
+   `## Prompt <prefix><n> — <YYYY-MM-DD HH:MM>` (n = that person's last number + 1).
+   Do not summarise, translate or fix it. A follow-up inside the same task goes under the same prompt as `Follow-up:`.
+2. Run `git status`. If there are uncommitted changes you did not make, STOP and ask the person to commit them first, so your work is its own diff.
+3. Note the starting commit: `git rev-parse --short HEAD`.
 
-- **Stack:** static HTML + plain CSS. No CSS framework, no JavaScript, no JavaScript framework, no build step, no npm, no new dependency. No CDN or external URL for CSS, fonts, images or icons; fonts are system fonts or WOFF2 in `assets/fonts/`.
-- **Spacing scale:** 4 / 8 / 12 / 16 / 24 / 32 / 48 px (64 and 80 between sections) through custom properties (`--space-*` in `style.css`, `--sp-*` in the screen files). Every `padding`, `margin` and `gap` uses the scale; no `!important`.
-- **Mobile first, breakpoints 768 px and 1024 px** (Screen 2 adds 1200 px for three columns). Must work at 360, 768 and 1280 px.
-- **No fixed widths** on layout boxes: use `max-width`, `minmax(0, …)`, `fr`, `%`. Images `max-width: 100%`. Long Vietnamese names and labels wrap; never truncate with `…` or `text-overflow: ellipsis`.
-- **No hidden overflow:** never `overflow-x: hidden/clip` on `html`, `body` or a wrapper to hide something that sticks out — fix the element.
-- **Tap targets:** buttons and links that stand on their own are at least 44 px tall at 360 px. Body text at least 16 px; text and buttons at least 4.5:1 contrast.
-- **No `position: fixed/sticky`** and no column with its own scrollbar: the whole page scrolls as one.
-- **Semantic HTML:** `header`, `nav`, `main`, `footer`; exactly one `<h1>` and no skipped heading level; going to another page is an `<a href>` or a form's submit button with `action`, an action is a `<button>`; every input has a visible `<label for>`; every image has `alt` (`alt=""` if decorative).
-- **Links:** relative links to files (`admin-tu-van.html`), never `/page.html`, a folder, `#` or an empty `href`. Actions with no page yet are `<button disabled>` with a visible note linked by `aria-describedby`.
+At the END of every task, BEFORE your final reply:
 
-## 6c. How "done" is checked
+4. Run `git diff --stat <start>` and `git diff <start> -- docs/api mock`.
+   If docs/api/ or mock/ changed and the task did not explicitly ask for it, revert those changes and record it under Rejected.
+5. Append ONE entry at the end of AI-LOG.md, under the `## PA#3` heading (create the heading once if it is missing; never edit or reorder entries above it):
 
-1. `python3 checks/run_checks.py`: 0 FAIL. It opens every page with JavaScript off at 360, 768 and 1280 px, checks links, sideways scroll, fixed/sticky/ellipsis, headings, labels, alt and external requests, and writes `checks/results.md` and the nine `screenshots/`.
-2. At each width in DevTools: `document.documentElement.scrollWidth > document.documentElement.clientWidth` prints `false`, and `[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth)` prints `[]`.
-3. W3C Nu checker (https://validator.w3.org/nu/) on every page by file upload: 0 errors, result saved as `checks/validator-<page>`.
-4. DevTools → Elements → Accessibility pane: landmarks, heading outline, label names and button names read correctly; the colour picker shows at least 4.5:1 for body text and buttons.
-5. A person reads each page with JavaScript off at the three widths and checks every item of the "Fix these" list.
+```md
+### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
 
-## Deadline and submission
+Tool: <tool and model>
+Asked for: <one sentence; full text in brief.md Prompt <prefix><n>>
+Commits: <short hashes of the commits made in this task>
+Checks run: <each check and its REAL result, e.g. "MOCK_MODE=empty on /khach/lich-chup: EmptyState shown", "git diff -- docs/api mock: empty">
+Kept: <what was delivered as written>
+Changed: <what was wrong, WHICH CHECK caught it (mock mode, mock request log, route opened directly, git diff -- docs/api mock, width, contract-check), and what was done>
+Rejected: <what was thrown away and why>
+By hand: (person to fill in)
+```
 
-Hand in by Wednesday 11/11/2026, 22:00: one zip per team named `<ID1>-<ID2>-<ID3>_<total>.zip` (IDs ascending, total = our self-assessed score). Zip the repository folder itself, including `.git`. Inside: the repository, the rules file, `PROTOTYPE.md`, `screenshots/`, `checks/`, `brief.md`, `AI-LOG.md` and `SELF_ASSESSMENT_REPORT.md` (one row per rubric criterion, each with evidence). A missing `SELF_ASSESSMENT_REPORT.md` costs 10 points; the rubric applies an honesty adjustment.
+Rules for the log:
+
+- Changed/Rejected must be specific enough to find in the commits. Write "none" only when nothing went wrong, and then the "Checks run" line must list what was checked.
+- If the person rejects or corrects your output during the conversation, log it under Changed or Rejected with their reason.
+- Never write a check as passed unless you ran it in this session and saw its output. Never guess what the person did by hand.
+- Commit brief.md and AI-LOG.md together with the task's last commit.
+
+## Prompt S2 — 2026-11-30 22:22
+
+Review of your CLAUDE.md found three mistakes. Fix them in CLAUDE.md only (plus brief.md and AI-LOG.md per the protocol):
+
+1. Error shape: the team contract uses "fields", not "details". Replace the error-shape line with:
+   One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
+2. Contract file names are numbered, because examples are sent in alphabetical order: 01-auth.md, 02-catalog.md, 03-chat.md, 04-schedule.md, 05-bookings.md, 06-payments.md, 07-reminders.md, 08-jobs.md, 09-photos.md, 10-admin.md. Replace "docs/api/auth.md, docs/api/bookings.md..." with this list.
+3. The preview command is wrong: vite has no --prefix option. Use: "cd client; npm run build; npx vite preview".
+
+Also open the "AI-LOG and brief protocol" section and make sure the entry template is a fenced md code block with each field on its own line:
+
+### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
+
+Tool / Asked for / Commits / Checks run / Kept / Changed / Rejected / By hand
+If it is broken or merged into one line, restore it exactly as in my previous message.
+
+Show me the diff of CLAUDE.md. Commit: "docs: fix error shape, contract file names and preview command in CLAUDE.md".
+
+Follow-up:
+
+Follow-up to Prompt S2: your AI-LOG entry for Prompt S2 says "Changed: none", which is wrong. This task existed because your Prompt S1 output had three mistakes. Rewrite ONLY the Changed and Commits lines of the Prompt S2 entry (do not touch any other entry):
+
+Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
+Commits: bfed233
+
+Add "Follow-up:" with this message under Prompt S2 in brief.md. Commit: "docs: correct AI-LOG entry for Prompt S2".
+
+## Prompt S3 — 2026-12-01 09:17
+
+Task: write docs/api/README.md, the entry point of the API contract for PA#3. Read docs/pa3-rubric.md section "The contract". Create ONLY docs/api/README.md and update AI-LOG.md.
+
+It must contain:
+
+1. Base path: /api. All requests and answers are JSON (Content-Type: application/json), except preview photo upload (multipart/form-data).
+2. Authentication: POST /api/auth/login returns a token. Every other protected request sends "Authorization: Bearer <token>". Tokens have the form "token-<userId>" (for example token-u-linh) so they survive a mock restart. Roles: customer, admin, staff, superadmin.
+3. One error shape for the whole API:
+   {"error": {"code": "VALIDATION_ERROR", "message": "Thông tin chưa hợp lệ", "fields": {"email": "Email không đúng định dạng"}}}
+   "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field. "message" is Vietnamese and safe to show to users.
+4. Status codes used: 200, 201, 204, 400 (VALIDATION_ERROR), 401 (UNAUTHENTICATED: missing/unknown token), 403 (FORBIDDEN: wrong role or not your data), 404 (NOT_FOUND), 409 (CONFLICT, with a specific code such as SLOT_CONFLICT, PROPOSAL_NOT_ACCEPTED, INVALID_STATUS), 500 (SERVER_ERROR, used by MOCK_MODE=error).
+5. Mock modes (normal, slow, error, empty) and what each does, copied from the rubric.
+6. How examples are written: request block then answer block, both fenced as http; "Authorization: Bearer {{token:linh}}" with names from the Demo accounts table in FRONTEND.md; "…" means "anything". Files are sent in alphabetical order to a fresh mock, so they are numbered.
+7. The file list, in order, with owner:
+   01-auth.md (Sang), 02-catalog.md (Sang), 03-chat.md (Hiếu), 04-schedule.md (Hiếu), 05-bookings.md (Hiếu), 06-payments.md (Huy), 07-reminders.md (Huy), 08-jobs.md (Huy), 09-photos.md (Huy), 10-admin.md (Sang).
+8. An endpoint table with columns: Method | Path | Roles | File. Fill ONLY the rows for 01-auth, 02-catalog and 10-admin:
+   - POST /api/auth/login (public), GET /api/auth/me (all signed-in), POST /api/auth/logout (all signed-in)
+   - GET /api/services, GET /api/packages, GET /api/packages/{id}, GET /api/extras, GET /api/samples, GET /api/reviews (all public)
+   - GET /api/admin/accounts, POST /api/admin/accounts (superadmin); GET /api/settings (all signed-in), PUT /api/settings (superadmin)
+     Leave a clearly marked placeholder row for each teammate file ("TODO Hiếu: 03-chat.md …").
+9. A "## Changes" section at the end (empty for now).
+
+Commit: "docs(api): add contract README with auth, error shape and endpoint table".
+
+## Prompt S4 — 2026-12-01 09:23
+
+Task: write docs/api/01-auth.md following docs/api/README.md exactly. Create ONLY that file, add the auth rows' file names to the README table if needed, and update AI-LOG.md.
+
+Demo accounts (use exactly these; they will be copied into FRONTEND.md):
+| name in examples | role | email | password | user id |
+| linh | customer | linh@gradstudio.test | linh-demo | u-linh |
+| thao | admin | thao@gradstudio.test | thao-demo | u-thao |
+| mai | staff | mai@gradstudio.test | mai-demo | u-mai |
+| tuan | staff | tuan@gradstudio.test | tuan-demo | u-tuan |
+| superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo | u-superadmin |
+User display names: Nguyễn Thùy Linh, Thảo, Mai, Tuấn, Superadmin.
+
+Endpoints:
+
+1. POST /api/auth/login – public. Body: email (string, required, email format, max 120), password (string, required, 6–64 chars). 200: {"token": "token-u-linh", "user": {"id", "name", "email", "role"}}. 400 VALIDATION_ERROR with fields. 401 INVALID_CREDENTIALS ("Email hoặc mật khẩu không đúng").
+2. GET /api/auth/me – any signed-in role. 200: {"user": {...}}. 401.
+3. POST /api/auth/logout – any signed-in role. 204 no body. 401.
+
+For each endpoint: who may call it, parameters, body fields with type/required/limits, success answer, every error answer, and at least one example (request + answer, both fenced as http). Include one 400 example and one 401 example for login. Use "Authorization: Bearer {{token:linh}}" in protected examples.
+
+Add "## Changes" (empty). Commit: "docs(api): add auth contract".
+
+## Prompt S5 — 2026-12-01 09:30
+
+Task: write docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md. Create ONLY these two files, fill their rows in the README endpoint table, update AI-LOG.md.
+
+02-catalog.md (all public, no token):
+
+- GET /api/services – the 3 services: Kỷ yếu lớp (from 350.000đ per person), Tốt nghiệp (from 1.800.000đ), Chân dung/CV (from 690.000đ); each with id, name, shortDescription, fromPrice (integer VND), priceUnit ("per_person" | "per_booking"), packageIds.
+- GET /api/packages?serviceId= – list. A package: id, serviceId, name, durationMinutes, editedPhotos, price (integer VND), includes (string[]), isPopular (boolean). Must include "Gói Tốt nghiệp Premium": 120 minutes, 30 edited photos, 1800000, isPopular true.
+- GET /api/packages/{id} – one package; 404 NOT_FOUND.
+- GET /api/extras – make-up, costume rental, etc.: id, name, price.
+- GET /api/samples?serviceId= – sample photos: id, serviceId, url, alt, credit {author, site, sourceUrl}.
+- GET /api/reviews – id, authorInitials, authorName, rating (1–5), text, serviceId, date. Reviews use initials only, never a real person's photo.
+- 400 when a query parameter is invalid (unknown serviceId format). Lists may be empty ([]) in MOCK_MODE=empty.
+
+10-admin.md:
+
+- GET /api/admin/accounts?role=admin|staff – superadmin only. List of {id, name, email, role, isActive}. 401, 403.
+- POST /api/admin/accounts – superadmin only. Body: name (string, required, 2–80), email (required, email, max 120, unique), role (required, "admin" | "staff"), password (required, 8–64). 201 with the account (no password). 400 with fields, 401, 403, 409 EMAIL_TAKEN.
+- GET /api/settings – any signed-in role. {"openingHours": [{"weekday": 1-7, "isClosed": boolean, "open": "08:00", "close": "18:00"}], "reminderHoursBefore": 24}.
+- PUT /api/settings – superadmin only. Same body. Rules: close after open when not closed; reminderHoursBefore integer 1–72. 200 with saved settings; 400 with fields (e.g. "openingHours.2.close"), 401, 403.
+
+Each endpoint: roles, params, body fields with limits, success, every error, at least one http example pair. Add "## Changes". Commit each file separately: "docs(api): add catalog contract", "docs(api): add admin accounts and settings contract".
+
+## Prompt H1 — 2026-12-01 18:24
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I just merged Sang's contract branch into dev. Please read through all the conventions in those files carefully and write the complete 3 API contract files for my part: docs/api/03-chat.md, docs/api/04-schedule.md, and docs/api/05-bookings.md covering steps G3, G4, G5, G6, and G10, and fill in the matching endpoints in the docs/api/README.md table to replace my 3 TODO rows. Make sure error codes, account/package/extra IDs, JSON wrapper style, and the example story (Linh, Thảo, Mai busy 08:00-12:00, Tuấn, Phòng B, GS-1024) all match, and leave GS-1024 in Chờ cọc 30% so Huy's 06-09 contracts can continue from there. Update brief.md and AI-LOG.md following the protocol in CLAUDE.md, and when you're done report any open questions or things I should pay attention to. Do not commit yet so I can review first.
+
+## Prompt U1 — 2026-12-01 21:20
+
+viết 4 file hợp đồng
+
+Follow-up: push branch len di
+
+Follow-up: @[/home/lehuy9742/Downloads/README (1).md]
+
+Follow-up: (resolved GitHub merge conflict in AI-LOG.md against origin/dev and aligned contracts 06–09 with dev)
