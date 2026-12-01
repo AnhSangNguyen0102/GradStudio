@@ -1,0 +1,111 @@
+# GradStudio API Contract (PA#3)
+
+This directory is the single source of truth between the React client (`client/`) and the server (`mock/` in PA#3, Express in PA#4).
+
+## Base path and content type
+
+- **Base path:** `/api` (the client calls relative paths only, e.g., `/api/packages`, never `http://localhost:3001/...`).
+- **Content type:** All requests and answers use JSON (`Content-Type: application/json`), except preview photo upload, which uses `multipart/form-data`.
+
+## Authentication and roles
+
+- `POST /api/auth/login` validates demo credentials and returns a token and user object.
+- Every other protected request sends the header:
+  ```text
+  Authorization: Bearer <token>
+  ```
+- Tokens have the form `token-<userId>` (for example `token-u-linh`) so they remain valid across mock server restarts.
+- **Roles:** `customer`, `admin`, `staff`, `superadmin`.
+
+## Error shape
+
+Every error response across the entire API uses one JSON shape:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Thông tin chưa hợp lệ",
+    "fields": {
+      "email": "Email không đúng định dạng"
+    }
+  }
+}
+```
+
+- `code` — machine-readable error code (see Status codes below).
+- `message` — Vietnamese message safe to display directly to users.
+- `fields` — appears **only** on `400` `VALIDATION_ERROR`, with one Vietnamese message per invalid field.
+
+## Status codes
+
+| Status | Error code / Meaning                                                                               | When it is returned                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `200`  | OK                                                                                                 | Request succeeded and returns a JSON body.                                                                     |
+| `201`  | Created                                                                                            | Resource created successfully.                                                                                 |
+| `204`  | No Content                                                                                         | Action succeeded with no response body.                                                                        |
+| `400`  | `VALIDATION_ERROR`                                                                                 | Request body or query parameters fail validation (`fields` includes one Vietnamese message per invalid field). |
+| `401`  | `UNAUTHENTICATED`                                                                                  | Missing or unknown `Authorization: Bearer <token>` header.                                                     |
+| `403`  | `FORBIDDEN`                                                                                        | Authenticated user has the wrong role or tries to access data that is not theirs.                              |
+| `404`  | `NOT_FOUND`                                                                                        | Requested resource does not exist.                                                                             |
+| `409`  | `CONFLICT` (or a specific code such as `SLOT_CONFLICT`, `PROPOSAL_NOT_ACCEPTED`, `INVALID_STATUS`) | Request conflicts with the current resource state or schedule.                                                 |
+| `500`  | `SERVER_ERROR`                                                                                     | Unexpected server error; also returned by `MOCK_MODE=error`.                                                   |
+
+## Mock modes
+
+The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` environment variable:
+
+- `normal` — answers after about 150 ms.
+- `slow` — answers after 2 s.
+- `error` — answers `500` with the standard error shape (`SERVER_ERROR`) for every request except sign-in.
+- `empty` — every list in an answer is `[]`, including a list inside an object; a single object (one booking, one package) still answers.
+
+## How examples are written
+
+- Each endpoint includes at least one example: a request block followed by an answer block, both fenced as `http`.
+- Where a request needs a token, write `Authorization: Bearer {{token:linh}}`, using the account short name from the **Demo accounts** table in `FRONTEND.md`.
+- `…` stands for anything: a value (`"token": "…"`), an object (`{…}`), a list (`[…]`), or additional items or fields at the end (`, …`).
+- A file upload may be written as a `curl` line in a `sh` block instead.
+- Contract files are sent to one freshly started mock in **alphabetical order**, each from top to bottom. Files are numbered (`01-auth.md`, `02-catalog.md`, …) so the examples execute in dependency order.
+
+## Contract files
+
+| Order | File              | Owner |
+| ----- | ----------------- | ----- |
+| 1     | `01-auth.md`      | Sang  |
+| 2     | `02-catalog.md`   | Sang  |
+| 3     | `03-chat.md`      | Hiếu  |
+| 4     | `04-schedule.md`  | Hiếu  |
+| 5     | `05-bookings.md`  | Hiếu  |
+| 6     | `06-payments.md`  | Huy   |
+| 7     | `07-reminders.md` | Huy   |
+| 8     | `08-jobs.md`      | Huy   |
+| 9     | `09-photos.md`    | Huy   |
+| 10    | `10-admin.md`     | Sang  |
+
+## Endpoints
+
+| Method | Path                          | Roles                                                      | File              |
+| ------ | ----------------------------- | ---------------------------------------------------------- | ----------------- |
+| `POST` | `/api/auth/login`             | public                                                     | `01-auth.md`      |
+| `GET`  | `/api/auth/me`                | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `POST` | `/api/auth/logout`            | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `GET`  | `/api/services`               | public                                                     | `02-catalog.md`   |
+| `GET`  | `/api/packages`               | public                                                     | `02-catalog.md`   |
+| `GET`  | `/api/packages/{id}`          | public                                                     | `02-catalog.md`   |
+| `GET`  | `/api/extras`                 | public                                                     | `02-catalog.md`   |
+| `GET`  | `/api/samples`                | public                                                     | `02-catalog.md`   |
+| `GET`  | `/api/reviews`                | public                                                     | `02-catalog.md`   |
+| `TODO` | `TODO Hiếu: 03-chat.md …`     | `TODO`                                                     | `03-chat.md`      |
+| `TODO` | `TODO Hiếu: 04-schedule.md …` | `TODO`                                                     | `04-schedule.md`  |
+| `TODO` | `TODO Hiếu: 05-bookings.md …` | `TODO`                                                     | `05-bookings.md`  |
+| `TODO` | `TODO Huy: 06-payments.md …`  | `TODO`                                                     | `06-payments.md`  |
+| `TODO` | `TODO Huy: 07-reminders.md …` | `TODO`                                                     | `07-reminders.md` |
+| `TODO` | `TODO Huy: 08-jobs.md …`      | `TODO`                                                     | `08-jobs.md`      |
+| `TODO` | `TODO Huy: 09-photos.md …`    | `TODO`                                                     | `09-photos.md`    |
+| `GET`  | `/api/admin/accounts`         | `superadmin`                                               | `10-admin.md`     |
+| `POST` | `/api/admin/accounts`         | `superadmin`                                               | `10-admin.md`     |
+| `GET`  | `/api/settings`               | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
+| `PUT`  | `/api/settings`               | `superadmin`                                               | `10-admin.md`     |
+
+## Changes

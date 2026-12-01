@@ -449,3 +449,71 @@ Kept: Phong cách scrapbook / film-journal từ PA#2 (giấy kem, polaroid, wash
 Changed: Thêm màu nhấn terracotta (#A6461F) cho nút chính, badge highlight và số tiền thay thế màu nâu thương hiệu (#8B5A2B) vốn cùng họ màu với chữ; hợp nhất các biến CSS phân mảnh từ style.css và screen3.css thành một bộ design tokens duy nhất trong client/src/styles/tokens.css; bổ sung 3 kiểu khu vực (.section--paper, .section--kraft có mép xé CSS clip-path, .section--dark); tạo các component Button (hỗ trợ note khi disabled), Field (nối aria-describedby), StatusBadge (8 mã trạng thái, chỉ dùng màu trạng thái, kèm icon), Card và Badge ("highlight"); tạo trang /styleguide; viết scripts/check-contrast.js kiểm tra 19 cặp màu WCAG và scripts/check-scroll.js kiểm tra không cuộn ngang ở 360/768/1280px; định dạng lại codebase với prettier để thoả mãn npm run format:check.
 Rejected: Không dùng màu nhấn cho trạng thái; không dùng ảnh có mặt người thật.
 By hand: (person to fill in)
+
+## PA#3
+
+### 2026-11-30 — Prompt S0 — none — Audit repository against PA#3 requirements
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Audit this repository against the PA#3 requirements without making any changes (read-only checklist); full text in brief.md Prompt S0.
+Commits: none
+Checks run: git status; git branch -a: on branch pa3/contract-sang; git log dev..feat/design-tokens: 6 commits not merged into dev; client/package.json: react 19.3.1, react-router-dom 7.18.5 present; client/vite.config.js: /api proxy target port 3000, preview.proxy missing; git check-ignore -v client/dist: client/.gitignore:11:dist; Test-Path mock, mock/server.mjs, mock/data, docs/api: all False; CLAUDE.md: 11 conflicting rules identified; Test-Path FRONTEND.md, brief.md, AI-LOG.md, SELF_ASSESSMENT_REPORT.md: FRONTEND.md and SELF_ASSESSMENT_REPORT.md missing, brief.md still for PA#2, AI-LOG.md missing ## PA#3 heading.
+Kept: Delivered full 8-item audit checklist with file/line evidence and prioritised preparation steps as requested.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-11-30 — Prompt S1 — none — Update CLAUDE.md rules for PA#3
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Rewrite the project rules file CLAUDE.md for PA#3, reset brief.md with Prompts S0/S1, update AI-LOG.md with ## PA#3 heading, and commit; full text in brief.md Prompt S1.
+Commits: (committed in "docs: update CLAUDE.md rules for PA#3 (React + contract + mock)")
+Checks run: git diff --stat 6f78d9a; git diff 6f78d9a -- docs/api mock: empty; npm run format:check: PASS.
+Kept: Updated CLAUDE.md preserving example story, status names, design/a11y rules, spacing scale, git workflow, and adding NEVER list, How done is checked, PA#3 deliverables, and verbatim AI-LOG and brief protocol; brief.md reset with S0 and S1; AI-LOG.md updated with ## PA#3 heading.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-11-30 — Prompt S2 — none — Fix error shape, contract file list and preview command in CLAUDE.md
+
+Tool: Antigravity, Gemini 3.8 Flash
+Asked for: Fix error shape (fields not details), numbered contract files list (01-auth.md to 10-admin.md), and preview command in CLAUDE.md; full text in brief.md Prompt S2.
+Commits: bfed233
+Checks run: git diff --stat 0dc672f; git diff 0dc672f -- docs/api mock: empty; npx prettier --check CLAUDE.md brief.md AI-LOG.md: PASS.
+Kept: Updated CLAUDE.md error shape, numbered contract files list, preview command, and confirmed entry template layout; logged Prompt S2 in brief.md and AI-LOG.md.
+Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S3 — G1, G2, G11 — Write docs/api/README.md contract entry point
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/README.md as the PA#3 API contract entry point with base path, auth, error shape, status codes, mock modes, example conventions, file list, endpoint table (01-auth, 02-catalog, 10-admin + TODO placeholders), and empty Changes section; full text in brief.md Prompt S3.
+Commits: (committed in "docs(api): add contract README with auth, error shape and endpoint table")
+Checks run: git diff --stat bbddca2 (AI-LOG.md, brief.md, plus untracked docs/api/README.md); git diff bbddca2 -- mock (empty); npx prettier --check docs/api/README.md brief.md AI-LOG.md (PASS).
+Kept: Created docs/api/README.md covering all 9 required sections, logged Prompt S3 in brief.md and AI-LOG.md.
+Changed: none (formatted docs/api/README.md and brief.md with Prettier before committing so format:check passes; emptied the initial "(none yet)" placeholder under ## Changes to match "empty for now").
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S4 — G2 — Write docs/api/01-auth.md auth contract
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/01-auth.md with the 5 demo accounts and POST /api/auth/login, GET /api/auth/me, and POST /api/auth/logout endpoints (fields, limits, errors, http examples including 400 and 401 for login); full text in brief.md Prompt S4.
+Commits: (committed in "docs(api): add auth contract")
+Checks run: git diff --stat 90655c9 (brief.md and untracked docs/api/01-auth.md); git diff 90655c9 -- mock (empty); npx prettier --check docs/api/01-auth.md brief.md AI-LOG.md (PASS).
+Kept: Created docs/api/01-auth.md following docs/api/README.md (README table already listed 01-auth.md so README was left unchanged); documented all 5 demo accounts, all 3 auth endpoints, 400/401 login examples, protected examples with {{token:linh}}, and empty ## Changes section.
+Changed: none (formatted docs/api/01-auth.md and brief.md with Prettier before committing).
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S5 — G1, G11 — Write docs/api/02-catalog.md and docs/api/10-admin.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/02-catalog.md (services, packages, package detail, extras, samples, reviews) and docs/api/10-admin.md (admin accounts and settings), fill README rows if needed, and commit each file separately; full text in brief.md Prompt S5.
+Commits: f0fa689, (committed with "docs(api): add admin accounts and settings contract")
+Checks run: git diff --stat 13d64d3 (docs/api/02-catalog.md committed in f0fa689; brief.md, AI-LOG.md, and docs/api/10-admin.md); git diff 13d64d3 -- mock (empty); npx prettier --check docs/api/02-catalog.md docs/api/10-admin.md brief.md (PASS).
+Kept: Created docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md (all catalog and admin/settings rows were already present in README.md so README was left unchanged); included Gói Tốt nghiệp Premium (120m, 30 photos, 1800000, isPopular true), initials-only reviews, illustration-only sample paths, 400/404/403/409 examples, and empty ## Changes sections.
+Changed: none (formatted docs/api/02-catalog.md, docs/api/10-admin.md, and brief.md with Prettier).
+Rejected: none
+By hand: (person to fill in)
