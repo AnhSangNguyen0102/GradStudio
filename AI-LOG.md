@@ -550,3 +550,14 @@ Kept: restored `brief.md` to `origin/dev` (`c66604b`) via `git checkout origin/d
 Changed: none.
 Rejected: the `Prompt U1` addition to `brief.md` from commit `4957b69`, removed at Huy's request.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U3 — G7–G9 — Record Prompt U1 cleanly in brief.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: record a clean `Prompt U1` entry in `brief.md` for Huy's API contract work matching the `Prompt H1` style.
+Commits: (committed right after this entry)
+Checks run: `git diff -- docs/api mock client`: empty; verified `brief.md` preserves all earlier prompts (`S0`–`H1`) and appends `## Prompt U1` cleanly.
+Kept: added `## Prompt U1 — 2026-12-01 21:20` to `brief.md` combining Huy's original Vietnamese request and the `README.md`/`origin/dev` alignment context without minor git follow-ups.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

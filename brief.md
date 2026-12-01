@@ -198,3 +198,14 @@ Each endpoint: roles, params, body fields with limits, success, every error, at 
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 I just merged Sang's contract branch into dev. Please read through all the conventions in those files carefully and write the complete 3 API contract files for my part: docs/api/03-chat.md, docs/api/04-schedule.md, and docs/api/05-bookings.md covering steps G3, G4, G5, G6, and G10, and fill in the matching endpoints in the docs/api/README.md table to replace my 3 TODO rows. Make sure error codes, account/package/extra IDs, JSON wrapper style, and the example story (Linh, Thảo, Mai busy 08:00-12:00, Tuấn, Phòng B, GS-1024) all match, and leave GS-1024 in Chờ cọc 30% so Huy's 06-09 contracts can continue from there. Update brief.md and AI-LOG.md following the protocol in CLAUDE.md, and when you're done report any open questions or things I should pay attention to. Do not commit yet so I can review first.
+
+## Prompt U1 — 2026-12-01 21:20
+
+(Note: the original requests were written in Vietnamese for Huy's contract task and translated/grouped cleanly here.)
+
+Original Vietnamese requests:
+
+- "viết 4 file hợp đồng" (role assignment: `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md` covering G7–G9: test payment gateway, customer reminders with email status, staff jobs, preview upload limits, gallery selection up to package limit 30, 70% remainder payment, and Nhận ảnh)
+- Shared `docs/api/README.md` and merged `origin/dev` conventions (`01-auth.md`–`05-bookings.md`, `10-admin.md`, `CLAUDE.md`)
+
+Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `docs/api/07-reminders.md`, `docs/api/08-jobs.md`, `docs/api/09-photos.md`) following `docs/api/README.md` and `05-bookings.md`, replace the four `TODO Huy:` rows in `docs/api/README.md`, align error shape (`400 VALIDATION_ERROR` with `fields`, `401 UNAUTHENTICATED`, `409` status codes), enum status codes (`PENDING_DEPOSIT`, `BOOKED`, `COMPLETED`, `UNPAID`, `DEPOSIT_PAID`, `FULLY_PAID`, `PENDING`, `IN_PROGRESS`, `DONE`), upload limits (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), and seeded/created bookings (`GS-1023`, `GS-1024`) so `contract-check.mjs` executes top-to-bottom after `05-bookings.md`. Commit contracts before any `mock/` or `client/` code.
