@@ -561,3 +561,14 @@ Kept: added `## Prompt U1 — 2026-12-01 21:20` to `brief.md` combining Huy's or
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U4 — none — Escape literal `<h1>` in brief.md for Markdown preview
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: fix the giant heading font in VS Code Markdown Preview of `brief.md` caused by the unescaped `<h1>` tag in Prompt S1.
+Commits: (committed right after this entry)
+Checks run: `git diff HEAD -- brief.md`: single inline-code wrap of `<h1>` on line 26; `git diff -- docs/api mock client`: empty.
+Kept: wrapped literal `<h1>` in backticks (`` `<h1>` ``) on line 26 of `brief.md` so Markdown Preview no longer treats it as an unclosed HTML `<h1>` element, without altering any wording.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

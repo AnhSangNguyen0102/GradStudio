@@ -23,7 +23,7 @@ End with a short prioritised list of what must change before front-end work star
 
 Task: rewrite the project rules file CLAUDE.md for PA#3. Read docs/pa3-rubric.md first. Edit ONLY CLAUDE.md and AI-LOG.md.
 
-Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one <h1>, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
+Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one `<h1>`, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
 
 Replace everything about the old plan (Express on port 3000, Supabase, VNPay, Cloudinary, node-cron) with the PA#3 stack and rules:
 
