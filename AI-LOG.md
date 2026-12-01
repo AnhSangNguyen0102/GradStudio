@@ -388,3 +388,11 @@ Kept: endpoint definitions, unified `{"error": {"code", "message", "fields"}}` s
 Changed: updated the `GET /api/payments` example in `06-payments.md` from `GS-1023` to `GS-1022` before committing, because `contract-check.mjs` runs examples top-to-bottom and `GS-1023` has no payment yet until `POST /api/payments` runs in section 2.
 Rejected: none.
 By hand: (person to fill in)
+
+## 2026-12-01 — Align contracts 06–09 with team docs/api/README.md
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: check the team's `docs/api/README.md` and align Huy's four contract files (`06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md`) with it.
+Kept: all endpoint paths, payloads, token format (`token-<userId>`), and error object structure already matched `docs/api/README.md`.
+Changed: replaced `401 UNAUTHORIZED` with `401 UNAUTHENTICATED` across `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` (with a line in each `## Changes` section) to match the `Status codes` table in `docs/api/README.md`.
+Rejected: none.
+By hand: (person to fill in)

@@ -37,7 +37,7 @@ Quản lý danh sách nhắc lịch trong tài khoản khách hàng (bước **G
   - `reminders`: danh sách nhắc lịch. Ở `MOCK_MODE=empty`, `reminders` là `[]`.
   - Mỗi phần tử gồm: `id`, `bookingId`, `bookingTitle`, `title`, `message`, `scheduledAt` (ISO datetime — thời gian nhắc lịch được gửi), `channels` (`["in_app", "email"]`), `emailStatus` (`"Đã gửi"` | `"Chờ gửi"` | `"Gửi lỗi"`), `sentAt` (`string | null`), `read` (`boolean`).
 - **Errors:**
-  - `401 UNAUTHORIZED`: thiếu hoặc sai token.
+  - `401 UNAUTHENTICATED`: thiếu hoặc sai token.
   - `403 FORBIDDEN`: `staff` không có quyền truy cập nhắc lịch khách hàng.
 
 ### Ví dụ 1a — Khách hàng lấy danh sách nhắc lịch
@@ -82,7 +82,7 @@ Content-Type: application/json
 
 {
   "error": {
-    "code": "UNAUTHORIZED",
+    "code": "UNAUTHENTICATED",
     "message": "Vui lòng đăng nhập để xem nhắc lịch."
   }
 }
@@ -118,7 +118,7 @@ Content-Type: application/json
 - **Request body:** không yêu cầu (`{}` hoặc rỗng).
 - **Success (`200 OK`):** Trả về `{ "reminder": { ... } }` với `read: true`.
 - **Errors:**
-  - `401 UNAUTHORIZED`
+  - `401 UNAUTHENTICATED`
   - `403 FORBIDDEN`: nhắc lịch thuộc khách hàng khác hoặc role không hợp lệ.
   - `404 NOT_FOUND`: không tìm thấy nhắc lịch.
 
@@ -178,3 +178,4 @@ Content-Type: application/json
 
 ## Changes
 - 2026-12-01: Initial contract for PA#3 customer reminders (G7).
+- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.

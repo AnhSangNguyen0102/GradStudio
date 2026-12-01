@@ -36,7 +36,7 @@ Quản lý luồng thanh toán cọc 30% (bước **G7**) và thanh toán phần
 - **Query parameters:**
   - `bookingId` (string, optional): lọc theo mã booking (VD `GS-1023`).
 - **Success (`200 OK`):** Trả về `{ "payments": [...] }`. Ở `MOCK_MODE=empty`, `payments` là `[]`.
-- **Errors:** `401 UNAUTHORIZED`, `403 FORBIDDEN` (nếu `staff` gọi).
+- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nếu `staff` gọi).
 
 ```http
 GET /api/payments?bookingId=GS-1022
@@ -79,7 +79,7 @@ Tạo phiên thanh toán cho đợt cọc 30% (`deposit`) hoặc thanh toán ph�
 - **Success (`201 Created`):** Trả về đối tượng `payment` vừa tạo với `status: "pending"` và `gatewayUrl`.
 - **Errors:**
   - `400 VALIDATION_ERROR`: thiếu hoặc sai định dạng `bookingId`, `phase`, hoặc `returnPath` trỏ ra ngoài ứng dụng (`fields` nêu lỗi từng trường).
-  - `401 UNAUTHORIZED`: thiếu hoặc sai token.
+  - `401 UNAUTHENTICATED`: thiếu hoặc sai token.
   - `403 FORBIDDEN`: tài khoản không phải `customer` hoặc booking thuộc khách hàng khác.
   - `404 NOT_FOUND`: không tìm thấy booking.
   - `409 CONFLICT`:
@@ -183,7 +183,7 @@ Lấy chi tiết phiên thanh toán để hiển thị trang **Test payment gate
 - **Ai được gọi:** `customer` (chủ sở hữu) hoặc `admin`.
 - **Path parameters:** `id` (string, required) — mã phiên thanh toán.
 - **Success (`200 OK`):** Trả về `{ "payment": { ... } }`.
-- **Errors:** `401 UNAUTHORIZED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
+- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
 
 ### Ví dụ 3a — Lấy phiên thanh toán hợp lệ
 
@@ -249,7 +249,7 @@ Xử lý kết quả thanh toán từ cổng thanh toán thử:
 - **Success (`200 OK`):** Trả về `payment`, `bookingStatus`, và `redirectUrl` để quay về màn hình trước đó kèm tham số kết quả.
 - **Errors:**
   - `400 VALIDATION_ERROR`: `outcome` không hợp lệ hoặc `reason` quá 200 ký tự.
-  - `401 UNAUTHORIZED`: thiếu/sai token.
+  - `401 UNAUTHENTICATED`: thiếu/sai token.
   - `403 FORBIDDEN`: không phải chủ sở hữu booking.
   - `404 NOT_FOUND`: không tìm thấy phiên thanh toán.
   - `409 CONFLICT`: phiên thanh toán đã xử lý trước đó (`PAYMENT_ALREADY_COMPLETED`), hoặc trùng lịch tài nguyên khi xác nhận cọc (`RESOURCE_CLASH`, booking giữ nguyên `Chờ cọc 30%`).
@@ -375,3 +375,4 @@ Content-Type: application/json
 
 ## Changes
 - 2026-12-01: Initial contract for PA#3 payment flows (G7 deposit, G9 remainder, test payment gateway).
+- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.

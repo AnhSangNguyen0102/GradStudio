@@ -44,7 +44,7 @@ Quản lý tải ảnh preview lên booking (bước **G8**), gallery chọn ả
 - **Success (`200 OK`):**
   - Trả về thông tin booking phục vụ gallery (`bookingId`, `bookingStatus`, `packageName`, `maxSelectable` — số ảnh tối đa gói cho phép như `30`, `selectedCount`, `selectionLocked`, `remainderAmount`, `remainderPaid`, `finalFileUrl`) và mảng `photos`.
   - Ở `MOCK_MODE=empty`, `photos` là `[]` (thông tin booking bao quanh vẫn trả về đầy đủ).
-- **Errors:** `401 UNAUTHORIZED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
+- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN`, `404 NOT_FOUND`.
 
 ### Ví dụ 1a — Khách hàng xem gallery của booking `GS-1022`
 
@@ -116,7 +116,7 @@ Nhân viên (hoặc Admin) tải ảnh preview độ phân giải thấp lên bo
 - **Success (`201 Created`):** Trả về `{ "photo": { ... } }`.
 - **Errors:**
   - `400 VALIDATION_ERROR`: thiếu tệp `file`, sai định dạng (không phải JPEG/PNG/WebP), quá 5 MB, hoặc `caption` > 120 ký tự (`error.fields`).
-  - `401 UNAUTHORIZED`
+  - `401 UNAUTHENTICATED`
   - `403 FORBIDDEN`: `customer` gọi hoặc `staff` không được giao việc trong booking này.
   - `404 NOT_FOUND`: không tìm thấy booking.
   - `409 CONFLICT`: booking chưa `Đã đặt lịch` (đang `Chờ cọc 30%`) hoặc đã `Hoàn thành`.
@@ -207,7 +207,7 @@ Khách hàng lưu danh sách các ảnh đã chọn trong gallery để nhân vi
 - **Success (`200 OK`):** Trả về `{ "bookingId", "selectedCount", "maxSelectable", "selectedPhotoIds" }`.
 - **Errors:**
   - `400 VALIDATION_ERROR`: `photoIds` rỗng, vượt quá `maxSelectable`, chứa mã trùng hoặc mã không thuộc booking (`error.fields.photoIds`).
-  - `401 UNAUTHORIZED`
+  - `401 UNAUTHENTICATED`
   - `403 FORBIDDEN`: không phải chủ sở hữu booking.
   - `404 NOT_FOUND`: không tìm thấy booking.
   - `409 CONFLICT`: booking chưa `Đã đặt lịch` hoặc đã `Hoàn thành`.
@@ -274,7 +274,7 @@ Khách hàng bấm **Nhận ảnh** sau khi đã thanh toán đủ 70% còn lạ
 - **Request body:** rỗng hoặc `{}`.
 - **Success (`200 OK`):** Trả về `{ "booking": { "id", "status": "Hoàn thành", "finalFileUrl", "receivedAt" } }`.
 - **Errors:**
-  - `401 UNAUTHORIZED`
+  - `401 UNAUTHENTICATED`
   - `403 FORBIDDEN`: không phải chủ sở hữu booking.
   - `404 NOT_FOUND`: không tìm thấy booking.
   - `409 CONFLICT`:
@@ -332,3 +332,4 @@ Content-Type: application/json
 
 ## Changes
 - 2026-12-01: Initial contract for PA#3 preview upload (G8), photo gallery selection and final photo receipt (G9).
+- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.

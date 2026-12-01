@@ -39,7 +39,7 @@ Quản lý danh sách công việc được giao cho nhân viên studio (makeup,
   - `bookingId` (string, optional): lọc theo mã booking.
   - `staffId` (string, optional, chỉ `admin` dùng): lọc theo nhân viên.
 - **Success (`200 OK`):** Trả về `{ "jobs": [...] }`. Ở `MOCK_MODE=empty`, `jobs` là `[]`.
-- **Errors:** `401 UNAUTHORIZED`, `403 FORBIDDEN` (nếu `customer` gọi).
+- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nếu `customer` gọi).
 
 ### Ví dụ 1a — Nhân viên Mai xem danh sách việc của mình
 
@@ -105,7 +105,7 @@ Content-Type: application/json
 - **Ai được gọi:** `staff` (chỉ việc của mình) hoặc `admin`.
 - **Path parameters:** `id` (string, required).
 - **Success (`200 OK`):** `{ "job": { ... } }`.
-- **Errors:** `401 UNAUTHORIZED`, `403 FORBIDDEN` (nhân viên xem việc của người khác), `404 NOT_FOUND`.
+- **Errors:** `401 UNAUTHENTICATED`, `403 FORBIDDEN` (nhân viên xem việc của người khác), `404 NOT_FOUND`.
 
 ### Ví dụ 2a — Xem chi tiết một công việc
 
@@ -175,7 +175,7 @@ Cập nhật trạng thái thực hiện công việc và ghi chú tiến độ.
 - **Success (`200 OK`):** Trả về `{ "job": { ... } }` sau khi cập nhật.
 - **Errors:**
   - `400 VALIDATION_ERROR`: `status` không thuộc danh sách hợp lệ hoặc `notes` vượt quá 500 ký tự (`error.fields`).
-  - `401 UNAUTHORIZED`
+  - `401 UNAUTHENTICATED`
   - `403 FORBIDDEN`: nhân viên cập nhật việc của người khác hoặc không phải `staff`/`admin`.
   - `404 NOT_FOUND`: không tìm thấy công việc.
   - `409 CONFLICT`: booking gắn với công việc chưa ở trạng thái `Đã đặt lịch` (VD còn `Chờ cọc 30%`) hoặc đã `Hoàn thành`.
@@ -276,3 +276,4 @@ Content-Type: application/json
 
 ## Changes
 - 2026-12-01: Initial contract for PA#3 staff assigned jobs (G8).
+- 2026-12-01: Aligned `401` error code to `UNAUTHENTICATED` per `docs/api/README.md`.
