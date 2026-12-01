@@ -539,3 +539,14 @@ Kept: Created `docs/api/06-payments.md` (4 endpoints), `docs/api/07-reminders.md
 Changed: Initial drafts used `GS-1022`/`GS-1023`, `401 UNAUTHORIZED`, and Vietnamese booking status strings; after inspecting `origin/dev`'s `README.md`, `05-bookings.md`, and `StatusBadge.jsx`, updated `06`–`09` to use `401 UNAUTHENTICATED`, enum status codes (`PENDING_DEPOSIT`/`BOOKED`/`COMPLETED`, `UNPAID`/`DEPOSIT_PAID`/`FULLY_PAID`, `PENDING`/`IN_PROGRESS`/`DONE`), `{id}`/`{bookingId}` path parameters, and the exact seeded/created booking states from `05-bookings.md` (`GS-1024` starting in `PENDING_DEPOSIT` for G7–G8, `GS-1023` pre-seeded `BOOKED` + `FULLY_PAID` + `finalFileUrl` for `Nhận ảnh` in G9; avoided `GS-1022` because `05-bookings.md` cancels it under `u-ngoc`).
 Rejected: Writing mock or React code before merging and aligning the API contracts.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt U2 — none — Revert brief.md back to origin/dev state
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: revert `brief.md` back one commit (before `Prompt U1` was appended in `4957b69`).
+Commits: (committed right after this entry)
+Checks run: `git diff origin/dev -- brief.md`: empty; `git diff origin/dev -- mock client`: empty.
+Kept: restored `brief.md` to `origin/dev` (`c66604b`) via `git checkout origin/dev -- brief.md` without rewriting pushed history.
+Changed: none.
+Rejected: the `Prompt U1` addition to `brief.md` from commit `4957b69`, removed at Huy's request.
+By hand: (person to fill in)
