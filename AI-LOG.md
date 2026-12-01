@@ -370,3 +370,13 @@ Kept: three screenshots saved as `checks/a11y-index-2.png`, `checks/a11y-lich-ch
 Changed: none.
 Rejected: the first Screen 3 h1 screenshot, taken at 1040 px where it showed the squeezed title; re-taken at 1280 px after the fix.
 By hand: took the three DevTools screenshots with JavaScript off; agreed to the Screen 3 CSS change (Screen 3 is Huy's page).
+
+## PA#3
+
+## 2026-12-01 — PA#3 setup: branch and AI-LOG section
+Tool: Antigravity, Gemini 4 Hydrogen (Medium)
+Asked for: set up Step 0 before starting PA#3 work (verify git author config, create task branch, and add the PA#3 section to AI-LOG.md).
+Kept: verified git user.name ("Huy Le") and user.email ("lehuy9742@gmail.com"), created branch `feat/pa3-huy-contract`, and added `## PA#3` to `AI-LOG.md` while keeping all PA#2 entries above intact.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
