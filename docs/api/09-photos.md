@@ -198,9 +198,9 @@ Save the customer's chosen preview photos for editing (step **G9**).
   - `bookingId` (string, required) — booking code.
 - **Request body (`application/json`):**
 
-| Field      | Type     | Required | Limits / rules                                                             |
-| ---------- | -------- | -------- | -------------------------------------------------------------------------- |
-| `photoIds` | string[] | yes      | 1 to `maxSelectable` unique photo IDs belonging to `bookingId`             |
+| Field      | Type     | Required | Limits / rules                                                 |
+| ---------- | -------- | -------- | -------------------------------------------------------------- |
+| `photoIds` | string[] | yes      | 1 to `maxSelectable` unique photo IDs belonging to `bookingId` |
 
 - **Business rules:**
   - Booking must be `BOOKED` and not `selectionLocked`.

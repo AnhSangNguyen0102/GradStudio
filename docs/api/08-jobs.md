@@ -6,11 +6,11 @@ Covers PA#3 main-flow step **G8**: studio staff (`mai`, `tuan`) view their assig
 
 ## Job `status` codes
 
-| Code          | Vietnamese display label | Meaning                         |
-| ------------- | ------------------------ | ------------------------------- |
-| `PENDING`     | `Chờ thực hiện`          | Assigned work not started yet   |
+| Code          | Vietnamese display label | Meaning                          |
+| ------------- | ------------------------ | -------------------------------- |
+| `PENDING`     | `Chờ thực hiện`          | Assigned work not started yet    |
 | `IN_PROGRESS` | `Đang thực hiện`         | Staff is currently working on it |
-| `DONE`        | `Đã xong`                | Assigned task is finished       |
+| `DONE`        | `Đã xong`                | Assigned task is finished        |
 
 ---
 
@@ -177,10 +177,10 @@ Update a job's status and optional progress notes (step **G8**).
   - `id` (string, required) — job ID.
 - **Request body (`application/json`):**
 
-| Field    | Type   | Required | Limits / rules                                  |
-| -------- | ------ | -------- | ----------------------------------------------- |
-| `status` | string | yes      | `"PENDING"`, `"IN_PROGRESS"`, or `"DONE"`       |
-| `notes`  | string | no       | Max 500 characters                              |
+| Field    | Type   | Required | Limits / rules                            |
+| -------- | ------ | -------- | ----------------------------------------- |
+| `status` | string | yes      | `"PENDING"`, `"IN_PROGRESS"`, or `"DONE"` |
+| `notes`  | string | no       | Max 500 characters                        |
 
 - **Business rules:**
   - Booking must be in `BOOKED` status; returns `409 INVALID_STATUS` if the booking is `PENDING_DEPOSIT`, `COMPLETED`, or `CANCELLED`.
