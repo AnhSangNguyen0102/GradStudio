@@ -1,0 +1,317 @@
+[
+  {
+    "id": "conv-linh-01",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "serviceId": "srv-tot-nghiep",
+    "shootType": "Tốt nghiệp cá nhân",
+    "preferredDate": "2026-10-24",
+    "preferredTime": "09:00",
+    "extraIds": ["ext-makeup"],
+    "extras": [
+      {
+        "id": "ext-makeup",
+        "name": "Makeup & làm tóc"
+      }
+    ],
+    "status": "UNANSWERED",
+    "lastMessagePreview": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+    "canCreateBooking": false,
+    "createBookingBlockedReason": "Khách hàng chưa đồng ý khung giờ đề xuất",
+    "bookingId": null,
+    "latestProposal": null,
+    "proposals": [],
+    "messages": [
+      {
+        "id": "msg-linh-01",
+        "senderId": "u-linh",
+        "senderName": "Nguyễn Thùy Linh",
+        "senderRole": "customer",
+        "type": "TEXT",
+        "content": "Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?",
+        "proposalId": null,
+        "createdAt": "2026-10-20T02:15:00Z"
+      }
+    ],
+    "createdAt": "2026-10-20T02:15:00Z",
+    "updatedAt": "2026-10-20T02:15:00Z"
+  },
+  {
+    "id": "conv-ngoc-01",
+    "customerId": "u-ngoc",
+    "customerName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+    "serviceId": "srv-ky-yeu",
+    "shootType": "Kỷ yếu lớp",
+    "preferredDate": "2026-10-26",
+    "preferredTime": "08:00",
+    "extraIds": ["ext-costume"],
+    "extras": [
+      {
+        "id": "ext-costume",
+        "name": "Thuê áo cử nhân / lễ phục thêm"
+      }
+    ],
+    "status": "CONSULTING",
+    "lastMessagePreview": "Studio đã ghi nhận số lượng 38 bạn lớp 12A3, để Thảo kiểm tra lịch sáng 26/10 rồi đề xuất khung giờ nhé.",
+    "canCreateBooking": false,
+    "createBookingBlockedReason": "Khách hàng chưa đồng ý khung giờ đề xuất",
+    "bookingId": null,
+    "latestProposal": null,
+    "proposals": [],
+    "messages": [
+      {
+        "id": "msg-ngoc-01",
+        "senderId": "u-ngoc",
+        "senderName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+        "senderRole": "customer",
+        "type": "TEXT",
+        "content": "Chào studio, lớp 12A3 tụi mình 38 bạn muốn hỏi lịch chụp kỷ yếu sáng 26/10 lúc 08:00 có thuê thêm áo cử nhân không ạ?",
+        "proposalId": null,
+        "createdAt": "2026-10-19T03:00:00Z"
+      },
+      {
+        "id": "msg-ngoc-02",
+        "senderId": "u-thao",
+        "senderName": "Thảo",
+        "senderRole": "admin",
+        "type": "TEXT",
+        "content": "Studio đã ghi nhận số lượng 38 bạn lớp 12A3, để Thảo kiểm tra lịch sáng 26/10 rồi đề xuất khung giờ nhé.",
+        "proposalId": null,
+        "createdAt": "2026-10-19T03:20:00Z"
+      }
+    ],
+    "createdAt": "2026-10-19T03:00:00Z",
+    "updatedAt": "2026-10-19T03:20:00Z"
+  },
+  {
+    "id": "conv-linh-prev",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "serviceId": "srv-chan-dung",
+    "shootType": "Chân dung/CV",
+    "preferredDate": "2026-10-25",
+    "preferredTime": "09:00",
+    "extraIds": [],
+    "extras": [],
+    "status": "DONE",
+    "lastMessagePreview": "Mình đồng ý khung giờ 09:00–10:00 ngày 25/10 với Tuấn tại Phòng B.",
+    "canCreateBooking": false,
+    "createBookingBlockedReason": "Hội thoại này đã có lịch chụp GS-1023",
+    "bookingId": "GS-1023",
+    "latestProposal": {
+      "id": "prop-linh-prev",
+      "conversationId": "conv-linh-prev",
+      "packageId": "pkg-chan-dung-cv",
+      "packageName": "Gói Chân dung / CV",
+      "shootType": "Chân dung/CV",
+      "extraIds": [],
+      "extras": [],
+      "date": "2026-10-25",
+      "segments": [
+        {
+          "type": "SHOOT",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "staffId": "u-tuan",
+          "staffName": "Tuấn",
+          "roomId": "room-b",
+          "roomName": "Phòng B"
+        }
+      ],
+      "totalPrice": 690000,
+      "depositAmount": 207000,
+      "remainingAmount": 483000,
+      "note": "Studio đề xuất chụp Chân dung/CV 09:00–10:00 ngày 25/10 với Tuấn tại Phòng B.",
+      "status": "ACCEPTED",
+      "respondedAt": "2026-10-15T02:45:00Z",
+      "createdAt": "2026-10-15T02:30:00Z"
+    },
+    "proposals": [
+      {
+        "id": "prop-linh-prev",
+        "conversationId": "conv-linh-prev",
+        "packageId": "pkg-chan-dung-cv",
+        "packageName": "Gói Chân dung / CV",
+        "shootType": "Chân dung/CV",
+        "extraIds": [],
+        "extras": [],
+        "date": "2026-10-25",
+        "segments": [
+          {
+            "type": "SHOOT",
+            "startTime": "09:00",
+            "endTime": "10:00",
+            "staffId": "u-tuan",
+            "staffName": "Tuấn",
+            "roomId": "room-b",
+            "roomName": "Phòng B"
+          }
+        ],
+        "totalPrice": 690000,
+        "depositAmount": 207000,
+        "remainingAmount": 483000,
+        "note": "Studio đề xuất chụp Chân dung/CV 09:00–10:00 ngày 25/10 với Tuấn tại Phòng B.",
+        "status": "ACCEPTED",
+        "respondedAt": "2026-10-15T02:45:00Z",
+        "createdAt": "2026-10-15T02:30:00Z"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg-linh-prev-01",
+        "senderId": "u-linh",
+        "senderName": "Nguyễn Thùy Linh",
+        "senderRole": "customer",
+        "type": "TEXT",
+        "content": "Mình muốn đặt lịch chụp ảnh CV sáng 25/10 lúc 09:00.",
+        "proposalId": null,
+        "createdAt": "2026-10-15T02:10:00Z"
+      },
+      {
+        "id": "msg-linh-prev-02",
+        "senderId": "u-thao",
+        "senderName": "Thảo",
+        "senderRole": "admin",
+        "type": "PROPOSAL",
+        "content": "Studio đề xuất chụp Chân dung/CV 09:00–10:00 ngày 25/10 với Tuấn tại Phòng B.",
+        "proposalId": "prop-linh-prev",
+        "createdAt": "2026-10-15T02:30:00Z"
+      },
+      {
+        "id": "msg-linh-prev-03",
+        "senderId": "u-linh",
+        "senderName": "Nguyễn Thùy Linh",
+        "senderRole": "customer",
+        "type": "PROPOSAL_RESPONSE",
+        "content": "Mình đồng ý khung giờ 09:00–10:00 ngày 25/10 với Tuấn tại Phòng B.",
+        "proposalId": "prop-linh-prev",
+        "createdAt": "2026-10-15T02:45:00Z"
+      }
+    ],
+    "createdAt": "2026-10-15T02:10:00Z",
+    "updatedAt": "2026-10-15T03:00:00Z"
+  },
+  {
+    "id": "conv-ngoc-prev",
+    "customerId": "u-ngoc",
+    "customerName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+    "serviceId": "srv-ky-yeu",
+    "shootType": "Kỷ yếu lớp",
+    "preferredDate": "2026-10-27",
+    "preferredTime": "08:00",
+    "extraIds": ["ext-costume"],
+    "extras": [
+      {
+        "id": "ext-costume",
+        "name": "Thuê áo cử nhân / lễ phục thêm"
+      }
+    ],
+    "status": "DONE",
+    "lastMessagePreview": "Lớp mình chốt sáng 27/10 lúc 08:00–11:00 ở Phòng A nhé.",
+    "canCreateBooking": false,
+    "createBookingBlockedReason": "Hội thoại này đã có lịch chụp GS-1022",
+    "bookingId": "GS-1022",
+    "latestProposal": {
+      "id": "prop-ngoc-prev",
+      "conversationId": "conv-ngoc-prev",
+      "packageId": "pkg-ky-yeu-lop-tron-goi",
+      "packageName": "Gói Kỷ yếu lớp trọn gói",
+      "shootType": "Kỷ yếu lớp",
+      "extraIds": ["ext-costume"],
+      "extras": [
+        {
+          "id": "ext-costume",
+          "name": "Thuê áo cử nhân / lễ phục thêm"
+        }
+      ],
+      "date": "2026-10-27",
+      "segments": [
+        {
+          "type": "SHOOT",
+          "startTime": "08:00",
+          "endTime": "11:00",
+          "staffId": "u-tuan",
+          "staffName": "Tuấn",
+          "roomId": "room-a",
+          "roomName": "Phòng A"
+        }
+      ],
+      "totalPrice": 13300000,
+      "depositAmount": 3990000,
+      "remainingAmount": 9310000,
+      "note": "Studio đề xuất chụp kỷ yếu lớp 12A3 từ 08:00–11:00 ngày 27/10 với Tuấn tại Phòng A.",
+      "status": "ACCEPTED",
+      "respondedAt": "2026-10-14T03:45:00Z",
+      "createdAt": "2026-10-14T03:20:00Z"
+    },
+    "proposals": [
+      {
+        "id": "prop-ngoc-prev",
+        "conversationId": "conv-ngoc-prev",
+        "packageId": "pkg-ky-yeu-lop-tron-goi",
+        "packageName": "Gói Kỷ yếu lớp trọn gói",
+        "shootType": "Kỷ yếu lớp",
+        "extraIds": ["ext-costume"],
+        "extras": [
+          {
+            "id": "ext-costume",
+            "name": "Thuê áo cử nhân / lễ phục thêm"
+          }
+        ],
+        "date": "2026-10-27",
+        "segments": [
+          {
+            "type": "SHOOT",
+            "startTime": "08:00",
+            "endTime": "11:00",
+            "staffId": "u-tuan",
+            "staffName": "Tuấn",
+            "roomId": "room-a",
+            "roomName": "Phòng A"
+          }
+        ],
+        "totalPrice": 13300000,
+        "depositAmount": 3990000,
+        "remainingAmount": 9310000,
+        "note": "Studio đề xuất chụp kỷ yếu lớp 12A3 từ 08:00–11:00 ngày 27/10 với Tuấn tại Phòng A.",
+        "status": "ACCEPTED",
+        "respondedAt": "2026-10-14T03:45:00Z",
+        "createdAt": "2026-10-14T03:20:00Z"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg-ngoc-prev-01",
+        "senderId": "u-ngoc",
+        "senderName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+        "senderRole": "customer",
+        "type": "TEXT",
+        "content": "Chào studio, lớp mình muốn đặt lịch chụp kỷ yếu sáng 27/10.",
+        "proposalId": null,
+        "createdAt": "2026-10-14T03:00:00Z"
+      },
+      {
+        "id": "msg-ngoc-prev-02",
+        "senderId": "u-thao",
+        "senderName": "Thảo",
+        "senderRole": "admin",
+        "type": "PROPOSAL",
+        "content": "Studio đề xuất chụp kỷ yếu lớp 12A3 từ 08:00–11:00 ngày 27/10 với Tuấn tại Phòng A.",
+        "proposalId": "prop-ngoc-prev",
+        "createdAt": "2026-10-14T03:20:00Z"
+      },
+      {
+        "id": "msg-ngoc-prev-03",
+        "senderId": "u-ngoc",
+        "senderName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+        "senderRole": "customer",
+        "type": "PROPOSAL_RESPONSE",
+        "content": "Lớp mình chốt sáng 27/10 lúc 08:00–11:00 ở Phòng A nhé.",
+        "proposalId": "prop-ngoc-prev",
+        "createdAt": "2026-10-14T03:45:00Z"
+      }
+    ],
+    "createdAt": "2026-10-14T03:00:00Z",
+    "updatedAt": "2026-10-14T04:00:00Z"
+  }
+]

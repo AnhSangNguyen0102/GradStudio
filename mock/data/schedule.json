@@ -1,0 +1,140 @@
+{
+  "openingHoursByWeekday": {
+    "1": { "open": "08:00", "close": "18:00" },
+    "2": { "open": "08:00", "close": "18:00" },
+    "3": { "open": "08:00", "close": "18:00" },
+    "4": { "open": "08:00", "close": "18:00" },
+    "5": { "open": "08:00", "close": "18:00" },
+    "6": { "open": "08:00", "close": "18:00" },
+    "7": { "open": "09:00", "close": "17:00" }
+  },
+  "staff": [
+    {
+      "id": "u-mai",
+      "name": "Mai",
+      "specialty": "MAKEUP",
+      "specialtyLabel": "Trang điểm"
+    },
+    {
+      "id": "u-tuan",
+      "name": "Tuấn",
+      "specialty": "PHOTOGRAPHER",
+      "specialtyLabel": "Nhiếp ảnh"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-b",
+      "name": "Phòng B"
+    },
+    {
+      "id": "room-a",
+      "name": "Phòng A"
+    }
+  ],
+  "busyBlocks": [
+    {
+      "id": "blk-mai-morning",
+      "resourceType": "staff",
+      "resourceId": "u-mai",
+      "resourceName": "Mai",
+      "date": "2026-10-24",
+      "startTime": "08:00",
+      "endTime": "12:00",
+      "kind": "BUSY",
+      "bookingId": null,
+      "label": "Mai bận lịch trang điểm ngoại cảnh (08:00–12:00)"
+    }
+  ],
+  "clashCheckPresets": [
+    {
+      "id": "preset-2026-10-24-morning-clash",
+      "match": {
+        "date": "2026-10-24",
+        "staffId": "u-mai",
+        "startBefore": "12:00",
+        "endAfter": "08:00"
+      },
+      "result": {
+        "hasClash": true,
+        "summary": "Trùng lịch lúc 09:00 ngày 24/10/2026: chuyên viên trang điểm Mai bận 08:00–12:00.",
+        "conflicts": [
+          {
+            "resourceType": "staff",
+            "resourceId": "u-mai",
+            "resourceName": "Mai",
+            "requestedStart": "09:00",
+            "requestedEnd": "10:00",
+            "busyStart": "08:00",
+            "busyEnd": "12:00",
+            "reason": "Chuyên viên trang điểm Mai bận từ 08:00 đến 12:00."
+          }
+        ],
+        "suggestions": [
+          {
+            "label": "Trang điểm 13:00–14:00 (Mai) · Chụp 14:00–16:00 (Tuấn · Phòng B)",
+            "date": "2026-10-24",
+            "segments": [
+              {
+                "type": "MAKEUP",
+                "startTime": "13:00",
+                "endTime": "14:00",
+                "staffId": "u-mai",
+                "staffName": "Mai",
+                "roomId": null,
+                "roomName": null
+              },
+              {
+                "type": "SHOOT",
+                "startTime": "14:00",
+                "endTime": "16:00",
+                "staffId": "u-tuan",
+                "staffName": "Tuấn",
+                "roomId": "room-b",
+                "roomName": "Phòng B"
+              }
+            ]
+          },
+          {
+            "label": "Trang điểm 14:00–15:00 (Mai) · Chụp 15:00–17:00 (Tuấn · Phòng A)",
+            "date": "2026-10-24",
+            "segments": [
+              {
+                "type": "MAKEUP",
+                "startTime": "14:00",
+                "endTime": "15:00",
+                "staffId": "u-mai",
+                "staffName": "Mai",
+                "roomId": null,
+                "roomName": null
+              },
+              {
+                "type": "SHOOT",
+                "startTime": "15:00",
+                "endTime": "17:00",
+                "staffId": "u-tuan",
+                "staffName": "Tuấn",
+                "roomId": "room-a",
+                "roomName": "Phòng A"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "preset-2026-10-24-afternoon-free",
+      "match": {
+        "date": "2026-10-24",
+        "startTime": "13:00",
+        "endTime": "16:00"
+      },
+      "result": {
+        "hasClash": false,
+        "summary": "Khung giờ trống, đủ nhân sự và phòng chụp.",
+        "conflicts": [],
+        "suggestions": []
+      }
+    }
+  ]
+}
