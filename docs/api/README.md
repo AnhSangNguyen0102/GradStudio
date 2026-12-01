@@ -85,27 +85,38 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 
 ## Endpoints
 
-| Method | Path                          | Roles                                                      | File              |
-| ------ | ----------------------------- | ---------------------------------------------------------- | ----------------- |
-| `POST` | `/api/auth/login`             | public                                                     | `01-auth.md`      |
-| `GET`  | `/api/auth/me`                | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
-| `POST` | `/api/auth/logout`            | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
-| `GET`  | `/api/services`               | public                                                     | `02-catalog.md`   |
-| `GET`  | `/api/packages`               | public                                                     | `02-catalog.md`   |
-| `GET`  | `/api/packages/{id}`          | public                                                     | `02-catalog.md`   |
-| `GET`  | `/api/extras`                 | public                                                     | `02-catalog.md`   |
-| `GET`  | `/api/samples`                | public                                                     | `02-catalog.md`   |
-| `GET`  | `/api/reviews`                | public                                                     | `02-catalog.md`   |
-| `TODO` | `TODO Hiếu: 03-chat.md …`     | `TODO`                                                     | `03-chat.md`      |
-| `TODO` | `TODO Hiếu: 04-schedule.md …` | `TODO`                                                     | `04-schedule.md`  |
-| `TODO` | `TODO Hiếu: 05-bookings.md …` | `TODO`                                                     | `05-bookings.md`  |
-| `TODO` | `TODO Huy: 06-payments.md …`  | `TODO`                                                     | `06-payments.md`  |
-| `TODO` | `TODO Huy: 07-reminders.md …` | `TODO`                                                     | `07-reminders.md` |
-| `TODO` | `TODO Huy: 08-jobs.md …`      | `TODO`                                                     | `08-jobs.md`      |
-| `TODO` | `TODO Huy: 09-photos.md …`    | `TODO`                                                     | `09-photos.md`    |
-| `GET`  | `/api/admin/accounts`         | `superadmin`                                               | `10-admin.md`     |
-| `POST` | `/api/admin/accounts`         | `superadmin`                                               | `10-admin.md`     |
-| `GET`  | `/api/settings`               | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
-| `PUT`  | `/api/settings`               | `superadmin`                                               | `10-admin.md`     |
+| Method  | Path                                             | Roles                                                      | File              |
+| ------- | ------------------------------------------------ | ---------------------------------------------------------- | ----------------- |
+| `POST`  | `/api/auth/login`                                | public                                                     | `01-auth.md`      |
+| `GET`   | `/api/auth/me`                                   | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `POST`  | `/api/auth/logout`                               | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `GET`   | `/api/services`                                  | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/packages`                                  | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/packages/{id}`                             | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/extras`                                    | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/samples`                                   | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/reviews`                                   | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/conversations`                             | `customer`, `admin`                                        | `03-chat.md`      |
+| `POST`  | `/api/conversations`                             | `customer`                                                 | `03-chat.md`      |
+| `GET`   | `/api/conversations/{id}`                        | `customer` (owner), `admin`                                | `03-chat.md`      |
+| `POST`  | `/api/conversations/{id}/messages`               | `customer` (owner), `admin`                                | `03-chat.md`      |
+| `POST`  | `/api/conversations/{id}/proposals`              | `admin`                                                    | `03-chat.md`      |
+| `PATCH` | `/api/conversations/{id}/proposals/{proposalId}` | `customer` (owner)                                         | `03-chat.md`      |
+| `GET`   | `/api/schedule`                                  | `admin`                                                    | `04-schedule.md`  |
+| `POST`  | `/api/schedule/check`                            | `admin`                                                    | `04-schedule.md`  |
+| `GET`   | `/api/bookings`                                  | `customer`, `admin`                                        | `05-bookings.md`  |
+| `GET`   | `/api/bookings/{id}`                             | `customer` (owner), `staff` (assigned), `admin`            | `05-bookings.md`  |
+| `POST`  | `/api/bookings`                                  | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/reschedule`                  | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/cancel`                      | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/delivery-link`               | `admin`                                                    | `05-bookings.md`  |
+| `TODO`  | `TODO Huy: 06-payments.md …`                     | `TODO`                                                     | `06-payments.md`  |
+| `TODO`  | `TODO Huy: 07-reminders.md …`                    | `TODO`                                                     | `07-reminders.md` |
+| `TODO`  | `TODO Huy: 08-jobs.md …`                         | `TODO`                                                     | `08-jobs.md`      |
+| `TODO`  | `TODO Huy: 09-photos.md …`                       | `TODO`                                                     | `09-photos.md`    |
+| `GET`   | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
+| `POST`  | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
+| `GET`   | `/api/settings`                                  | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
+| `PUT`   | `/api/settings`                                  | `superadmin`                                               | `10-admin.md`     |
 
 ## Changes
