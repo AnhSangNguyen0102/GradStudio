@@ -169,3 +169,26 @@ Endpoints:
 For each endpoint: who may call it, parameters, body fields with type/required/limits, success answer, every error answer, and at least one example (request + answer, both fenced as http). Include one 400 example and one 401 example for login. Use "Authorization: Bearer {{token:linh}}" in protected examples.
 
 Add "## Changes" (empty). Commit: "docs(api): add auth contract".
+
+## Prompt S5 — 2026-12-01 09:30
+
+Task: write docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md. Create ONLY these two files, fill their rows in the README endpoint table, update AI-LOG.md.
+
+02-catalog.md (all public, no token):
+
+- GET /api/services – the 3 services: Kỷ yếu lớp (from 350.000đ per person), Tốt nghiệp (from 1.800.000đ), Chân dung/CV (from 690.000đ); each with id, name, shortDescription, fromPrice (integer VND), priceUnit ("per_person" | "per_booking"), packageIds.
+- GET /api/packages?serviceId= – list. A package: id, serviceId, name, durationMinutes, editedPhotos, price (integer VND), includes (string[]), isPopular (boolean). Must include "Gói Tốt nghiệp Premium": 120 minutes, 30 edited photos, 1800000, isPopular true.
+- GET /api/packages/{id} – one package; 404 NOT_FOUND.
+- GET /api/extras – make-up, costume rental, etc.: id, name, price.
+- GET /api/samples?serviceId= – sample photos: id, serviceId, url, alt, credit {author, site, sourceUrl}.
+- GET /api/reviews – id, authorInitials, authorName, rating (1–5), text, serviceId, date. Reviews use initials only, never a real person's photo.
+- 400 when a query parameter is invalid (unknown serviceId format). Lists may be empty ([]) in MOCK_MODE=empty.
+
+10-admin.md:
+
+- GET /api/admin/accounts?role=admin|staff – superadmin only. List of {id, name, email, role, isActive}. 401, 403.
+- POST /api/admin/accounts – superadmin only. Body: name (string, required, 2–80), email (required, email, max 120, unique), role (required, "admin" | "staff"), password (required, 8–64). 201 with the account (no password). 400 with fields, 401, 403, 409 EMAIL_TAKEN.
+- GET /api/settings – any signed-in role. {"openingHours": [{"weekday": 1-7, "isClosed": boolean, "open": "08:00", "close": "18:00"}], "reminderHoursBefore": 24}.
+- PUT /api/settings – superadmin only. Same body. Rules: close after open when not closed; reminderHoursBefore integer 1–72. 200 with saved settings; 400 with fields (e.g. "openingHours.2.close"), 401, 403.
+
+Each endpoint: roles, params, body fields with limits, success, every error, at least one http example pair. Add "## Changes". Commit each file separately: "docs(api): add catalog contract", "docs(api): add admin accounts and settings contract".

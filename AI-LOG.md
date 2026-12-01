@@ -506,3 +506,14 @@ Kept: Created docs/api/01-auth.md following docs/api/README.md (README table alr
 Changed: none (formatted docs/api/01-auth.md and brief.md with Prettier before committing).
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S5 — G1, G11 — Write docs/api/02-catalog.md and docs/api/10-admin.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/02-catalog.md (services, packages, package detail, extras, samples, reviews) and docs/api/10-admin.md (admin accounts and settings), fill README rows if needed, and commit each file separately; full text in brief.md Prompt S5.
+Commits: f0fa689, (committed with "docs(api): add admin accounts and settings contract")
+Checks run: git diff --stat 13d64d3 (docs/api/02-catalog.md committed in f0fa689; brief.md, AI-LOG.md, and docs/api/10-admin.md); git diff 13d64d3 -- mock (empty); npx prettier --check docs/api/02-catalog.md docs/api/10-admin.md brief.md (PASS).
+Kept: Created docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md (all catalog and admin/settings rows were already present in README.md so README was left unchanged); included Gói Tốt nghiệp Premium (120m, 30 photos, 1800000, isPopular true), initials-only reviews, illustration-only sample paths, 400/404/403/409 examples, and empty ## Changes sections.
+Changed: none (formatted docs/api/02-catalog.md, docs/api/10-admin.md, and brief.md with Prettier).
+Rejected: none
+By hand: (person to fill in)
