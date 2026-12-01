@@ -209,3 +209,9 @@ Original Vietnamese requests:
 - Shared `docs/api/README.md` and merged `origin/dev` conventions (`01-auth.md`–`05-bookings.md`, `10-admin.md`, `CLAUDE.md`)
 
 Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `docs/api/07-reminders.md`, `docs/api/08-jobs.md`, `docs/api/09-photos.md`) following `docs/api/README.md` and `05-bookings.md`, replace the four `TODO Huy:` rows in `docs/api/README.md`, align error shape (`400 VALIDATION_ERROR` with `fields`, `401 UNAUTHENTICATED`, `409` status codes), enum status codes (`PENDING_DEPOSIT`, `BOOKED`, `COMPLETED`, `UNPAID`, `DEPOSIT_PAID`, `FULLY_PAID`, `PENDING`, `IN_PROGRESS`, `DONE`), upload limits (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), and seeded/created bookings (`GS-1023`, `GS-1024`) so `contract-check.mjs` executes top-to-bottom after `05-bookings.md`. Commit contracts before any `mock/` or `client/` code.
+
+## Prompt H2 — 2026-12-01 23:11
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Check the latest merged commits on dev to see what teammates have finished and what I can work on next. Since all ten API contracts are now merged, go ahead and build my assigned mock data files (conversations, staff busy schedule, clash-check results, and seeded bookings) in mock/data/ so they match docs/api/03-chat.md, 04-schedule.md, 05-bookings.md, and Huy's 06-09 contracts without overlapping with Sang's or Huy's mock files. Do not commit yet so I can review first.

@@ -583,3 +583,14 @@ Kept: formatted `docs/api/06-payments.md`, `docs/api/08-jobs.md`, and `docs/api/
 Changed: `npm run format:check` failed in CI on the three contract files due to Markdown table column padding; ran `npm ci` + `npm run format` to match `.prettierrc` (`printWidth: 100`, `singleQuote: true`).
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt H2 — G3–G6, G10 — Create mock data for conversations, schedule, clash checks, and seeded bookings
+
+Tool: Antigravity, Gemini 4 Neon (XHigh)
+Asked for: Check merged progress on `dev` after PR #10 and create Hiếu's assigned mock data files (`mock/data/conversations.json`, `mock/data/schedule.json`, `mock/data/bookings.json`) aligned with `docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`, and `06`–`09` without committing yet; full text in `brief.md` Prompt H2 (original in Vietnamese).
+Commits: acb4278, (committed with "feat(mock): add seeded bookings data and update PA#3 logs")
+Checks run: Validated `mock/data/conversations.json`, `mock/data/schedule.json`, and `mock/data/bookings.json` against `docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`, and `06`–`09` schemas/foreign keys — PASS (`4 conversations, 1 schedule w/ 2 presets, 2 seeded bookings`); `npx prettier --check mock/data/conversations.json mock/data/schedule.json mock/data/bookings.json brief.md AI-LOG.md` — PASS (`All matched files use Prettier code style!`); `git diff 06fd706 -- docs/api` — empty.
+Kept: Created `mock/data/conversations.json` (`conv-linh-01`, `conv-ngoc-01`, `conv-linh-prev`, `conv-ngoc-prev`), `mock/data/schedule.json` (`openingHoursByWeekday`, `staff`, `rooms`, `busyBlocks` with `blk-mai-morning`, and `clashCheckPresets`), and `mock/data/bookings.json` (`GS-1023` owned by `u-linh` assigned to `u-tuan`, `GS-1022` owned by `u-ngoc` with the long class-representative name). Kept `GS-1024` out of initial seed so `POST /api/bookings` creates it cleanly during `05-bookings.md`.
+Changed: none.
+Rejected: Starting React UI screens or writing `mock/server.mjs` (assigned to Huy) before the mock server and Sang's app shell are ready.
+By hand: (person to fill in)

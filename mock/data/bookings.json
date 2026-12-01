@@ -1,0 +1,77 @@
+[
+  {
+    "id": "GS-1023",
+    "conversationId": "conv-linh-prev",
+    "customerId": "u-linh",
+    "customerName": "Nguyễn Thùy Linh",
+    "serviceId": "srv-chan-dung",
+    "packageId": "pkg-chan-dung-cv",
+    "packageName": "Gói Chân dung / CV",
+    "editedPhotos": 10,
+    "shootType": "Chân dung/CV",
+    "extraIds": [],
+    "extras": [],
+    "date": "2026-10-25",
+    "segments": [
+      {
+        "type": "SHOOT",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "staffId": "u-tuan",
+        "staffName": "Tuấn",
+        "roomId": "room-b",
+        "roomName": "Phòng B"
+      }
+    ],
+    "totalPrice": 690000,
+    "depositAmount": 207000,
+    "remainingAmount": 483000,
+    "status": "BOOKED",
+    "paymentStatus": "FULLY_PAID",
+    "finalFileUrl": null,
+    "finalFileNote": null,
+    "cancelReason": null,
+    "createdAt": "2026-10-15T03:00:00Z",
+    "updatedAt": "2026-10-18T08:30:00Z"
+  },
+  {
+    "id": "GS-1022",
+    "conversationId": "conv-ngoc-prev",
+    "customerId": "u-ngoc",
+    "customerName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+    "serviceId": "srv-ky-yeu",
+    "packageId": "pkg-ky-yeu-lop-tron-goi",
+    "packageName": "Gói Kỷ yếu lớp trọn gói",
+    "editedPhotos": 50,
+    "shootType": "Kỷ yếu lớp",
+    "extraIds": ["ext-costume"],
+    "extras": [
+      {
+        "id": "ext-costume",
+        "name": "Thuê áo cử nhân / lễ phục thêm"
+      }
+    ],
+    "date": "2026-10-27",
+    "segments": [
+      {
+        "type": "SHOOT",
+        "startTime": "08:00",
+        "endTime": "11:00",
+        "staffId": "u-tuan",
+        "staffName": "Tuấn",
+        "roomId": "room-a",
+        "roomName": "Phòng A"
+      }
+    ],
+    "totalPrice": 13300000,
+    "depositAmount": 3990000,
+    "remainingAmount": 9310000,
+    "status": "BOOKED",
+    "paymentStatus": "DEPOSIT_PAID",
+    "finalFileUrl": null,
+    "finalFileNote": null,
+    "cancelReason": null,
+    "createdAt": "2026-10-14T04:00:00Z",
+    "updatedAt": "2026-10-16T06:00:00Z"
+  }
+]
