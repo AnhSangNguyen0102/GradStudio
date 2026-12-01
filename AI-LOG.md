@@ -495,3 +495,14 @@ Kept: Created docs/api/README.md covering all 9 required sections, logged Prompt
 Changed: none (formatted docs/api/README.md and brief.md with Prettier before committing so format:check passes; emptied the initial "(none yet)" placeholder under ## Changes to match "empty for now").
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-01 — Prompt S4 — G2 — Write docs/api/01-auth.md auth contract
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: Write docs/api/01-auth.md with the 5 demo accounts and POST /api/auth/login, GET /api/auth/me, and POST /api/auth/logout endpoints (fields, limits, errors, http examples including 400 and 401 for login); full text in brief.md Prompt S4.
+Commits: (committed in "docs(api): add auth contract")
+Checks run: git diff --stat 90655c9 (brief.md and untracked docs/api/01-auth.md); git diff 90655c9 -- mock (empty); npx prettier --check docs/api/01-auth.md brief.md AI-LOG.md (PASS).
+Kept: Created docs/api/01-auth.md following docs/api/README.md (README table already listed 01-auth.md so README was left unchanged); documented all 5 demo accounts, all 3 auth endpoints, 400/401 login examples, protected examples with {{token:linh}}, and empty ## Changes section.
+Changed: none (formatted docs/api/01-auth.md and brief.md with Prettier before committing).
+Rejected: none
+By hand: (person to fill in)

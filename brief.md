@@ -146,3 +146,26 @@ It must contain:
 9. A "## Changes" section at the end (empty for now).
 
 Commit: "docs(api): add contract README with auth, error shape and endpoint table".
+
+## Prompt S4 — 2026-12-01 09:23
+
+Task: write docs/api/01-auth.md following docs/api/README.md exactly. Create ONLY that file, add the auth rows' file names to the README table if needed, and update AI-LOG.md.
+
+Demo accounts (use exactly these; they will be copied into FRONTEND.md):
+| name in examples | role | email | password | user id |
+| linh | customer | linh@gradstudio.test | linh-demo | u-linh |
+| thao | admin | thao@gradstudio.test | thao-demo | u-thao |
+| mai | staff | mai@gradstudio.test | mai-demo | u-mai |
+| tuan | staff | tuan@gradstudio.test | tuan-demo | u-tuan |
+| superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo | u-superadmin |
+User display names: Nguyễn Thùy Linh, Thảo, Mai, Tuấn, Superadmin.
+
+Endpoints:
+
+1. POST /api/auth/login – public. Body: email (string, required, email format, max 120), password (string, required, 6–64 chars). 200: {"token": "token-u-linh", "user": {"id", "name", "email", "role"}}. 400 VALIDATION_ERROR with fields. 401 INVALID_CREDENTIALS ("Email hoặc mật khẩu không đúng").
+2. GET /api/auth/me – any signed-in role. 200: {"user": {...}}. 401.
+3. POST /api/auth/logout – any signed-in role. 204 no body. 401.
+
+For each endpoint: who may call it, parameters, body fields with type/required/limits, success answer, every error answer, and at least one example (request + answer, both fenced as http). Include one 400 example and one 401 example for login. Use "Authorization: Bearer {{token:linh}}" in protected examples.
+
+Add "## Changes" (empty). Commit: "docs(api): add auth contract".
