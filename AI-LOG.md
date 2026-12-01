@@ -380,3 +380,11 @@ Kept: verified git user.name ("Huy Le") and user.email ("lehuy9742@gmail.com"), 
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+## 2026-12-01 — API contract files 06-payments, 07-reminders, 08-jobs, 09-photos
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: write the four API contract files assigned to Huy (`06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md`) in `docs/api/` following the PA#3 rubric and `contract-check.mjs` format.
+Kept: endpoint definitions, unified `{"error": {"code", "message", "fields"}}` shape, request/response `http` examples with `{{token:<name>}}`, `curl` multipart upload examples with `5 MB` / JPEG-PNG-WebP limits, and `## Changes` sections in all four files.
+Changed: updated the `GET /api/payments` example in `06-payments.md` from `GS-1023` to `GS-1022` before committing, because `contract-check.mjs` runs examples top-to-bottom and `GS-1023` has no payment yet until `POST /api/payments` runs in section 2.
+Rejected: none.
+By hand: (person to fill in)
