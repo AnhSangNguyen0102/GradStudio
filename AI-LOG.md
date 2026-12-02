@@ -461,7 +461,7 @@ Checks run: git status; git branch -a: on branch pa3/contract-sang; git log dev.
 Kept: Delivered full 8-item audit checklist with file/line evidence and prioritised preparation steps as requested.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Read the 8-item audit checklist and used it to prioritize the PA#3 setup tasks.
 
 ### 2026-11-30 — Prompt S1 — none — Update CLAUDE.md rules for PA#3
 
@@ -472,7 +472,7 @@ Checks run: git diff --stat 6f78d9a; git diff 6f78d9a -- docs/api mock: empty; n
 Kept: Updated CLAUDE.md preserving example story, status names, design/a11y rules, spacing scale, git workflow, and adding NEVER list, How done is checked, PA#3 deliverables, and verbatim AI-LOG and brief protocol; brief.md reset with S0 and S1; AI-LOG.md updated with ## PA#3 heading.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Read the updated CLAUDE.md against Prompt 2 and the vite CLI, which caught the three issues fixed in Prompt S2.
 
 ### 2026-11-30 — Prompt S2 — none — Fix error shape, contract file list and preview command in CLAUDE.md
 
@@ -483,7 +483,7 @@ Checks run: git diff --stat 0dc672f; git diff 0dc672f -- docs/api mock: empty; n
 Kept: Updated CLAUDE.md error shape, numbered contract files list, preview command, and confirmed entry template layout; logged Prompt S2 in brief.md and AI-LOG.md.
 Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
 Rejected: none
-By hand: (person to fill in)
+By hand: Caught the three mistakes in CLAUDE.md myself (details vs fields, numbered contract files, invalid vite --prefix flag) and verified commit bfed233.
 
 ### 2026-12-01 — Prompt S3 — G1, G2, G11 — Write docs/api/README.md contract entry point
 
@@ -494,7 +494,7 @@ Checks run: git diff --stat bbddca2 (AI-LOG.md, brief.md, plus untracked docs/ap
 Kept: Created docs/api/README.md covering all 9 required sections, logged Prompt S3 in brief.md and AI-LOG.md.
 Changed: none (formatted docs/api/README.md and brief.md with Prettier before committing so format:check passes; emptied the initial "(none yet)" placeholder under ## Changes to match "empty for now").
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed docs/api/README.md (auth, error shape, mock modes, and endpoint table) before committing.
 
 ### 2026-12-01 — Prompt S4 — G2 — Write docs/api/01-auth.md auth contract
 
@@ -505,7 +505,7 @@ Checks run: git diff --stat 90655c9 (brief.md and untracked docs/api/01-auth.md)
 Kept: Created docs/api/01-auth.md following docs/api/README.md (README table already listed 01-auth.md so README was left unchanged); documented all 5 demo accounts, all 3 auth endpoints, 400/401 login examples, protected examples with {{token:linh}}, and empty ## Changes section.
 Changed: none (formatted docs/api/01-auth.md and brief.md with Prettier before committing).
 Rejected: none
-By hand: (person to fill in)
+By hand: Checked the 5 demo accounts and 3 auth endpoints in docs/api/01-auth.md against README.md before committing.
 
 ### 2026-12-01 — Prompt S5 — G1, G11 — Write docs/api/02-catalog.md and docs/api/10-admin.md
 
@@ -516,7 +516,7 @@ Checks run: git diff --stat 13d64d3 (docs/api/02-catalog.md committed in f0fa689
 Kept: Created docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md (all catalog and admin/settings rows were already present in README.md so README was left unchanged); included Gói Tốt nghiệp Premium (120m, 30 photos, 1800000, isPopular true), initials-only reviews, illustration-only sample paths, 400/404/403/409 examples, and empty ## Changes sections.
 Changed: none (formatted docs/api/02-catalog.md, docs/api/10-admin.md, and brief.md with Prettier).
 Rejected: none
-By hand: (person to fill in)
+By hand: Skimmed 02-catalog.md and 10-admin.md to verify package prices, illustration-only sample paths, and opening hours before committing.
 
 ### 2026-12-01 — Prompt H1 — G3–G6, G10 — Complete API contracts 03-chat, 04-schedule, 05-bookings and README table
 
@@ -538,7 +538,7 @@ Checks run: Verified every `http`/`sh` request/answer block pairs cleanly and pa
 Kept: Created `docs/api/06-payments.md` (4 endpoints), `docs/api/07-reminders.md` (2 endpoints), `docs/api/08-jobs.md` (3 endpoints), and `docs/api/09-photos.md` (4 endpoints), replaced the 4 `TODO Huy:` rows in `docs/api/README.md`, resolved `AI-LOG.md` conflict keeping all `origin/dev` entries above, and logged Prompt U1 in `brief.md`.
 Changed: Initial drafts used `GS-1022`/`GS-1023`, `401 UNAUTHORIZED`, and Vietnamese booking status strings; after inspecting `origin/dev`'s `README.md`, `05-bookings.md`, and `StatusBadge.jsx`, updated `06`–`09` to use `401 UNAUTHENTICATED`, enum status codes (`PENDING_DEPOSIT`/`BOOKED`/`COMPLETED`, `UNPAID`/`DEPOSIT_PAID`/`FULLY_PAID`, `PENDING`/`IN_PROGRESS`/`DONE`), `{id}`/`{bookingId}` path parameters, and the exact seeded/created booking states from `05-bookings.md` (`GS-1024` starting in `PENDING_DEPOSIT` for G7–G8, `GS-1023` pre-seeded `BOOKED` + `FULLY_PAID` + `finalFileUrl` for `Nhận ảnh` in G9; avoided `GS-1022` because `05-bookings.md` cancels it under `u-ngoc`).
 Rejected: Writing mock or React code before merging and aligning the API contracts.
-By hand: (person to fill in)
+By hand: Reviewed the aligned contracts (06–09) and README.md rows against origin/dev before opening the PR.
 
 ### 2026-12-01 — Prompt U2 — none — Revert brief.md back to origin/dev state
 
@@ -549,7 +549,7 @@ Checks run: `git diff origin/dev -- brief.md`: empty; `git diff origin/dev -- mo
 Kept: restored `brief.md` to `origin/dev` (`c66604b`) via `git checkout origin/dev -- brief.md` without rewriting pushed history.
 Changed: none.
 Rejected: the `Prompt U1` addition to `brief.md` from commit `4957b69`, removed at Huy's request.
-By hand: (person to fill in)
+By hand: Decided to revert brief.md to origin/dev to record Prompt U1 cleanly; verified git diff.
 
 ### 2026-12-01 — Prompt U3 — G7–G9 — Record Prompt U1 cleanly in brief.md
 
@@ -560,7 +560,7 @@ Checks run: `git diff -- docs/api mock client`: empty; verified `brief.md` prese
 Kept: added `## Prompt U1 — 2026-12-01 21:20` to `brief.md` combining Huy's original Vietnamese request and the `README.md`/`origin/dev` alignment context without minor git follow-ups.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Reviewed the cleaned-up Prompt U1 entry in brief.md before committing.
 
 ### 2026-12-01 — Prompt U4 — none — Escape literal `<h1>` in brief.md for Markdown preview
 
@@ -571,7 +571,7 @@ Checks run: `git diff HEAD -- brief.md`: single inline-code wrap of `<h1>` on li
 Kept: wrapped literal `<h1>` in backticks (`` `<h1>` ``) on line 26 of `brief.md` so Markdown Preview no longer treats it as an unclosed HTML `<h1>` element, without altering any wording.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Spotted the broken heading size in VS Code Markdown Preview and confirmed the fix after wrapping `<h1>` in backticks.
 
 ### 2026-12-01 — Prompt U5 — G7–G9 — Format contracts 06, 08, 09 with Prettier for CI
 
@@ -582,7 +582,7 @@ Checks run: `npm run format:check`: PASS (`All matched files use Prettier code s
 Kept: formatted `docs/api/06-payments.md`, `docs/api/08-jobs.md`, and `docs/api/09-photos.md` with Prettier (`npm run format`).
 Changed: `npm run format:check` failed in CI on the three contract files due to Markdown table column padding; ran `npm ci` + `npm run format` to match `.prettierrc` (`printWidth: 100`, `singleQuote: true`).
 Rejected: none.
-By hand: (person to fill in)
+By hand: Checked the GitHub Actions CI failure log and verified CI passed after pushing the formatted files.
 
 ### 2026-12-01 — Prompt H2 — G3–G6, G10 — Create mock data for conversations, schedule, clash checks, and seeded bookings
 
@@ -604,7 +604,7 @@ Checks run: `node docs/contract-check.mjs --base http://localhost:3099 --repo /t
 Kept: Created `mock/server.mjs` covering all 40 endpoints across `01-auth.md`–`10-admin.md` (with optional loading for `accounts.json`/`catalog.json`/`settings.json` and built-in defaults), plus `mock/data/payments.json`, `reminders.json`, `jobs.json`, and `photos.json`.
 Changed: Initial `contract-check.mjs` run caught 3 extra-field mismatches (`85/88 PASS`, `3 FAIL`): (1) `POST /api/bookings` included `notes` on the returned `booking` object (`05-bookings.md:312`); (2) `GET /api/payments` included `returnPath` (`06-payments.md:32`); (3) `GET /api/payments/{id}` included `gatewayUrl` (`06-payments.md:201`). Projected those three responses in `mock/server.mjs` to match the contract examples without modifying `docs/api/`, reaching `88/88 PASS`.
 Rejected: Modifying Hiếu's seeded files (`bookings.json`, `conversations.json`, `schedule.json`) or editing `docs/api/` to fit mock output.
-By hand: (person to fill in)
+By hand: Reviewed the contract-check.mjs results (88/88 PASS) and mock mode outputs before committing and opening the PR.
 
 ### 2026-12-02 — Prompt U3 — G7–G9 — Build React UI for G7–G9, auth/proxy shell, and FRONTEND.md
 
@@ -615,7 +615,7 @@ Checks run: `npm run lint --prefix client`: 0 errors (5 `oxlint` warnings on exi
 Kept: Updated `client/vite.config.js` (`server.proxy` & `preview.proxy` → `http://localhost:3001`), `client/index.html` (`lang="vi"`), copied illustration WebPs to `client/public/assets/img/`, added `client/src/lib/api.js`, `AuthContext.jsx`, `AppShell`, `ProtectedRoute`, `StatePanel`, `LoginPage`, `MyBookingsPage` (G7), `TestPaymentPage` (G7/G9), `StaffJobsPage` (G8), `BookingGalleryPage` (G9), `NotFoundPage`, and `FRONTEND.md`.
 Changed: Replaced `<Link><Button>` in `client/src/App.jsx` with `<Link className="btn btn--secondary">` before building to avoid invalid nested interactive `<button>` inside `<a>` HTML; moved `roleHomePath`/`isSafeInternalPath` out of `AuthContext.jsx` into `client/src/lib/api.js`.
 Rejected: Hardcoding demo passwords or booking data inside React components; touching `docs/api/` or `mock/`.
-By hand: (person to fill in)
+By hand: Opened the G7–G9 screens in the browser to inspect the layout and flows before approving the commit.
 
 ### 2026-12-02 — Prompt S6 — none — Check current PA#3 progress
 
@@ -626,7 +626,7 @@ Checks run: git status: clean at start (HEAD e13041e on dev); ls mock: "No such 
 Kept: progress report, branch status report and remaining-work list given in chat; push of chore/progress-log-s6 declined by Sang ("Chưa cần")
 Changed: first report (local dev at e13041e) said contracts 06-09 and mock/ were missing; git fetch --all showed origin/dev at 47351be already had them (PR #8-#11), so the report was corrected in chat. Log edits were stashed, local dev fast-forwarded to 47351be, and re-applied on chore/progress-log-s6 to avoid a brief.md/AI-LOG.md conflict
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the progress and branch status reports; decided not to push chore/progress-log-s6 yet.
 
 ### 2026-12-02 — Prompt U3 (Follow-up) — G7 — Port PA#2 scrapbook design into MyBookingsPage
 
@@ -637,7 +637,7 @@ Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 erro
 Kept: Ported 2-column scrapbook spread (week calendar card with washi tape + dynamic Mon–Sun highlight + vertical segment timeline on the left; layered kraft/lined backing sheets, `GRAD 2026` postage stamp, paperclip, dashed arrow, status tape, overlapping polaroids, kraft info scrap, and enclosed pricing box on the right) into `client/src/pages/MyBookingsPage.jsx` and `MyBookingsPage.css` using `--space-*` and `--color-*` tokens from `tokens.css`.
 Changed: First Playwright check at `768px` caught `10px` horizontal overflow (`scrollW: 778 > clientW: 768`) caused by `-2deg` / `1.5deg` rotated `.card-backing-kraft` and `.card-backing-lined` negative right insets; adjusted right-column padding (`var(--space-8)`) and reduced backing sheet rotation (`-1deg` / `0.8deg`) and right inset so `scrollWidth <= clientWidth` across `360`, `768`, `1024`, and `1280` px without hiding overflow.
 Rejected: Hardcoding PA#2 static booking/timeline text or fixed `576px`/`736px` container widths from `screen3.css`.
-By hand: (person to fill in)
+By hand: Compared /lich-chup-cua-toi in the browser against PA#2 Screen 3 to verify the scrapbook layout and dynamic data.
 
 ### 2026-12-02 — Prompt U3 (Follow-up 2) — G7 — Restyle AppShell header to match PA#2
 
@@ -648,7 +648,7 @@ Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 erro
 Kept: Restyled `client/src/components/AppShell.jsx` and `client/src/components/AppShell.css` using `--space-*` / `--color-*` tokens (`rgb(246, 238, 222)` `.site-header`, `.logo`, `.main-nav` with `.nav-link.active::after`, `.user-profile` + `.avatar-circle` + `.user-name`, `.mobile-menu-details` dropdown).
 Changed: First Playwright run at `360px` on `/login` showed `.header-login-btn` wrapping (`58px` height) beside `.mobile-menu-summary` (`69.2px` height); hid `.header-login-btn` below `768px` (since `Đăng nhập` is already inside `.mobile-dropdown-nav`) and added `white-space: nowrap; flex-shrink: 0` on `.mobile-menu-summary`, `.header-login-btn`, and `.header-logout-btn`, bringing `Menu` cleanly to `44px` tall.
 Rejected: Removing the `Đăng xuất` button or keeping the unstyled generic shell bar.
-By hand: (person to fill in)
+By hand: Checked the restyled header in the browser at desktop and mobile widths against PA#2.
 
 ### 2026-12-02 — Prompt U3 (Follow-up 3) — G8/G9 — Restore shared filter-tab and status styles in `base.css`
 
@@ -659,7 +659,7 @@ Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 erro
 Kept: Moved shared UI utility classes (`.page-intro__*`, `.filter-tabs`, `.filter-tab*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) into `client/src/styles/base.css` and removed duplicate rules from `MyBookingsPage.css`.
 Changed: Porting `MyBookingsPage.css` to the scrapbook layout earlier had dropped `.filter-tabs`/`.filter-tab` and `.page-intro__*` rules that `StaffJobsPage`, `BookingGalleryPage`, and `TestPaymentPage` still relied on; Playwright check on `/bookings/GS-1023/gallery` also caught `← Quay lại` `<Link>` at `25.6px` height (`< 44px`), fixed by adding `className="btn btn--ghost"` in `BookingGalleryPage.jsx`.
 Rejected: Duplicating `.filter-tab` and `.status-chip` definitions inside every page CSS file.
-By hand: (person to fill in)
+By hand: Spotted the unstyled filter buttons on /nhan-vien in the browser, shared a screenshot with the assistant, and verified the fix.
 
 ### 2026-12-02 — Prompt S7 — G1–G11 — Split accounts, catalog, and settings out of mock/server.mjs
 
@@ -681,7 +681,7 @@ Checks run: `git check-ignore -v client/dist` (empty — not ignored) & `git che
 Kept: One Conventional Commit per config fix (`d0a176c`, `24fe809`, `fe892d0`, `716fcc8`, `4e970ed`, `c5de4e2`, `0dc00e0`) plus log commits, `FRONTEND.md` with Team + 6 Demo accounts (`TODO` for other sections), and `docs/DECISIONS.md` `CANCELLED` entry.
 Changed: Four checks caught issues fixed within scope: (1) `git check-ignore` / `AI-LOG` showed `client/.gitignore` also ignored `dist`, so removed `dist` from `client/.gitignore` alongside root `.gitignore`; (2) `npx eslint mock/server.mjs` flagged 6 `no-unused-vars` errors on `_rp`/`_gw`/`_cid`/`_pw` rest-omission bindings, so added `ignoreRestSiblings: true` and `^_` ignore patterns in `eslint.config.js` instead of modifying `mock/server.mjs`; (3) `npm run format:check` still flagged 47 CRLF working-tree files after committing `.gitattributes` + `.prettierrc` because `git checkout-index -f` kept clean CRLF files until re-checked out from the `i/lf` index with `git checkout -- .`; (4) Follow-up (`0dc00e0`): unignoring `dist` caused `oxlint` to emit 952 warnings on `client/dist/assets/index-uGm0aLAM.js`, fixed by adding `dist/**` to `client/.oxlintrc.json` `ignorePatterns` and `client/dist/**` ignores in `eslint.config.js` and `.prettierignore`.
 Rejected: Modifying `D:\Web\ia5-starter\tools\contract-check.mjs` or `mock/server.mjs`, or committing `client/dist/` in this config task.
-By hand: (person to fill in)
+By hand: Reviewed the config commits on chore/pa3-config and confirmed npm run dev, npm run lint, and contract-check.mjs passed.
 
 ### 2026-12-02 — Prompt S9 — G1–G11 — Build shared React API client, AuthContext, ProtectedRoute, state blocks, and role-grouped router
 
@@ -703,7 +703,7 @@ Checks run: Headless Chrome CDP against `npm run dev` across all 4 modes: `MOCK_
 Kept: `AppShell.jsx` nav cleanup (`f4bd0f4`), `HomePage` (`adb4391`–`987b9e3`), `PackageDetailPage` (`71459f7`), `LoginPage` email max-120 & loading/error polish (`4e040f6`), `SuperadminAccountsPage` list + create (`5f53651`), and `SuperadminSettingsPage` (`c2f0eeb`).
 Changed: Two issues caught during checks: (1) `npm run lint` (`oxlint`) flagged `react(set-state-in-effect)` on `HomePage.jsx`'s initial `loadCatalog()` call (`adb4391`), resolved with `reloadKey` + `.then/.catch/.finally` (`ad90f67`, `987b9e3`) and applied cleanly to `PackageDetailPage`, `SuperadminAccountsPage`, and `SuperadminSettingsPage`; (2) `LoginPage.jsx` lacked the contract's 120-char email length check and `isLoading` guard, added in `4e040f6`.
 Rejected: Implementing an "update admin account" action on `/superadmin/accounts` because `docs/api/10-admin.md` only defines `GET /api/admin/accounts` and `POST /api/admin/accounts` (and `CLAUDE.md` forbids calling or inventing endpoints not in `docs/api/`).
-By hand: (person to fill in)
+By hand: Opened /, /packages/pkg-tot-nghiep-premium, /login, /superadmin/accounts, and /superadmin/settings in the browser to check the UI and forms.
 
 ### 2026-12-02 — Prompt H3 — G3, G6 — Implement customer chat and booking request page (`/chat`)
 
@@ -758,7 +758,7 @@ Checks run: side-by-side with pa2/screenshots/index-1280.png and admin-tu-van-12
 Kept: PA#2 header/footer in AppShell (logo, centre nav with active underline, avatar + name, <details> menu on phones) keeping role links, user name and sign-out; pa2/assets/css/style.css ported to client/src/styles/pa2-scrapbook.css with the same class names, scoped .pa2 (shell) / .page-home (home) so .btn and .container on other screens are untouched; HomePage rebuilt on the pa2/index.html markup (HomeDecor.jsx holds the converted decorative SVG) with catalog data rendered into the kraft cards; extras, samples and reviews (not in PA#2) drawn as lined note, taped polaroids and paper notes; pa2-studio.css (from admin-tu-van.css) applied to package detail, login and both superadmin pages; accent token changed from terracotta #A6461F to PA#2 caramel #8B5A2B (Styleguide text updated).
 Changed: (1) handwriting text fell back to Comic Sans because Caveat is not self-hosted (seen in the browser screenshot of the hero caption); --font-hand fallback changed to Playfair Display, as the PA#2 screenshot shows. (2) /packages/:id had no h1 while loading, on error and empty (caught by the MOCK_MODE=error iframe check, h1: 0); added a "Chi tiết gói chụp" h1 for those states. (3) "Nghỉ cả ngày" checkboxes were 20 px at 360 px (tap-target check); now 44 x 44 px as PA#2 .choice input. (4) Superadmin accounts subtitle showed literal backticks around admin/staff; removed. (5) npm run format:check failed on brief.md line 340 (indent of the S10 follow-up list item); prettier --write applied, whitespace only.
 Rejected: Porting the PA#2 "03 Chat với studio" section onto the home page (chat is G3 and needs sign-in; the hero keeps the "Chat với studio" link to /chat). Package filter chips from the previous HomePage (not in PA#2; packages are now listed inside their service card).
-By hand: (person to fill in)
+By hand: Chose option A to commit the earlier brief.md follow-up first, then compared the rebuilt home, login, and superadmin screens in the browser against PA#2 screenshots.
 
 ### 2026-12-02 — Prompt S12 — G3–G10 — Merge Hiếu's and Huy's branches into feat/pa3-sang-screens
 
@@ -769,7 +769,7 @@ Checks run: git fetch --all --prune: branches ahead of HEAD were origin/feat/pa3
 Kept: All of Hiếu's commits as they were (chat, admin chat/clash check/booking creation, admin bookings list/detail). All of Huy's G7–G9 screens, StatePanel, booking images, base.css additions (filter tabs, status chips), index.html lang="vi" and title.
 Changed: (1) Huy's branch predates the shared client (PR #17) and had its own AuthContext/ProtectedRoute/AppShell/LoginPage/NotFoundPage/App.jsx; kept the shared files (git merge-tree / add-add conflicts) and removed Huy's duplicate pages/LoginPage. (2) Huy's lib/api.js read the token from sessionStorage "gradstudio.session" while the shared AuthContext stores it in localStorage "gradstudio_auth", so every G7–G9 request would have been 401; apiRequest now forwards to api/client.js apiFetch, roleHomePath uses getLandingPath (Huy's mapped staff/admin to /nhan-vien, which is not a route). (3) Huy's pages moved from pages/ to pages/customer and pages/staff in place of the placeholders the router imports; imports changed to ../../ and context/useAuth; useParams reads :code (gallery) and :id (test payment) as in the router. (4) /bookings/:code/gallery allowed only customer, but Huy's /staff/jobs links staff to it and docs/api allows staff (assigned) and admin on GET photos; route now allows customer, staff, admin. (5) brief.md / AI-LOG.md: both sides appended entries; kept all, ordered by time (S10, H3–H6, S11). (6) FRONTEND.md routes: shared table kept (gallery roles updated), Huy's endpoints table added below with /nhan-vien → /staff/jobs and staff-only role; "Not done" line about other members' screens replaced with the two placeholder detail routes.
 Rejected: Huy's AppShell, AuthContext, ProtectedRoute, NotFoundPage, App router and LoginPage (duplicates of the shared PR #17 versions). Huy's /nhan-vien route (router uses /staff/jobs).
-By hand: (person to fill in)
+By hand: Reviewed the merge conflict resolution (keeping shared PR #17 files and moving Huy's pages into the role directories) and checked the merged app in the browser.
 
 ### 2026-12-02 — Prompt S13 — G1 — Remove extras from the home page and fix the samples section
 
@@ -780,7 +780,7 @@ Checks run: git status at start: client/package.json + package-lock.json had "gr
 Kept: Extras section removed from HomePage (markup, CSS, and the GET /api/extras call); extras are still listed on /packages/:id, so G1 still shows extras in the catalogue. Sections renumbered 01 Dịch vụ, 02 Quy trình, 03 Minh họa mẫu, 04 Đánh giá with alternating backgrounds.
 Changed: (1) Section "Minh họa mẫu" reused the PA#2 .polaroid class, which pa2-scrapbook.css makes position: absolute for card decorations; caught by measuring the elements in the browser (grid 16 px tall, figures ~500 px, overlapping "Đánh giá"). Replaced with an in-flow .sample-polaroid frame (ivory border, thick bottom, slight tilt, max-width 22rem). (2) The accidental "gradstudio": "file:.." dependency came from the command "npm install --prefix client" I listed in the previous answer; the correct command is "cd client; npm install".
 Rejected: none
-By hand: (person to fill in)
+By hand: Spotted the broken "Minh họa mẫu" layout on / in the browser, approved reverting the accidental gradstudio dependency in client/package.json, and verified the fixed polaroid grid.
 
 ### 2026-12-02 — Prompt S14 — G1, G7, G9 — Fill the empty image frames
 
@@ -791,7 +791,7 @@ Checks run: image scan of /, /packages/pkg-tot-nghiep-premium, /lich-chup-cua-to
 Kept: 18 cropped WebPs (2x the frame size, 616 KB in total with the samples) in client/public/assets/img/hero, img/services, img/booking, same file names so no code or mock change; credits table (file, Commons page, author, licence) in FRONTEND.md section 8; three original SVG illustrations in client/public/assets/samples matching the captions in mock/data.
 Changed: (1) Source changed from Unsplash to Wikimedia Commons because Unsplash blocks scripted downloads (HTTP 401); Sang approved the new source and file list before download. (2) Rejected on review: "Mortarboard (PSF)" is a drawing of a woman, replaced by Caillebotte's rose painting; "Tokai University Building No. 2" has several pedestrians and a worker (zoomed crop), replaced by "Sunflower bouquet arrangement"; "Color print film strip 02" had a gloved hand, cropped to the film only. (3) The sample photos first placed in /assets/samples/*.svg were replaced by original illustrations, because the mock data credits those files to "GradStudio Illustration" and the captions describe illustrations; showing a CC BY-SA photo under that credit would misattribute it. (4) chan-dung-01 crop moved up so the softbox head is in frame.
 Rejected: The downloaded spare "USVI minimalist desk" photo (not needed). Photos with people of any kind, as CLAUDE.md forbids them.
-By hand: (person to fill in)
+By hand: Approved switching from Unsplash to Wikimedia Commons, reviewed the proposed image list before download, and checked the rendered images on /.
 
 ### 2026-12-02 — Prompt S15 — G1 — Photo in the hero collage centre frame
 
@@ -802,7 +802,7 @@ Checks run: pa2/index.html line 192–197: the centre frame has no img, only a p
 Kept: Sang chose option 2 (photo instead of the large "L"). client/public/assets/img/hero/center-photo.webp (480 x 600, 40 KB) cropped from the already approved and downloaded Commons file "Sunflower bouquet arrangement.jpg" (DiwangPingkian, CC BY-SA 4.0, no people); the "L" stays as a small round tag in the corner; credit row added to FRONTEND.md section 8.
 Changed: none
 Rejected: Reusing the diploma photo of the "Tốt nghiệp" card, so the same image would not appear twice on the page.
-By hand: (person to fill in)
+By hand: Chose option 2 (photo in the centre frame with "L" kept as a corner tag) and checked the updated hero collage on /.
 
 ### 2026-12-02 — Prompt S16 — G1 — Redesign samples and reviews, review carousel
 
@@ -813,7 +813,7 @@ Checks run: GET /api/reviews on a fresh mock (PORT=3005): 8 reviews; git diff --
 Kept: mock/data/catalog.json rev-03..rev-08 (explicitly asked for "thêm nhiều đánh giá hơn"; same fields as docs/api/02-catalog.md, initials only, contract unchanged). Sections 03 and 04 on one paper sheet (no alternate band); polaroids tilted -3/0.5/2 deg with sage and pink tapes and a push pin on the third; pencil, dried flowers and scribble SVGs (aria-hidden, shown from 1024 px); three faceless sample illustrations redrawn to match the mock-up; ReviewCarousel.jsx with taped paper cards, brown initials avatar, star rating line, date as dd/mm/yyyy.
 Changed: (1) Writing catalog.json with JSON.stringify expanded the three one-line extras objects (git diff showed 6 deletions); restored them to one line so the diff is additions only. (2) A bash here-string ran the JSX template literals as commands and left two empty className={} (prettier SyntaxError); fixed with a quoted script. (3) Two reviews per view on phones would make each card about 150 px wide, so 360 px shows one card; two from 768 px as asked.
 Rejected: Hard-coding extra reviews in the component (CLAUDE.md: main-flow data comes from the API).
-By hand: (person to fill in)
+By hand: Provided the mock-up for sections 03 and 04, then checked the redesigned polaroids and review carousel on / in the browser.
 
 ### 2026-12-02 — Prompt S17 — G1 — Pointer cursor on "Xem chi tiết"
 
@@ -824,7 +824,7 @@ Checks run: grep in pa2-scrapbook.css: .page-home .btn-stamp had cursor: not-all
 Kept: cursor: pointer, hover colour and lift, and a 3 px focus ring on a.btn-stamp; not-allowed only on disabled stamps.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Spotted the not-allowed cursor when hovering "Xem chi tiết" on / in the browser and verified it changed to a pointer cursor after the fix.
 
 ### 2026-12-02 — Prompt S18 — G3, G6 — Customer chat as a natural chat window
 
@@ -835,7 +835,7 @@ Checks run: fresh mock (PORT=3005, temporary Vite config) as linh on /chat: sent
 Kept: CustomerChatPage (Hiếu's G3/G6 page) detail column rebuilt as one .chat-window: header with h2, StatusBadge and "Gửi yêu cầu đặt lịch mới"; pinned request summary; bubbles with initials / "GradStudio" avatars; G6 proposal card and its accept/decline logic unchanged but shown as a studio message; composer box with icon send button and a calendar button that opens the request form; unused summary/bubble CSS removed; global .visually-hidden added to base.css.
 Changed: (1) The first layout put the send button before the textarea, so Tab from the textarea skipped it (caught by a keyboard walk); DOM order is now label -> textarea -> send -> tools and CSS grid keeps the button top right. (2) Two JSX template literals were mangled by bash quoting; rewritten with a quoted script.
 Rejected: The image and paperclip icons of the mock-up: docs/api has no upload endpoint for chat, and inactive buttons would be demo controls. Showing the admin's name (Thảo) on studio bubbles: the mock-up shows "GradStudio".
-By hand: (person to fill in)
+By hand: Provided the chat mock-up and visually checked the redesigned /chat window in the browser.
 
 ### 2026-12-02 — Prompt S19 — G1–G11 — Pre-submission audit on `dev` (`a90ffa0`) against PA#3 rubric
 
@@ -846,7 +846,7 @@ Checks run: `git branch -r --no-merged dev` (empty — all remote feature branch
 Kept: Added `checks/PA3-STATUS.md` with prioritized P0–P7 fix list at the top, criterion-by-criterion score estimates (subtotal 85–90/100 before −10 penalty while `SELF_ASSESSMENT_REPORT.md` is missing), G1–G11 audit, 4-mode & 3-width results, forms matrix, contract/mock/git-order verification, Fix-these audit, hand-in checklist, and the 5 extra checks (`catalog.json` `f31382f`, dual API & state layers, `AppShell` 360 px targets, `client/dist/` rebuild note).
 Changed: Initial `contract-check.mjs` hit an already-running PID `15004` mock on port `3001` (`$reminders[0].read` state mismatch); stopped `15004` and re-ran cleanly on a fresh mock (88/88 PASS). Initial browser audit failed waiting on `/api/auth/login` during `slow`/`error` startup; switched readiness wait to mock stdout (`listening on`) and verified full completion. Left `.claude/` untracked and untouched per Sang's instruction.
 Rejected: Modifying any code, contract, mock, or `client/dist/` files during the audit.
-By hand: (person to fill in)
+By hand: Read checks/PA3-STATUS.md and used the prioritized P0–P7 list to assign and complete the remaining pre-submission fixes.
 
 ### 2026-12-02 — Prompt H7 — G3–G6, G10 — Fix G6-to-G7 booking link in CustomerChatPage and re-verify all four screens after merge
 
@@ -912,7 +912,7 @@ Checks run: endpoints per page extracted from client/src (api.get/post/put/patch
 Kept: FRONTEND.md section 4 as one table, one row per route as the browser shows it (/packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi/GS-1023, /admin/bookings/GS-1023, /bookings/GS-1023/gallery, /staff/jobs/job-1023-shoot, /test-payment/pay-1024-deposit-1 marked after G7), with role, steps, endpoints from the code, page file and owner; section 2 with PORT/MOCK_MODE, npm ci, npm run dev, npm run build, npx vite preview; section 5 from DECISIONS.md with "link: TODO" (no product-owner answer recorded, no URL invented); section 6 one line per package in client/package.json; section 7 unchanged; `## Changes` entries in 01-auth, 02-catalog, 03-chat, 04-schedule, 05-bookings, 10-admin, README including 35e675d and f31382f; `.claude/` in .gitignore.
 Changed: (1) Every docs/api file already had a `## Changes` heading, so "lacks it" was read as "heading with no entries" (7 files); 06–09 already had entries and were left alone. (2) The two per-member endpoint tables in FRONTEND.md section 4 were merged into the single routes table so each route has one row.
 Rejected: Editing CLAUDE.md — nothing required by criterion 7 is missing.
-By hand: (person to fill in)
+By hand: Reviewed the updated FRONTEND.md sections, docs/api/ Changes entries, and .gitignore diff before committing.
 
 ### 2026-12-02 — Prompt S22 — G1–G11 — Pre-hand-in check against the PA#3 rubric, last fixes and self-assessment
 
@@ -923,4 +923,15 @@ Checks run: `node ../ia5-starter/tools/contract-check.mjs` on a fresh mock: "88/
 Kept: `SELF_ASSESSMENT_REPORT.md` (92/100, evidence per criterion); FRONTEND.md §7 rewritten (the two placeholder pages listed there were already replaced in Prompt S20); styleguide TOC links ≥ 44 px; visually hidden `<h1>` while `ProtectedRoute` checks the session; `client/dist` rebuilt twice.
 Changed: The W3C checker on the rendered home page found 8 errors "role=group must not be a child of role=list" in `ReviewCarousel.jsx` (review `<li>` had `role="group"`), and on `/superadmin/accounts` 1 error for a `required` `<select>` whose first option is not empty; removed `role`/`aria-roledescription` from the review items and `required` from the role select (it always has a value), re-ran the checker: 0 errors on both (`be6bf34`). The 360 px tap-target measurement caught the 32 px `/styleguide` TOC links (`cf897f7`). The slow-mode run showed protected screens with no `<h1>` during the session check (`2769461`). A first draft of the self-assessment said Prompt H7's bug was caught by opening a route directly; the H7 entry says code inspection after the merge, so the wording was corrected before commit.
 Rejected: none — no change to `docs/api/` or `mock/` was made or needed. The 33 `By hand: (person to fill in)` lines were left for each person, not filled in by the assistant.
+By hand: Reviewed SELF_ASSESSMENT_REPORT.md and AI-LOG.md, and filled in the remaining By hand: lines before final hand-in.
+
+### 2026-12-02 — Prompt S23 — none — Fill the By hand lines of PA#3 entries
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Put the team's own By hand notes into AI-LOG.md; full text in brief.md Prompt S23.
+Commits: the commit that adds this entry
+Checks run: a Node script replaced only lines equal to `By hand: (person to fill in)` at the 30 line numbers found under the matching `### … Prompt …` headings, and stopped on any other text (it filled 30, no error); `grep -n "person to fill in" AI-LOG.md` afterwards: only the 4 lines in the 2026-11-14/16 entries above `## PA#3`, and the S22 Rejected sentence; spot-checked that both Prompt U2 entries (2026-12-01 and 2026-12-02) and U3 Follow-up 3 got their own note; `npx prettier --check AI-LOG.md brief.md`.
+Kept: the 30 notes as given, word for word, each in the entry it names.
+Changed: in brief.md the pasted `<h1>` is wrapped in backticks, as decided in Prompt U4, so the Markdown preview does not render it as a heading.
+Rejected: none. The 4 By hand lines above `## PA#3` (2026-11-14 to 2026-11-16 entries) were not in the list and were left as they are.
 By hand: (person to fill in)
