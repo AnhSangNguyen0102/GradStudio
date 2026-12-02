@@ -59,12 +59,15 @@ export function PackageDetailPage() {
 
   return (
     <AppShell>
-      <div className="package-detail">
+      <div className="package-detail pa2-studio">
         <nav aria-label="Đường dẫn" className="package-detail__breadcrumb">
           <Link to="/" className="package-detail__back">
             ← Quay lại danh mục gói chụp
           </Link>
         </nav>
+
+        {/* One <h1> on every state: the package name once loaded, this heading otherwise */}
+        {loading || (!notFoundMessage && (error || !pkg)) ? <h1>Chi tiết gói chụp</h1> : null}
 
         {loading ? (
           <Loading label="Đang tải chi tiết gói chụp…" />
@@ -88,6 +91,7 @@ export function PackageDetailPage() {
         ) : (
           <>
             <Card variant="paper" torn={Boolean(pkg.isPopular)} className="package-detail__card">
+              <div className="pa2-tape" aria-hidden="true" />
               <div className="package-detail__header">
                 <div className="package-detail__title-group">
                   {pkg.isPopular ? (

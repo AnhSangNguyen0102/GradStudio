@@ -101,9 +101,12 @@ export function LoginPage() {
 
   return (
     <AppShell>
-      <section aria-labelledby="login-title" className="login-page">
+      <section aria-labelledby="login-title" className="login-page pa2-studio">
         <Card variant="paper" className="login-card">
+          <div className="pa2-tape" aria-hidden="true" />
+          <div className="pa2-tape pa2-tape--pink" aria-hidden="true" />
           <div className="login-card__intro">
+            <p className="pa2-eyebrow">Tài khoản GradStudio</p>
             <h1 id="login-title">Đăng nhập GradStudio</h1>
             <p className="login-card__subtitle">
               Đăng nhập bằng tài khoản của bạn để tiếp tục đặt lịch, tư vấn hoặc quản lý studio.

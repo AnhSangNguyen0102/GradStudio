@@ -162,14 +162,14 @@ export function SuperadminAccountsPage() {
 
   return (
     <AppShell>
-      <div className="accounts-page">
+      <div className="accounts-page pa2-studio">
         <header className="accounts-page__header">
           <div>
-            <p className="accounts-page__eyebrow">Superadmin · Quản trị hệ thống</p>
+            <p className="accounts-page__eyebrow pa2-eyebrow">Superadmin / Tài khoản quản trị</p>
             <h1>Quản lý tài khoản quản trị</h1>
           </div>
           <p className="accounts-page__subtitle">
-            Xem danh sách và tạo mới tài khoản quản lý (`admin`) hoặc nhân viên (`staff`).
+            Xem danh sách và tạo mới tài khoản quản lý (admin) hoặc nhân viên (staff).
           </p>
         </header>
 
@@ -181,21 +181,21 @@ export function SuperadminAccountsPage() {
               <div className="accounts-filters" role="group" aria-label="Lọc theo vai trò">
                 <button
                   type="button"
-                  className={`accounts-filter-btn ${roleFilter === 'ALL' ? 'is-active' : ''}`}
+                  className={`accounts-filter-btn pa2-filter ${roleFilter === 'ALL' ? 'is-active' : ''}`}
                   onClick={() => handleFilterChange('ALL')}
                 >
                   Tất cả
                 </button>
                 <button
                   type="button"
-                  className={`accounts-filter-btn ${roleFilter === 'admin' ? 'is-active' : ''}`}
+                  className={`accounts-filter-btn pa2-filter ${roleFilter === 'admin' ? 'is-active' : ''}`}
                   onClick={() => handleFilterChange('admin')}
                 >
                   Quản lý (admin)
                 </button>
                 <button
                   type="button"
-                  className={`accounts-filter-btn ${roleFilter === 'staff' ? 'is-active' : ''}`}
+                  className={`accounts-filter-btn pa2-filter ${roleFilter === 'staff' ? 'is-active' : ''}`}
                   onClick={() => handleFilterChange('staff')}
                 >
                   Nhân viên (staff)
@@ -221,7 +221,12 @@ export function SuperadminAccountsPage() {
                 {accounts.map((acc) => (
                   <Card key={acc.id} variant="paper" className="account-card">
                     <div className="account-card__top">
-                      <h3 className="account-card__name">{acc.name}</h3>
+                      <div className="pa2-person">
+                        <span className="pa2-avatar" aria-hidden="true">
+                          {acc.name ? acc.name.trim().charAt(0).toUpperCase() : '?'}
+                        </span>
+                        <h3 className="account-card__name">{acc.name}</h3>
+                      </div>
                       <Badge variant={acc.role === 'admin' ? 'highlight' : 'default'}>
                         {ROLE_LABELS[acc.role] || acc.role}
                       </Badge>
@@ -240,6 +245,7 @@ export function SuperadminAccountsPage() {
           {/* Right / Create Form */}
           <section aria-labelledby="accounts-create-heading" className="accounts-form-section">
             <Card variant="kraft" className="accounts-form-card">
+              <div className="pa2-tape" aria-hidden="true" />
               <h2 id="accounts-create-heading">Tạo tài khoản mới</h2>
 
               {successMessage ? (

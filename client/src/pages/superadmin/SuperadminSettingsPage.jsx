@@ -147,9 +147,9 @@ export function SuperadminSettingsPage() {
 
   return (
     <AppShell>
-      <div className="settings-page">
+      <div className="settings-page pa2-studio">
         <header className="settings-page__header">
-          <p className="settings-page__eyebrow">Superadmin · Cấu hình studio</p>
+          <p className="settings-page__eyebrow pa2-eyebrow">Superadmin / Cấu hình studio</p>
           <h1>Cấu hình hệ thống studio</h1>
           <p className="settings-page__subtitle">
             Thiết lập giờ mở/đóng cửa theo từng ngày trong tuần và thời gian gửi nhắc lịch trước
@@ -172,6 +172,7 @@ export function SuperadminSettingsPage() {
           />
         ) : (
           <Card variant="paper" className="settings-card">
+            <div className="pa2-tape" aria-hidden="true" />
             {successMessage ? (
               <div className="settings-success" role="status">
                 <span aria-hidden="true">✓</span>
