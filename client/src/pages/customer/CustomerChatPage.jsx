@@ -892,11 +892,8 @@ export function CustomerChatPage() {
                             Studio đã tạo lịch chụp <strong>{activeConversation.bookingId}</strong>{' '}
                             gắn với cuộc tư vấn này.
                           </p>
-                          <Link
-                            to={`/lich-chup-cua-toi/${encodeURIComponent(activeConversation.bookingId)}`}
-                            className="chat-booking-link"
-                          >
-                            Xem chi tiết lịch chụp {activeConversation.bookingId}
+                          <Link to="/lich-chup-cua-toi" className="chat-booking-link">
+                            Mở Lịch chụp của tôi ({activeConversation.bookingId})
                           </Link>
                         </div>
                       </div>
