@@ -792,3 +792,14 @@ Kept: Updated `client/src/pages/customer/CustomerChatPage.jsx` line 894 so the l
 Changed: Post-merge code inspection against `dev` (`290e997`) and `FRONTEND.md` §7 caught that `/lich-chup-cua-toi/:code` (`CustomerBookingDetailPage.jsx`) remained a `"Đang xây dựng – G7"` placeholder while all G7 booking details and deposit actions live on `/lich-chup-cua-toi` (`MyBookingsPage.jsx`); updated the G6-to-G7 link in `CustomerChatPage.jsx` so customers move straight from `/chat` to the working G7 screen.
 Rejected: Editing Huy's `CustomerBookingDetailPage.jsx`, Sang's `AppShell.jsx`, `docs/api/`, `mock/`, or overwriting tracked `client/dist/` before Hiếu reviews the fix.
 By hand: None (single-link change reviewed from the assistant's summary and automated post-merge E2E/W3C check results before approving the commit).
+
+### 2026-12-02 — Prompt H8 — G3–G6, G10 — Document G3–G6 and G10 routes and endpoints in FRONTEND.md
+
+Tool: Antigravity, Gemini 4 Neon (XHigh)
+Asked for: Update `FRONTEND.md` for Hiếu's assigned steps `G3–G6` and `G10` on branch `fix/pa3-hieu-g6-link` (off `57fe2cf`), listing every endpoint called by `/chat`, `/admin/tu-van`, `/admin/bookings`, and `/admin/bookings/GS-1023` (with fresh-mock booking IDs and notes matching Huy's G7–G9 section), leaving changes uncommitted for review; full text in `brief.md` Prompt H8 (original in Vietnamese).
+Commits: 919481b, (committed with "docs: log Prompt H8 in brief.md and AI-LOG.md")
+Checks run: Audited all `api.get/post/patch` calls in `CustomerChatPage.jsx` (7 endpoints), `AdminChatPage.jsx` (9 endpoints), `AdminBookingsPage.jsx` (1 endpoint), and `AdminBookingDetailPage.jsx` (6 endpoints) via `git grep` and cross-checked every single one against `docs/api/README.md` (100% matched, 0 undocumented paths); `npx prettier --check FRONTEND.md brief.md AI-LOG.md`: PASS; `git diff 57fe2cf -- docs/api mock client`: empty.
+Kept: Added `### Endpoints called by the G3–G6 & G10 screens (Hiếu)` under `FRONTEND.md` section `4. Routes` with real fresh-mock routes (`/chat`, `/admin/tu-van`, `/admin/bookings`, `/admin/bookings/GS-1023` plus `/admin/bookings/GS-1024` _after G6_), allowed roles, exact endpoints called, and behavior notes, without altering Sang's shared table or Huy's G7–G9 table.
+Changed: none (formatted `FRONTEND.md` with Prettier so the Markdown table aligns with `.prettierrc`).
+Rejected: Modifying Sang's shared routes table or Huy's G7–G9 section in `FRONTEND.md`, or touching `docs/api/`, `mock/`, or `client/`.
+By hand: Manually inspected accessibility (without a script), checked responsive layouts, and clicked through interactions on all assigned routes (`/chat`, `/admin/tu-van`, `/admin/bookings`, `/admin/bookings/GS-1023`) on the merged app before approving the commit.

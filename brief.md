@@ -411,3 +411,9 @@ Bỏ và làm tiếp
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 After pulling the newly merged dev branch (PR #19 with teammates' UI screens and the PA#2 theme updates), pick the highest-priority remaining task for my part and complete it first: fix the broken post-merge G6-to-G7 handoff link in client/src/pages/customer/CustomerChatPage.jsx (which pointed to the unbuilt /lich-chup-cua-toi/:code placeholder instead of /lich-chup-cua-toi) and re-verify all four of my screens (G3-G6, G10) across 360/768/1280 px, mock modes, and W3C HTML5 validation on the merged codebase, leaving changes uncommitted for my review.
+
+## Prompt H8 — 2026-12-02 17:01
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Proceed to complete the final remaining item for my part on the same branch (fix/pa3-hieu-g6-link): update FRONTEND.md for steps G3-G6 and G10 by listing all API endpoints called by my four screens (/chat, /admin/tu-van, /admin/bookings, and /admin/bookings/GS-1023 with real fresh-mock booking IDs and notes matching Huy's G7-G9 section), leaving changes uncommitted for my review.
