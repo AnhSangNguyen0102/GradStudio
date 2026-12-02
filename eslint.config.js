@@ -3,7 +3,7 @@ import globals from 'globals';
 
 export default [
   {
-    files: ['server/**/*.js'],
+    files: ['mock/**/*.{js,mjs}'],
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 'latest',
@@ -11,6 +11,18 @@ export default [
       globals: {
         ...globals.node,
       },
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      'no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+        },
+      ],
     },
   },
 ];
