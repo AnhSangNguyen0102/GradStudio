@@ -306,3 +306,9 @@ Plan is approved with these changes:
 6. Add the final routing table (path, G#, page file, roles, owner: Sang G1/G2/G11, Hiếu G3–G6/G10, Huy G7–G9) to FRONTEND.md section "4. Routes" so the team can see who owns which file.
 
 Go ahead and implement with these changes, then run the verification steps from my prompt.
+
+## Prompt H3 — 2026-12-02 12:09
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I have installed the client dependencies with npm ci --prefix client. Let's start Phase 1 of my React screens: implement the customer chat and booking request page at /chat (client/src/pages/customer/CustomerChatPage.jsx) covering steps G3 (send booking request with shoot type, preferred date and time, extras, and message; view and reply in conversations) and G6 (review the studio's proposed schedule in chat and accept or decline it). Follow the API contracts (02-catalog.md and 03-chat.md), design tokens, accessibility rules, and all 4 mock modes, and leave the work ready for my review before committing.
