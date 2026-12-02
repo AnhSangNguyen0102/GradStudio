@@ -25,7 +25,27 @@ TODO
 
 ## 4. Routes
 
-TODO
+| Path                       | Steps               | Page file                                                 | Allowed roles | Protected | Owner |
+| -------------------------- | ------------------- | --------------------------------------------------------- | ------------- | --------- | ----- |
+| `/`                        | G1                  | `client/src/pages/public/HomePage.jsx`                    | public        | No        | Sang  |
+| `/packages/:id`            | G1                  | `client/src/pages/public/PackageDetailPage.jsx`           | public        | No        | Sang  |
+| `/login`                   | G2                  | `client/src/pages/public/LoginPage.jsx`                   | public        | No        | Sang  |
+| `/styleguide`              | —                   | `client/src/pages/Styleguide.jsx`                         | public        | No        | Sang  |
+| `/chat`                    | G3, G6              | `client/src/pages/customer/CustomerChatPage.jsx`          | `customer`    | Yes       | Hiếu  |
+| `/lich-chup-cua-toi`       | G7                  | `client/src/pages/customer/MyBookingsPage.jsx`            | `customer`    | Yes       | Huy   |
+| `/lich-chup-cua-toi/:code` | G7                  | `client/src/pages/customer/CustomerBookingDetailPage.jsx` | `customer`    | Yes       | Huy   |
+| `/bookings/:code/gallery`  | G9                  | `client/src/pages/customer/BookingGalleryPage.jsx`        | `customer`    | Yes       | Huy   |
+| `/test-payment/:id`        | G7, G9 (_after G7_) | `client/src/pages/customer/TestPaymentPage.jsx`           | `customer`    | Yes       | Huy   |
+| `/admin/tu-van`            | G4, G5, G6          | `client/src/pages/admin/AdminChatPage.jsx`                | `admin`       | Yes       | Hiếu  |
+| `/admin/bookings`          | G10                 | `client/src/pages/admin/AdminBookingsPage.jsx`            | `admin`       | Yes       | Hiếu  |
+| `/admin/bookings/:code`    | G10                 | `client/src/pages/admin/AdminBookingDetailPage.jsx`       | `admin`       | Yes       | Hiếu  |
+| `/staff/jobs`              | G8                  | `client/src/pages/staff/StaffJobsPage.jsx`                | `staff`       | Yes       | Huy   |
+| `/staff/jobs/:jobId`       | G8                  | `client/src/pages/staff/StaffJobDetailPage.jsx`           | `staff`       | Yes       | Huy   |
+| `/superadmin/accounts`     | G11                 | `client/src/pages/superadmin/SuperadminAccountsPage.jsx`  | `superadmin`  | Yes       | Sang  |
+| `/superadmin/settings`     | G11                 | `client/src/pages/superadmin/SuperadminSettingsPage.jsx`  | `superadmin`  | Yes       | Sang  |
+| `*`                        | —                   | `client/src/pages/NotFoundPage.jsx`                       | public        | No        | Sang  |
+
+Role landing routes after sign-in: `customer` → `/lich-chup-cua-toi`, `admin` → `/admin/tu-van`, `staff` → `/staff/jobs`, `superadmin` → `/superadmin/accounts`. Signed-in users visiting a route for another role see `client/src/pages/ForbiddenPage.jsx` (403).
 
 ## 5. Product owner decisions
 
