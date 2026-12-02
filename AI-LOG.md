@@ -825,3 +825,14 @@ Kept: cursor: pointer, hover colour and lift, and a 3 px focus ring on a.btn-sta
 Changed: none
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S18 — G3, G6 — Customer chat as a natural chat window
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Redesign the customer chat page to look like a natural chat, as in the provided mock-up; full text in brief.md Prompt S18
+Commits: 62a7ae6, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: fresh mock (PORT=3005, temporary Vite config) as linh on /chat: sent "Studio cho mình hỏi thêm về trang phục nhé." with keyboard (Tab from the textarea reaches "Gửi tin nhắn", Enter sends): new right-hand bubble with "16:45 02/12/2026", textarea cleared; conv-linh-prev shows customer bubbles right, GradStudio bubbles left with "Đề xuất lịch" / "Phản hồi đề xuất" tags and the accepted proposal card; POST /api/conversations/conv-linh-01/proposals as thao (contract example body), then "Đồng ý khung giờ này": proposal "Bạn đã đồng ý", conversation status "Đã chốt lịch", response bubble added; textarea label "Nhập tin nhắn…" is linked (labels[0]); iframe probes at 360/768/1280: no sideways scroll, one h1, no control under 44 px in the chat window, no element with its own scrollbar; MOCK_MODE=error: 3 ErrorState with Retry; MOCK_MODE=empty: 3 EmptyState; MOCK_MODE=slow: loading blocks first, chat window after about 10.6 s (sequential 2 s requests, loading code unchanged); npm run lint: 0 errors (4 existing warnings in Huy's pages); npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff bc2aefd -- docs/api mock pa2: empty.
+Kept: CustomerChatPage (Hiếu's G3/G6 page) detail column rebuilt as one .chat-window: header with h2, StatusBadge and "Gửi yêu cầu đặt lịch mới"; pinned request summary; bubbles with initials / "GradStudio" avatars; G6 proposal card and its accept/decline logic unchanged but shown as a studio message; composer box with icon send button and a calendar button that opens the request form; unused summary/bubble CSS removed; global .visually-hidden added to base.css.
+Changed: (1) The first layout put the send button before the textarea, so Tab from the textarea skipped it (caught by a keyboard walk); DOM order is now label -> textarea -> send -> tools and CSS grid keeps the button top right. (2) Two JSX template literals were mangled by bash quoting; rewritten with a quoted script.
+Rejected: The image and paperclip icons of the mock-up: docs/api has no upload endpoint for chat, and inactive buttons would be demo controls. Showing the admin's name (Thảo) on studio bubbles: the mock-up shows "GradStudio".
+By hand: (person to fill in)
