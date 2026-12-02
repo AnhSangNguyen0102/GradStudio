@@ -3,6 +3,9 @@ import globals from 'globals';
 
 export default [
   {
+    ignores: ['client/dist/**', '**/dist/**', '**/node_modules/**'],
+  },
+  {
     files: ['mock/**/*.{js,mjs}'],
     ...js.configs.recommended,
     languageOptions: {
