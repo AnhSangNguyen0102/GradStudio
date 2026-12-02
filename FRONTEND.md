@@ -35,13 +35,14 @@ Cả `npm run dev` và `npx vite preview` đều forward `/api` sang `http://loc
 
 ## 3. Demo accounts
 
-| Name in examples | Role         | E-mail                       | Password          |
-| ---------------- | ------------ | ---------------------------- | ----------------- |
-| `linh`           | `customer`   | `linh@gradstudio.test`       | `linh-demo`       |
-| `thao`           | `admin`      | `thao@gradstudio.test`       | `thao-demo`       |
-| `mai`            | `staff`      | `mai@gradstudio.test`        | `mai-demo`        |
-| `tuan`           | `staff`      | `tuan@gradstudio.test`       | `tuan-demo`       |
-| `superadmin`     | `superadmin` | `superadmin@gradstudio.test` | `superadmin-demo` |
+| Name in examples | Role         | Display name                                              | Email                        | Password          | User ID        |
+| ---------------- | ------------ | --------------------------------------------------------- | ---------------------------- | ----------------- | -------------- |
+| `linh`           | `customer`   | Nguyễn Thùy Linh                                          | `linh@gradstudio.test`       | `linh-demo`       | `u-linh`       |
+| `ngoc`           | `customer`   | Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp) | `ngoc@gradstudio.test`       | `ngoc-demo`       | `u-ngoc`       |
+| `thao`           | `admin`      | Thảo                                                      | `thao@gradstudio.test`       | `thao-demo`       | `u-thao`       |
+| `mai`            | `staff`      | Mai                                                       | `mai@gradstudio.test`        | `mai-demo`        | `u-mai`        |
+| `tuan`           | `staff`      | Tuấn                                                      | `tuan@gradstudio.test`       | `tuan-demo`       | `u-tuan`       |
+| `superadmin`     | `superadmin` | Superadmin                                                | `superadmin@gradstudio.test` | `superadmin-demo` | `u-superadmin` |
 
 ## 4. Routes
 

@@ -233,3 +233,54 @@ Follow-up: Port the PA#2 Screen 3 scrapbook layout (`pa2/lich-chup-cua-toi.html`
 Follow-up 2: Restyle the shared `AppShell` header (`.site-header` warm cream background `rgb(246, 238, 222)`, `Playfair Display` `.logo`, centered `.main-nav` with bottom-underlined `.nav-link.active`, brown `.avatar-circle` + `.user-name`, and `<details>` mobile dropdown menu with `>= 44px` tap targets) to match PA#2 `pa2/assets/css/style.css`.
 
 Follow-up 3: Restore shared utility classes (`.filter-tabs`, `.filter-tab`, `.page-intro__*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) in `client/src/styles/base.css` so `StaffJobsPage` (G8), `BookingGalleryPage` (G9), and `TestPaymentPage` keep their filter pill styling without coupling to `MyBookingsPage.css`, and ensure the gallery back link meets the `>= 44px` tap-target height.
+
+## Prompt S7 — 2026-12-02 09:32
+
+Read the project rules file (CLAUDE.md / rules) and the API contract files 01–10 first.
+
+Context: Huy's mock server was just merged into dev (commit 9fa501a, mock/server.mjs + mock/data/). We are on branch fix/mock-data-split.
+
+Task:
+
+1. Check mock/server.mjs for data that is hard-coded instead of loaded from mock/data/. At minimum, accounts, catalog and settings must move into mock/data/accounts.json, mock/data/catalog.json and mock/data/settings.json, loaded the same way as the existing data files. Report anything else that is hard-coded. Do not change any response shape.
+2. Start the mock server and exercise all 4 modes: normal, slow, error, empty. For each mode, list the endpoints you called and what came back.
+3. Run contract-check against the freshly started mock and report the result. If something fails, fix the mock (not the contracts), unless the contract itself is clearly wrong — then stop and tell me.
+4. Run npm run lint and npm run format:check and fix any issues in files you touched.
+5. Give me a short summary: what changed, what was verified, anything still open.
+   Commit with Conventional Commits messages and append an AI-LOG.md entry following the protocol in the rules file.
+
+Follow-up:
+
+1. S (Sang).
+2. Yes — create and check out fix/mock-data-split from dev (693912e).
+3. contract-check.mjs is in the course starter, outside this repo: D:\Web\ia5-starter\tools\contract-check.mjs
+   Read its header/usage first and tell me how it expects to be run (arguments, base URL, which docs folder it reads). Then run it from there against the freshly started mock (port 3001) using this repo's docs/api/. Do not copy it into the repo unless I ask. Do not modify it.
+   FRONTEND.md does not exist yet — that is expected, it is a later task. Ignore it for now.
+
+## Prompt S8 — 2026-12-02 10:05
+
+Read the project rules file (CLAUDE.md) first. I am S (Sang). We are on branch chore/pa3-config, just created from dev (e21c27b). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+
+Make these config fixes, one commit each (Conventional Commits):
+
+1. client/vite.config.js: change the dev proxy target from port 3000 to 3001 (the mock server), and add an identical preview.proxy so `vite preview` also reaches /api.
+2. .gitignore: stop ignoring dist/ so client/dist/ can be committed (keep node_modules etc. ignored).
+3. Delete the old server/ folder (Express, port 3000). Update the root package.json dev/lint scripts that still point to it so they run the client and the mock instead. Also update .github/workflows (CI currently has "Install (root, client, server)" and "Server tests" steps) so CI still passes without server/. Search the repo for any other reference to server/ or port 3000 and fix it.
+4. docs/DECISIONS.md: record the decision on the cancelled booking status — code CANCELLED, display text "Đã hủy" — as already used in contract 05-bookings.md. Follow the existing entry format.
+5. Line endings: add a .gitattributes with `* text=auto eol=lf` (plus binary rules for images/fonts), set "endOfLine": "lf" in .prettierrc if not already set, then renormalize the repo (git add --renormalize .) in its own commit. After this, npm run format:check must pass on Windows as well.
+6. Create a minimal FRONTEND.md containing only the team section and the "Demo accounts" table (same accounts as in docs/api/01-auth.md and mock/data/accounts.json, in the exact table format contract-check.mjs expects — read D:\Web\ia5-starter\tools\contract-check.mjs to confirm). Mark the other sections as TODO. Do not modify contract-check.mjs.
+
+After the changes:
+
+- Start the mock fresh and run `node D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo .` directly on this repo; it must report 88/88.
+- Run the dev script, npm run lint and npm run format:check; show me they all pass.
+- Do not touch anything outside this list. Give me a short summary (commits, what was verified, anything still open) and append the AI-LOG.md entry.
+
+Follow-up:
+
+Small follow-up on branch chore/pa3-config:
+client/dist/ is no longer git-ignored, so oxlint now scans the built bundle (952 warnings). Make every lint and format tool ignore build output while keeping dist/ committable:
+
+- oxlint: add an ignore for dist (client/.oxlintrc.json ignorePatterns or --ignore-pattern in the client lint script).
+- eslint (root eslint.config.js) and Prettier (.prettierignore): make sure client/dist/** is ignored too.
+  Then run npm run lint (expect 0 warnings from dist) and npm run format:check, commit as `chore: ignore client/dist in lint and format tools`, and add a one-line note to the existing S8 AI-LOG entry.

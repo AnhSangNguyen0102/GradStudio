@@ -1,0 +1,50 @@
+[
+  {
+    "id": "u-linh",
+    "name": "Nguyễn Thùy Linh",
+    "email": "linh@gradstudio.test",
+    "password": "linh-demo",
+    "role": "customer",
+    "isActive": true
+  },
+  {
+    "id": "u-ngoc",
+    "name": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+    "email": "ngoc@gradstudio.test",
+    "password": "ngoc-demo",
+    "role": "customer",
+    "isActive": true
+  },
+  {
+    "id": "u-thao",
+    "name": "Thảo",
+    "email": "thao@gradstudio.test",
+    "password": "thao-demo",
+    "role": "admin",
+    "isActive": true
+  },
+  {
+    "id": "u-mai",
+    "name": "Mai",
+    "email": "mai@gradstudio.test",
+    "password": "mai-demo",
+    "role": "staff",
+    "isActive": true
+  },
+  {
+    "id": "u-tuan",
+    "name": "Tuấn",
+    "email": "tuan@gradstudio.test",
+    "password": "tuan-demo",
+    "role": "staff",
+    "isActive": true
+  },
+  {
+    "id": "u-superadmin",
+    "name": "Superadmin",
+    "email": "superadmin@gradstudio.test",
+    "password": "superadmin-demo",
+    "role": "superadmin",
+    "isActive": true
+  }
+]

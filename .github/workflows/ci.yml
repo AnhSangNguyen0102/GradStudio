@@ -22,25 +22,17 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             client/package-lock.json
-            server/package-lock.json
 
-      - name: Install (root, client, server)
+      - name: Install (root, client)
         run: |
           npm ci
           npm ci --prefix client
-          npm ci --prefix server
 
       - name: Lint
         run: npm run lint
 
       - name: Formatting
         run: npm run format:check
-
-      # Skipped until server/package.json has a real "test" script (week 2).
-      # Delete the default "test": "echo \"Error: no test specified\" && exit 1"
-      # that `npm init -y` writes, or this step fails.
-      - name: Server tests
-        run: npm test --prefix server --if-present
 
       - name: Build client
         run: npm run build --prefix client
