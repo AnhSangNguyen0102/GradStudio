@@ -1986,6 +1986,10 @@ export function AdminChatPage() {
                                     className="field__input"
                                     value={seg.type}
                                     disabled={sendingProposal}
+                                    aria-invalid={propFieldErrors.segments ? 'true' : undefined}
+                                    aria-describedby={
+                                      propFieldErrors.segments ? 'prop-segments-error' : undefined
+                                    }
                                     onChange={(e) =>
                                       handleSegmentChange(idx, 'type', e.target.value)
                                     }
@@ -2005,6 +2009,10 @@ export function AdminChatPage() {
                                     className="field__input"
                                     value={seg.startTime}
                                     disabled={sendingProposal}
+                                    aria-invalid={propFieldErrors.segments ? 'true' : undefined}
+                                    aria-describedby={
+                                      propFieldErrors.segments ? 'prop-segments-error' : undefined
+                                    }
                                     onChange={(e) =>
                                       handleSegmentChange(idx, 'startTime', e.target.value)
                                     }
@@ -2021,6 +2029,10 @@ export function AdminChatPage() {
                                     className="field__input"
                                     value={seg.endTime}
                                     disabled={sendingProposal}
+                                    aria-invalid={propFieldErrors.segments ? 'true' : undefined}
+                                    aria-describedby={
+                                      propFieldErrors.segments ? 'prop-segments-error' : undefined
+                                    }
                                     onChange={(e) =>
                                       handleSegmentChange(idx, 'endTime', e.target.value)
                                     }
@@ -2036,6 +2048,10 @@ export function AdminChatPage() {
                                     className="field__input"
                                     value={seg.staffId}
                                     disabled={sendingProposal}
+                                    aria-invalid={propFieldErrors.segments ? 'true' : undefined}
+                                    aria-describedby={
+                                      propFieldErrors.segments ? 'prop-segments-error' : undefined
+                                    }
                                     onChange={(e) =>
                                       handleSegmentChange(idx, 'staffId', e.target.value)
                                     }
@@ -2059,6 +2075,10 @@ export function AdminChatPage() {
                                       className="field__input"
                                       value={seg.roomId}
                                       disabled={sendingProposal}
+                                      aria-invalid={propFieldErrors.segments ? 'true' : undefined}
+                                      aria-describedby={
+                                        propFieldErrors.segments ? 'prop-segments-error' : undefined
+                                      }
                                       onChange={(e) =>
                                         handleSegmentChange(idx, 'roomId', e.target.value)
                                       }
@@ -2079,7 +2099,7 @@ export function AdminChatPage() {
                       )}
 
                       {propFieldErrors.segments ? (
-                        <div className="field__error" role="alert">
+                        <div id="prop-segments-error" className="field__error" role="alert">
                           {renderStatusIcon('danger')}
                           <span>{propFieldErrors.segments}</span>
                         </div>
