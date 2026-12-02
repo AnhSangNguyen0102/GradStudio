@@ -221,3 +221,9 @@ Check the latest merged commits on dev to see what teammates have finished and w
 (Note: the original request was written in Vietnamese and translated to English here.)
 
 PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
+
+## Prompt U3 — 2026-12-02 09:51
+
+(Note: the original request was written in Vietnamese and translated to English here.)
+
+Build Huy's assigned React front-end screens in `client/` for steps G7–G9 (`Lịch chụp của tôi` with 30% deposit payment and customer reminders, `/test-payment/:paymentId` test payment gateway route, `/nhan-vien` staff assigned jobs and preview photo upload with client-side MIME/5 MB validation, `/bookings/:bookingId/gallery` photo selection up to package limit, 70% remainder payment, and `Nhận ảnh`), update `client/vite.config.js` (`/api` proxy to `http://localhost:3001` for both `server` and `preview`), add shared `AuthContext` + `ProtectedRoute` + `/login` shell so G7–G9 run end-to-end, and document Huy's G7–G9 section in `FRONTEND.md`. Do not modify `docs/api/` or `mock/`. Verify with `oxlint`, `format:check`, `vite build`, `contract-check.mjs`, and Playwright E2E across `360`/`768`/`1280` px and all 4 mock modes.

@@ -606,6 +606,17 @@ Changed: Initial `contract-check.mjs` run caught 3 extra-field mismatches (`85/8
 Rejected: Modifying Hiếu's seeded files (`bookings.json`, `conversations.json`, `schedule.json`) or editing `docs/api/` to fit mock output.
 By hand: (person to fill in)
 
+### 2026-12-02 — Prompt U3 — G7–G9 — Build React UI for G7–G9, auth/proxy shell, and FRONTEND.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: build Huy's React screens for steps G7–G9 (`MyBookingsPage`, `TestPaymentPage`, `StaffJobsPage`, `BookingGalleryPage`), shared auth/routing/proxy setup, and `FRONTEND.md`; full text in `brief.md` Prompt U3.
+Commits: (committed right after this entry)
+Checks run: `npm run lint --prefix client`: 0 errors (5 `oxlint` warnings on existing hook/effect patterns); `npm run format:check`: PASS; `npm run build --prefix client`: PASS (`218ms`); `grep -rn "localhost" client/src`: empty; Playwright E2E against `npx vite preview` + `node mock/server.mjs` (`normal`, `slow`, `error` + Retry, `empty`) across `360`/`768`/`1280` px: PASS (0 horizontal scroll, 1 `<h1>` per screen, all tap targets `>= 44` px at `360` px, full G7 deposit fail/succeed, reminder mark-read, G8 `.pdf` client rejection + valid `.png` upload, G9 gallery selection + 70% payment + `Nhận ảnh` → `COMPLETED`); `node docs/contract-check.mjs --base http://localhost:3097`: 88/88 PASS, 0 FAIL; `git diff origin/dev -- docs/api mock`: empty.
+Kept: Updated `client/vite.config.js` (`server.proxy` & `preview.proxy` → `http://localhost:3001`), `client/index.html` (`lang="vi"`), copied illustration WebPs to `client/public/assets/img/`, added `client/src/lib/api.js`, `AuthContext.jsx`, `AppShell`, `ProtectedRoute`, `StatePanel`, `LoginPage`, `MyBookingsPage` (G7), `TestPaymentPage` (G7/G9), `StaffJobsPage` (G8), `BookingGalleryPage` (G9), `NotFoundPage`, and `FRONTEND.md`.
+Changed: Replaced `<Link><Button>` in `client/src/App.jsx` with `<Link className="btn btn--secondary">` before building to avoid invalid nested interactive `<button>` inside `<a>` HTML; moved `roleHomePath`/`isSafeInternalPath` out of `AuthContext.jsx` into `client/src/lib/api.js`.
+Rejected: Hardcoding demo passwords or booking data inside React components; touching `docs/api/` or `mock/`.
+By hand: (person to fill in)
+
 ### 2026-12-02 — Prompt S6 — none — Check current PA#3 progress
 
 Tool: Claude Code (Claude Opus 5.5)
