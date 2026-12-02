@@ -312,3 +312,15 @@ Go ahead and implement with these changes, then run the verification steps from 
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 I have installed the client dependencies with npm ci --prefix client. Let's start Phase 1 of my React screens: implement the customer chat and booking request page at /chat (client/src/pages/customer/CustomerChatPage.jsx) covering steps G3 (send booking request with shoot type, preferred date and time, extras, and message; view and reply in conversations) and G6 (review the studio's proposed schedule in chat and accept or decline it). Follow the API contracts (02-catalog.md and 03-chat.md), design tokens, accessibility rules, and all 4 mock modes, and leave the work ready for my review before committing.
+
+## Prompt H4 — 2026-12-02 13:07
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Proceed to Phase 2 of my React screens: implement the admin consultation, scheduling, and booking creation page at /admin/tu-van (client/src/pages/admin/AdminChatPage.jsx) covering steps G4 (conversation list with status filters, full wrapping of long customer names, open and reply), G5 (daily resource schedule for staff and rooms, clash check explaining conflicts and suggesting free slots in words and icons rather than colour alone, and proposing shoot times in chat), and G6 (keep the "Tạo booking" button disabled with a visible reason until the customer agrees, then create a booking linked to the conversation in status Chờ cọc 30%). Follow contracts 02-catalog.md, 03-chat.md, 04-schedule.md, and 05-bookings.md, design tokens, accessibility rules, and all 4 mock modes, and leave the changes ready for my review before committing.
+
+Follow-up:
+
+(Note: the original follow-up was written in Vietnamese and translated to English here.)
+
+When previewing with npm run dev the page felt laggy at full width; skip the shared body SVG paper texture in base.css so we do not touch shared styles, and go ahead and apply the performance optimizations inside my chat pages as long as everything stays correct.
