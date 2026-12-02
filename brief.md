@@ -405,3 +405,7 @@ kéo hai cái branch của 2 đồng đội tôi từ gihub về và merge vào 
 Follow-up:
 
 Bỏ và làm tiếp
+
+## Prompt S14 — 2026-12-02 16:12
+
+Lấy các ảnh phù hợp và đưa vào dự án thay thế các mục còn trống trong các khung ảnh. Chọn ảnh phù hợp(tôi cho phép được dùng ảnh từ internet)
