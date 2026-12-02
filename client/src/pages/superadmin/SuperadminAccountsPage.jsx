@@ -301,7 +301,6 @@ export function SuperadminAccountsPage() {
                   <select
                     id="acc-role"
                     name="role"
-                    required
                     value={role}
                     aria-invalid={Boolean(fieldErrors.role)}
                     aria-describedby={fieldErrors.role ? 'acc-role-error' : undefined}

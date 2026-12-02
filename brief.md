@@ -506,3 +506,9 @@ Read D:\Web\PA3-rubric.md ("What FRONTEND.md must contain" and criterion 7), che
 4. CLAUDE.md: check against rubric criterion 7 (stack, never list, how done is checked); add only what is missing.
 5. .gitignore: add .claude/.
    Do not edit client/ code or mock/. Commit and log it under ## PA#3.
+
+## Prompt S22 — 2026-12-02 20:49
+
+(The rubric text pasted with this prompt is the PA#3 rubric in D:\Web\PA3-rubric.md; it is not repeated here.)
+
+đây là nội dung pa3 yêu cầu. hãy kiểm tra dự án hiện tại và bổ sung hoàn tất các mục còn thiếu/chưa hoàn thiện. Đảm bảo mức điểm tối thiểu đạt được là 90.
