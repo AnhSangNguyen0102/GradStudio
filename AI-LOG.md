@@ -626,4 +626,4 @@ Checks run: `node exercise-modes.mjs` (14 endpoints across `normal`, `slow`, `er
 Kept: Created `mock/data/accounts.json`, `mock/data/catalog.json`, and `mock/data/settings.json`; updated `mock/server.mjs` to load them via `readJsonOptional` with empty fallbacks matching existing data files; created and checked out `fix/mock-data-split` from `dev` (`693912e`).
 Changed: none (formatted `mock/server.mjs`, `brief.md`, and `AI-LOG.md` with Prettier after `npm run format:check` flagged CRLF/formatting on touched files; did not modify untouched files or `docs/api/`).
 Rejected: Copying or modifying `D:\Web\ia5-starter\tools\contract-check.mjs` or creating `FRONTEND.md` inside the repository.
-By hand: (person to fill in)
+By hand: read the server.mjs diff myself — only the DEFAULT_ACCOUNTS / DEFAULT_CATALOG / DEFAULT_SETTINGS blocks were removed and replaced by 3 readJsonOptional loads; no endpoint logic changed. Checked diff --stat against 693912e (6 files, docs/api untouched).
