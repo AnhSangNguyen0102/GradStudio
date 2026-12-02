@@ -594,3 +594,14 @@ Kept: Created `mock/data/conversations.json` (`conv-linh-01`, `conv-ngoc-01`, `c
 Changed: none.
 Rejected: Starting React UI screens or writing `mock/server.mjs` (assigned to Huy) before the mock server and Sang's app shell are ready.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S6 — none — Check current PA#3 progress
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: A progress report of the project against the PA#3 deliverables; full text in brief.md Prompt S6
+Commits: this log commit on chore/progress-log-s6 (no code changes)
+Checks run: git status: clean at start (HEAD e13041e on dev); ls mock: "No such file or directory"; git ls-files client/dist: 0 files (dist/ in .gitignore); ls FRONTEND.md SELF_ASSESSMENT_REPORT.md: both missing; grep TODO docs/api/README.md: 4 rows (06–09, Huy); client/vite.config.js: only server.proxy to localhost:3000, no preview.proxy; grep cancel docs/DECISIONS.md: no match; git diff -- docs/api mock: empty; Follow-up: git fetch --all --prune: origin/dev moved e13041e..47351be, new branches feat/pa3-huy-contract, feat/pa3-huy-mock, pa3/mock-data-hieu, origin/pa3/contract-hieu deleted; git rev-list --left-right --count per branch vs origin/dev: only feat/pa3-huy-mock is ahead (2 commits, 0 behind); git merge-tree origin/dev origin/feat/pa3-huy-mock: no conflicts; mock from feat/pa3-huy-mock run on PORT=3999 in scratchpad: GET /api/packages 200, login linh@gradstudio.test 200 token-u-linh, GET /api/bookings with token 200, GET /api/bookings without token 401 UNAUTHENTICATED, unknown path 404 NOT_FOUND
+Kept: progress report and branch status report given in chat
+Changed: first report (local dev at e13041e) said contracts 06-09 and mock/ were missing; git fetch --all showed origin/dev at 47351be already had them (PR #8-#11), so the report was corrected in chat. Log edits were stashed, local dev fast-forwarded to 47351be, and re-applied on chore/progress-log-s6 to avoid a brief.md/AI-LOG.md conflict
+Rejected: none
+By hand: (person to fill in)

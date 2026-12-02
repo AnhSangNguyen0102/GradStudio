@@ -215,3 +215,15 @@ Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `d
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 Check the latest merged commits on dev to see what teammates have finished and what I can work on next. Since all ten API contracts are now merged, go ahead and build my assigned mock data files (conversations, staff busy schedule, clash-check results, and seeded bookings) in mock/data/ so they match docs/api/03-chat.md, 04-schedule.md, 05-bookings.md, and Huy's 06-09 contracts without overlapping with Sang's or Huy's mock files. Do not commit yet so I can review first.
+
+## Prompt S6 — 2026-12-02 09:04
+
+Tôi cần kiểm tra tiến độ hiện tại của dự án
+
+Follow-up:
+
+kiểm tra các tình trạng các branch khác trong toàn bộ dự án, một số đồng đội tôi đã tạo nhánh mới và đưa code lên đó
+
+Follow-up:
+
+Có, làm đi
