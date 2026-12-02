@@ -1,0 +1,3266 @@
+/* ==========================================================================
+   PA#2 scrapbook stylesheet, ported from pa2/assets/css/style.css (frozen, tag pa2).
+   Generated once, then kept by hand. Class names match pa2/index.html.
+   Scope: header/footer under .pa2 (AppShell root), everything else under .page-home,
+   so PA#2 rules such as .btn never leak into other screens.
+   Dropped: font-face/:root (in tokens.css), reset/body (in base.css), .container,
+   and the PA#2 chat section (chat is G3, behind sign-in).
+   ========================================================================== */
+
+/* ==========================================================================
+   Reusable Scrapbook Classes:
+   .paper, .torn-top, .torn-left, .tape, .polaroid, .lined-note, .film-strip, .doodle
+   ========================================================================== */
+/* 1. .paper – Chất liệu giấy mộc có vân nhẹ */
+.page-home .paper {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-paper);
+  position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.1 0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* 2. .torn-top – Mép giấy xé ở trên dùng clip-path polygon với điểm ngẫu nhiên */
+.page-home .torn-top {
+  clip-path: polygon(
+    0% 7px,
+    3% 2px,
+    6% 6px,
+    9% 1px,
+    13% 5px,
+    17% 2px,
+    21% 7px,
+    26% 2px,
+    31% 6px,
+    36% 1px,
+    41% 5px,
+    46% 3px,
+    51% 7px,
+    56% 2px,
+    61% 6px,
+    66% 1px,
+    71% 5px,
+    76% 2px,
+    81% 6px,
+    86% 2px,
+    91% 7px,
+    95% 1px,
+    100% 5px,
+    100% 100%,
+    0% 100%
+  );
+}
+
+/* 3. .torn-left – Mép giấy xé ở bên trái dùng clip-path polygon với điểm ngẫu nhiên */
+.page-home .torn-left {
+  clip-path: polygon(
+    8px 0%,
+    100% 0%,
+    100% 100%,
+    8px 100%,
+    3px 96%,
+    7px 92%,
+    2px 88%,
+    8px 84%,
+    3px 80%,
+    7px 76%,
+    2px 72%,
+    8px 68%,
+    4px 64%,
+    7px 60%,
+    2px 56%,
+    8px 52%,
+    3px 48%,
+    7px 44%,
+    2px 40%,
+    8px 36%,
+    4px 32%,
+    7px 28%,
+    2px 24%,
+    8px 20%,
+    3px 16%,
+    7px 12%,
+    2px 8%,
+    7px 4%
+  );
+}
+
+/* Mép trái trang web trang trí (deckled left page border) */
+.pa2 .page-torn-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 10px;
+  background-color: rgba(220, 203, 175, 0.45);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    6px 2%,
+    10px 5%,
+    4px 8%,
+    10px 11%,
+    5px 14%,
+    9px 17%,
+    3px 20%,
+    10px 23%,
+    5px 26%,
+    10px 29%,
+    4px 32%,
+    9px 35%,
+    6px 38%,
+    10px 41%,
+    4px 44%,
+    9px 47%,
+    5px 50%,
+    10px 53%,
+    3px 56%,
+    9px 59%,
+    6px 62%,
+    10px 65%,
+    4px 68%,
+    9px 71%,
+    5px 74%,
+    10px 77%,
+    3px 80%,
+    9px 83%,
+    6px 86%,
+    10px 89%,
+    4px 92%,
+    9px 95%,
+    5px 98%,
+    100% 100%,
+    0 100%
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* 4. .tape – Băng keo washi bán trong suốt, xoay lệch, hai đầu răng cưa */
+.page-home .tape {
+  position: absolute;
+  width: 96px;
+  height: 24px;
+  background-color: var(--color-washi-tape);
+  box-shadow: 0 1px 3px rgba(45, 33, 24, 0.08);
+  /* Hai đầu răng cưa zigzag bằng clip-path polygon */
+  clip-path: polygon(
+    5px 0%,
+    100% 0%,
+    calc(100% - 5px) 20%,
+    100% 40%,
+    calc(100% - 5px) 60%,
+    100% 80%,
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0% 80%,
+    5px 60%,
+    0% 40%,
+    5px 20%
+  );
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-home .tape-sage {
+  background-color: var(--color-washi-sage);
+}
+
+.page-home .tape-pink {
+  background-color: var(--color-washi-pink);
+}
+
+.page-home .tape-butter {
+  background-color: var(--color-washi-butter);
+}
+
+/* 5. .polaroid – Viền ngà, đáy dày, đổ bóng mềm 2 lớp, xoay góc (-4° đến 4°) */
+.page-home .polaroid {
+  background-color: var(--color-bg-ivory);
+  padding: var(--space-sm) var(--space-sm) var(--space-xl) var(--space-sm); /* Đáy dày đặc trưng polaroid */
+  border: 1px solid rgba(45, 33, 24, 0.1);
+  box-shadow: var(--shadow-polaroid);
+  border-radius: var(--radius-xs);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-home .polaroid:hover {
+  transform: scale(1.03) rotate(0deg);
+  box-shadow: var(--shadow-polaroid-hover);
+  z-index: 12;
+}
+
+.page-home .polaroid-rot-neg4 {
+  transform: rotate(-3.8deg);
+}
+
+.page-home .polaroid-rot-neg2 {
+  transform: rotate(-2.2deg);
+}
+
+.page-home .polaroid-rot-pos2 {
+  transform: rotate(2.4deg);
+}
+
+.page-home .polaroid-rot-pos4 {
+  transform: rotate(3.5deg);
+}
+
+.page-home .polaroid-photo {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(45, 33, 24, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.page-home .polaroid-sage .polaroid-photo {
+  background-color: var(--color-sage);
+  color: var(--color-sage-dark);
+}
+
+.page-home .polaroid-pink .polaroid-photo {
+  background-color: var(--color-pink);
+  color: var(--color-pink-dark);
+}
+
+.page-home .polaroid-icon {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.page-home .polaroid-label {
+  font-family: var(--font-handwriting);
+  font-size: 1.15rem;
+  color: var(--color-text);
+  margin-top: var(--space-xs);
+  display: block;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* 6. .lined-note – Mảnh giấy kẻ dòng chồng lệch */
+.page-home .lined-note {
+  background-color: var(--color-bg-note);
+  background-image:
+    repeating-linear-gradient(transparent, transparent 23px, var(--color-ruled-line) 24px),
+    linear-gradient(90deg, transparent 28px, var(--color-margin-line) 28px, transparent 30px);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 2px 8px rgba(45, 33, 24, 0.08),
+    0 1px 3px rgba(45, 33, 24, 0.05);
+  border-radius: var(--radius-xs);
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-xl);
+  font-family: var(--font-handwriting);
+  color: var(--color-text);
+  line-height: 24px;
+  position: absolute;
+  transition: transform 0.3s ease;
+}
+
+/* 7. .film-strip – Dải film đen có lỗ răng cưa bằng radial-gradient */
+.page-home .film-strip {
+  background-color: var(--color-film);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  box-shadow: 0 4px 18px rgba(28, 24, 21, 0.3);
+  border: 1px solid #100d0b;
+  position: relative;
+  width: 100%;
+}
+
+.page-home .film-sprockets-top,
+.page-home .film-sprockets-bottom {
+  height: 10px;
+  width: 100%;
+  background-image: radial-gradient(
+    ellipse 4px 3px at center,
+    var(--color-film-hole) 95%,
+    transparent 100%
+  );
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.95;
+}
+
+.page-home .film-sprockets-top {
+  margin-bottom: 6px;
+}
+
+.page-home .film-sprockets-bottom {
+  margin-top: 6px;
+}
+
+.page-home .film-frames {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+}
+
+.page-home .film-frame {
+  height: 60px;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.18);
+}
+
+.page-home .frame-sage {
+  background-color: var(--color-sage);
+  color: var(--color-sage-dark);
+}
+
+.page-home .frame-pink {
+  background-color: var(--color-pink);
+  color: var(--color-pink-dark);
+}
+
+.page-home .frame-butter {
+  background-color: var(--color-butter);
+  color: var(--color-butter-dark);
+}
+
+.page-home .frame-icon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.85;
+}
+
+.page-home .film-caption {
+  font-family: var(--font-handwriting);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: var(--space-xs);
+  transform: rotate(-3deg);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+/* 8. .doodle – Nét vẽ tay SVG stroke mảnh màu nâu & chữ Caveat */
+.page-home .doodle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-handwriting);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+.page-home .doodle-svg {
+  stroke: var(--color-primary);
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+.page-home main h1,
+.page-home main h2,
+.page-home main h3,
+.page-home main h4,
+.page-home main h5,
+.page-home main h6,
+.page-home h1,
+.page-home h2,
+.page-home h3,
+.page-home h4,
+.page-home h5,
+.page-home h6,
+.page-home .section-title,
+.page-home .hero-title,
+.page-home .step-title,
+.page-home .card-title {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.page-home h1 {
+  font-size: 2.75rem; /* 44px */
+  letter-spacing: -0.02em;
+}
+
+.page-home h2 {
+  font-size: 2rem; /* 32px */
+  letter-spacing: -0.01em;
+}
+
+.page-home h3 {
+  font-size: 1.25rem; /* 20px */
+}
+
+.page-home p {
+  margin-bottom: 0;
+}
+
+.page-home a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.page-home a:hover {
+  color: var(--color-primary-hover);
+}
+
+.page-home :focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Container & Layout
+   ========================================================================== */
+.page-home .section {
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+  position: relative;
+}
+
+.page-home .section-alt {
+  background-color: var(--color-bg-alt);
+  border-top: 1px dashed var(--color-border);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.page-home .section-header {
+  margin-bottom: var(--space-2xl);
+  text-align: left;
+  position: relative;
+}
+
+.page-home .section-tag {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-xs);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.page-home .section-title {
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.page-home .section-desc {
+  color: var(--color-text-muted);
+  max-width: 640px;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+/* 1. Header scrolls with the page (no fixed/sticky: the whole page scrolls as one).
+   position: relative + z-index keep the mobile <details> menu above the content below. */
+.pa2 .site-header {
+  position: relative;
+  z-index: 100;
+  height: var(--header-height, 68px);
+  background-color: rgb(246, 238, 222);
+  border-bottom: 1px solid rgba(60, 42, 22, 0.1);
+  box-shadow: 0 1px 6px rgba(60, 42, 22, 0.05);
+  display: flex;
+  align-items: center;
+  transition:
+    height 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.pa2 .header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  position: relative;
+}
+
+.pa2 .logo {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex-shrink: 0;
+}
+
+.pa2 .logo:hover {
+  color: var(--color-primary);
+}
+
+.pa2 .logo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+/* Navigation ngang trên Desktop (≥768px) */
+.pa2 .main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.pa2 .nav-link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  position: relative;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pa2 .nav-link:hover {
+  color: var(--color-primary);
+}
+
+.pa2 .nav-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.pa2 .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* Cụm góc phải: Profile + Menu Mobile */
+.pa2 .header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+.pa2 .user-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.pa2 .avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 4px rgba(139, 90, 43, 0.25);
+  flex-shrink: 0;
+}
+
+.pa2 .user-name {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+/* 3. Menu <details> cho Mobile (Ẩn trên màn hình rộng >= 768px) */
+.pa2 .mobile-menu-details {
+  display: none;
+  position: relative;
+}
+
+.pa2 .mobile-menu-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3d2616;
+  background-color: #efe3c8;
+  border: 1px solid rgba(60, 42, 22, 0.2);
+  border-radius: var(--radius-xs, 4px);
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(60, 42, 22, 0.08);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pa2 .mobile-menu-summary::-webkit-details-marker,
+.pa2 .mobile-menu-summary::marker {
+  display: none;
+}
+
+.pa2 .mobile-menu-summary:hover {
+  background-color: #e6d5b0;
+  border-color: rgba(60, 42, 22, 0.35);
+}
+
+.pa2 .mobile-menu-summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Biểu tượng hamburger 3 gạch */
+.pa2 .menu-icon {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 14px;
+  height: 10px;
+}
+
+.pa2 .menu-icon span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+/* Dropdown menu bên phải, không tràn màn hình */
+.pa2 .mobile-dropdown-nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 220px;
+  max-width: min(280px, calc(100vw - 32px));
+  background-color: #faf4e8;
+  background-image:
+    linear-gradient(175deg, #fffdf8 0%, #faf4e8 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  border: 1px solid rgba(60, 42, 22, 0.18);
+  border-radius: var(--radius-sm, 6px);
+  box-shadow:
+    0 8px 24px rgba(60, 42, 22, 0.16),
+    0 2px 6px rgba(60, 42, 22, 0.08);
+  padding: var(--space-xs) 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 120;
+}
+
+.pa2 .mobile-nav-link {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #3d2616;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  border-bottom: 1px dashed rgba(60, 42, 22, 0.1);
+}
+
+.pa2 .mobile-nav-link:last-child {
+  border-bottom: none;
+}
+
+.pa2 .mobile-nav-link:hover,
+.pa2 .mobile-nav-link:focus-visible {
+  background-color: #efe3c8;
+  color: var(--color-primary);
+  outline: none;
+}
+
+/* ==========================================================================
+   Hero Section (2 Cột)
+   ========================================================================== */
+.page-home .hero {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-3xl);
+  overflow: hidden; /* Đảm bảo góc nghiêng không tràn ngang */
+}
+
+.page-home .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  grid-template-areas:
+    'intro collage'
+    'actions collage';
+  align-items: center;
+  gap: var(--space-xl) var(--space-2xl);
+  max-width: 1440px;
+}
+
+.page-home .hero-intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 2;
+}
+
+.page-home .hero-intro .hero-desc {
+  margin-bottom: 0;
+}
+
+.page-home .hero-actions {
+  grid-area: actions;
+  position: relative;
+  z-index: 2;
+}
+
+.page-home .hero-eyebrow {
+  font-size: 0.825rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.page-home .hero-title {
+  margin-bottom: var(--space-lg);
+  line-height: 1.2;
+}
+
+.page-home .hero-title em {
+  font-style: italic;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  position: relative;
+  display: inline-block;
+}
+
+.page-home .hero-title em::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background-color: rgba(207, 222, 201, 0.6);
+  z-index: -1;
+  border-radius: var(--radius-sm);
+}
+
+.page-home .hero-desc {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+  max-width: 540px;
+}
+
+.page-home .hero-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.page-home .hero-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px dashed var(--color-border);
+}
+
+.page-home .hero-feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.page-home .hero-feature-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.page-home .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs); /* Khoảng cách chuẩn 8px giữa icon và chữ */
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.page-home .btn-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.page-home .btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(139, 90, 43, 0.25);
+}
+
+.page-home .btn-primary .btn-icon {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+.page-home .btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(139, 90, 43, 0.3);
+}
+
+.page-home .btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.page-home .btn-secondary .btn-icon {
+  color: var(--color-primary);
+  stroke: var(--color-primary);
+}
+
+.page-home .btn-secondary:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.page-home .btn-card {
+  width: 100%;
+  margin-top: auto;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 1rem;
+}
+
+.page-home .btn:disabled,
+.page-home .btn[aria-disabled='true'] {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-disabled-border);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* A disabled button must not lift on hover; :hover is listed so this beats
+   the .btn-primary:hover / .btn-stamp:hover lift (higher specificity, no override flag). */
+.page-home .btn:disabled:hover,
+.page-home .btn[aria-disabled='true']:hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   Hero Visual – Scrapbook Collage (.collage container 620 / 400)
+   ========================================================================== */
+.page-home .collage {
+  grid-area: collage;
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  justify-self: end;
+  align-self: center;
+  aspect-ratio: 620 / 400;
+  container-type: inline-size;
+  margin: 0;
+}
+
+/* Các thành phần con định vị tuyệt đối theo % */
+.page-home .collage-item {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* Màu nền pastel cho các khung ảnh */
+.page-home .bg-pastel-beige {
+  background-color: #f4ebd9;
+}
+
+.page-home .bg-pastel-sage {
+  background-color: #d2ddd5;
+}
+
+.page-home .bg-pastel-pink {
+  background-color: #f4d8d8;
+}
+
+.page-home .bg-pastel-butter {
+  background-color: #f6ecd3;
+}
+
+/* Cấu trúc Polaroid: nền #FBF8F2, padding đáy dày hơn, bóng mềm 2 lớp */
+.page-home .collage-polaroid-sm,
+.page-home .collage-polaroid-sage,
+.page-home .collage-polaroid-flower {
+  background-color: #fbf8f2;
+  border-radius: 2px;
+  box-shadow:
+    0 4px 12px rgba(90, 60, 30, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.page-home .polaroid-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 1px;
+}
+
+.page-home .collage-icon {
+  width: 48%;
+  height: 48%;
+  stroke: var(--color-primary);
+}
+
+/* 8. Giấy kraft dài: left 38%, top 12%, width 32%, height 10% (z-index: 1) */
+.page-home .collage-kraft {
+  left: 38%;
+  top: 12%;
+  width: 32%;
+  height: 10%;
+  background-color: #dcc6aa;
+  border: 1px solid rgba(139, 90, 43, 0.18);
+  box-shadow: 0 2px 6px rgba(110, 80, 50, 0.1);
+  z-index: 1;
+}
+
+/* 9. Giấy kẻ dòng (repeating-linear-gradient): left 26%, top 52%, width 20%, height 22%, rotate -2deg (z-index: 1) */
+.page-home .collage-lined {
+  left: 26%;
+  top: 52%;
+  width: 20%;
+  height: 22%;
+  transform: rotate(-2deg);
+  background: repeating-linear-gradient(
+    to bottom,
+    #faf5ea,
+    #faf5ea 1.8cqw,
+    rgba(139, 90, 43, 0.18) 1.9cqw,
+    #faf5ea 2cqw
+  );
+  border: 1px solid rgba(139, 90, 43, 0.15);
+  box-shadow: 0 3px 8px rgba(90, 60, 30, 0.07);
+  z-index: 1;
+}
+
+/* 1. Polaroid nhỏ phía sau: left 4%, top 30%, width 16%, rotate -8deg (z-index: 2). Ruột nền be */
+.page-home .collage-polaroid-sm {
+  left: 4%;
+  top: 30%;
+  width: 16%;
+  aspect-ratio: 1 / 1.18;
+  transform: rotate(-8deg);
+  padding: 1cqw 1cqw 2.8cqw 1cqw;
+  z-index: 2;
+}
+
+/* 2. Film dọc 3 ô: left 12%, top 40%, width 13%, rotate -6deg (z-index: 3). 3 ô icon người/tim/sao */
+.page-home .collage-film-left {
+  left: 12%;
+  top: 40%;
+  width: 13%;
+  transform: rotate(-6deg);
+  z-index: 3;
+}
+
+/* 3. Polaroid ngang: left 18%, top 6%, width 25%, rotate -3deg (z-index: 3), băng keo trơn ở mép trên. Ruột nền sage, icon máy ảnh */
+.page-home .collage-polaroid-sage {
+  left: 18%;
+  top: 6%;
+  width: 25%;
+  aspect-ratio: 1.25 / 1;
+  transform: rotate(-3deg);
+  padding: 1cqw 1cqw 2.6cqw 1cqw;
+  z-index: 3;
+}
+
+/* 5. Polaroid ngang: left 64%, top 3%, width 22%, rotate 4deg (z-index: 3). Ruột nền be, icon hoa */
+.page-home .collage-polaroid-flower {
+  left: 64%;
+  top: 3%;
+  width: 22%;
+  aspect-ratio: 1.2 / 1;
+  transform: rotate(4deg);
+  padding: 1cqw 1cqw 2.6cqw 1cqw;
+  z-index: 3;
+}
+
+/* 6. Film dọc 3 ô: left 79%, top 32%, width 14%, rotate 3deg (z-index: 4) */
+.page-home .collage-film-right {
+  left: 79%;
+  top: 32%;
+  width: 14%;
+  transform: rotate(3deg);
+  z-index: 4;
+}
+
+/* Dải phim dọc phong cách analog với hàng lỗ răng cưa hai bên */
+.page-home .film-v-strip {
+  position: relative;
+  background-color: #201c1a;
+  border-radius: 3px;
+  padding: 2.2cqw 1.8cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.page-home .film-v-strip::before,
+.page-home .film-v-strip::after {
+  content: '';
+  position: absolute;
+  top: 1.5cqw;
+  bottom: 1.5cqw;
+  width: 0.8cqw;
+  background: repeating-linear-gradient(
+    to bottom,
+    #faf5ea 0,
+    #faf5ea 0.8cqw,
+    transparent 0.8cqw,
+    transparent 1.8cqw
+  );
+  border-radius: 1px;
+}
+
+.page-home .film-v-strip::before {
+  left: 0.5cqw;
+}
+
+.page-home .film-v-strip::after {
+  right: 0.5cqw;
+}
+
+.page-home .film-v-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-home .film-v-icon {
+  width: 52%;
+  height: 52%;
+  stroke: var(--color-primary);
+}
+
+/* 7. Ảnh ngang viền xé: left 58%, top 58%, width 26%, rotate -2deg (z-index: 5, nổi trên dải film phải). Ruột hoạ tiết đồi + mặt trời */
+.page-home .collage-torn-landscape {
+  left: 58%;
+  top: 58%;
+  width: 26%;
+  aspect-ratio: 160 / 110;
+  transform: rotate(-2deg);
+  z-index: 5;
+  clip-path: polygon(
+    0% 3%,
+    3% 0%,
+    97% 0%,
+    100% 3%,
+    98% 22%,
+    100% 45%,
+    97% 70%,
+    100% 97%,
+    97% 100%,
+    75% 98%,
+    50% 100%,
+    25% 97%,
+    3% 100%,
+    0% 97%,
+    2% 70%,
+    0% 45%,
+    2% 22%
+  );
+  filter: drop-shadow(0 3px 8px rgba(90, 60, 30, 0.12));
+}
+
+.page-home .landscape-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 4. Ảnh lớn ở giữa: left 40%, top 18%, width 28%, rotate 1deg (z-index: 5), mép dưới xé bằng clip-path. Ruột hồng, chữ "L" serif lớn */
+.page-home .collage-center-photo {
+  left: 40%;
+  top: 18%;
+  width: 28%;
+  aspect-ratio: 1 / 1.25;
+  transform: rotate(1deg);
+  z-index: 5;
+  background-color: #fbf8f2;
+  padding: 1.2cqw 1.2cqw 0 1.2cqw;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 93%,
+    97% 96%,
+    93% 92%,
+    89% 97%,
+    85% 93%,
+    80% 98%,
+    76% 92%,
+    71% 97%,
+    67% 93%,
+    62% 98%,
+    57% 92%,
+    53% 97%,
+    48% 93%,
+    43% 98%,
+    38% 92%,
+    34% 97%,
+    29% 93%,
+    24% 97%,
+    19% 92%,
+    15% 98%,
+    10% 93%,
+    6% 97%,
+    2% 92%,
+    0% 96%
+  );
+  filter: drop-shadow(0 4px 12px rgba(90, 60, 30, 0.12));
+}
+
+.page-home .center-photo-content {
+  width: 100%;
+  height: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-home .center-photo-initial {
+  font-family: var(--font-serif);
+  font-size: 11cqw;
+  font-weight: 700;
+  color: #7b3e28;
+  line-height: 1;
+}
+
+/* 10. Băng keo có chữ (font Caveat): rotate 35deg (z-index: 6) – nền bán trong suốt thật, hai đầu răng cưa không cắt chữ */
+.page-home .collage-tape-text {
+  position: absolute;
+  z-index: 6;
+  font-family: var(--font-handwriting);
+  font-weight: 700;
+  color: #4a2b11;
+  background-color: rgba(246, 236, 214, 0.85);
+  box-shadow: 0 2px 6px rgba(90, 60, 30, 0.14);
+  padding: 0.35cqw 2.2cqw;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  backdrop-filter: blur(1px);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    97% 20%,
+    100% 40%,
+    97% 60%,
+    100% 80%,
+    97% 100%,
+    0% 100%,
+    3% 80%,
+    0% 60%,
+    3% 40%,
+    0% 20%
+  );
+}
+
+/* "24.10.2026" chéo góc dưới-trái ảnh 4 */
+.page-home .collage-tape-date {
+  left: 33%;
+  top: 48%;
+  font-size: 2.3cqw;
+  transform: rotate(35deg);
+}
+
+/* "Phòng B" chéo góc trên-trái ảnh 5 */
+.page-home .collage-tape-room {
+  left: 60%;
+  top: 2%;
+  font-size: 2.5cqw;
+  transform: rotate(35deg);
+}
+
+/* 11. 3 băng keo trơn bán trong suốt (z-index: 6) */
+.page-home .collage-tape-plain {
+  position: absolute;
+  z-index: 6;
+  background-color: rgba(246, 238, 222, 0.78);
+  box-shadow: 0 1px 3px rgba(90, 60, 30, 0.08);
+  clip-path: polygon(0% 0%, 100% 0%, 97% 50%, 100% 100%, 0% 100%, 3% 50%);
+}
+
+/* Mép trên ảnh 3 */
+.page-home .tape-photo3 {
+  left: 25%;
+  top: 3.5%;
+  width: 10%;
+  height: 4.8%;
+  transform: rotate(-2deg);
+}
+
+/* Mép trên ảnh 5 */
+.page-home .tape-photo5 {
+  left: 70%;
+  top: 1%;
+  width: 9%;
+  height: 4.5%;
+  transform: rotate(3deg);
+}
+
+/* Giữa ảnh 8 */
+.page-home .tape-paper8 {
+  left: 49%;
+  top: 9.5%;
+  width: 9%;
+  height: 4.8%;
+  transform: rotate(1deg);
+}
+
+/* 12. SVG overlay phủ toàn khung (z-index: 7) */
+.page-home .collage-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.page-home .collage-caption-text {
+  font-family: var(--font-handwriting);
+  font-size: 28px;
+  font-weight: 700;
+  fill: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Section 01 – Dịch vụ (Scrapbook Kraft Paper, Washi Tape, Stickers, Polaroids)
+   ========================================================================== */
+.page-home #dich-vu {
+  position: relative;
+}
+
+.page-home .dich-vu-header {
+  position: relative;
+  display: inline-block;
+  max-width: 800px;
+}
+
+/* Ngôi sao vẽ tay cạnh tiêu đề section (dời sang trái để không đè vào chữ '0') */
+.page-home .doodle-star-wrap {
+  position: absolute;
+  top: 10px;
+  left: -76px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.page-home .doodle-star-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Gạch chân nguệch ngoạc dưới "chọn ảnh trong tài khoản" */
+.page-home .doodle-underline-wrap {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.page-home .doodle-squiggly-svg {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 10px;
+  pointer-events: none;
+}
+
+/* Grid 3 thẻ dịch vụ */
+.page-home .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  align-items: stretch;
+  position: relative;
+  padding: var(--space-md) 0;
+}
+
+/* Thẻ giấy kraft */
+.page-home .service-card {
+  position: relative;
+  border-radius: var(--radius-xs);
+  padding: calc(var(--space-xl) + 12px) var(--space-lg) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  filter: drop-shadow(0 4px 10px rgba(60, 42, 22, 0.12))
+    drop-shadow(0 14px 26px rgba(60, 42, 22, 0.08));
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+  z-index: 2;
+}
+
+/* Nền giấy kraft be ấm có vân giấy bằng SVG feTurbulence */
+.page-home .service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(175deg, #efe3c8 0%, #e6d5b0 100%);
+  background-image:
+    linear-gradient(175deg, #efe3c8 0%, #e6d5b0 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Mép xé 4 cạnh không đều và góc xoay riêng cho từng thẻ */
+.page-home .card-kraft-1 {
+  transform: rotate(-1deg);
+}
+
+.page-home .card-kraft-1::before {
+  clip-path: polygon(
+    0% 6px,
+    4% 2px,
+    9% 7px,
+    14% 3px,
+    19% 6px,
+    24% 2px,
+    30% 7px,
+    36% 3px,
+    42% 6px,
+    48% 2px,
+    54% 7px,
+    60% 3px,
+    67% 6px,
+    73% 2px,
+    80% 7px,
+    86% 3px,
+    92% 6px,
+    97% 2px,
+    100% 5px,
+    calc(100% - 3px) 6%,
+    calc(100% - 7px) 13%,
+    calc(100% - 2px) 20%,
+    calc(100% - 6px) 28%,
+    calc(100% - 2px) 36%,
+    calc(100% - 7px) 44%,
+    calc(100% - 3px) 52%,
+    calc(100% - 6px) 60%,
+    calc(100% - 2px) 68%,
+    calc(100% - 7px) 76%,
+    calc(100% - 3px) 84%,
+    calc(100% - 6px) 92%,
+    calc(100% - 2px) 97%,
+    calc(100% - 5px) calc(100% - 3px),
+    94% calc(100% - 7px),
+    88% calc(100% - 2px),
+    81% calc(100% - 6px),
+    75% calc(100% - 3px),
+    69% calc(100% - 7px),
+    62% calc(100% - 2px),
+    56% calc(100% - 6px),
+    49% calc(100% - 3px),
+    43% calc(100% - 7px),
+    37% calc(100% - 2px),
+    30% calc(100% - 6px),
+    24% calc(100% - 2px),
+    18% calc(100% - 7px),
+    11% calc(100% - 3px),
+    5% calc(100% - 6px),
+    3px calc(100% - 4px),
+    6px 93%,
+    2px 86%,
+    7px 79%,
+    3px 72%,
+    6px 64%,
+    2px 57%,
+    7px 49%,
+    3px 42%,
+    6px 34%,
+    2px 27%,
+    7px 19%,
+    3px 12%,
+    6px 5%
+  );
+}
+
+.page-home .card-kraft-2 {
+  transform: rotate(0.5deg);
+}
+
+.page-home .card-kraft-2::before {
+  clip-path: polygon(
+    0% 4px,
+    5% 7px,
+    10% 2px,
+    16% 6px,
+    22% 1px,
+    28% 6px,
+    35% 2px,
+    41% 7px,
+    47% 3px,
+    53% 6px,
+    59% 2px,
+    66% 7px,
+    72% 3px,
+    78% 6px,
+    85% 2px,
+    91% 7px,
+    96% 3px,
+    100% 6px,
+    calc(100% - 6px) 7%,
+    calc(100% - 2px) 15%,
+    calc(100% - 7px) 23%,
+    calc(100% - 3px) 31%,
+    calc(100% - 6px) 39%,
+    calc(100% - 2px) 47%,
+    calc(100% - 7px) 55%,
+    calc(100% - 3px) 63%,
+    calc(100% - 6px) 71%,
+    calc(100% - 2px) 79%,
+    calc(100% - 7px) 87%,
+    calc(100% - 3px) 94%,
+    calc(100% - 4px) calc(100% - 2px),
+    95% calc(100% - 6px),
+    89% calc(100% - 2px),
+    83% calc(100% - 7px),
+    76% calc(100% - 3px),
+    70% calc(100% - 6px),
+    63% calc(100% - 2px),
+    57% calc(100% - 7px),
+    51% calc(100% - 3px),
+    44% calc(100% - 6px),
+    38% calc(100% - 2px),
+    31% calc(100% - 7px),
+    25% calc(100% - 3px),
+    19% calc(100% - 6px),
+    12% calc(100% - 2px),
+    6% calc(100% - 7px),
+    2px calc(100% - 5px),
+    7px 92%,
+    3px 85%,
+    6px 77%,
+    2px 69%,
+    7px 61%,
+    3px 53%,
+    6px 45%,
+    2px 37%,
+    7px 29%,
+    3px 21%,
+    6px 13%,
+    2px 6%
+  );
+}
+
+.page-home .card-kraft-3 {
+  transform: rotate(-0.5deg);
+}
+
+.page-home .card-kraft-3::before {
+  clip-path: polygon(
+    0% 5px,
+    6% 2px,
+    12% 6px,
+    18% 2px,
+    25% 7px,
+    32% 3px,
+    38% 6px,
+    45% 2px,
+    52% 7px,
+    58% 3px,
+    65% 6px,
+    71% 2px,
+    77% 7px,
+    84% 3px,
+    90% 6px,
+    96% 2px,
+    100% 4px,
+    calc(100% - 2px) 8%,
+    calc(100% - 6px) 16%,
+    calc(100% - 2px) 24%,
+    calc(100% - 7px) 32%,
+    calc(100% - 3px) 40%,
+    calc(100% - 6px) 48%,
+    calc(100% - 2px) 56%,
+    calc(100% - 7px) 64%,
+    calc(100% - 3px) 72%,
+    calc(100% - 6px) 80%,
+    calc(100% - 2px) 88%,
+    calc(100% - 6px) 95%,
+    calc(100% - 3px) calc(100% - 5px),
+    93% calc(100% - 2px),
+    87% calc(100% - 6px),
+    80% calc(100% - 2px),
+    74% calc(100% - 7px),
+    67% calc(100% - 3px),
+    61% calc(100% - 6px),
+    54% calc(100% - 2px),
+    48% calc(100% - 7px),
+    41% calc(100% - 3px),
+    35% calc(100% - 6px),
+    28% calc(100% - 2px),
+    22% calc(100% - 7px),
+    16% calc(100% - 3px),
+    9% calc(100% - 6px),
+    3% calc(100% - 2px),
+    4px calc(100% - 4px),
+    2px 94%,
+    6px 87%,
+    2px 80%,
+    7px 73%,
+    3px 65%,
+    6px 58%,
+    2px 50%,
+    7px 43%,
+    3px 35%,
+    6px 28%,
+    2px 20%,
+    6px 13%,
+    2px 6%
+  );
+}
+
+.page-home .card-kraft-1:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  filter: drop-shadow(0 8px 18px rgba(60, 42, 22, 0.18))
+    drop-shadow(0 18px 32px rgba(60, 42, 22, 0.1));
+}
+
+.page-home .card-kraft-2:hover {
+  transform: translateY(-4px) rotate(0.5deg);
+  filter: drop-shadow(0 8px 18px rgba(60, 42, 22, 0.18))
+    drop-shadow(0 18px 32px rgba(60, 42, 22, 0.1));
+}
+
+.page-home .card-kraft-3:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  filter: drop-shadow(0 8px 18px rgba(60, 42, 22, 0.18))
+    drop-shadow(0 18px 32px rgba(60, 42, 22, 0.1));
+}
+
+/* Băng keo washi tape với hai đầu răng cưa */
+.page-home .washi-tape {
+  position: absolute;
+  height: 24px;
+  width: 90px;
+  opacity: 0.88;
+  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.15);
+  clip-path: polygon(
+    0% 0%,
+    4px 4px,
+    0% 8px,
+    4px 12px,
+    0% 16px,
+    4px 20px,
+    0% 24px,
+    100% 24px,
+    calc(100% - 4px) 20px,
+    100% 16px,
+    calc(100% - 4px) 12px,
+    100% 8px,
+    calc(100% - 4px) 4px,
+    100% 0%,
+    0% 0%
+  );
+  z-index: 6;
+  pointer-events: none;
+}
+
+.page-home .tape-crab {
+  background-color: rgba(181, 100, 60, 0.88); /* #B5643C gạch cua */
+}
+
+.page-home .tape-moss {
+  background-color: rgba(94, 115, 84, 0.88); /* #5E7354 xanh rêu */
+}
+
+.page-home .tape-mustard {
+  background-color: rgba(201, 162, 74, 0.88); /* #C9A24A vàng mù tạt */
+}
+
+.page-home .tape-striped {
+  background: repeating-linear-gradient(
+    135deg,
+    #b5643c 0px,
+    #b5643c 6px,
+    #f4ebd9 6px,
+    #f4ebd9 10px,
+    #5e7354 10px,
+    #5e7354 16px,
+    #f4ebd9 16px,
+    #f4ebd9 20px,
+    #c9a24a 20px,
+    #c9a24a 26px,
+    #f4ebd9 26px,
+    #f4ebd9 30px
+  );
+  opacity: 0.92;
+}
+
+.page-home .card-tape-tl {
+  top: -12px;
+  left: 20px;
+  transform: rotate(-18deg);
+}
+
+.page-home .card-tape-tr {
+  top: -10px;
+  right: 25px;
+  width: 95px;
+  transform: rotate(8deg);
+}
+
+.page-home .card-tape-bl {
+  bottom: 12px;
+  left: -20px;
+  width: 76px;
+  transform: rotate(45deg);
+}
+
+/* Kẹp giấy kim loại trên thẻ 1 */
+.page-home .paperclip-wrap {
+  position: absolute;
+  top: -18px;
+  left: 62%;
+  width: 22px;
+  height: 52px;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.page-home .paperclip-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Stickers viền trắng dày + bóng nhẹ */
+.page-home .sticker-grad-cap {
+  position: absolute;
+  top: -14px;
+  right: -12px;
+  width: 72px;
+  height: 56px;
+  z-index: 6;
+  filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(0 3px 6px rgba(45, 33, 24, 0.22));
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+
+.page-home .sticker-diploma {
+  position: absolute;
+  top: 155px;
+  right: -14px;
+  width: 64px;
+  height: 44px;
+  z-index: 6;
+  filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(0 3px 6px rgba(45, 33, 24, 0.22));
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.page-home .doodle-sunflower {
+  position: absolute;
+  left: calc(33.333% - 24px);
+  bottom: -22px;
+  width: 68px;
+  height: 98px;
+  z-index: 7;
+  filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(0 3px 6px rgba(45, 33, 24, 0.22));
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+
+.page-home .sunflower-tape {
+  position: absolute;
+  bottom: 8px;
+  left: 5px;
+  width: 58px;
+  height: 18px;
+  background-color: rgba(235, 215, 175, 0.85);
+  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.15);
+  clip-path: polygon(
+    0% 0%,
+    3px 3px,
+    0% 6px,
+    3px 9px,
+    0% 12px,
+    3px 15px,
+    0% 18px,
+    100% 18px,
+    calc(100% - 3px) 15px,
+    100% 12px,
+    calc(100% - 3px) 9px,
+    100% 6px,
+    calc(100% - 3px) 3px,
+    100% 0%,
+    0% 0%
+  );
+  transform: rotate(12deg);
+}
+
+.page-home .sticker-camera {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 74px;
+  height: 54px;
+  z-index: 6;
+  filter: drop-shadow(0 0 0 3px #ffffff) drop-shadow(0 3px 6px rgba(45, 33, 24, 0.22));
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* Khung ảnh Polaroid ruột pastel */
+.page-home .polaroid {
+  background-color: #fbf8f2;
+  padding: var(--space-xs) var(--space-xs) var(--space-md) var(--space-xs);
+  box-shadow:
+    0 3px 8px rgba(45, 33, 24, 0.18),
+    0 1px 3px rgba(45, 33, 24, 0.1);
+  border-radius: 2px;
+  position: absolute;
+  pointer-events: none;
+}
+
+.page-home .polaroid-card1-top {
+  top: 190px;
+  left: -48px;
+  width: 82px;
+  transform: rotate(-7deg);
+  z-index: 4;
+}
+
+.page-home .polaroid-card1-bottom {
+  top: 295px;
+  left: -38px;
+  width: 82px;
+  transform: rotate(4deg);
+  z-index: 5;
+}
+
+.page-home .polaroid-card2 {
+  top: -24px;
+  right: -24px;
+  width: 90px;
+  transform: rotate(6deg);
+  z-index: 4;
+}
+
+.page-home .polaroid-card3 {
+  top: 25px;
+  right: -42px;
+  width: 88px;
+  transform: rotate(6deg);
+  z-index: 4;
+}
+
+/* Dải film dọc 3 ô ở thẻ 3 */
+.page-home .card-kraft-3 .card-features {
+  padding-right: var(--space-2xl); /* Tránh bị dải film strip che chữ */
+}
+
+/* Dải film dọc 3 ô ở thẻ 3 */
+.page-home .film-strip-card3 {
+  position: absolute;
+  top: 145px;
+  right: -48px;
+  width: 70px;
+  background-color: #1a1817;
+  padding: var(--space-xs) var(--space-xs);
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: rotate(-3deg);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+
+.page-home .film-strip-card3::before,
+.page-home .film-strip-card3::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 4px,
+    #fbf8f2 4px,
+    #fbf8f2 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+
+.page-home .film-strip-card3::before {
+  left: 2px;
+}
+
+.page-home .film-strip-card3::after {
+  right: 2px;
+}
+
+.page-home .film-frame-slot {
+  margin: 0 var(--space-2xs);
+  background: #000;
+  padding: var(--space-2xs);
+}
+
+.page-home .film-frame-slot .photo-slot {
+  aspect-ratio: 1 / 1;
+}
+
+/* Khung slot ảnh chuẩn hoá cho polaroid & film */
+.page-home .photo-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #e8dfd0;
+}
+
+.page-home .photo-slot > svg,
+.page-home .photo-slot > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Icon kiểu con dấu viền đôi */
+.page-home .card-stamp-seal {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  border: 2px solid currentColor;
+  box-shadow:
+    inset 0 0 0 2px #efe3c8,
+    inset 0 0 0 3.5px currentColor;
+  flex-shrink: 0;
+}
+
+.page-home .seal-butter {
+  color: #b5643c;
+  background-color: rgba(181, 100, 60, 0.08);
+}
+
+.page-home .seal-sage {
+  color: #5e7354;
+  background-color: rgba(94, 115, 84, 0.08);
+}
+
+.page-home .seal-pink {
+  color: #8c4e43;
+  background-color: rgba(140, 78, 67, 0.08);
+}
+
+.page-home .stamp-icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* Tiêu đề & giá tiền */
+.page-home .card-title {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-xs);
+  color: #2b2625;
+}
+
+.page-home .card-price {
+  font-family: var(--font-heading);
+  font-variant-numeric: lining-nums;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+}
+
+.page-home .price-prefix {
+  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+.page-home .price-amount {
+  font-size: 1.55rem;
+  font-family: var(--font-heading);
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+  color: #b5643c; /* Màu gạch cua */
+  letter-spacing: -0.01em;
+}
+
+.page-home .price-unit {
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-light);
+  font-weight: normal;
+}
+
+.page-home .card-features {
+  list-style: none;
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex-grow: 1;
+}
+
+.page-home .card-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.page-home .card-feature-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: var(--space-2xs);
+}
+
+/* Nút Xem chi tiết kiểu tem thư */
+.page-home .btn-stamp {
+  width: 100%;
+  background-color: #d8c7a6;
+  color: #4a2e18;
+  border: 1.5px solid #8b6543;
+  outline: 1.5px dashed #8b6543;
+  outline-offset: -5px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-lg);
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.1);
+  /* PA#3: "Xem chi tiết" is a real link to /packages/:id (PA#2 had a disabled button
+     with cursor: not-allowed). Only a disabled stamp keeps the "not allowed" cursor. */
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  margin-top: auto;
+}
+
+.page-home a.btn-stamp:hover {
+  background-color: #cdb894;
+  color: #3d2616;
+  transform: translateY(-1px);
+}
+
+/* The dashed outline is decoration, so keyboard focus gets its own ring */
+.page-home a.btn-stamp:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.page-home .btn-stamp:disabled,
+.page-home .btn-stamp[aria-disabled='true'] {
+  opacity: 0.95;
+  cursor: not-allowed;
+}
+
+.page-home .card-disabled-note {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin-top: var(--space-xs);
+  font-style: italic;
+}
+
+/* Ghi chú nét vẽ tay Caveat & mũi tên */
+.page-home .doodle-note-edge {
+  position: absolute;
+  bottom: 58px;
+  right: -24px;
+  font-family: var(--font-handwriting);
+  font-size: 1.15rem;
+  color: #5c3d24;
+  line-height: 1.1;
+  text-align: right;
+  transform: rotate(-4deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-home .doodle-note-tape {
+  position: absolute;
+  top: 68px;
+  right: -10px;
+  font-family: var(--font-handwriting);
+  font-size: 1.15rem;
+  color: #5c3d24;
+  line-height: 1.1;
+  transform: rotate(-2deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-home .doodle-arrow-curved {
+  display: block;
+  margin-left: auto;
+  margin-top: var(--space-2xs);
+}
+
+.page-home .doodle-arrow-card1 {
+  position: absolute;
+  bottom: 52px;
+  right: 18px;
+  width: 32px;
+  height: 36px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Accessibility utility */
+.page-home .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Section 02 – Quy trình (Scrapbook Stepped Cards, Patterned Washi, Spiral Holes, Doodles)
+   ========================================================================== */
+.page-home #quy-trinh {
+  position: relative;
+}
+
+/* 1. Header Section 02: 2 cột đối diện (label + desc bên trái, tiêu đề cong bên phải) */
+.page-home .process-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 1.4fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'label title'
+    'desc title';
+  align-items: center;
+  gap: var(--space-xs) var(--space-2xl);
+  text-align: left;
+  max-width: 100%;
+  margin: 0 0 var(--space-2xl);
+}
+
+/* 7. Nhãn "02 QUY TRÌNH" có gạch chân đôi vẽ tay SVG */
+.page-home .process-tag-wrap {
+  grid-area: label;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: start;
+  align-self: end;
+  margin-bottom: var(--space-xs);
+}
+
+.page-home .tag-double-underline-svg {
+  width: 116px;
+  height: 14px;
+  margin-top: var(--space-2xs);
+  pointer-events: none;
+}
+
+/* Cột mô tả dưới nhãn bên trái */
+.page-home .process-desc {
+  grid-area: desc;
+  margin: 0;
+  max-width: 460px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* Cột tiêu đề lượn sóng đối diện nhãn bên phải */
+.page-home .process-title-area {
+  grid-area: title;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.page-home .process-curved-heading {
+  margin: 0;
+  width: 100%;
+  max-width: 600px;
+  line-height: 1;
+}
+
+.page-home .process-curved-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.page-home .curved-title-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 42px;
+  fill: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+/* 4. Dời ngôi sao doodle sang góc trên phải tiêu đề (đặt xa nhãn, không đè lên chữ) */
+.page-home .curved-title-doodle {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  width: 44px;
+  height: 38px;
+  pointer-events: none;
+}
+
+/* Khung chứa các bước */
+.page-home .steps-wrapper {
+  position: relative;
+  width: 100%;
+  padding: var(--space-xl) 0 var(--space-2xl);
+}
+
+/* 1. Cấu trúc danh sách các bước */
+.page-home .steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: flex-start;
+  position: relative;
+}
+
+/* 2. Bố cục bậc thang (≥1024px) & góc xoay */
+.page-home .step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.page-home .step-01 {
+  --step-rot: -2deg;
+  transform: rotate(var(--step-rot));
+  margin-top: 0;
+  z-index: 1;
+}
+
+.page-home .step-02 {
+  --step-rot: 1.5deg;
+  transform: rotate(var(--step-rot));
+  margin-top: 6%;
+  margin-left: calc(var(--space-xs) * -1); /* Giảm độ chồng mép để không che chữ bước 01 */
+  z-index: 2;
+}
+
+.page-home .step-03 {
+  --step-rot: -1deg;
+  transform: rotate(var(--step-rot));
+  margin-top: 12%;
+  margin-left: calc(var(--space-xs) * -1); /* Giảm độ chồng mép để không che chữ bước 02 */
+  z-index: 3;
+}
+
+.page-home .step-04 {
+  --step-rot: 2deg;
+  transform: rotate(var(--step-rot));
+  margin-top: 18%;
+  margin-left: calc(var(--space-xs) * -1);
+  z-index: 4;
+}
+
+.page-home .step:hover {
+  transform: translateY(-5px) rotate(var(--step-rot));
+}
+
+/* 3. Lớp giấy nền lệch góc phía sau (::before) */
+.page-home .step-01::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -8px;
+  right: 6px;
+  bottom: 6px;
+  background-color: #d8c3a4;
+  transform: rotate(-4deg);
+  border-radius: 2px;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(
+    0% 3px,
+    20% 0%,
+    40% 3px,
+    60% 0%,
+    80% 3px,
+    100% 0%,
+    98% 30%,
+    100% 60%,
+    97% 90%,
+    100% 100%,
+    80% 98%,
+    50% 100%,
+    20% 97%,
+    0% 100%,
+    2% 70%,
+    0% 35%
+  );
+  box-shadow: 0 2px 8px rgba(60, 42, 22, 0.08);
+}
+
+.page-home .step-02::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: -4px; /* Thu hẹp chìa sang trái để bảo vệ chữ bước 01 */
+  right: 4px;
+  bottom: -14px;
+  background-color: #ccafa0;
+  transform: rotate(-3.5deg);
+  border-radius: 2px;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(
+    0% 4px,
+    25% 1px,
+    50% 5px,
+    75% 2px,
+    100% 4px,
+    98% 40%,
+    100% 80%,
+    97% 100%,
+    70% 97%,
+    40% 100%,
+    10% 98%,
+    0% 100%,
+    3% 60%,
+    1% 20%
+  );
+  box-shadow: 0 2px 8px rgba(60, 42, 22, 0.08);
+}
+
+.page-home .step-03::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -6px;
+  right: 8px;
+  bottom: -8px;
+  background-color: #e2cca8;
+  transform: rotate(3deg);
+  border-radius: 2px;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(60, 42, 22, 0.08);
+}
+
+.page-home .step-04::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -8px;
+  right: 6px;
+  bottom: -6px;
+  background-color: #e8d9c5;
+  transform: rotate(-2.5deg);
+  border-radius: 2px;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(
+    0% 3px,
+    25% 0%,
+    50% 3px,
+    75% 1px,
+    100% 3px,
+    98% 40%,
+    100% 80%,
+    97% 100%,
+    70% 98%,
+    35% 100%,
+    0% 98%,
+    2% 60%,
+    0% 20%
+  );
+  box-shadow: 0 2px 8px rgba(60, 42, 22, 0.08);
+}
+
+/* Tờ giấy sổ lò xo có hàng lỗ xé phía sau bước 03 (radial-gradient) */
+.page-home .spiral-notebook-sheet {
+  position: absolute;
+  top: -36px;
+  left: -4px; /* Thu hẹp chìa sang trái để bảo vệ chữ mô tả bước 02 */
+  right: -8px;
+  bottom: 4px;
+  background-color: #d8c0a0;
+  background-image:
+    radial-gradient(circle 4.5px at 14px 14px, #faf7f2 98%, transparent 100%),
+    linear-gradient(180deg, rgba(60, 40, 20, 0.08) 0%, transparent 26px);
+  background-size:
+    24px 100%,
+    100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  border-radius: 2px;
+  transform: rotate(2.5deg);
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(60, 42, 22, 0.1));
+  clip-path: polygon(
+    0% 4px,
+    5% 0%,
+    10% 4px,
+    15% 0%,
+    20% 4px,
+    25% 0%,
+    30% 4px,
+    35% 0%,
+    40% 4px,
+    45% 0%,
+    50% 4px,
+    55% 0%,
+    60% 4px,
+    65% 0%,
+    70% 4px,
+    75% 0%,
+    80% 4px,
+    85% 0%,
+    90% 4px,
+    95% 0%,
+    100% 4px,
+    98% 30%,
+    100% 65%,
+    98% 100%,
+    80% 98%,
+    50% 100%,
+    20% 98%,
+    0% 100%,
+    2% 70%,
+    0% 30%
+  );
+}
+
+/* 5. Thẻ giấy chính & Bảo vệ chữ không bị che khuất */
+.page-home .step-card {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-lg);
+  border-radius: 2px;
+  filter: drop-shadow(0 4px 10px rgba(60, 42, 22, 0.12))
+    drop-shadow(0 12px 22px rgba(60, 42, 22, 0.08));
+}
+
+/* Tăng padding-right cho bước 01 và 02 để chữ mô tả không bị mép thẻ kế tiếp che */
+.page-home .step-01 .step-card {
+  padding-right: var(--space-xl);
+}
+
+.page-home .step-02 .step-card {
+  padding-right: var(--space-xl);
+}
+
+/* Bước 01: Giấy kraft nâu nhạt mép xé */
+.page-home .step-01 .step-card {
+  background: linear-gradient(172deg, #ece0cb 0%, #dfceb4 100%);
+  clip-path: polygon(
+    0% 3px,
+    10% 1px,
+    22% 4px,
+    35% 1px,
+    48% 4px,
+    62% 2px,
+    75% 5px,
+    88% 2px,
+    100% 3px,
+    98% 25%,
+    100% 48%,
+    97% 72%,
+    100% 92%,
+    98% 100%,
+    86% 98%,
+    72% 100%,
+    58% 97%,
+    42% 100%,
+    28% 98%,
+    14% 100%,
+    0% 98%,
+    2% 78%,
+    0% 52%,
+    3% 28%
+  );
+}
+
+/* Bước 02: Giấy kem trơn mép dưới xé */
+.page-home .step-02 .step-card {
+  background: linear-gradient(175deg, #fffdf8 0%, #faf4e8 100%);
+  clip-path: polygon(
+    0% 2px,
+    15% 1px,
+    30% 3px,
+    50% 1px,
+    70% 3px,
+    85% 1px,
+    100% 2px,
+    99% 25%,
+    100% 55%,
+    98% 80%,
+    100% 100%,
+    90% 97%,
+    80% 100%,
+    68% 96%,
+    55% 100%,
+    42% 96%,
+    30% 100%,
+    18% 97%,
+    8% 100%,
+    0% 97%,
+    1% 75%,
+    0% 50%,
+    2% 25%
+  );
+}
+
+/* Bước 03: Giấy vân thô có hạt */
+.page-home .step-03 .step-card {
+  background:
+    linear-gradient(170deg, rgba(245, 238, 219, 0.95) 0%, rgba(235, 221, 194, 0.95) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  clip-path: polygon(
+    0% 3px,
+    18% 1px,
+    34% 4px,
+    52% 2px,
+    68% 4px,
+    84% 1px,
+    100% 3px,
+    98% 30%,
+    100% 60%,
+    98% 85%,
+    100% 100%,
+    85% 98%,
+    70% 100%,
+    54% 97%,
+    38% 100%,
+    22% 97%,
+    0% 100%,
+    2% 70%,
+    0% 40%,
+    2% 15%
+  );
+}
+
+/* Bước 04: Giấy trắng mép dưới xé */
+.page-home .step-04 .step-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9f7 100%);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - 12px),
+    96% 100%,
+    91% calc(100% - 8px),
+    85% calc(100% - 2px),
+    79% calc(100% - 10px),
+    72% calc(100% - 3px),
+    66% calc(100% - 9px),
+    60% calc(100% - 1px),
+    53% calc(100% - 8px),
+    47% calc(100% - 3px),
+    41% calc(100% - 10px),
+    34% calc(100% - 2px),
+    28% calc(100% - 9px),
+    21% calc(100% - 1px),
+    15% calc(100% - 7px),
+    9% calc(100% - 2px),
+    4% calc(100% - 8px),
+    0% calc(100% - 4px)
+  );
+}
+
+/* 4. Băng keo hoạ tiết (repeating-linear-gradient / radial-gradient) */
+.page-home .tape-moss-dots {
+  background-color: rgba(94, 115, 84, 0.88);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.88) 2px, transparent 2.2px);
+  background-size: 11px 11px;
+  background-position: 2px 2px;
+}
+
+.page-home .tape-blue-dots {
+  background-color: rgba(100, 142, 168, 0.9);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.88) 2px, transparent 2.2px);
+  background-size: 11px 11px;
+  background-position: 2px 2px;
+}
+
+.page-home .tape-crab-caro {
+  background-color: rgba(181, 100, 60, 0.9);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.4) 5px,
+      rgba(255, 255, 255, 0.4) 9px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 255, 255, 0.4) 5px,
+      rgba(255, 255, 255, 0.4) 9px
+    );
+}
+
+.page-home .tape-teal-grid {
+  background-color: rgba(112, 168, 164, 0.9);
+  background-image:
+    linear-gradient(rgba(40, 85, 80, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 85, 80, 0.35) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+/* Vị trí các miếng băng keo */
+.page-home .step-tape-01 {
+  top: -10px;
+  left: 20px;
+  width: 95px;
+  transform: rotate(-14deg);
+}
+
+.page-home .step-tape-02 {
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.page-home .step-tape-02-bottom {
+  bottom: -14px;
+  right: -24px;
+  width: 95px;
+  transform: rotate(26deg);
+  z-index: 7;
+}
+
+.page-home .step-tape-03 {
+  top: -12px;
+  left: 50%;
+  width: 95px;
+  transform: translateX(-50%) rotate(-1deg);
+}
+
+.page-home .step-tape-04 {
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  transform: translateX(-50%) rotate(1deg);
+}
+
+/* Kẹp giấy kim loại trên bước 04 */
+.page-home .step-paperclip {
+  top: -24px;
+  left: 18%;
+  transform: rotate(6deg);
+  z-index: 8;
+}
+
+/* 5. Typography */
+.page-home .step-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-variant-numeric: lining-nums;
+  font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  color: #3d2616;
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.02em;
+}
+
+.page-home .step-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #24140a;
+  line-height: 1.25;
+  margin-bottom: var(--space-xs);
+}
+
+.page-home .step-desc {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: #584537;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* 6. SVG Mũi tên cong vẽ tay nối các bước & Doodles */
+.page-home .step-arrow {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.page-home .step-arrow-1-2 {
+  right: -24px;
+  top: 38%;
+  width: 48px;
+  height: 30px;
+}
+
+.page-home .step-arrow-2-3 {
+  right: -24px;
+  top: 34%;
+  width: 50px;
+  height: 36px;
+}
+
+.page-home .step-arrow-3-4 {
+  right: -24px;
+  top: 36%;
+  width: 48px;
+  height: 30px;
+}
+
+.page-home .step-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.page-home .step-arrow-down {
+  display: none;
+}
+
+/* Doodles rải các góc */
+.page-home .step-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.page-home .step-doodle-bl-01 {
+  bottom: -22px;
+  left: -28px;
+  width: 44px;
+  height: 54px;
+}
+
+.page-home .step-doodle-star-02 {
+  top: -24px;
+  left: -20px;
+  width: 24px;
+  height: 24px;
+}
+
+.page-home .step-doodle-bottom-03 {
+  bottom: -24px;
+  right: 10px;
+  width: 62px;
+  height: 26px;
+}
+
+.page-home .step-doodle-bottom-04 {
+  bottom: -18px;
+  right: -24px;
+  width: 32px;
+  height: 32px;
+}
+
+.page-home .step-doodle svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive cho Section 02 Quy trình */
+/* 768–1023px: lưới 2×2, giữ băng keo và xoay, bỏ bậc thang, ẩn mũi tên ngang */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page-home .process-header {
+    gap: var(--space-xs) var(--space-lg);
+  }
+
+  .page-home .steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2xl) var(--space-xl);
+  }
+
+  .page-home .step-01,
+  .page-home .step-02,
+  .page-home .step-03,
+  .page-home .step-04 {
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  /* The tilted cards in the right column reach past the container edge at 768px;
+     inline padding gives the tilt room, and the doodle sits inside the card. */
+  .page-home .steps {
+    padding-inline: var(--space-md);
+  }
+
+  .page-home .step-doodle-bottom-04 {
+    right: 0;
+  }
+
+  .page-home .step-arrow {
+    display: none;
+  }
+
+  .page-home .step-arrow-down {
+    display: none;
+  }
+}
+
+/* 3. Dưới 768px: 1 cột theo thứ tự nhãn -> tiêu đề cong -> mô tả, không tràn khung ở 360px */
+@media (max-width: 767px) {
+  .page-home .process-header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'label'
+      'title'
+      'desc';
+    gap: var(--space-xs);
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .page-home .process-tag-wrap {
+    justify-self: center;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+  }
+
+  .page-home .process-title-area {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .page-home .process-curved-heading {
+    max-width: 100%;
+  }
+
+  .page-home .curved-title-text {
+    font-size: 44px;
+  }
+
+  .page-home .process-desc {
+    justify-self: center;
+    text-align: center;
+    margin: var(--space-xs) auto 0;
+  }
+
+  .page-home .curved-title-doodle {
+    display: none;
+  }
+
+  .page-home .steps {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+    gap: 0;
+    /* Room for the tilted cards: without it they poke 1px past a 360px screen */
+    padding-inline: var(--space-xs);
+  }
+
+  .page-home .step-01,
+  .page-home .step-02,
+  .page-home .step-03,
+  .page-home .step-04 {
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  .page-home .step-01 .step-card,
+  .page-home .step-02 .step-card {
+    padding-right: var(--space-lg);
+  }
+
+  .page-home .step-tape-02-bottom {
+    right: 8px;
+  }
+
+  .page-home .step-arrow {
+    display: none;
+  }
+
+  .page-home .step-arrow-down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: var(--space-md) auto;
+    width: 28px;
+    height: 36px;
+    pointer-events: none;
+  }
+
+  .page-home .step-04 .step-arrow-down {
+    display: none;
+  }
+
+  .page-home .step-doodle {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.pa2 .site-footer {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-xl) 0;
+  position: relative;
+  z-index: 20;
+}
+
+.pa2 .footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.pa2 .footer-copy {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.pa2 .footer-admin {
+  font-size: 1rem;
+}
+
+.pa2 .footer-admin-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pa2 .footer-admin-link:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   Desktop: 1200px (Default)
+   Tablet: dưới 768px -> 1 cột
+   Mobile: 360px -> không vỡ giao diện, không tràn ngang
+   ========================================================================== */
+@media (max-width: 900px) {
+  .page-home .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'intro'
+      'collage'
+      'actions';
+    gap: var(--space-xl);
+  }
+
+  .page-home .collage {
+    max-width: 560px;
+    justify-self: center;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-home {
+    --space-3xl: 3.5rem;
+    --space-2xl: 2.25rem;
+  }
+
+  .page-home h1 {
+    font-size: 2.15rem;
+  }
+
+  .page-home h2 {
+    font-size: 1.65rem;
+  }
+
+  .page-home {
+    --header-height: 56px;
+  }
+
+  /* 3. Dưới 768px: header cao 56px */
+  .pa2 .site-header {
+    height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .pa2 .logo {
+    font-size: 1.45rem;
+  }
+
+  /* Ẩn nav ngang và tên Linh (giữ avatar) */
+  .pa2 .nav-desktop {
+    display: none;
+  }
+
+  .pa2 .user-profile .user-name {
+    display: none;
+  }
+
+  /* Hiện menu <details> dropdown bên phải */
+  .pa2 .mobile-menu-details {
+    display: block;
+  }
+
+  .page-home .hero {
+    padding-top: var(--space-lg);
+  }
+
+  .page-home .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-home .hero-cta .btn {
+    width: 100%;
+  }
+
+  /* Section 01 Dịch vụ: Thẻ xếp 1 cột dưới 768px */
+  .page-home .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: var(--space-2xl);
+  }
+
+  /* Ẩn polaroid, film strip, hoa hướng dương, mũi tên vẽ tay, ghi chú và ngôi sao */
+  .page-home .polaroid-card1-top,
+  .page-home .polaroid-card1-bottom,
+  .page-home .polaroid-card2,
+  .page-home .polaroid-card3,
+  .page-home .film-strip-card3,
+  .page-home .doodle-sunflower,
+  .page-home .doodle-arrow-card1,
+  .page-home .doodle-note-edge,
+  .page-home .doodle-note-tape,
+  .page-home .doodle-star-wrap {
+    display: none;
+  }
+
+  /* Giữ thẻ thẳng trên mobile để không tràn khung hay lệch lề */
+  .page-home .card-kraft-1,
+  .page-home .card-kraft-2,
+  .page-home .card-kraft-3 {
+    transform: none;
+  }
+
+  .page-home .card-kraft-1:hover,
+  .page-home .card-kraft-2:hover,
+  .page-home .card-kraft-3:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Ẩn nét xoắn nhỏ trên màn hình nhỏ để tránh rối */
+  .page-home .collage-swirl {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-home h1 {
+    font-size: 1.85rem;
+  }
+
+  .page-home .collage {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Class mẫu cho ảnh thực tế trong .photo-slot
+   ========================================================================== */
+.page-home .photo-slot img {
+  object-position: center 30%;
+  /* Hướng dẫn chỉnh:
+     - Giá trị thứ nhất (X-axis): 'center', 'left', 'right' hoặc tỉ lệ % (VD: 50%) để chỉnh lề ngang của ảnh.
+     - Giá trị thứ hai (Y-axis): '30%' giúp canh tiêu điểm vào khuôn mặt / chủ thể ở 1/3 trên của khung polaroid/film.
+     - Điều chỉnh từ 20% đến 40% tuỳ ảnh chụp góc cận hay góc toàn để không bị cắt đầu nhân vật. */
+}
+
+/* ==========================================================================
+   Typography Rules: Lining Nums & Decorative Handwriting
+   ========================================================================== */
+/* Font-variant-numeric: lining-nums cho giá tiền, số bước, ngày giờ */
+.page-home time,
+.page-home .collage-tape-date {
+  font-variant-numeric: lining-nums;
+}
+
+/* Phần trang trí giữ font viết tay: [aria-hidden="true"], [aria-hidden="true"] * */
+.page-home [aria-hidden='true'],
+.page-home [aria-hidden='true'] * {
+  font-family: var(--font-hand);
+}
+
+/* Ngoại lệ: chữ trong SVG tiêu đề cong dùng var(--font-heading) */
+.page-home .curved-title svg text,
+.page-home .process-curved-svg text,
+.page-home .curved-title-text,
+.page-home .curved-title-text textPath {
+  font-family: var(--font-heading);
+}
+
+/* Ngoại lệ: số bước quy trình là nội dung đánh số dùng var(--font-heading) */
+.page-home .step-num {
+  font-family: var(--font-heading);
+  font-variant-numeric: lining-nums;
+}
+
+/* Ngoại lệ: ký tự avatar tài khoản giữ sans rõ ràng */
+.pa2 .avatar-circle {
+  font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   Hình ảnh thật cho Polaroid và Dải phim (Vintage Scrapbook Photo Styling)
+   -------------------------------------------------------------------------- */
+.page-home .polaroid-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home .film-v-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home .photo-slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home .polaroid-img,
+.page-home .film-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  filter: sepia(0.15) saturate(0.9) contrast(0.95);
+  border-radius: inherit;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Lớp phủ hạt grain mờ tạo chất cảm in giấy vintage */
+.page-home .polaroid-inner::after,
+.page-home .film-v-frame::after,
+.page-home .photo-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.page-home .polaroid:hover .polaroid-img {
+  transform: scale(1.03);
+  filter: sepia(0.08) saturate(0.96) contrast(0.98);
+}
+
+/* ==========================================================================
+   Small screens: keep decorations inside the viewport
+   ========================================================================== */
+/* The stickers hang 12–15px past their card's right edge; on a phone the card
+   already touches the page padding, so they stuck out past the screen. */
+@media (max-width: 767px) {
+  .page-home .sticker-grad-cap,
+  .page-home .sticker-diploma,
+  .page-home .sticker-camera {
+    right: var(--space-xs);
+  }
+
+  /* Same for the tape on the third card's bottom-left corner (1px past the left edge) */
+  .page-home .card-tape-bl {
+    left: calc(var(--space-sm) * -1);
+  }
+}
+
+/* ==========================================================================
+   Tap targets: every button, link and menu toggle that stands on its own is
+   at least 44px tall (2.75rem), measured at 360px. Links inside a sentence
+   are exempt.
+   ========================================================================== */
+.page-home .btn,
+.pa2 .logo,
+.pa2 .nav-link,
+.pa2 .mobile-menu-summary,
+.pa2 .mobile-nav-link,
+.pa2 .footer-admin-link {
+  min-height: 2.75rem;
+}
+
+.pa2 .nav-link,
+.pa2 .footer-admin-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* A button-style link whose label is a full sentence: let it wrap on a phone
+   instead of pushing the page wider (.btn sets white-space: nowrap). */
+.page-home .btn-wrap {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Hand-off from the customer chat to Screen 2, right under the chat. */
+/* Visible label above the (disabled) chat input: clicking it focuses the box */
+/* Tablet (600–768px): the service cards sit two per row instead of one narrow
+   440px column in the middle of the screen. Decorations stay hidden as on phones. */
+@media (min-width: 600px) and (max-width: 768px) {
+  .page-home .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    gap: var(--space-2xl) var(--space-lg);
+  }
+}
+
+/* Narrow laptops (769–1279px): the page has no side margin left, so the
+   polaroid and film strip that hang 42–48px off the third service card
+   stuck out past the screen. Pull the polaroid inside the 24px page padding
+   and hide the film strip (decoration only), as on phones. */
+@media (min-width: 769px) and (max-width: 1279px) {
+  .page-home .polaroid-card3 {
+    right: calc(var(--space-sm) * -1);
+  }
+
+  /* The two polaroids on the first card hang 38–48px off its left edge and
+     were cut off by the left side of the screen. */
+  .page-home .polaroid-card1-top,
+  .page-home .polaroid-card1-bottom {
+    left: calc(var(--space-sm) * -1);
+  }
+
+  .page-home .film-strip-card3 {
+    display: none;
+  }
+
+  /* Same fix as 768–1023px: the tilted step 04 card and its doodle reach past
+     the container edge until the page gets side margins at 1280px. */
+  .page-home .steps {
+    padding-inline: var(--space-md);
+  }
+
+  .page-home .step-doodle-bottom-04 {
+    right: 0;
+  }
+}
+
+/* The star doodle sits 76px left of the "01 Dịch vụ" heading; below 1440px
+   there is not enough page margin and it was cut off by the left edge of the
+   screen, so it is hidden (decoration only), as on phones. */
+@media (max-width: 1439px) {
+  .page-home .doodle-star-wrap {
+    display: none;
+  }
+}
+
+/* The film strip on the third service card is hidden below 1280px, so its
+   text no longer needs the 48px it kept free for the strip. */
+@media (max-width: 1279px) {
+  .page-home .card-kraft-3 .card-features {
+    padding-right: 0;
+  }
+}

@@ -1,0 +1,13 @@
+import { useContext } from 'react';
+import { AuthContext } from './authShared';
+
+/**
+ * Read the current authentication state and actions from AuthContext.
+ */
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error('useAuth must be used inside an AuthProvider');
+  }
+  return ctx;
+}

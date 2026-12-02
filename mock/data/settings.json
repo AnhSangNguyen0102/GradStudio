@@ -1,0 +1,12 @@
+{
+  "openingHours": [
+    { "weekday": 1, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 2, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 3, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 4, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 5, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 6, "isClosed": false, "open": "08:00", "close": "18:00" },
+    { "weekday": 7, "isClosed": false, "open": "09:00", "close": "17:00" }
+  ],
+  "reminderHoursBefore": 24
+}

@@ -1,0 +1,200 @@
+{
+  "services": [
+    {
+      "id": "srv-ky-yeu",
+      "name": "Kỷ yếu lớp",
+      "shortDescription": "Chụp tập thể lớp và nhóm nhỏ tại trường hoặc studio, đầy đủ áo cử nhân và phụ kiện.",
+      "fromPrice": 350000,
+      "priceUnit": "per_person",
+      "packageIds": ["pkg-ky-yeu-co-ban", "pkg-ky-yeu-lop-tron-goi"]
+    },
+    {
+      "id": "srv-tot-nghiep",
+      "name": "Tốt nghiệp",
+      "shortDescription": "Chụp studio cá nhân hoặc cùng người thân, kiểm tra khung giờ trống và chọn ảnh trực tiếp.",
+      "fromPrice": 1800000,
+      "priceUnit": "per_booking",
+      "packageIds": ["pkg-tot-nghiep-premium"]
+    },
+    {
+      "id": "srv-chan-dung",
+      "name": "Chân dung/CV",
+      "shortDescription": "Ảnh chân dung chuyên nghiệp cho hồ sơ xin việc, học bổng và portfolio cá nhân.",
+      "fromPrice": 690000,
+      "priceUnit": "per_booking",
+      "packageIds": ["pkg-chan-dung-cv"]
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-ky-yeu-co-ban",
+      "serviceId": "srv-ky-yeu",
+      "name": "Gói Kỷ yếu cơ bản",
+      "durationMinutes": 120,
+      "editedPhotos": 30,
+      "price": 350000,
+      "includes": [
+        "2 giờ chụp ngoài trời hoặc tại trường",
+        "Mượn áo cử nhân tiêu chuẩn cho từng bạn",
+        "30 ảnh chỉnh sửa chọn lọc và toàn bộ ảnh gốc"
+      ],
+      "isPopular": false
+    },
+    {
+      "id": "pkg-ky-yeu-lop-tron-goi",
+      "serviceId": "srv-ky-yeu",
+      "name": "Gói Kỷ yếu lớp trọn gói",
+      "durationMinutes": 180,
+      "editedPhotos": 50,
+      "price": 13150000,
+      "includes": [
+        "3 giờ chụp tại studio và sân trường cho tập thể lớp",
+        "Đầy đủ áo cử nhân, mũ và phụ kiện chụp nhóm",
+        "50 ảnh chỉnh sửa độ phân giải cao và link giao ảnh chung"
+      ],
+      "isPopular": false
+    },
+    {
+      "id": "pkg-tot-nghiep-premium",
+      "serviceId": "srv-tot-nghiep",
+      "name": "Gói Tốt nghiệp Premium",
+      "durationMinutes": 120,
+      "editedPhotos": 30,
+      "price": 1800000,
+      "includes": [
+        "2 giờ chụp studio cá nhân hoặc cùng người thân",
+        "Hỗ trợ áo cử nhân và phụ kiện chụp ảnh",
+        "30 ảnh chỉnh sửa tỉ mỉ và toàn bộ ảnh gốc"
+      ],
+      "isPopular": true
+    },
+    {
+      "id": "pkg-chan-dung-cv",
+      "serviceId": "srv-chan-dung",
+      "name": "Gói Chân dung / CV",
+      "durationMinutes": 60,
+      "editedPhotos": 10,
+      "price": 690000,
+      "includes": [
+        "1 giờ chụp chân dung tại Phòng B với ánh sáng studio",
+        "Tư vấn tạo dáng và chọn trang phục phù hợp hồ sơ",
+        "10 ảnh chỉnh sửa tự nhiên độ phân giải cao"
+      ],
+      "isPopular": false
+    }
+  ],
+  "extras": [
+    { "id": "ext-makeup", "name": "Makeup & làm tóc", "price": 350000 },
+    { "id": "ext-costume", "name": "Thuê áo cử nhân / lễ phục thêm", "price": 150000 },
+    { "id": "ext-print", "name": "In ảnh ép gỗ 20×30 cm", "price": 200000 }
+  ],
+  "samples": [
+    {
+      "id": "smp-tot-nghiep-01",
+      "serviceId": "srv-tot-nghiep",
+      "url": "/assets/samples/tot-nghiep-01.svg",
+      "alt": "Minh họa bố cục chụp tốt nghiệp với mũ cử nhân và bảng màu ấm",
+      "credit": {
+        "author": "GradStudio Illustration",
+        "site": "GradStudio",
+        "sourceUrl": "/samples/tot-nghiep-01"
+      }
+    },
+    {
+      "id": "smp-ky-yeu-01",
+      "serviceId": "srv-ky-yeu",
+      "url": "/assets/samples/ky-yeu-01.svg",
+      "alt": "Minh họa nhóm bạn kỷ yếu với dải phim và khung polaroid ấm",
+      "credit": {
+        "author": "GradStudio Illustration",
+        "site": "GradStudio",
+        "sourceUrl": "/samples/ky-yeu-01"
+      }
+    },
+    {
+      "id": "smp-chan-dung-01",
+      "serviceId": "srv-chan-dung",
+      "url": "/assets/samples/chan-dung-01.svg",
+      "alt": "Minh họa khung ảnh chân dung CV trên nền giấy kem",
+      "credit": {
+        "author": "GradStudio Illustration",
+        "site": "GradStudio",
+        "sourceUrl": "/samples/chan-dung-01"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-01",
+      "authorInitials": "BN",
+      "authorName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+      "rating": 5,
+      "text": "Studio sắp lịch rõ ràng cho cả lớp, kiểm tra trùng giờ rất kỹ và giao ảnh đúng hẹn.",
+      "serviceId": "srv-ky-yeu",
+      "date": "2026-10-12"
+    },
+    {
+      "id": "rev-02",
+      "authorInitials": "TL",
+      "authorName": "Nguyễn Thùy Linh",
+      "rating": 5,
+      "text": "Gói Tốt nghiệp Premium rất vừa ý, chị Mai makeup nhẹ nhàng và anh Tuấn hướng dẫn tạo dáng nhiệt tình.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-10-18"
+    },
+    {
+      "id": "rev-03",
+      "authorInitials": "MK",
+      "authorName": "Trần Minh Khoa",
+      "rating": 5,
+      "text": "Chụp ảnh CV nhanh gọn, được hướng dẫn tư thế và nhận ảnh chỉnh ngay trong ngày.",
+      "serviceId": "srv-chan-dung",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "rev-04",
+      "authorInitials": "NH",
+      "authorName": "Lê Ngọc Hân",
+      "rating": 5,
+      "text": "Studio tư vấn qua chat rất rõ, đề xuất giờ trống phù hợp với lịch thi của mình.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-10-22"
+    },
+    {
+      "id": "rev-05",
+      "authorInitials": "HA",
+      "authorName": "Phạm Hoàng Anh · Lớp 12A1",
+      "rating": 4,
+      "text": "Cả lớp được chia nhóm chụp hợp lý, không ai phải chờ lâu. Ảnh tập thể lên màu đẹp.",
+      "serviceId": "srv-ky-yeu",
+      "date": "2026-10-25"
+    },
+    {
+      "id": "rev-06",
+      "authorInitials": "QT",
+      "authorName": "Đỗ Quốc Trung",
+      "rating": 5,
+      "text": "Đặt cọc online tiện, có nhắc lịch qua email trước buổi chụp nên không bị quên.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-10-28"
+    },
+    {
+      "id": "rev-07",
+      "authorInitials": "TV",
+      "authorName": "Võ Thanh Vy",
+      "rating": 5,
+      "text": "Chọn ảnh trong tài khoản rất dễ, đủ 30 ảnh chỉnh như gói và nhận link file đúng hẹn.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "rev-08",
+      "authorInitials": "GB",
+      "authorName": "Ngô Gia Bảo",
+      "rating": 4,
+      "text": "Phông nền chân dung đơn giản mà sang, thợ chụp kiên nhẫn chỉnh từng chi tiết nhỏ.",
+      "serviceId": "srv-chan-dung",
+      "date": "2026-11-05"
+    }
+  ]
+}

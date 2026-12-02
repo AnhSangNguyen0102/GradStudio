@@ -1,0 +1,46 @@
+.state-panel {
+  padding: var(--space-24);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.state-panel--error {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.state-panel--success {
+  border-color: var(--color-success);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.state-panel--warning {
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.state-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: 700;
+}
+
+.state-panel__text {
+  margin-bottom: 0;
+  color: inherit;
+  line-height: 1.55;
+}
+
+.state-panel--loading .state-panel__text,
+.state-panel--empty .state-panel__text {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,129 @@
+/* AppShell: the PA#2 header/footer rules live in styles/pa2-scrapbook.css (scoped .pa2).
+   This file only adds what PA#3 needs on top: page layout, sign-in/sign-out control,
+   the "Studio" badge from the PA#2 admin header, and tap targets. */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Home page: real paper texture with a torn left edge, as body.page-home in PA#2.
+   Scrolls with the page (no fixed layer). */
+.app-shell--home {
+  background-color: #f3ead6;
+  background-image: url('/assets/img/paper-bg.webp');
+  background-size: 100% auto;
+  background-position: left top;
+  background-repeat: repeat-y;
+}
+
+.app-shell--home .page-torn-border {
+  display: none;
+}
+
+.app-main {
+  flex: 1;
+  padding-top: var(--space-32);
+  padding-bottom: var(--space-48);
+}
+
+.app-main--full {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.app-shell--home .site-header,
+.app-shell--home .site-footer {
+  background-color: transparent;
+}
+
+/* "Studio" tag after the logo, from the PA#2 admin header */
+.logo-badge {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-xs);
+  margin-left: var(--space-8);
+  letter-spacing: 0;
+}
+
+.pa2 .user-name {
+  overflow-wrap: anywhere;
+}
+
+/* Sign in / sign out: secondary PA#2 button style (caramel outline) */
+.header-auth-btn {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.header-auth-btn:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+
+.header-auth-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Logout inside the mobile menu is a <button>; make it look like the other menu links */
+.pa2 button.mobile-nav-link {
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.pa2 .mobile-nav-link.active {
+  color: var(--color-primary);
+}
+
+.pa2 .footer-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+/* Phones: the header only has room for the logo, the avatar and the menu;
+   sign in / sign out move into the menu (as the nav links do in PA#2). */
+@media (max-width: 768px) {
+  .header-auth-btn {
+    display: none;
+  }
+
+  .logo-badge {
+    display: none;
+  }
+}
+
+/* PA#2 .container had 24px side padding above 420px */
+@media (min-width: 421px) {
+  .pa2 .container {
+    padding-left: var(--space-24);
+    padding-right: var(--space-24);
+  }
+}

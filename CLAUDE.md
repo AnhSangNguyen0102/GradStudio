@@ -1,81 +1,148 @@
-# Project Rules – GradStudio PA#2 (static)
+# Project Rules – GradStudio (PA#3: React + Contract + Mock)
 
-Read `brief.md` first. These rules are mandatory. If a request conflicts with a rule, say so instead of silently ignoring the rule.
+Read `brief.md` first, then `docs/api/` and `docs/DECISIONS.md`. These rules are mandatory. If a request conflicts with a rule, say so instead of silently ignoring the rule.
+
+The PA#2 static pages live in `pa2/` and are frozen (tag `pa2`). Do not edit anything in `pa2/`.
+
+## PA#3 deliverables
+
+- `client/dist/` — production build committed after your last change (graders evaluate this build directly without running `npm`).
+- `mock/server.mjs` and `mock/data/` — standalone Node mock server and initial story data.
+- `docs/api/` — API contract (`README.md` and resource markdown files with examples and `## Changes`).
+- `CLAUDE.md` — project rules updated for React and the contract.
+- `FRONTEND.md` — team, how to run, demo accounts, routes table, decisions, libraries, not done.
+- `brief.md` — exact prompts given to the assistant for PA#3.
+- `AI-LOG.md` — log entries under `## PA#3` heading (PA#2 entries kept above).
+- `SELF_ASSESSMENT_REPORT.md` — self-assessment report for PA#3.
 
 ## Stack and commands
-- Stack: plain static HTML + CSS. No JavaScript, no framework, no build step, no npm. Every piece of content must be visible with JavaScript turned off (the pages are marked that way).
-- Pages at the repo root: `index.html` (Screen 1), `admin-tu-van.html` (Screen 2), `lich-chup-cua-toi.html` (Screen 3). They link to each other with relative links (`href="admin-tu-van.html"`).
-- Styles: `assets/css/style.css`. A CSS framework is optional; if used, download it into `assets/css/` and load it with `<link>`. No CDN and no external URLs for fonts, images or icons.
-- Fonts: system font stack, or self-hosted WOFF2 in `assets/fonts/`. Images and icons: our own SVG or files in `assets/`.
-- View: `python3 -m http.server 8000`, then open http://localhost:8000
-- Check: `python3 checks/run_checks.py` (writes `checks/results.md`; it re-takes `screenshots/` only with `--screenshots`, because the submitted screenshots are DevTools captures). The W3C validator is run by hand, on every page, 0 errors.
-- ALWAYS run the check before committing. NEVER say a check passed unless it was actually run; say which checks were not run.
-- Do not add a file, dependency or feature the pages do not need.
 
-## Using the AI assistant (course rules)
-- AI is allowed. Every use is declared in `AI-LOG.md`; the assistant writes the entries itself (see "AI-LOG protocol" below).
-- We own the code. Anything a teammate cannot explain scores zero, even if it runs. So: keep HTML and CSS simple, add short comments for non-obvious CSS choices, and after each task explain in plain words what you changed and why.
-- NEVER put API keys, real user data, real people's photos or names, or a classmate's work into prompts or files. Sample data only (the example story).
-- Never invent image sources, licences, product-owner citations, check results or scores.
+- Client: React + Vite in `client/`, React Router with `BrowserRouter`, plain CSS using `client/src/styles/tokens.css`, no form library, no CSS framework. No new npm dependency without asking the team first.
+- API: `docs/api/` is the contract and the only source of truth. Base path `/api`, header `"Authorization: Bearer <token>"`.
+- Mock: `mock/server.mjs`, Node built-in modules only (`node:http`, `node:fs`...), port 3001 (`PORT` env, default 3001), `MOCK_MODE` = `normal` | `slow` | `error` | `empty`, data in `mock/data/`.
+- Proxy: The client calls only relative paths (`/api/...`). Vite proxies `/api` to `http://localhost:3001` in both `server.proxy` and `preview.proxy`.
+- Commands:
+  - Mock server: `node mock/server.mjs`
+  - Client dev: `npm run dev --prefix client` (or inside `client/`: `npm run dev`)
+  - Client build: `npm run build --prefix client` (or inside `client/`: `npm run build`)
+  - Client preview: cd client; npm run build; npx vite preview
+  - Lint & format: `npm run lint`, `npm run format:check`
 
-## AI-LOG protocol (the assistant does this automatically)
-`AI-LOG.md` holds entries only. Its structure and the rules for it live here, in this file. Course rules behind it: declare every use of AI; it is an account, not a transcript; a team that declares heavy use and can explain it all scores higher than one that declares nothing; anything we cannot explain scores zero.
+## Contract first (`docs/api/`)
 
-- When: after every task in which you wrote, changed or advised on something for this repository, and BEFORE your final reply, append ONE entry to the end of `AI-LOG.md`. Append only: never edit, reorder or delete earlier entries unless the person asks. Mention the new entry in one line in your reply.
-- Format, exactly these lines (three honest lines are enough, no transcript, no pasted prompts):
+- `docs/api/` is the contract between client and mock.
+- Base path `/api`, header `Authorization: Bearer <token>`.
+- One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
+- `docs/api/README.md` specifies base path, auth header, error format, HTTP status codes, and an endpoint index table: method, path, allowed roles, and the file describing it.
+- One file per resource, numbered because examples are sent in alphabetical order: 01-auth.md, 02-catalog.md, 03-chat.md, 04-schedule.md, 05-bookings.md, 06-payments.md, 07-reminders.md, 08-jobs.md, 09-photos.md, 10-admin.md. For each endpoint: who may call, path/query params, request body types/limits/required fields, success response, and error responses (`400` with field errors, `401`, `403`, `404`, `409`).
+- Examples we can send: each endpoint has at least one example fenced as `http` (request block followed by response block). Token syntax: `Authorization: Bearer {{token:linh}}`.
+- `## Changes` section at the end of each file: date, what changed, and why.
+- Changing an endpoint requires updating `docs/api/` first, committing it before front-end code, and logging it under `## Changes`.
 
-  ```md
-  ## <YYYY-MM-DD> — <what you were working on>
-  Tool: <Claude Code / Copilot / Cursor / something else / none>
-  Asked for: <the task you gave it, in one sentence>
-  Kept: <what you took as it came>
-  Changed: <what you rewrote, and why>
-  Rejected: <what you threw away, and why>
-  By hand: <the parts you wrote yourself>
-  ```
+## Main flow (G1–G11) & business rules
 
-- Tool: the tool and model you are running as (for example `Claude Code, Claude Sonnet 5.5`). Date: today's local date. Asked for: the person's request in one sentence, in their intent, not a long quote.
-- Write only what this conversation shows. Fill Changed and Rejected when the person asked you to revise or drop something, or when you fixed your own output after a failed check (name the check, e.g. `run_checks.py` FAIL on sideways scroll at 360px). Write Kept as what you delivered and the person did not ask to change.
-- What only the person can know (what they rewrote or wrote by hand, whether they checked it in a browser) is written as `(person to fill in)`. Never guess it, never write "none" when you do not know, and never write that the person verified something.
-- Never write PASS or "checked" unless that check was run in this session. Never put API keys, real user data, real people's names or photos in the log.
-- Before submitting, the team replaces every `(person to fill in)` with the truth: "I wrote this part myself" is a good entry.
+The names, package, times, and prices follow the brief's example story:
+
+- G1 (Visitor): Studio home and catalogue: services, packages, prices, extras, sample photos, reviews (no sign-in).
+- G2 (Everyone): Sign in with demo account, role-based landing, sign out.
+- G3 (Customer): Ask in chat or send booking request (shoot type, preferred date/time, extras).
+- G4 (Admin): Conversation list with statuses (Chưa trả lời, Đang tư vấn, Đã chốt lịch, Hoàn thành); open and reply.
+- G5 (Admin): Clash check for time, people, room: clear text explanation of clash and alternative free time; propose in chat.
+- G6 (Customer & Admin): Customer agrees or declines proposed time in chat. Until customer agrees, "Tạo booking" button is disabled with visible reason. Admin creates booking linked to conversation with status **Chờ cọc 30%**.
+- G7 (Customer): "Lịch chụp của tôi": booking details (agreed times, package, price 1.800.000đ, deposit 540.000đ, remainder 1.260.000đ). Pay deposit through test gateway route: success → **Đã đặt lịch**; failure → stays **Chờ cọc 30%** with error message. Customer reminders listed with email status.
+- G8 (Staff): Assigned work (when, where, what); update job status; upload preview photos.
+- G9 (Customer): Booking gallery: select photos (up to package limit of 30); pay remaining 70%; press "Nhận ảnh" once final file link is provided → **Hoàn thành**.
+- G10 (Admin): Bookings with payment status; change or cancel booking with clash check; add final file link.
+- G11 (Superadmin): Admin accounts (list, create); system settings (opening hours, reminder timing).
+
+Business rules:
+
+- Clash check: two time ranges overlap when `a.start < b.end && b.start < a.end`.
+- Payments go through a test gateway route inside the app answered by the mock (offers success and failure buttons).
+- Signed-in user and token live in one React context, read via hook; protected routes redirect to sign-in and back; unauthorized roles are turned away.
 
 ## Content and data
-- All displayed text is in Vietnamese with full diacritics. Docs and code comments are in English.
-- The pages share no code, so copy facts exactly from the example story in `brief.md`. Fixed story: Saturday 24/10/2026; customer Linh (Nguyễn Thùy Linh); Admin Thảo; make-up 13:00–14:00 with Mai; shoot 14:00–16:00 with Tuấn in Phòng B; Gói Tốt nghiệp Premium (2 giờ, 30 ảnh chỉnh); 1.800.000đ, deposit 540.000đ, remaining 1.260.000đ; booking GS-1024.
-- Status names, exactly. Conversations: Chưa trả lời / Đang tư vấn / Đã chốt lịch / Hoàn thành. Bookings: Chờ cọc 30% (Screen 3 may show "Đã thống nhất lịch · Chờ cọc 30%") / Đã đặt lịch / Hoàn thành. Never "Đã xác nhận" for a conversation.
-- Only say the studio holds the slot after the deposit succeeds.
-- Keep at least one long item so the layout is tested (rubric): the Screen 2 conversation "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)" (sample name). Do not shorten it; it must wrap at every width.
+
+- All displayed text is in Vietnamese with full diacritics. Docs, code, identifiers and comments are in English.
+- Status names, exactly:
+  - Conversations: Chưa trả lời / Đang tư vấn / Đã chốt lịch / Hoàn thành. Never "Đã xác nhận".
+  - Bookings: Chờ cọc 30% / Đã đặt lịch / Hoàn thành (+ cancelled status decided in `docs/DECISIONS.md`).
+- Example story: Linh (Nguyễn Thùy Linh), Admin Thảo, make-up 13:00–14:00 with Mai, shoot 14:00–16:00 with Tuấn in Phòng B, Mai busy 08:00–12:00, Gói Tốt nghiệp Premium (2 giờ, 30 ảnh chỉnh), 1.800.000đ / 540.000đ / 1.260.000đ, GS-1024. Keep the long sample name "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)".
+- No photos of real people anywhere (illustrations or initials only).
 - Do not build anything from the brief's "Not building" list.
 
-## Forbidden (the "Fix these" list)
-- Photos of real people or realistic faces. Use SVG illustrations or initials.
-- Demo controls: Màn 1/2/3, Đặt lại demo, Mô phỏng… Use real links that say who continues ("Nhân viên studio: mở cuộc trò chuyện này").
-- `href="#"`, an empty `href`, or a link to something that does not exist. Unbuilt items are removed or plain text "(chưa có)".
-- Actions with no page yet (Thanh toán cọc 30%, send message) are `<button disabled>` with a visible note linked by `aria-describedby`.
-- A floating chat (`position: fixed/sticky`) or a column with its own scrollbar (`overflow: auto/scroll`). The whole page scrolls as one.
-- Truncated labels (`…`, `text-overflow: ellipsis`). A clash or status shown by colour or hatching alone: always icon + text.
+## Design and accessibility (carried over from PA#2)
 
-## Design and accessibility
-- Style: warm scrapbook / film-journal (cream paper, polaroid frames, washi tape, handwritten notes) in CSS and SVG only. Handwriting style is decorative only, never for labels, buttons or important facts.
-- Text contrast at least 4.5:1. Visible focus state. Keyboard works.
-- Works at 360, 768 and 1280 px with no sideways scroll. On small screens the resource calendar is a vertical list by time.
-- Mobile first; breakpoints 768 px and 1024 px (Screen 2 adds 1200 px). No fixed widths on layout boxes (`max-width`, `minmax(0, …)`, `fr`).
-- Spacing only from the scale 4/8/12/16/24/32/48 (+64/80) via `--space-*` / `--sp-*`. Never `!important`.
-- Never hide overflow with `overflow-x: hidden/clip` on `html`, `body` or a wrapper: fix the element that sticks out.
-- Standalone buttons and links at least 44 px tall at 360 px; body text at least 16 px.
-- Each page: `<!doctype html>`, `<html lang="vi">`, `<meta charset>`, viewport meta, its own `<title>`, exactly one `<h1>`, headings that do not skip levels.
-- Semantic elements: `header`, `nav`, `main`, `section`, `article`, `aside`, `form`, `fieldset`/`legend`, `label for`, `ul`/`ol`, `table` or `dl` for tabular data, `time` for times. No `div`/`span` where a meaningful element exists. Images have `alt` (`alt=""` if decorative); decorative inline SVG has `aria-hidden="true"`.
+- Scrapbook / film-journal style from PA#2; handwriting font only for decoration, never for labels, buttons or important facts.
+- Works at 360, 768 and 1280 px with no sideways scroll; mobile first, breakpoints 768 px and 1024 px.
+- Spacing only from the scale 4/8/12/16/24/32/48 (+64/80) via `--space-*` in `tokens.css`. No `!important`. No fixed widths on layout boxes.
+- Never truncate with `…` or `text-overflow: ellipsis`; long Vietnamese names wrap.
+- No `position: fixed/sticky` chat and no column with its own scrollbar.
+- A status or clash is never shown by colour alone: always icon + text.
+- Body text ≥ 16 px, contrast ≥ 4.5:1, visible focus, keyboard works, standalone buttons/links ≥ 44 px tall at 360 px.
+- One `<h1>` per page, no skipped heading levels, every input has a visible `<label>`, every image has `alt`.
+- Navigation is a `<Link>`/`<a href>`, an action is a `<button>`. Every page has loading, empty and error states.
+
+## NEVER (mandatory for every assistant on the team)
+
+- Never call an endpoint that is not in `docs/api/`. If one is missing, STOP and say so; do not invent it.
+- Never edit `docs/api/` or `mock/` unless the task explicitly says so. Never change the contract or the mock to match front-end code.
+- Never write main-flow data (packages, prices, conversations, bookings, staff, photos, names) into components: it all comes from the API.
+- Never ship a data screen without loading, error-with-Retry, and empty states.
+- Never use absolute URLs like `http://localhost:3001` in client code.
+- Never add demo controls (role switchers, "simulate" buttons). Changing role = sign out and sign in.
+- Never claim a check passed without pasting its real output.
+
+## How done is checked
+
+- Walk steps G1–G11 with the demo accounts.
+- Restart the mock in normal, slow, error and empty modes and reopen each data screen.
+- Open every route directly after sign-in and after a reload.
+- Check 360, 768 and 1280 px (no sideways scroll, tap targets ≥ 44 px).
+- Run contract-check against a fresh mock.
+- W3C checker on rendered HTML of main screens (0 errors).
 
 ## Git
-- No direct pushes to `main`. One branch per task, a Pull Request, one teammate reviews.
-- Small commits with clear messages (e.g. `feat: add resource calendar as vertical list`).
-- Commit the final state and tag `pa2` before zipping the repository folder (with `.git`).
 
-## Done when
-- [ ] The 3 pages open directly and show the required state, with JavaScript off
-- [ ] `python3 checks/run_checks.py` shows 0 FAIL; W3C validator shows 0 errors on each page
-- [ ] Every item under "Forbidden" is checked by a person, not only by the script
-- [ ] `PROTOTYPE.md` lists each page, image sources and disabled buttons
-- [ ] `AI-LOG.md` has an entry for every use of AI and no `(person to fill in)` is left
-- [ ] `checks/`, `screenshots/` and `SELF_ASSESSMENT_REPORT.md` hold real evidence
+- Branches: `main` (stable, deployed) ← `dev` (daily integration) ← `feat/...`, `fix/...`, `chore/...` (one task each).
+- No direct pushes to `main` or `dev`. A PR into `dev`, one teammate reviews within 12 hours, CI green. Write `Closes #<issue>` in the PR.
+- `dev` → `main` only at the weekly review.
+- Small commits with clear messages (`feat: add photo selection counter`).
+
+## AI-LOG and brief protocol (automatic – do this in EVERY task, without being asked)
+
+Prompt prefixes: S = Sang, H = Hiếu, U = Huy. Ask the person who they are if you do not know.
+
+At the START of every task:
+
+1. Append the person's request WORD FOR WORD to the end of brief.md, under
+   `## Prompt <prefix><n> — <YYYY-MM-DD HH:MM>` (n = that person's last number + 1).
+   Do not summarise, translate or fix it. A follow-up inside the same task goes under the same prompt as `Follow-up:`.
+2. Run `git status`. If there are uncommitted changes you did not make, STOP and ask the person to commit them first, so your work is its own diff.
+3. Note the starting commit: `git rev-parse --short HEAD`.
+
+At the END of every task, BEFORE your final reply:
+
+4. Run `git diff --stat <start>` and `git diff <start> -- docs/api mock`.
+   If docs/api/ or mock/ changed and the task did not explicitly ask for it, revert those changes and record it under Rejected.
+5. Append ONE entry at the end of AI-LOG.md, under the `## PA#3` heading (create the heading once if it is missing; never edit or reorder entries above it):
+
+```md
+### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
+
+Tool: <tool and model>
+Asked for: <one sentence; full text in brief.md Prompt <prefix><n>>
+Commits: <short hashes of the commits made in this task>
+Checks run: <each check and its REAL result, e.g. "MOCK_MODE=empty on /khach/lich-chup: EmptyState shown", "git diff -- docs/api mock: empty">
+Kept: <what was delivered as written>
+Changed: <what was wrong, WHICH CHECK caught it (mock mode, mock request log, route opened directly, git diff -- docs/api mock, width, contract-check), and what was done>
+Rejected: <what was thrown away and why>
+By hand: (person to fill in)
+```
+
+Rules for the log:
+
+- Changed/Rejected must be specific enough to find in the commits. Write "none" only when nothing went wrong, and then the "Checks run" line must list what was checked.
+- If the person rejects or corrects your output during the conversation, log it under Changed or Rejected with their reason.
+- Never write a check as passed unless you ran it in this session and saw its output. Never guess what the person did by hand.
+- Commit brief.md and AI-LOG.md together with the task's last commit.

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pay-1023-deposit-1",
+    "bookingId": "GS-1023",
+    "phase": "deposit",
+    "amount": 207000,
+    "status": "succeeded",
+    "gatewayUrl": "/test-payment/pay-1023-deposit-1",
+    "returnPath": "/lich-chup-cua-toi",
+    "failureReason": null,
+    "createdAt": "2026-10-15T03:05:00Z",
+    "completedAt": "2026-10-15T03:07:00Z"
+  },
+  {
+    "id": "pay-1023-remainder-1",
+    "bookingId": "GS-1023",
+    "phase": "remainder",
+    "amount": 483000,
+    "status": "succeeded",
+    "gatewayUrl": "/test-payment/pay-1023-remainder-1",
+    "returnPath": "/bookings/GS-1023/gallery",
+    "failureReason": null,
+    "createdAt": "2026-10-18T08:20:00Z",
+    "completedAt": "2026-10-18T08:30:00Z"
+  },
+  {
+    "id": "pay-1022-deposit-1",
+    "bookingId": "GS-1022",
+    "phase": "deposit",
+    "amount": 3990000,
+    "status": "succeeded",
+    "gatewayUrl": "/test-payment/pay-1022-deposit-1",
+    "returnPath": "/lich-chup-cua-toi",
+    "failureReason": null,
+    "createdAt": "2026-10-14T04:10:00Z",
+    "completedAt": "2026-10-14T04:12:00Z"
+  }
+]

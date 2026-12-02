@@ -1,0 +1,886 @@
+/* ==========================================================================
+   G3 + G6 Customer Chat & Booking Request Page
+   Mobile-first layout using design tokens only (no fixed widths or scrollboxes)
+   ========================================================================== */
+
+.customer-chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.customer-chat-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.customer-chat-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.customer-chat-page__kicker {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--color-brand);
+  line-height: 1.2;
+}
+
+.customer-chat-page__subtitle {
+  color: var(--color-text-muted);
+  max-width: 64ch;
+  margin-bottom: 0;
+}
+
+.customer-chat-page__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.chat-numeric {
+  font-variant-numeric: lining-nums;
+}
+
+/* Main workspace: single column on mobile/tablet, two columns at >= 1024px */
+.customer-chat-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.chat-sidebar,
+.chat-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.chat-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* Conversation selector list */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.chat-list__item {
+  min-width: 0;
+}
+
+.chat-list__btn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-16);
+  text-align: left;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chat-list__btn:hover {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-hover);
+}
+
+.chat-list__btn--active {
+  border-color: var(--color-brand);
+  background-color: var(--color-kraft);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-list__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.chat-list__title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.chat-list__schedule,
+.chat-list__extras {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.chat-list__preview {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-list__booking-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Conversation detail stack */
+.chat-detail__card,
+.proposal-card,
+.chat-thread-card,
+.chat-request-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.chat-detail__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+/* Inline status banners (icon + text, isolated status tokens) */
+.chat-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.chat-banner p {
+  margin-bottom: 0;
+}
+
+.chat-banner__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: var(--space-4);
+}
+
+.chat-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.chat-banner--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.chat-banner--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.chat-banner--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.chat-booking-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-success);
+  text-decoration: underline;
+  align-self: flex-start;
+}
+
+.chat-booking-link:hover {
+  color: var(--color-text);
+}
+
+/* G6 Proposal review card */
+.proposal-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.proposal-card__pkg {
+  color: var(--color-text-muted);
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+}
+
+.proposal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.proposal-status__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.proposal-status--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+.proposal-status--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.proposal-status--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.proposal-segments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.proposal-segments__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.proposal-segments__time {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.proposal-segments__detail {
+  color: var(--color-text);
+}
+
+.proposal-card__extras,
+.proposal-card__note {
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+.proposal-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.proposal-pricing__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.proposal-pricing dt {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.proposal-pricing dd {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.proposal-pricing .proposal-pricing__total {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  color: var(--color-accent);
+}
+
+.proposal-card__policy {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.proposal-decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px dashed var(--color-border);
+}
+
+.proposal-decision__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Conversation messages thread (no inner scrollbars; page scrolls naturally) */
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Shared form field wrappers for select & textarea matching Field.css */
+.chat-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.chat-field--error .field__input {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.chat-field--error .field__input:focus-visible {
+  outline: 2px solid var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.chat-field-full {
+  max-width: 100%;
+}
+
+.chat-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* G3 New booking request form */
+.chat-request-section {
+  min-width: 0;
+}
+
+.chat-request-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.chat-request-card__subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.chat-request-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.chat-request-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+.chat-extras-fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.chat-extras-fieldset legend {
+  padding: 0 var(--space-8);
+}
+
+.chat-extras-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.chat-extra-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 44px;
+  padding: var(--space-12);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chat-extra-option:hover {
+  border-color: var(--color-brand);
+}
+
+.chat-extra-option--checked {
+  border-color: var(--color-brand);
+  background-color: var(--color-kraft);
+}
+
+.chat-extra-option__input {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.chat-extra-option__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chat-extra-option__name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chat-extra-option__price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.chat-request-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}
+
+/* Tablet breakpoint: 768px */
+@media (min-width: 768px) {
+  .customer-chat-page__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .proposal-decision__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .chat-request-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chat-extras-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop breakpoint: 1024px */
+@media (min-width: 1024px) {
+  .customer-chat-workspace {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .chat-extras-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   S18 chat window (mock-up): one paper panel with header, pinned request,
+   message bubbles and a framed composer. No inner scrollbar: the page scrolls.
+   ========================================================================== */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  background-color: #fffdf9;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 2px 6px rgba(45, 33, 24, 0.06),
+    0 16px 32px -12px rgba(45, 33, 24, 0.18);
+}
+
+.chat-window__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.chat-window__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.chat-window__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.chat-window__title-row h2 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.chat-window__customer {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.chat-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24) var(--space-16);
+}
+
+/* Pinned booking request */
+.chat-pinned {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.chat-pinned__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: #f1e8d8;
+  color: var(--color-primary);
+}
+
+.chat-pinned__text {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  background-color: #fbf6ec;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+}
+
+/* Messages */
+.chat-thread {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+}
+
+.chat-msg {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+  max-width: 85%;
+}
+
+.chat-msg--customer {
+  margin-left: auto;
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+
+.chat-msg--customer .chat-msg__avatar {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.chat-msg--customer .chat-msg__body {
+  grid-column: 1;
+  grid-row: 1;
+  align-items: flex-end;
+}
+
+.chat-msg--proposal {
+  max-width: 100%;
+}
+
+.chat-msg__avatar {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: #3d2a1c;
+  color: #fbf8f2;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.chat-msg__avatar--studio {
+  background-color: #f1e8d8;
+  color: #2d2118;
+  font-family: var(--font-heading);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chat-msg__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.chat-msg__bubble {
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg);
+  background-color: #f6efe0;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.chat-msg--customer .chat-msg__bubble {
+  background-color: #e6d7bf;
+  border-color: #dccab0;
+}
+
+.chat-msg__sender {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-4);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.chat-msg--customer .chat-msg__sender {
+  justify-content: flex-end;
+}
+
+.chat-msg__tag {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background-color: #fbf8f2;
+  border: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.chat-msg__content {
+  margin: 0;
+  color: var(--color-text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg__time {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: lining-nums;
+}
+
+/* The G6 proposal sits in a studio bubble */
+.chat-msg__bubble.proposal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  background-color: #efe3cd;
+}
+
+/* Composer */
+.chat-composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-24) var(--space-24);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Grid keeps the send button top right while the DOM order stays
+   label -> textarea -> send -> tools (keyboard order). */
+.chat-composer__box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label send'
+    'input input'
+    'bottom bottom';
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background-color: #fffdf9;
+  border: 1px solid #cdba98;
+  border-radius: var(--radius-lg);
+}
+
+.chat-composer__box:focus-within {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-composer__box--error {
+  border-color: var(--color-danger);
+}
+
+.chat-composer__label {
+  grid-area: label;
+}
+
+.chat-composer__input {
+  grid-area: input;
+}
+
+.chat-composer__send {
+  grid-area: send;
+}
+
+.chat-composer__bottom {
+  grid-area: bottom;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.chat-composer__label {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.chat-composer__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  resize: vertical;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.chat-composer__input:focus {
+  outline: none;
+}
+
+.chat-composer__input::placeholder {
+  color: #7a6757;
+}
+
+.chat-composer__hint {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.chat-composer__send,
+.chat-composer__tool {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.chat-composer__send:hover,
+.chat-composer__tool:hover {
+  background-color: var(--color-primary-light);
+}
+
+.chat-composer__send:focus-visible,
+.chat-composer__tool:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-composer__send:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 767px) {
+  .chat-msg {
+    max-width: 100%;
+  }
+
+  .chat-window__body {
+    padding: var(--space-16) var(--space-12);
+  }
+
+  .chat-composer {
+    padding: var(--space-12);
+  }
+}
