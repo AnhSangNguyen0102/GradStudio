@@ -49,9 +49,6 @@ export function AppShell({ children }) {
                 {item.label}
               </Link>
             ))}
-            <Link to="/styleguide" className="app-header__link">
-              Styleguide
-            </Link>
           </nav>
 
           <div className="app-header__auth">
