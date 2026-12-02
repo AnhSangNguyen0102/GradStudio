@@ -652,3 +652,5 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-01: Initial bookings contract — create, list, detail, reschedule, cancel, delivery link (9ed650c). Why: G6, G7, G10.

@@ -10,28 +10,30 @@
 
 ## 2. How to run it
 
-Mở 2 terminal từ thư mục gốc repository:
+Two terminals, from the repository root. The mock uses Node built-in modules only (no `npm install` needed for it).
 
 ```sh
-# Terminal 1 — bật mock server (chọn normal | slow | error | empty)
+# Terminal 1 — mock API on http://localhost:3001
 node mock/server.mjs
-# hoặc: MOCK_MODE=slow node mock/server.mjs
+# other port / mode: PORT (default 3001), MOCK_MODE = normal | slow | error | empty
+MOCK_MODE=slow node mock/server.mjs        # PowerShell: $env:MOCK_MODE='slow'; node mock/server.mjs
+PORT=3001 MOCK_MODE=empty node mock/server.mjs
 
-# Terminal 2 — chạy React dev server
+# Terminal 2 — React client (dev server, opens on http://localhost:5173)
 cd client
 npm ci
 npm run dev
 ```
 
-Để build và xem bản preview giống khi chấm bài:
+Build and preview the production build (what is marked, `client/dist/`):
 
 ```sh
 cd client
 npm run build
-npx vite preview
+npx vite preview        # http://localhost:4173
 ```
 
-Cả `npm run dev` và `npx vite preview` đều forward `/api` sang `http://localhost:3001` qua `client/vite.config.js`.
+Both `npm run dev` and `npx vite preview` proxy `/api` to `http://localhost:3001` (`server.proxy` and `preview.proxy` in `client/vite.config.js`), so the mock must be running on port 3001. The mock keeps data in memory: restart it to get the starting data back (GS-1024 does not exist until step G6).
 
 ## 3. Demo accounts
 
@@ -46,59 +48,55 @@ Cả `npm run dev` và `npx vite preview` đều forward `/api` sang `http://loc
 
 ## 4. Routes
 
-| Path                       | Steps               | Page file                                                 | Allowed roles                | Protected | Owner |
-| -------------------------- | ------------------- | --------------------------------------------------------- | ---------------------------- | --------- | ----- |
-| `/`                        | G1                  | `client/src/pages/public/HomePage.jsx`                    | public                       | No        | Sang  |
-| `/packages/:id`            | G1                  | `client/src/pages/public/PackageDetailPage.jsx`           | public                       | No        | Sang  |
-| `/login`                   | G2                  | `client/src/pages/public/LoginPage.jsx`                   | public                       | No        | Sang  |
-| `/styleguide`              | —                   | `client/src/pages/Styleguide.jsx`                         | public                       | No        | Sang  |
-| `/chat`                    | G3, G6              | `client/src/pages/customer/CustomerChatPage.jsx`          | `customer`                   | Yes       | Hiếu  |
-| `/lich-chup-cua-toi`       | G7                  | `client/src/pages/customer/MyBookingsPage.jsx`            | `customer`                   | Yes       | Huy   |
-| `/lich-chup-cua-toi/:code` | G7                  | `client/src/pages/customer/CustomerBookingDetailPage.jsx` | `customer`                   | Yes       | Huy   |
-| `/bookings/:code/gallery`  | G8, G9              | `client/src/pages/customer/BookingGalleryPage.jsx`        | `customer`, `staff`, `admin` | Yes       | Huy   |
-| `/test-payment/:id`        | G7, G9 (_after G7_) | `client/src/pages/customer/TestPaymentPage.jsx`           | `customer`                   | Yes       | Huy   |
-| `/admin/tu-van`            | G4, G5, G6          | `client/src/pages/admin/AdminChatPage.jsx`                | `admin`                      | Yes       | Hiếu  |
-| `/admin/bookings`          | G10                 | `client/src/pages/admin/AdminBookingsPage.jsx`            | `admin`                      | Yes       | Hiếu  |
-| `/admin/bookings/:code`    | G10                 | `client/src/pages/admin/AdminBookingDetailPage.jsx`       | `admin`                      | Yes       | Hiếu  |
-| `/staff/jobs`              | G8                  | `client/src/pages/staff/StaffJobsPage.jsx`                | `staff`                      | Yes       | Huy   |
-| `/staff/jobs/:jobId`       | G8                  | `client/src/pages/staff/StaffJobDetailPage.jsx`           | `staff`                      | Yes       | Huy   |
-| `/superadmin/accounts`     | G11                 | `client/src/pages/superadmin/SuperadminAccountsPage.jsx`  | `superadmin`                 | Yes       | Sang  |
-| `/superadmin/settings`     | G11                 | `client/src/pages/superadmin/SuperadminSettingsPage.jsx`  | `superadmin`                 | Yes       | Sang  |
-| `*`                        | —                   | `client/src/pages/NotFoundPage.jsx`                       | public                       | No        | Sang  |
+Paths are written as the browser shows them (`BrowserRouter`), with ids that exist on a freshly started mock (`node mock/server.mjs`). Endpoints are read from the page code; every page also uses `GET /api/auth/me` (session check in `AuthContext`), and the header's sign-out calls `POST /api/auth/logout`.
 
-Role landing routes after sign-in: `customer` → `/lich-chup-cua-toi`, `admin` → `/admin/tu-van`, `staff` → `/staff/jobs`, `superadmin` → `/superadmin/accounts`. Signed-in users visiting a route for another role see `client/src/pages/ForbiddenPage.jsx` (403).
+| Path (as opened in the browser)     | Role                         | Steps                                                                                                 | Endpoints called                                                                                                                                                                                                                                                | Page file                                                 | Owner |
+| ----------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----- |
+| `/`                                 | public                       | G1                                                                                                    | `GET /api/services`, `GET /api/packages`, `GET /api/samples`, `GET /api/reviews`                                                                                                                                                                                | `client/src/pages/public/HomePage.jsx`                    | Sang  |
+| `/packages/pkg-tot-nghiep-premium`  | public                       | G1                                                                                                    | `GET /api/packages/{id}`, `GET /api/extras`                                                                                                                                                                                                                     | `client/src/pages/public/PackageDetailPage.jsx`           | Sang  |
+| `/login`                            | public                       | G2                                                                                                    | `POST /api/auth/login`                                                                                                                                                                                                                                          | `client/src/pages/public/LoginPage.jsx`                   | Sang  |
+| `/chat`                             | `customer`                   | G3, G6                                                                                                | `GET /api/services`, `GET /api/extras`, `GET /api/conversations`, `GET /api/conversations/{id}`, `POST /api/conversations`, `POST /api/conversations/{id}/messages`, `PATCH /api/conversations/{id}/proposals/{proposalId}`                                     | `client/src/pages/customer/CustomerChatPage.jsx`          | Hiếu  |
+| `/lich-chup-cua-toi`                | `customer`                   | G7                                                                                                    | `GET /api/bookings`, `GET /api/reminders`, `POST /api/payments`, `GET /api/payments/{id}`, `PATCH /api/reminders/{id}/read`                                                                                                                                     | `client/src/pages/customer/MyBookingsPage.jsx`            | Huy   |
+| `/lich-chup-cua-toi/GS-1023`        | `customer`                   | G7 (`/lich-chup-cua-toi/GS-1024` after G6)                                                            | `GET /api/bookings/{id}`, `GET /api/reminders?bookingId={id}`, `POST /api/payments`, `GET /api/payments/{id}`, `PATCH /api/reminders/{id}/read`                                                                                                                 | `client/src/pages/customer/CustomerBookingDetailPage.jsx` | Huy   |
+| `/test-payment/pay-1024-deposit-1`  | `customer`                   | G7, G9 — after G7 (payment created on "Thanh toán cọc 30%"); before that it shows a not-found message | `GET /api/payments/{id}`, `POST /api/payments/{id}/complete`                                                                                                                                                                                                    | `client/src/pages/customer/TestPaymentPage.jsx`           | Huy   |
+| `/bookings/GS-1023/gallery`         | `customer`, `staff`, `admin` | G8, G9                                                                                                | `GET /api/bookings/{bookingId}/photos`, `PUT /api/bookings/{bookingId}/photos/selection`, `POST /api/payments`, `GET /api/payments/{id}`, `POST /api/bookings/{bookingId}/receive`                                                                              | `client/src/pages/customer/BookingGalleryPage.jsx`        | Huy   |
+| `/admin/tu-van`                     | `admin`                      | G4, G5, G6                                                                                            | `GET /api/conversations`, `GET /api/conversations/{id}`, `POST /api/conversations/{id}/messages`, `POST /api/conversations/{id}/proposals`, `GET /api/schedule?date=`, `POST /api/schedule/check`, `GET /api/packages`, `GET /api/extras`, `POST /api/bookings` | `client/src/pages/admin/AdminChatPage.jsx`                | Hiếu  |
+| `/admin/bookings`                   | `admin`                      | G10                                                                                                   | `GET /api/bookings` (with `?status=` / `?paymentStatus=`)                                                                                                                                                                                                       | `client/src/pages/admin/AdminBookingsPage.jsx`            | Hiếu  |
+| `/admin/bookings/GS-1023`           | `admin`                      | G10 (`/admin/bookings/GS-1024` after G6)                                                              | `GET /api/bookings/{id}`, `GET /api/schedule?date=`, `POST /api/schedule/check`, `PATCH /api/bookings/{id}/reschedule`, `PATCH /api/bookings/{id}/delivery-link`, `PATCH /api/bookings/{id}/cancel`                                                             | `client/src/pages/admin/AdminBookingDetailPage.jsx`       | Hiếu  |
+| `/staff/jobs`                       | `staff`                      | G8                                                                                                    | `GET /api/jobs`, `PATCH /api/jobs/{id}`, `POST /api/bookings/{bookingId}/photos`                                                                                                                                                                                | `client/src/pages/staff/StaffJobsPage.jsx`                | Huy   |
+| `/staff/jobs/job-1023-shoot`        | `staff`                      | G8                                                                                                    | `GET /api/jobs/{id}`, `PATCH /api/jobs/{id}`, `POST /api/bookings/{bookingId}/photos`                                                                                                                                                                           | `client/src/pages/staff/StaffJobDetailPage.jsx`           | Huy   |
+| `/superadmin/accounts`              | `superadmin`                 | G11                                                                                                   | `GET /api/admin/accounts` (`?role=admin` / `?role=staff`), `POST /api/admin/accounts`                                                                                                                                                                           | `client/src/pages/superadmin/SuperadminAccountsPage.jsx`  | Sang  |
+| `/superadmin/settings`              | `superadmin`                 | G11                                                                                                   | `GET /api/settings`, `PUT /api/settings`                                                                                                                                                                                                                        | `client/src/pages/superadmin/SuperadminSettingsPage.jsx`  | Sang  |
+| `/styleguide`                       | public                       | —                                                                                                     | none                                                                                                                                                                                                                                                            | `client/src/pages/Styleguide.jsx`                         | Sang  |
+| `/khong-ton-tai` (any unknown path) | public                       | —                                                                                                     | none (not-found screen)                                                                                                                                                                                                                                         | `client/src/pages/NotFoundPage.jsx`                       | Sang  |
 
-### Endpoints called by the G3–G6 & G10 screens (Hiếu)
+Role landing routes after sign-in: `customer` → `/lich-chup-cua-toi`, `admin` → `/admin/tu-van`, `staff` → `/staff/jobs`, `superadmin` → `/superadmin/accounts`. Signed out, a protected route goes to `/login` and back after sign-in; a signed-in user opening another role's route sees `client/src/pages/ForbiddenPage.jsx` (403).
 
-| Route                     | Role       | Steps                                      | Endpoints called                                                                                                                                                                                                                                          | Notes                                                                                                                                                                                                                                                                                              |
-| ------------------------- | ---------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/chat`                   | `customer` | G3, G6                                     | `GET /api/services`, `GET /api/extras`, `GET /api/conversations`, `POST /api/conversations`, `GET /api/conversations/{id}`, `POST /api/conversations/{id}/messages`, `PATCH /api/conversations/{id}/proposals/{proposalId}`                               | Gửi yêu cầu đặt lịch mới (loại chụp, ngày giờ, dịch vụ thêm, tin nhắn), mở/nhắn tin trong hội thoại (`?conversationId=`), đồng ý hoặc từ chối đề xuất giờ từ studio; sau khi có booking dẫn thẳng tới `/lich-chup-cua-toi`                                                                         |
-| `/admin/tu-van`           | `admin`    | G4, G5, G6                                 | `GET /api/conversations`, `GET /api/conversations/{id}`, `POST /api/conversations/{id}/messages`, `POST /api/conversations/{id}/proposals`, `GET /api/schedule`, `POST /api/schedule/check`, `GET /api/packages`, `GET /api/extras`, `POST /api/bookings` | Danh sách hội thoại lọc 4 trạng thái (`?status=`, `?conversationId=`), hiển thị đủ tên dài; lịch nhân sự & phòng theo ngày; kiểm tra trùng lịch giải thích bằng chữ + icon & gợi ý giờ trống; nút `Tạo booking` bị khóa kèm lý do cho tới khi khách đồng ý → tạo booking `Chờ cọc 30%` (`GS-1024`) |
-| `/admin/bookings`         | `admin`    | G10                                        | `GET /api/bookings`                                                                                                                                                                                                                                       | Danh sách booking kèm trạng thái booking và trạng thái thanh toán (biểu tượng + nhãn chữ), lọc qua `?status=` và `?paymentStatus=`                                                                                                                                                                 |
-| `/admin/bookings/GS-1023` | `admin`    | G10 (`/admin/bookings/GS-1024` _after G6_) | `GET /api/bookings/{id}`, `GET /api/schedule`, `POST /api/schedule/check`, `PATCH /api/bookings/{id}/reschedule`, `PATCH /api/bookings/{id}/delivery-link`, `PATCH /api/bookings/{id}/cancel`                                                             | Chi tiết booking (mã chưa tồn tại như `GS-1024` trước G6 hoặc `GS-9999` hiển thị màn `404` kèm link quay lại); đổi lịch có kiểm tra trùng lịch (`excludeBookingId`), gắn link file ảnh `https://` (chỉ mở khi `Đã đặt lịch`), hủy booking kèm lý do (`Đã hủy`)                                     |
-
-The G3–G6 & G10 pages call the API directly through the shared client `client/src/api/client.js` (relative `/api/...` paths with `Authorization: Bearer <token>` and shared `401` handling).
-
-### Endpoints called by the G7–G9 screens (Huy)
-
-| Route                              | Role                         | Steps                                                           | Endpoints called                                                                                                                                                                   | Notes                                                                                                   |
-| ---------------------------------- | ---------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `/lich-chup-cua-toi`               | `customer`                   | G7                                                              | `GET /api/bookings`, `GET /api/reminders`, `POST /api/payments`, `GET /api/payments/{id}`, `PATCH /api/reminders/{id}/read`                                                        | Lọc `?status=`, thanh toán cọc 30%, xem & đánh dấu đã đọc nhắc lịch                                     |
-| `/test-payment/pay-1023-deposit-1` | `customer`                   | G7, G9 (after creating payment / `pay-1024-deposit-1` after G7) | `GET /api/payments/{id}`, `POST /api/payments/{id}/complete`                                                                                                                       | Cổng thanh toán thử; mở mã không tồn tại hiện thông báo lỗi `404` và nút quay lại                       |
-| `/staff/jobs`                      | `staff`                      | G8                                                              | `GET /api/jobs`, `PATCH /api/jobs/{id}`, `POST /api/bookings/{bookingId}/photos`                                                                                                   | Xem lịch việc (khi nào, ở đâu, làm gì), cập nhật trạng thái, tải ảnh preview (`<= 5 MB`, JPEG/PNG/WebP) |
-| `/bookings/GS-1023/gallery`        | `customer`, `staff`, `admin` | G8, G9                                                          | `GET /api/bookings/{bookingId}/photos`, `PUT /api/bookings/{bookingId}/photos/selection`, `POST /api/payments`, `GET /api/payments/{id}`, `POST /api/bookings/{bookingId}/receive` | Chọn ảnh trong giới hạn gói, thanh toán 70% còn lại, bấm `Nhận ảnh` → `Hoàn thành` (`COMPLETED`)        |
-
-The G7–G9 pages call the API through `client/src/lib/api.js`, which forwards to the shared client `client/src/api/client.js` (same token and 401 handling as the other screens).
+All pages call relative `/api/...` paths through the shared client `client/src/api/client.js` (`Authorization: Bearer <token>`, shared `401` handling); the G7–G9 pages go through `client/src/lib/api.js`, which forwards to the same client.
 
 ## 5. Product owner decisions
 
-Xem [docs/DECISIONS.md](./docs/DECISIONS.md) (chưa có câu trả lời bổ sung nào từ product owner; ở chỗ brief để mở cho G7/G9 như thông báo thanh toán thất bại và quy trình test payment gateway, nhóm hiển thị banner lỗi rõ ràng kèm lý do từ API và giữ booking ở `Chờ cọc 30%`).
+From [docs/DECISIONS.md](./docs/DECISIONS.md). We have not received a product-owner answer yet, so there is no post to link.
+
+| Decision                                                                               | Source                                                                                                                           | What it decided                                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Product-owner answers (post "GradStudio — questions for the product owners", #WAD2431) | link: TODO (no answer recorded yet)                                                                                              | —                                                                                                         |
+| Cancelled booking status (team decision, 2026-12-02)                                   | [docs/DECISIONS.md](./docs/DECISIONS.md#team-decisions-made-where-the-brief-leaves-room) — link: TODO (not a product-owner post) | Code `CANCELLED`, label "Đã hủy", used by G10 cancellation (`docs/api/05-bookings.md`, `StatusBadge.jsx`) |
+| PA#2 built as static HTML/CSS (team decision, 2026-11-10)                              | [docs/DECISIONS.md](./docs/DECISIONS.md#team-decisions-made-where-the-brief-leaves-room) — link: TODO (not a product-owner post) | PA#2 pages stay static in `pa2/`; PA#3 is the React client                                                |
+
+Where the brief leaves G7/G9 open (failed test payment), the client shows the API's error message in a banner and the booking stays `Chờ cọc 30%`.
 
 ## 6. Libraries
 
-- `react-router-dom` (`BrowserRouter`) — điều hướng SPA nhiều màn hình và đọc query string (`?status=`, `?next=`, `?payment=`).
-- CSS thuần với [client/src/styles/tokens.css](./client/src/styles/tokens.css) — giữ đúng phong cách scrapbook / film-journal và bảng màu đạt chuẩn WCAG từ PA#2, không dùng thư viện CSS.
-- Không dùng thư viện form ngoài — kiểm tra hợp lệ theo contract bằng hàm thuần và component `Field` gắn `aria-describedby`.
+From `client/package.json`. No form library and no CSS framework.
+
+- `react`, `react-dom` — the UI library the course asks for.
+- `react-router-dom` — routing with `BrowserRouter`: one URL per screen, protected routes, reading query strings (`?status=`, `?conversationId=`, `?paymentId=`).
+- `vite` — dev server with the `/api` proxy and the production build in `client/dist/`.
+- `@vitejs/plugin-react` — JSX and fast refresh for Vite.
+- `oxlint` — the client linter run by `npm run lint` and CI.
+- `@types/react`, `@types/react-dom` — editor type hints only; not shipped in the build.
+- Styling is plain CSS with design tokens in [client/src/styles/tokens.css](./client/src/styles/tokens.css) (PA#2 scrapbook look); forms use plain React state with contract-based validation and the shared `Field` component.
 
 ## 7. Not done
 

@@ -354,3 +354,6 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-01: Initial admin accounts and settings contract (620d361). Why: G11.
+- 2026-12-02: Accounts and settings moved from `mock/server.mjs` into `mock/data/accounts.json` and `mock/data/settings.json` (35e675d). No request or response change. Why: all initial story data lives in `mock/data/`.

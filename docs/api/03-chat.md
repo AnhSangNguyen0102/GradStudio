@@ -656,3 +656,5 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-01: Initial chat and booking-request contract — conversations, messages, proposals (740a8b9). Why: G3–G6.

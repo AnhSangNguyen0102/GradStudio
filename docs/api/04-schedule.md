@@ -297,3 +297,5 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-01: Initial schedule and clash-check contract (bb4e068). Why: G5 clash check for time, people and room.
