@@ -1,0 +1,179 @@
+/* ==========================================================================
+   PA#2 studio pages look (pa2/admin-tu-van.html + assets/css/admin-tu-van.css),
+   for PA#3 screens that have no PA#2 page of their own: sign-in (G2),
+   package detail (G1) and the superadmin screens (G11).
+   Add className "pa2-studio" to the page wrapper. Everything is scoped to it,
+   so other screens keep their own styles.
+   ========================================================================== */
+
+/* Page intro: small caramel eyebrow + large serif title (PA#2 .intro) */
+.pa2-studio .pa2-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0;
+}
+
+.pa2-studio h1 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.pa2-studio h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+/* Cards: flat paper with a fine line and square corners (PA#2 .card) */
+.pa2-studio .card {
+  border-radius: var(--radius-xs);
+  border: 1px solid #cdba98;
+  box-shadow: var(--shadow-paper);
+  padding: var(--space-24);
+}
+
+.pa2-studio .card--paper {
+  background-color: var(--color-bg-card);
+}
+
+.pa2-studio .card--kraft {
+  background-color: #ede0c8;
+}
+
+/* Washi tape on top of a card (decoration only) */
+.pa2-studio .pa2-tape {
+  position: absolute;
+  top: calc(var(--space-12) * -1);
+  left: var(--space-32);
+  width: 96px;
+  height: 24px;
+  background-color: var(--color-washi-sage);
+  box-shadow: 0 1px 3px rgba(45, 33, 24, 0.08);
+  clip-path: polygon(
+    5px 0%,
+    100% 0%,
+    calc(100% - 5px) 20%,
+    100% 40%,
+    calc(100% - 5px) 60%,
+    100% 80%,
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0% 80%,
+    5px 60%,
+    0% 40%,
+    5px 20%
+  );
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.pa2-studio .pa2-tape--pink {
+  background-color: var(--color-washi-pink);
+  left: auto;
+  right: var(--space-32);
+  transform: rotate(4deg);
+}
+
+/* Form fields (PA#2 .field): paper input, fine line, 48px tall, 16px hints */
+.pa2-studio .field {
+  max-width: none;
+  gap: var(--space-8);
+}
+
+.pa2-studio .field__label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.pa2-studio .field__input {
+  min-height: 3rem;
+  padding: var(--space-12) var(--space-16);
+  background-color: #f6efe0;
+  border: 1px solid #cdba98;
+  border-radius: var(--radius-md);
+}
+
+.pa2-studio .field__input:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.pa2-studio .field__hint {
+  font-size: 1rem;
+}
+
+.pa2-studio .field__error {
+  font-size: 1rem;
+}
+
+/* Checkboxes are a full 44 x 44 px tap target on their own (PA#2 .choice input) */
+.pa2-studio input[type='checkbox'] {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+/* Main action (PA#2 .btn-create) */
+.pa2-studio .btn--primary {
+  min-height: 3rem;
+  padding: var(--space-8) var(--space-24);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+/* Filter chips (PA#2 .filter / .filter--on): pills, active one is caramel */
+.pa2-studio .pa2-filter {
+  min-height: 3rem;
+  padding: var(--space-8) var(--space-16);
+  background-color: #f6efe0;
+  border: 1px solid #cdba98;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.pa2-studio .pa2-filter:hover {
+  border-color: var(--color-primary);
+}
+
+.pa2-studio .pa2-filter.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #f6efe0;
+}
+
+/* Person row: round initial + name (PA#2 .person / .avatar) */
+.pa2-studio .pa2-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.pa2-studio .pa2-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  background-color: #d9c7a3;
+  color: #1f1a14;
+}
+
+@media (min-width: 768px) {
+  .pa2-studio h1 {
+    font-size: 2.75rem;
+  }
+}

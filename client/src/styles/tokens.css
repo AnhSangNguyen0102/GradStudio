@@ -107,14 +107,14 @@
   /* Nâu caramel đậm khi hover. Tương phản 7.21:1 trên --color-bg, 8.12:1 trên --color-surface (AAA) */
 
   /* Accent (Màu nhấn) – Chỉ dùng cho nút primary, badge highlight "Phổ biến nhất", số tiền quan trọng */
-  --color-accent: #a6461f;
-  /* Màu nhấn terracotta / đỏ đất nung. Chữ kem (#F6EFE2 / #FFFDF9) trên nền này đạt tương phản 5.22:1 / 5.88:1 (AA) */
+  --color-accent: #8b5a2b;
+  /* Màu nhấn nâu caramel như PA#2 (--color-primary của pa2/assets/css/style.css). Chữ kem (#F6EFE2 / #FFFDF9) trên nền này đạt tương phản 5.11:1 / 5.75:1 (AA) */
 
-  --color-accent-hover: #8a3a19;
-  /* Màu nhấn hover đậm. Chữ kem (#F6EFE2) trên nền này đạt tương phản 6.80:1 (AA/AAA) */
+  --color-accent-hover: #6f451f;
+  /* Màu nhấn hover (caramel đậm PA#2). Chữ kem (#F6EFE2) trên nền này đạt 7.21:1 (AAA) */
 
-  --color-accent-soft: #f6ddd0;
-  /* Nền nhấn dịu cho badge "Phổ biến nhất". Chữ --color-accent (#A6461F) trên nền này đạt tương phản 4.60:1 (AA >= 4.5:1) */
+  --color-accent-soft: #f7efe4;
+  /* Nền nhấn dịu cho badge "Phổ biến nhất" (--color-primary-light của PA#2). Chữ --color-accent trên nền này đạt 5.12:1 (AA) */
 
   --color-accent-on-dark: #e8a27c;
   /* Điểm nhấn ấm trên nền tối. Tương phản 7.37:1 trên --color-dark (#2D2118) (AAA >= 7:1) */
@@ -155,6 +155,28 @@
   --color-disabled-border: #d4c9bc;
   /* Viền phần tử bị vô hiệu hoá */
 
+  /* PA#2 palette (pa2/assets/css/style.css :root), used by styles/pa2-scrapbook.css */
+  --color-primary: #8b5a2b;
+  --color-primary-hover: #6f451f;
+  --color-primary-light: #f7efe4;
+  --color-bg-alt: #efe6d5;
+  --color-bg-card: #faf6ee;
+  --color-bg-ivory: #faf7f0;
+  --color-bg-note: #fffdf9;
+  --color-text-light: #6b5848;
+  --color-sage: #cfdec9;
+  --color-sage-dark: #375336;
+  --color-pink: #f3d3d3;
+  --color-pink-dark: #7a3f3f;
+  --color-butter: #efe3cd;
+  --color-butter-dark: #6c572d;
+  --color-film: #1c1815;
+  --color-film-hole: #ede3ce;
+  --color-ruled-line: #e8dcc9;
+  --color-margin-line: rgba(215, 140, 140, 0.45);
+  --shadow-polaroid-hover: 0 4px 8px rgba(45, 33, 24, 0.1), 0 18px 36px -4px rgba(45, 33, 24, 0.22);
+  --header-height: 68px;
+
   /* Washi Tape & Craft Accents */
   --color-washi-tape: rgba(225, 210, 182, 0.78);
   --color-washi-sage: rgba(207, 222, 201, 0.82);
@@ -193,7 +215,8 @@
   --font-sans:
     'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
-  --font-hand: 'Caveat', cursive;
+  --font-hand: 'Caveat', 'Playfair Display', Georgia, serif;
+  /* Caveat is not self-hosted (as in PA#2); fall back to Playfair instead of the OS cursive font (Comic Sans on Windows). */
   --font-handwriting: var(--font-hand);
 
   /* ========================================================================

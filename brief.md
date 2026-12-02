@@ -222,6 +222,18 @@ Check the latest merged commits on dev to see what teammates have finished and w
 
 PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
 
+## Prompt U3 — 2026-12-02 09:51
+
+(Note: the original request was written in Vietnamese and translated to English here.)
+
+Build Huy's assigned React front-end screens in `client/` for steps G7–G9 (`Lịch chụp của tôi` with 30% deposit payment and customer reminders, `/test-payment/:paymentId` test payment gateway route, `/nhan-vien` staff assigned jobs and preview photo upload with client-side MIME/5 MB validation, `/bookings/:bookingId/gallery` photo selection up to package limit, 70% remainder payment, and `Nhận ảnh`), update `client/vite.config.js` (`/api` proxy to `http://localhost:3001` for both `server` and `preview`), add shared `AuthContext` + `ProtectedRoute` + `/login` shell so G7–G9 run end-to-end, and document Huy's G7–G9 section in `FRONTEND.md`. Do not modify `docs/api/` or `mock/`. Verify with `oxlint`, `format:check`, `vite build`, `contract-check.mjs`, and Playwright E2E across `360`/`768`/`1280` px and all 4 mock modes.
+
+Follow-up: Port the PA#2 Screen 3 scrapbook layout (`pa2/lich-chup-cua-toi.html` & `pa2/assets/css/screen3.css` — 2-column spread with week calendar, vertical timeline, layered kraft/lined backing sheets, postage stamp, paperclip, status washi tape, polaroids, and enclosed pricing box) into `MyBookingsPage` while keeping all data dynamic from the API and 0 sideways scroll at 360/768/1280 px.
+
+Follow-up 2: Restyle the shared `AppShell` header (`.site-header` warm cream background `rgb(246, 238, 222)`, `Playfair Display` `.logo`, centered `.main-nav` with bottom-underlined `.nav-link.active`, brown `.avatar-circle` + `.user-name`, and `<details>` mobile dropdown menu with `>= 44px` tap targets) to match PA#2 `pa2/assets/css/style.css`.
+
+Follow-up 3: Restore shared utility classes (`.filter-tabs`, `.filter-tab`, `.page-intro__*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) in `client/src/styles/base.css` so `StaffJobsPage` (G8), `BookingGalleryPage` (G9), and `TestPaymentPage` keep their filter pill styling without coupling to `MyBookingsPage.css`, and ensure the gallery back link meets the `>= 44px` tap-target height.
+
 ## Prompt S7 — 2026-12-02 09:32
 
 Read the project rules file (CLAUDE.md / rules) and the API contract files 01–10 first.
@@ -306,3 +318,90 @@ Plan is approved with these changes:
 6. Add the final routing table (path, G#, page file, roles, owner: Sang G1/G2/G11, Hiếu G3–G6/G10, Huy G7–G9) to FRONTEND.md section "4. Routes" so the team can see who owns which file.
 
 Go ahead and implement with these changes, then run the verification steps from my prompt.
+
+## Prompt S10 — 2026-12-02 10:59
+
+Read CLAUDE.md, FRONTEND.md (sections 3 and 4), docs/DECISIONS.md, the API contracts 01-auth.md, 02-catalog.md, 10-admin.md and any settings contract, the PA#2 static pages in pa2/ (index.html and its CSS), and the shared foundation in client/src. I am S (Sang). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+
+Task on branch feat/pa3-sang-screens: replace my placeholder pages with real screens (only my files from FRONTEND.md section 4, plus new CSS/components inside pages/public and pages/superadmin):
+
+- G1 / and /packages/:id (guest): real home page with services, packages, extras, samples and reviews from the catalog API; package detail page. Reuse the scrapbook look from the PA#2 index.html where it fits, using the existing design tokens. No photos of real people.
+- G2 /login: review the existing LoginPage against the contract and the brief (field labels, validation messages, API error display, role-based landing, return to the original URL, logout from AppShell) and finish anything missing.
+- G11 /superadmin/accounts and /superadmin/settings: list / create / update admin accounts and edit system settings (opening hours, reminder hours) as defined in the contracts, with field-level validation errors from the API.
+- AppShell: remove the "Styleguide" link from the main navigation for all roles (keep the /styleguide route reachable by URL only). This is the only shared-file change allowed.
+
+Rules for every screen:
+
+- Data only through src/api, never hard-coded.
+- Every data screen handles loading, error (with "Thử lại") and empty states using the shared StateBlocks.
+- Texts and status names exactly as in the contracts.
+- No sideways scroll at 360 / 768 / 1280 px; one <h1> per page; every input has a label; no inline styles.
+  One screen per commit (Conventional Commits). After each screen, test it against the mock in all 4 modes (normal, slow, error, empty) and tell me the result. Run npm run lint and npm run format:check before finishing. Do not touch docs/api or mock/. Append the AI-LOG.md entry at the end.
+
+Follow-up:
+
+The current G1 HomePage does not match our PA#2 design. Port it faithfully instead of re-designing it.
+
+1. First, read pa2/index.html and all CSS, font and image files it uses. Give me a short list of the visual differences between pa2/index.html and the current HomePage (layout per section, hero collage, fonts, paper texture/grain, washi tape, polaroids, torn edges, handwritten labels, header/menu, footer). Wait for my OK.
+2. Then port pa2/index.html to React section by section, keeping the same structure, class names where possible, the same CSS effects and the same visual order. Only change what React/data requires:
+   - Copy the PA#2 images, illustrations and self-hosted fonts (Playfair Display with Vietnamese subset, Caveat) into the client (client/public/assets/... or src/assets), so the same paths work; no photos of real people.
+   - Replace hard-coded services/packages/extras/samples/reviews with data from the catalog API, rendered into the same PA#2 markup. Keep loading/error/empty states using the shared StateBlocks, styled to fit the scrapbook look.
+   - Keep the photo-slot wrappers with fixed aspect-ratio from PA#2.
+3. Fonts and paper background are site-wide in PA#2: put the @font-face rules and base tokens in the global stylesheet (not inside HomePage.css) so every page gets them. You may restyle AppShell header/footer to match the PA#2 header, but keep its role-based links, user name and logout button working, and keep the no-JS-free mobile menu accessible.
+4. Check at 360 / 768 / 1280 px: no sideways scroll, one <h1>, labels on inputs, no inline styles. Compare side by side with pa2/index.html opened in the browser and tell me what is still different.
+   Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
+
+## Prompt H3 — 2026-12-02 12:09
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I have installed the client dependencies with npm ci --prefix client. Let's start Phase 1 of my React screens: implement the customer chat and booking request page at /chat (client/src/pages/customer/CustomerChatPage.jsx) covering steps G3 (send booking request with shoot type, preferred date and time, extras, and message; view and reply in conversations) and G6 (review the studio's proposed schedule in chat and accept or decline it). Follow the API contracts (02-catalog.md and 03-chat.md), design tokens, accessibility rules, and all 4 mock modes, and leave the work ready for my review before committing.
+
+## Prompt H4 — 2026-12-02 13:07
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Proceed to Phase 2 of my React screens: implement the admin consultation, scheduling, and booking creation page at /admin/tu-van (client/src/pages/admin/AdminChatPage.jsx) covering steps G4 (conversation list with status filters, full wrapping of long customer names, open and reply), G5 (daily resource schedule for staff and rooms, clash check explaining conflicts and suggesting free slots in words and icons rather than colour alone, and proposing shoot times in chat), and G6 (keep the "Tạo booking" button disabled with a visible reason until the customer agrees, then create a booking linked to the conversation in status Chờ cọc 30%). Follow contracts 02-catalog.md, 03-chat.md, 04-schedule.md, and 05-bookings.md, design tokens, accessibility rules, and all 4 mock modes, and leave the changes ready for my review before committing.
+
+Follow-up:
+
+(Note: the original follow-up was written in Vietnamese and translated to English here.)
+
+When previewing with npm run dev the page felt laggy at full width; skip the shared body SVG paper texture in base.css so we do not touch shared styles, and go ahead and apply the performance optimizations inside my chat pages as long as everything stays correct.
+
+## Prompt H5 — 2026-12-02 13:40
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Combine Phase 3 and the final verification pass into one review batch: implement the admin bookings list at /admin/bookings (client/src/pages/admin/AdminBookingsPage.jsx) and booking detail page at /admin/bookings/:code (client/src/pages/admin/AdminBookingDetailPage.jsx) for step G10 (list bookings with booking status and payment status, filters, reschedule with schedule clash re-check, cancel booking with reason, and attach final edited photo delivery link), then run full end-to-end verification across all four of my screens (G3-G6 and G10) covering all 4 mock modes, direct URLs + F5 reload, role protection, 360/768/1280 px viewports, rendered HTML5 validity, lint, format, and build, leaving the work uncommitted for my review.
+
+## Prompt H6 — 2026-12-02 14:06
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I want to double-check accessibility across my four screens by running an automated script (like Playwright's accessibility snapshot, or using Docker/local Chromium if needed) that outputs the accessibility trees to text files so I can inspect them. After reading through the generated accessibility report files and manually checking responsiveness across different viewport widths on each screen, please record this accessibility check task in brief.md and AI-LOG.md and update my By hand lines across Prompt H1 to H6 to accurately reflect what I reviewed myself (skimming notes and documents for contracts/mock data, and running the dev server to inspect each UI screen and its responsiveness myself, including reporting the lag on /admin/tu-van).
+
+## Prompt S11 — 2026-12-02 15:25
+
+Giao diện dự án (G1, g2, G11) của pa3 hiện tại bị sai khác so với giao diện của pa2. Hãy điều chỉnh lại cho đúng với pa2.
+
+Follow-up:
+
+Cách A
+
+Follow-up:
+
+Đồng ý, làm đi
+
+## Prompt S12 — 2026-12-02 15:46
+
+kéo hai cái branch của 2 đồng đội tôi từ gihub về và merge vào code hiện tại. chỉnh sửa các xung đột,...
+
+## Prompt S13 — 2026-12-02 16:03
+
+1. Bỏ hiển thị dịch vụ kèm theo trên homepage.
+2. Điều chỉnh lại mục 4 cho phù hợp, mục 4 này đang bị lỗi hiển thị (kích thước,....)
+
+Follow-up:
+
+Bỏ và làm tiếp

@@ -1,0 +1,193 @@
+/* G1 HomePage: the PA#2 layout comes from styles/pa2-scrapbook.css (scoped .page-home).
+   This file only styles what PA#3 adds: API states, package links inside the service
+   cards, and the samples / reviews sections (not in PA#2), drawn with the same
+   paper, tape and polaroid pieces. */
+
+/* Loading / error / empty blocks sit on a paper note so they match the page */
+.page-home .home-state {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-24);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-paper);
+  border-radius: var(--radius-xs);
+}
+
+/* Service cards: short description + package links (PA#2 had static feature lines) */
+.page-home .card-desc {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-16);
+  position: relative;
+  z-index: 2;
+}
+
+.page-home .card-package-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-home .card-package-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.page-home .card-package-meta {
+  display: block;
+  color: var(--color-text-muted);
+  font-variant-numeric: lining-nums;
+}
+
+.page-home a.btn-stamp {
+  text-decoration: none;
+}
+
+/* 03 Minh họa mẫu: polaroids pinned with tape, laid out in a normal grid */
+.page-home .samples-board {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48) var(--space-32);
+  padding-top: var(--space-16);
+}
+
+.page-home .samples-board__item {
+  display: flex;
+  justify-content: center;
+}
+
+/* PA#2 polaroid look (ivory frame, thick bottom, soft shadow, slight tilt),
+   but in the page flow; PA#2 .polaroid itself is position: absolute. */
+.page-home .sample-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  padding: var(--space-12) var(--space-12) var(--space-24);
+  background-color: var(--color-bg-ivory);
+  border: 1px solid rgba(45, 33, 24, 0.1);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-polaroid);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.page-home .sample-polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: var(--shadow-polaroid-hover);
+}
+
+.page-home .sample-polaroid--tilt-left {
+  transform: rotate(-2deg);
+}
+
+.page-home .sample-polaroid--tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.page-home .sample-polaroid--tilt-slight {
+  transform: rotate(-1deg);
+}
+
+.page-home .samples-board__tape {
+  top: calc(var(--space-12) * -1);
+  left: 50%;
+  margin-left: calc(var(--space-48) * -1);
+  transform: rotate(-4deg);
+}
+
+.page-home .samples-board__photo {
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(45, 33, 24, 0.08);
+}
+
+.page-home .samples-board__photo img,
+.page-home .samples-board__photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-home .samples-board__caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-12);
+  color: var(--color-text);
+}
+
+.page-home .samples-board__credit {
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+/* 04 Đánh giá: taped paper notes, initials only */
+.page-home .reviews-board {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-48) var(--space-32);
+  padding-top: var(--space-16);
+}
+
+.page-home .review-note {
+  padding: var(--space-32) var(--space-24) var(--space-24);
+  border-radius: var(--radius-xs);
+}
+
+.page-home .review-note:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.page-home .review-note:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.page-home .review-note__tape {
+  top: calc(var(--space-12) * -1);
+  left: var(--space-32);
+  transform: rotate(-3deg);
+}
+
+.page-home .review-note__author {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  margin-bottom: var(--space-12);
+}
+
+.page-home .review-note__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.page-home .review-note__meta {
+  font-size: 0.9375rem;
+  color: var(--color-text-light);
+}
+
+.page-home .review-note__text {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .page-home .samples-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-home .reviews-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-home .samples-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

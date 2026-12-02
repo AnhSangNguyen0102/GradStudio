@@ -82,27 +82,27 @@ const COLOR_GROUPS = [
     ],
   },
   {
-    title: 'Màu nhấn (Accent - Terracotta)',
+    title: 'Màu nhấn (Accent - Caramel PA#2)',
     items: [
       {
         name: '--color-accent',
-        hex: '#A6461F',
+        hex: '#8B5A2B',
         role: 'Nút chính primary, giá tiền, badge highlight',
-        contrast: '5.22:1 với chữ kem',
+        contrast: '5.11:1 với chữ kem',
         textLight: true,
       },
       {
         name: '--color-accent-hover',
-        hex: '#8A3A19',
+        hex: '#6F451F',
         role: 'Hover nút chính primary',
-        contrast: '6.80:1 với chữ kem',
+        contrast: '7.21:1 với chữ kem',
         textLight: true,
       },
       {
         name: '--color-accent-soft',
-        hex: '#F6DDD0',
+        hex: '#F7EFE4',
         role: 'Nền badge "Phổ biến nhất"',
-        contrast: '4.60:1 với chữ #A6461F',
+        contrast: '5.12:1 với chữ #8B5A2B',
         textLight: false,
       },
       {
@@ -204,8 +204,8 @@ export function Styleguide() {
           <h2 className="styleguide-block__title">1. Bảng màu & Tương phản WCAG</h2>
           <p className="styleguide-block__desc">
             Phân bổ màu chuẩn 60-30-10: 60% nền kem (#F6EFE2 / #FFFDF9), 30% nâu espresso & thương
-            hiệu cho chữ/viền/icon, 10% màu nhấn đất nung (#A6461F) cho nút chính và điểm cốt lõi.
-            Mọi cặp màu văn bản đều đạt chuẩn tương phản WCAG 2.1 AA (≥ 4.5:1).
+            hiệu cho chữ/viền/icon, 10% màu nhấn nâu caramel (#8B5A2B) cho nút chính và điểm cốt
+            lõi. Mọi cặp màu văn bản đều đạt chuẩn tương phản WCAG 2.1 AA (≥ 4.5:1).
           </p>
 
           {COLOR_GROUPS.map((group) => (
@@ -424,7 +424,7 @@ export function Styleguide() {
         <section id="cards" className="styleguide-block">
           <h2 className="styleguide-block__title">6. Thẻ (Card) & Huy hiệu (Badge)</h2>
           <p className="styleguide-block__desc">
-            Badge variant "highlight" sử dụng màu nền dịu --color-accent-soft (#F6DDD0) dành riêng
+            Badge variant "highlight" sử dụng màu nền dịu --color-accent-soft (#F7EFE4) dành riêng
             cho chữ "Phổ biến nhất". Thẻ Card hỗ trợ kiểu giấy trắng ngà, giấy kraft và mép xé
             scrap.
           </p>
