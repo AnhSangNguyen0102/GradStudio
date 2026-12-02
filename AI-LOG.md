@@ -649,3 +649,14 @@ Kept: Restyled `client/src/components/AppShell.jsx` and `client/src/components/A
 Changed: First Playwright run at `360px` on `/login` showed `.header-login-btn` wrapping (`58px` height) beside `.mobile-menu-summary` (`69.2px` height); hid `.header-login-btn` below `768px` (since `Đăng nhập` is already inside `.mobile-dropdown-nav`) and added `white-space: nowrap; flex-shrink: 0` on `.mobile-menu-summary`, `.header-login-btn`, and `.header-logout-btn`, bringing `Menu` cleanly to `44px` tall.
 Rejected: Removing the `Đăng xuất` button or keeping the unstyled generic shell bar.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up 3) — G8/G9 — Restore shared filter-tab and status styles in `base.css`
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: fix unstyled stuck-together filter buttons (`Tất cảChờ thực hiệnĐang thực hiệnĐã xong`) reported on `/nhan-vien` (G8) screenshot.
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`176ms`); Playwright check on `client/dist` (`/nhan-vien` with `mai@gradstudio.test` empty & `tuan@gradstudio.test` jobs, and `/bookings/GS-1023/gallery` with `linh@gradstudio.test` at `360`, `768`, `1280` px): PASS (`.filter-tabs` `8px` gap, `.filter-tab` `44px` tall with surface/accent border, `scrollWidth === clientWidth`, `smallTaps: []`, 1 `<h1>`, 0 console/page errors); `git diff origin/dev -- docs/api mock`: empty.
+Kept: Moved shared UI utility classes (`.page-intro__*`, `.filter-tabs`, `.filter-tab*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) into `client/src/styles/base.css` and removed duplicate rules from `MyBookingsPage.css`.
+Changed: Porting `MyBookingsPage.css` to the scrapbook layout earlier had dropped `.filter-tabs`/`.filter-tab` and `.page-intro__*` rules that `StaffJobsPage`, `BookingGalleryPage`, and `TestPaymentPage` still relied on; Playwright check on `/bookings/GS-1023/gallery` also caught `← Quay lại` `<Link>` at `25.6px` height (`< 44px`), fixed by adding `className="btn btn--ghost"` in `BookingGalleryPage.jsx`.
+Rejected: Duplicating `.filter-tab` and `.status-chip` definitions inside every page CSS file.
+By hand: (person to fill in)

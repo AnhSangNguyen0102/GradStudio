@@ -205,7 +205,7 @@ export default function BookingGalleryPage() {
     <AppShell>
       <div className="gallery-stack">
         <div>
-          <Link to={backPath} style={{ display: 'inline-block', marginBottom: 'var(--space-12)' }}>
+          <Link to={backPath} className="btn btn--ghost" style={{ marginBottom: 'var(--space-8)' }}>
             ← Quay lại
           </Link>
           <h1 className="page-intro__title">Gallery &amp; Nhận ảnh · {bookingId}</h1>
