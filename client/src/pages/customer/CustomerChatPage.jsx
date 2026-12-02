@@ -29,17 +29,13 @@ function formatDateVi(isoDate) {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
-function formatDateTimeVi(isoString) {
+/** Chat timestamp as in the mock-up: "09:15 20/10/2026". */
+function formatChatTime(isoString) {
   if (!isoString) return '';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return isoString;
-  return new Intl.DateTimeFormat('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(date);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${pad(date.getHours())}:${pad(date.getMinutes())} ${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
 }
 
 function getInitials(name) {
@@ -848,287 +844,321 @@ export function CustomerChatPage() {
 
             {!listLoading && !listError && !detailLoading && !detailError && activeConversation ? (
               <div className="chat-detail__stack">
-                {/* Conversation summary card */}
-                <Card variant="paper" className="chat-summary-card">
-                  <div className="chat-summary-card__head">
-                    <div className="chat-summary-card__heading">
-                      <h2 id="conversation-detail-heading">{activeConversation.shootType}</h2>
-                      <p className="chat-summary-card__customer">
+                {/* One chat window, as in the S18 mock-up: header, pinned request, bubbles, composer */}
+                <div className="chat-window">
+                  <div className="chat-window__head">
+                    <div className="chat-window__heading">
+                      <div className="chat-window__title-row">
+                        <h2 id="conversation-detail-heading">{activeConversation.shootType}</h2>
+                        <StatusBadge status={activeConversation.status} />
+                      </div>
+                      <p className="chat-window__customer">
                         Khách hàng: {activeConversation.customerName}
                       </p>
                     </div>
-                    <StatusBadge status={activeConversation.status} />
+                    <Button variant="primary" onClick={handleJumpToRequestForm}>
+                      Gửi yêu cầu đặt lịch mới
+                    </Button>
                   </div>
 
-                  <dl className="chat-summary-grid">
-                    <div className="chat-summary-grid__row">
-                      <dt>Dịch vụ</dt>
-                      <dd>{activeServiceName}</dd>
-                    </div>
-                    <div className="chat-summary-grid__row">
-                      <dt>Ngày giờ mong muốn</dt>
-                      <dd className="chat-numeric">
-                        {formatDateVi(activeConversation.preferredDate)} lúc{' '}
-                        {activeConversation.preferredTime}
-                      </dd>
-                    </div>
-                    <div className="chat-summary-grid__row">
-                      <dt>Dịch vụ kèm theo</dt>
-                      <dd>
+                  <div className="chat-window__body">
+                    {/* Pinned booking request summary */}
+                    <div className="chat-pinned">
+                      <span className="chat-pinned__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                          <path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-5-5 5-1-1 5-5-5-4 2-2 5 1 4-4z" />
+                        </svg>
+                      </span>
+                      <p className="chat-pinned__text">
+                        <span className="visually-hidden">Yêu cầu đã ghim: </span>
+                        Dịch vụ: {activeServiceName} | Ngày giờ mong muốn:{' '}
+                        <span className="chat-numeric">
+                          {formatDateVi(activeConversation.preferredDate)} lúc{' '}
+                          {activeConversation.preferredTime}
+                        </span>{' '}
+                        | Dịch vụ kèm theo:{' '}
                         {Array.isArray(activeConversation.extras) &&
                         activeConversation.extras.length > 0
                           ? activeConversation.extras.map((ex) => ex.name).join(', ')
                           : 'Không chọn thêm'}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {activeConversation.bookingId ? (
-                    <div className="chat-banner chat-banner--success" role="status">
-                      <span className="chat-banner__icon">{renderStatusIcon('success')}</span>
-                      <div className="chat-banner__body">
-                        <p>
-                          Studio đã tạo lịch chụp <strong>{activeConversation.bookingId}</strong>{' '}
-                          gắn với cuộc tư vấn này.
-                        </p>
-                        <Link to="/lich-chup-cua-toi" className="chat-booking-link">
-                          Mở Lịch chụp của tôi ({activeConversation.bookingId})
-                        </Link>
-                      </div>
-                    </div>
-                  ) : null}
-                </Card>
-
-                {/* G6 Proposal review card */}
-                {latestProposal ? (
-                  <Card variant="kraft" className="proposal-card">
-                    <div className="proposal-card__head">
-                      <div>
-                        <h3>Đề xuất lịch từ studio</h3>
-                        <p className="proposal-card__pkg">
-                          {latestProposal.packageName} · Ngày{' '}
-                          <span className="chat-numeric">{formatDateVi(latestProposal.date)}</span>
-                        </p>
-                      </div>
-                      <span
-                        className={`proposal-status proposal-status--${proposalStatusMeta.theme}`}
-                      >
-                        <span className="proposal-status__icon">
-                          {renderStatusIcon(proposalStatusMeta.theme)}
-                        </span>
-                        <span>{proposalStatusMeta.label}</span>
-                      </span>
-                    </div>
-
-                    {Array.isArray(latestProposal.segments) &&
-                    latestProposal.segments.length > 0 ? (
-                      <ul className="proposal-segments">
-                        {latestProposal.segments.map((seg, idx) => (
-                          <li
-                            key={`${seg.type}-${seg.startTime}-${idx}`}
-                            className="proposal-segments__item"
-                          >
-                            <Badge>{seg.type === 'MAKEUP' ? 'Trang điểm' : 'Chụp ảnh'}</Badge>
-                            <span className="proposal-segments__time chat-numeric">
-                              {seg.startTime}–{seg.endTime}
-                            </span>
-                            <span className="proposal-segments__detail">
-                              Nhân sự: <strong>{seg.staffName}</strong>
-                              {seg.roomName ? ` · ${seg.roomName}` : ''}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    {Array.isArray(latestProposal.extras) && latestProposal.extras.length > 0 ? (
-                      <p className="proposal-card__extras">
-                        Dịch vụ kèm theo:{' '}
-                        <strong>{latestProposal.extras.map((ex) => ex.name).join(', ')}</strong>
                       </p>
-                    ) : null}
+                    </div>
 
-                    <dl className="proposal-pricing">
-                      <div className="proposal-pricing__row">
-                        <dt>Tổng chi phí dự kiến</dt>
-                        <dd className="proposal-pricing__total chat-numeric">
-                          {formatVnd(latestProposal.totalPrice)}
-                        </dd>
-                      </div>
-                      <div className="proposal-pricing__row">
-                        <dt>Tiền cọc 30% giữ lịch</dt>
-                        <dd className="chat-numeric">{formatVnd(latestProposal.depositAmount)}</dd>
-                      </div>
-                      <div className="proposal-pricing__row">
-                        <dt>Phần còn lại 70%</dt>
-                        <dd className="chat-numeric">
-                          {formatVnd(latestProposal.remainingAmount)}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    {latestProposal.note ? (
-                      <p className="proposal-card__note">
-                        Ghi chú từ studio: {latestProposal.note}
-                      </p>
-                    ) : null}
-
-                    <p className="proposal-card__policy">
-                      Lưu ý: Đồng ý khung giờ giúp quản lý studio tạo booking cho bạn. Lịch chụp chỉ
-                      được giữ chính thức sau khi hoàn tất thanh toán cọc 30%.
-                    </p>
-
-                    {proposalSuccessNotice ? (
+                    {activeConversation.bookingId ? (
                       <div className="chat-banner chat-banner--success" role="status">
                         <span className="chat-banner__icon">{renderStatusIcon('success')}</span>
-                        <p>{proposalSuccessNotice}</p>
+                        <div className="chat-banner__body">
+                          <p>
+                            Studio đã tạo lịch chụp <strong>{activeConversation.bookingId}</strong>{' '}
+                            gắn với cuộc tư vấn này.
+                          </p>
+                          <Link to="/lich-chup-cua-toi" className="chat-booking-link">
+                            Mở Lịch chụp của tôi ({activeConversation.bookingId})
+                          </Link>
+                        </div>
                       </div>
                     ) : null}
 
-                    {proposalSubmitError ? (
-                      <div className="chat-banner chat-banner--danger" role="alert">
-                        <span className="chat-banner__icon">{renderStatusIcon('danger')}</span>
-                        <p>{proposalSubmitError}</p>
-                      </div>
-                    ) : null}
-
-                    {latestProposal.status === 'PENDING' ? (
-                      <div className="proposal-decision">
-                        <div
-                          className={`chat-field ${proposalFieldErrors.note ? 'chat-field--error' : ''}`}
-                        >
-                          <label htmlFor="proposal-response-note" className="field__label">
-                            Ghi chú phản hồi (không bắt buộc)
-                          </label>
-                          <textarea
-                            id="proposal-response-note"
-                            rows={2}
-                            maxLength={500}
-                            className="field__input chat-textarea"
-                            placeholder="Ví dụ: Mình đồng ý khung giờ 13:00 trang điểm và 14:00 chụp nhé!"
-                            value={proposalNote}
-                            disabled={Boolean(respondingDecision)}
-                            aria-invalid={Boolean(proposalFieldErrors.note)}
-                            aria-describedby={
-                              proposalFieldErrors.note
-                                ? 'proposal-response-note-error'
-                                : 'proposal-response-note-hint'
-                            }
-                            onChange={(e) => {
-                              setProposalNote(e.target.value);
-                              if (proposalFieldErrors.note) {
-                                setProposalFieldErrors((prev) => ({ ...prev, note: '' }));
-                              }
-                            }}
-                          />
-                          {proposalFieldErrors.note ? (
-                            <div
-                              id="proposal-response-note-error"
-                              className="field__error"
-                              role="alert"
+                    <h3 className="visually-hidden">Lịch sử trao đổi</h3>
+                    {!Array.isArray(activeConversation.messages) ||
+                    activeConversation.messages.length === 0 ? (
+                      <EmptyState
+                        title="Chưa có tin nhắn nào"
+                        message="Hãy gửi tin nhắn bên dưới để trao đổi trực tiếp với quản lý studio."
+                      />
+                    ) : (
+                      <ol className="chat-thread">
+                        {activeConversation.messages.map((msg) => {
+                          const isCustomer = msg.senderRole === 'customer';
+                          return (
+                            <li
+                              key={msg.id}
+                              className={`chat-msg ${isCustomer ? 'chat-msg--customer' : 'chat-msg--studio'}`}
                             >
-                              {renderStatusIcon('danger')}
-                              <span>{proposalFieldErrors.note}</span>
-                            </div>
-                          ) : (
-                            <div id="proposal-response-note-hint" className="field__hint">
-                              Tối đa 500 ký tự. Nếu bỏ trống, hệ thống sẽ gửi câu xác nhận mặc định.
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="proposal-decision__actions">
-                          <Button
-                            type="button"
-                            variant="primary"
-                            disabled={Boolean(respondingDecision)}
-                            onClick={() => handleProposalDecision('ACCEPTED')}
-                          >
-                            {respondingDecision === 'ACCEPTED'
-                              ? 'Đang xác nhận…'
-                              : 'Đồng ý khung giờ này'}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="secondary"
-                            disabled={Boolean(respondingDecision)}
-                            onClick={() => handleProposalDecision('DECLINED')}
-                          >
-                            {respondingDecision === 'DECLINED'
-                              ? 'Đang gửi phản hồi…'
-                              : 'Từ chối, chọn giờ khác'}
-                          </Button>
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {latestProposal.status === 'ACCEPTED' && !activeConversation.bookingId ? (
-                      <div className="chat-banner chat-banner--success" role="status">
-                        <span className="chat-banner__icon">{renderStatusIcon('success')}</span>
-                        <p>
-                          Bạn đã đồng ý khung giờ này. Quản lý studio đã có thể tạo booking ở trạng
-                          thái Chờ cọc 30%.
-                        </p>
-                      </div>
-                    ) : null}
-
-                    {latestProposal.status === 'DECLINED' ? (
-                      <div className="chat-banner chat-banner--warning" role="status">
-                        <span className="chat-banner__icon">{renderStatusIcon('warning')}</span>
-                        <p>
-                          Bạn đã từ chối khung giờ này. Hãy nhắn thêm khung giờ phù hợp ở khung tin
-                          nhắn bên dưới để studio đề xuất lại.
-                        </p>
-                      </div>
-                    ) : null}
-                  </Card>
-                ) : null}
-
-                {/* Messages thread & composer */}
-                <Card variant="paper" className="chat-thread-card">
-                  <h3>Lịch sử trao đổi</h3>
-
-                  {!Array.isArray(activeConversation.messages) ||
-                  activeConversation.messages.length === 0 ? (
-                    <EmptyState
-                      title="Chưa có tin nhắn nào"
-                      message="Hãy gửi tin nhắn bên dưới để trao đổi trực tiếp với quản lý studio."
-                    />
-                  ) : (
-                    <ol className="chat-thread">
-                      {activeConversation.messages.map((msg) => {
-                        const isCustomer = msg.senderRole === 'customer';
-                        return (
-                          <li
-                            key={msg.id}
-                            className={`chat-bubble ${
-                              isCustomer ? 'chat-bubble--customer' : 'chat-bubble--admin'
-                            }`}
-                          >
-                            <div className="chat-bubble__meta">
-                              <span className="chat-bubble__avatar" aria-hidden="true">
-                                {getInitials(msg.senderName)}
+                              <span
+                                className={`chat-msg__avatar ${isCustomer ? '' : 'chat-msg__avatar--studio'}`}
+                                aria-hidden="true"
+                              >
+                                {isCustomer ? getInitials(msg.senderName) : 'GradStudio'}
                               </span>
-                              <div className="chat-bubble__sender-group">
-                                <span className="chat-bubble__sender">{msg.senderName}</span>
-                                <span className="chat-bubble__role">
-                                  {isCustomer ? 'Bạn' : 'Quản lý studio'}
-                                  {msg.type === 'PROPOSAL' ? ' · Đề xuất lịch' : ''}
-                                  {msg.type === 'PROPOSAL_RESPONSE' ? ' · Phản hồi đề xuất' : ''}
-                                </span>
+                              <div className="chat-msg__body">
+                                <div className="chat-msg__bubble">
+                                  <p className="chat-msg__sender">
+                                    {isCustomer ? msg.senderName : 'GradStudio'}
+                                    {msg.type === 'PROPOSAL' ? (
+                                      <span className="chat-msg__tag">Đề xuất lịch</span>
+                                    ) : null}
+                                    {msg.type === 'PROPOSAL_RESPONSE' ? (
+                                      <span className="chat-msg__tag">Phản hồi đề xuất</span>
+                                    ) : null}
+                                  </p>
+                                  <p className="chat-msg__content">{msg.content}</p>
+                                </div>
+                                {msg.createdAt ? (
+                                  <time className="chat-msg__time" dateTime={msg.createdAt}>
+                                    {formatChatTime(msg.createdAt)}
+                                  </time>
+                                ) : null}
                               </div>
-                              {msg.createdAt ? (
-                                <time className="chat-bubble__time" dateTime={msg.createdAt}>
-                                  {formatDateTimeVi(msg.createdAt)}
-                                </time>
-                              ) : null}
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    )}
+
+                    {/* G6 proposal from the studio, shown as a studio message card */}
+                    {latestProposal ? (
+                      <div className="chat-msg chat-msg--studio chat-msg--proposal">
+                        <span
+                          className="chat-msg__avatar chat-msg__avatar--studio"
+                          aria-hidden="true"
+                        >
+                          GradStudio
+                        </span>
+                        <div className="chat-msg__body">
+                          <div className="chat-msg__bubble proposal-card">
+                            <div className="proposal-card__head">
+                              <div>
+                                <h3>Đề xuất lịch từ studio</h3>
+                                <p className="proposal-card__pkg">
+                                  {latestProposal.packageName} · Ngày{' '}
+                                  <span className="chat-numeric">
+                                    {formatDateVi(latestProposal.date)}
+                                  </span>
+                                </p>
+                              </div>
+                              <span
+                                className={`proposal-status proposal-status--${proposalStatusMeta.theme}`}
+                              >
+                                <span className="proposal-status__icon">
+                                  {renderStatusIcon(proposalStatusMeta.theme)}
+                                </span>
+                                <span>{proposalStatusMeta.label}</span>
+                              </span>
                             </div>
-                            <p className="chat-bubble__content">{msg.content}</p>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  )}
+                            {Array.isArray(latestProposal.segments) &&
+                            latestProposal.segments.length > 0 ? (
+                              <ul className="proposal-segments">
+                                {latestProposal.segments.map((seg, idx) => (
+                                  <li
+                                    key={`${seg.type}-${seg.startTime}-${idx}`}
+                                    className="proposal-segments__item"
+                                  >
+                                    <Badge>
+                                      {seg.type === 'MAKEUP' ? 'Trang điểm' : 'Chụp ảnh'}
+                                    </Badge>
+                                    <span className="proposal-segments__time chat-numeric">
+                                      {seg.startTime}–{seg.endTime}
+                                    </span>
+                                    <span className="proposal-segments__detail">
+                                      Nhân sự: <strong>{seg.staffName}</strong>
+                                      {seg.roomName ? ` · ${seg.roomName}` : ''}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+
+                            {Array.isArray(latestProposal.extras) &&
+                            latestProposal.extras.length > 0 ? (
+                              <p className="proposal-card__extras">
+                                Dịch vụ kèm theo:{' '}
+                                <strong>
+                                  {latestProposal.extras.map((ex) => ex.name).join(', ')}
+                                </strong>
+                              </p>
+                            ) : null}
+
+                            <dl className="proposal-pricing">
+                              <div className="proposal-pricing__row">
+                                <dt>Tổng chi phí dự kiến</dt>
+                                <dd className="proposal-pricing__total chat-numeric">
+                                  {formatVnd(latestProposal.totalPrice)}
+                                </dd>
+                              </div>
+                              <div className="proposal-pricing__row">
+                                <dt>Tiền cọc 30% giữ lịch</dt>
+                                <dd className="chat-numeric">
+                                  {formatVnd(latestProposal.depositAmount)}
+                                </dd>
+                              </div>
+                              <div className="proposal-pricing__row">
+                                <dt>Phần còn lại 70%</dt>
+                                <dd className="chat-numeric">
+                                  {formatVnd(latestProposal.remainingAmount)}
+                                </dd>
+                              </div>
+                            </dl>
+
+                            {latestProposal.note ? (
+                              <p className="proposal-card__note">
+                                Ghi chú từ studio: {latestProposal.note}
+                              </p>
+                            ) : null}
+
+                            <p className="proposal-card__policy">
+                              Lưu ý: Đồng ý khung giờ giúp quản lý studio tạo booking cho bạn. Lịch
+                              chụp chỉ được giữ chính thức sau khi hoàn tất thanh toán cọc 30%.
+                            </p>
+
+                            {proposalSuccessNotice ? (
+                              <div className="chat-banner chat-banner--success" role="status">
+                                <span className="chat-banner__icon">
+                                  {renderStatusIcon('success')}
+                                </span>
+                                <p>{proposalSuccessNotice}</p>
+                              </div>
+                            ) : null}
+
+                            {proposalSubmitError ? (
+                              <div className="chat-banner chat-banner--danger" role="alert">
+                                <span className="chat-banner__icon">
+                                  {renderStatusIcon('danger')}
+                                </span>
+                                <p>{proposalSubmitError}</p>
+                              </div>
+                            ) : null}
+
+                            {latestProposal.status === 'PENDING' ? (
+                              <div className="proposal-decision">
+                                <div
+                                  className={`chat-field ${proposalFieldErrors.note ? 'chat-field--error' : ''}`}
+                                >
+                                  <label htmlFor="proposal-response-note" className="field__label">
+                                    Ghi chú phản hồi (không bắt buộc)
+                                  </label>
+                                  <textarea
+                                    id="proposal-response-note"
+                                    rows={2}
+                                    maxLength={500}
+                                    className="field__input chat-textarea"
+                                    placeholder="Ví dụ: Mình đồng ý khung giờ 13:00 trang điểm và 14:00 chụp nhé!"
+                                    value={proposalNote}
+                                    disabled={Boolean(respondingDecision)}
+                                    aria-invalid={Boolean(proposalFieldErrors.note)}
+                                    aria-describedby={
+                                      proposalFieldErrors.note
+                                        ? 'proposal-response-note-error'
+                                        : 'proposal-response-note-hint'
+                                    }
+                                    onChange={(e) => {
+                                      setProposalNote(e.target.value);
+                                      if (proposalFieldErrors.note) {
+                                        setProposalFieldErrors((prev) => ({ ...prev, note: '' }));
+                                      }
+                                    }}
+                                  />
+                                  {proposalFieldErrors.note ? (
+                                    <div
+                                      id="proposal-response-note-error"
+                                      className="field__error"
+                                      role="alert"
+                                    >
+                                      {renderStatusIcon('danger')}
+                                      <span>{proposalFieldErrors.note}</span>
+                                    </div>
+                                  ) : (
+                                    <div id="proposal-response-note-hint" className="field__hint">
+                                      Tối đa 500 ký tự. Nếu bỏ trống, hệ thống sẽ gửi câu xác nhận
+                                      mặc định.
+                                    </div>
+                                  )}
+                                </div>
+
+                                <div className="proposal-decision__actions">
+                                  <Button
+                                    type="button"
+                                    variant="primary"
+                                    disabled={Boolean(respondingDecision)}
+                                    onClick={() => handleProposalDecision('ACCEPTED')}
+                                  >
+                                    {respondingDecision === 'ACCEPTED'
+                                      ? 'Đang xác nhận…'
+                                      : 'Đồng ý khung giờ này'}
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    variant="secondary"
+                                    disabled={Boolean(respondingDecision)}
+                                    onClick={() => handleProposalDecision('DECLINED')}
+                                  >
+                                    {respondingDecision === 'DECLINED'
+                                      ? 'Đang gửi phản hồi…'
+                                      : 'Từ chối, chọn giờ khác'}
+                                  </Button>
+                                </div>
+                              </div>
+                            ) : null}
+
+                            {latestProposal.status === 'ACCEPTED' &&
+                            !activeConversation.bookingId ? (
+                              <div className="chat-banner chat-banner--success" role="status">
+                                <span className="chat-banner__icon">
+                                  {renderStatusIcon('success')}
+                                </span>
+                                <p>
+                                  Bạn đã đồng ý khung giờ này. Quản lý studio đã có thể tạo booking
+                                  ở trạng thái Chờ cọc 30%.
+                                </p>
+                              </div>
+                            ) : null}
+
+                            {latestProposal.status === 'DECLINED' ? (
+                              <div className="chat-banner chat-banner--warning" role="status">
+                                <span className="chat-banner__icon">
+                                  {renderStatusIcon('warning')}
+                                </span>
+                                <p>
+                                  Bạn đã từ chối khung giờ này. Hãy nhắn thêm khung giờ phù hợp ở
+                                  khung tin nhắn bên dưới để studio đề xuất lại.
+                                </p>
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
 
                   <form onSubmit={handleSendReply} noValidate className="chat-composer">
                     {replySubmitError ? (
@@ -1138,16 +1168,18 @@ export function CustomerChatPage() {
                       </div>
                     ) : null}
 
-                    <div className={`chat-field ${replyFieldError ? 'chat-field--error' : ''}`}>
-                      <label htmlFor="chat-reply-input" className="field__label">
-                        Tin nhắn gửi studio
+                    <div
+                      className={`chat-composer__box ${replyFieldError ? 'chat-composer__box--error' : ''}`}
+                    >
+                      <label htmlFor="chat-reply-input" className="chat-composer__label">
+                        Nhập tin nhắn…
                       </label>
                       <textarea
                         id="chat-reply-input"
-                        rows={3}
+                        rows={2}
                         maxLength={1000}
-                        className="field__input chat-textarea"
-                        placeholder="Nhập câu hỏi hoặc khung giờ bạn muốn trao đổi thêm với studio…"
+                        className="chat-composer__input"
+                        placeholder="Gửi tin nhắn đến GradStudio…"
                         value={replyContent}
                         disabled={sendingReply}
                         aria-invalid={Boolean(replyFieldError)}
@@ -1159,25 +1191,54 @@ export function CustomerChatPage() {
                           if (replyFieldError) setReplyFieldError('');
                         }}
                       />
-                      {replyFieldError ? (
-                        <div id="chat-reply-input-error" className="field__error" role="alert">
-                          {renderStatusIcon('danger')}
-                          <span>{replyFieldError}</span>
-                        </div>
-                      ) : (
-                        <div id="chat-reply-input-hint" className="field__hint">
-                          {replyContent.length}/1000 ký tự
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="chat-composer__actions">
-                      <Button type="submit" variant="primary" disabled={sendingReply}>
-                        {sendingReply ? 'Đang gửi tin nhắn…' : 'Gửi tin nhắn'}
-                      </Button>
+                      <button
+                        type="submit"
+                        className="chat-composer__send"
+                        disabled={sendingReply}
+                        aria-label={sendingReply ? 'Đang gửi tin nhắn' : 'Gửi tin nhắn'}
+                      >
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                          <path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="currentColor" />
+                        </svg>
+                      </button>
+                      <div className="chat-composer__bottom">
+                        {replyFieldError ? (
+                          <div id="chat-reply-input-error" className="field__error" role="alert">
+                            {renderStatusIcon('danger')}
+                            <span>{replyFieldError}</span>
+                          </div>
+                        ) : (
+                          <div id="chat-reply-input-hint" className="chat-composer__hint">
+                            {replyContent.length}/1000 ký tự
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          className="chat-composer__tool"
+                          onClick={handleJumpToRequestForm}
+                          aria-label="Mở form gửi yêu cầu đặt lịch mới"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="3" y="5" width="16" height="15" rx="2" />
+                            <path d="M3 10h16M8 3v4M14 3v4" />
+                            <circle cx="18" cy="18" r="4" fill="#fbf8f2" />
+                            <path d="M18 16.5V18l1 1" />
+                          </svg>
+                        </button>
+                      </div>
                     </div>
                   </form>
-                </Card>
+                </div>
               </div>
             ) : null}
           </section>

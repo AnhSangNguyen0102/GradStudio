@@ -141,6 +141,60 @@
       "text": "Gói Tốt nghiệp Premium rất vừa ý, chị Mai makeup nhẹ nhàng và anh Tuấn hướng dẫn tạo dáng nhiệt tình.",
       "serviceId": "srv-tot-nghiep",
       "date": "2026-10-18"
+    },
+    {
+      "id": "rev-03",
+      "authorInitials": "MK",
+      "authorName": "Trần Minh Khoa",
+      "rating": 5,
+      "text": "Chụp ảnh CV nhanh gọn, được hướng dẫn tư thế và nhận ảnh chỉnh ngay trong ngày.",
+      "serviceId": "srv-chan-dung",
+      "date": "2026-10-20"
+    },
+    {
+      "id": "rev-04",
+      "authorInitials": "NH",
+      "authorName": "Lê Ngọc Hân",
+      "rating": 5,
+      "text": "Studio tư vấn qua chat rất rõ, đề xuất giờ trống phù hợp với lịch thi của mình.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-10-22"
+    },
+    {
+      "id": "rev-05",
+      "authorInitials": "HA",
+      "authorName": "Phạm Hoàng Anh · Lớp 12A1",
+      "rating": 4,
+      "text": "Cả lớp được chia nhóm chụp hợp lý, không ai phải chờ lâu. Ảnh tập thể lên màu đẹp.",
+      "serviceId": "srv-ky-yeu",
+      "date": "2026-10-25"
+    },
+    {
+      "id": "rev-06",
+      "authorInitials": "QT",
+      "authorName": "Đỗ Quốc Trung",
+      "rating": 5,
+      "text": "Đặt cọc online tiện, có nhắc lịch qua email trước buổi chụp nên không bị quên.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-10-28"
+    },
+    {
+      "id": "rev-07",
+      "authorInitials": "TV",
+      "authorName": "Võ Thanh Vy",
+      "rating": 5,
+      "text": "Chọn ảnh trong tài khoản rất dễ, đủ 30 ảnh chỉnh như gói và nhận link file đúng hẹn.",
+      "serviceId": "srv-tot-nghiep",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "rev-08",
+      "authorInitials": "GB",
+      "authorName": "Ngô Gia Bảo",
+      "rating": 4,
+      "text": "Phông nền chân dung đơn giản mà sang, thợ chụp kiên nhẫn chỉnh từng chi tiết nhỏ.",
+      "serviceId": "srv-chan-dung",
+      "date": "2026-11-05"
     }
   ]
 }

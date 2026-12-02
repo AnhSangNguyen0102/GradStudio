@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
+  <!-- GradStudio illustration: faceless graduate with mortarboard, warm palette (no real person) -->
+  <rect width="720" height="600" fill="#f3e2cf"/>
+  <circle cx="560" cy="150" r="78" fill="#c99b6e"/>
+  <circle cx="70" cy="290" r="30" fill="#a9c2bd"/>
+  <path d="M420 400 C470 300 520 330 560 380 C600 430 640 330 690 300" stroke="#2d2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- hair back -->
+  <path d="M180 250 C150 330 150 430 175 520 L380 520 C400 430 395 330 360 250 Z" fill="#a8683f"/>
+  <!-- gown -->
+  <path d="M120 600 C130 470 190 420 270 410 C350 420 410 470 420 600 Z" fill="#8fb3ad"/>
+  <path d="M235 412 L270 470 L305 412 Z" fill="#c9a46a"/>
+  <!-- neck + faceless face -->
+  <rect x="250" y="360" width="40" height="60" fill="#e9c9ae"/>
+  <ellipse cx="270" cy="300" rx="72" ry="88" fill="#efd5bd"/>
+  <!-- hair front -->
+  <path d="M198 300 C200 230 240 205 280 205 C320 205 350 235 345 300 C330 250 300 240 270 245 C240 250 215 270 198 300 Z" fill="#b9774b"/>
+  <path d="M200 290 C185 360 190 420 205 470 C215 420 215 360 222 300 Z" fill="#b9774b"/>
+  <path d="M342 290 C360 360 352 420 340 470 C328 420 330 360 322 300 Z" fill="#b9774b"/>
+  <!-- mortarboard -->
+  <polygon points="160,205 275,160 390,205 275,250" fill="#8fb3ad" stroke="#5f8a84" stroke-width="3"/>
+  <path d="M215 222 L215 250 C240 268 310 268 335 250 L335 222 L275 245 Z" fill="#7fa39d"/>
+  <circle cx="275" cy="205" r="6" fill="#5f8a84"/>
+  <path d="M275 205 L178 228 L178 300" stroke="#8a5a2b" stroke-width="4" fill="none"/>
+  <rect x="170" y="296" width="16" height="34" rx="4" fill="#8a5a2b"/>
+  <!-- hill -->
+  <path d="M0 600 L0 520 C140 470 250 560 400 520 C520 490 620 430 720 470 L720 600 Z" fill="#c49a72"/>
+</svg>

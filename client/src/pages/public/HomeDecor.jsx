@@ -257,8 +257,17 @@ export function HeroCollage() {
 
         {/* 4. Ảnh lớn ở giữa: left 40%, top 18%, width 28%, rotate 1deg (z-index: 5), mép dưới xé bằng clip-path. Ruột hồng, chữ "L" serif lớn */}
         <div className="collage-item collage-center-photo">
-          <div className="center-photo-content bg-pastel-pink">
-            <span className="center-photo-initial">L</span>
+          <div className="center-photo-content bg-pastel-pink photo-slot">
+            {/* PA#3: graduation bouquet photo (Wikimedia Commons, no people); the customer initial stays as a small tag */}
+            <img
+              src="/assets/img/hero/center-photo.webp"
+              alt=""
+              width="480"
+              height="600"
+              loading="eager"
+              className="center-photo-img"
+            />
+            <span className="center-photo-initial center-photo-initial--tag">L</span>
           </div>
         </div>
 
@@ -1200,5 +1209,112 @@ export function ProcessSteps() {
         </ol>
       </div>
     </>
+  );
+}
+
+/** Section 03 decorations: hand-drawn pencil (top left of the first polaroid). */
+export function SamplesPencil() {
+  return (
+    <svg
+      className="samples-decor samples-decor--pencil"
+      viewBox="0 0 60 90"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M44 6 L54 14 L18 74 L8 66 Z"
+        fill="#fbf8f2"
+        stroke="#3d2616"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8 66 L18 74 L6 84 Z"
+        fill="#e8c9a0"
+        stroke="#3d2616"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M6 84 L9 81" stroke="#3d2616" strokeWidth="3" strokeLinecap="round" />
+      <path d="M40 12 L50 20" stroke="#3d2616" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** Section 03 decorations: a sprig of dried flowers (used on both sides of the board). */
+export function SamplesDriedFlowers({ side = 'left' }) {
+  return (
+    <svg
+      className={`samples-decor samples-decor--flowers samples-decor--flowers-${side}`}
+      viewBox="0 0 80 160"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M40 158 C38 120 36 80 30 40"
+        stroke="#8b6a48"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M38 120 C48 100 58 86 66 60"
+        stroke="#8b6a48"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M36 96 C24 80 16 66 12 48"
+        stroke="#8b6a48"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <g fill="#d9b98a" stroke="#a9845c" strokeWidth="0.8">
+        <ellipse cx="30" cy="36" rx="5" ry="8" transform="rotate(-12 30 36)" />
+        <ellipse cx="24" cy="44" rx="4" ry="7" transform="rotate(-40 24 44)" />
+        <ellipse cx="36" cy="46" rx="4" ry="7" transform="rotate(30 36 46)" />
+        <ellipse cx="66" cy="56" rx="4.5" ry="8" transform="rotate(20 66 56)" />
+        <ellipse cx="60" cy="64" rx="4" ry="7" transform="rotate(-20 60 64)" />
+        <ellipse cx="72" cy="66" rx="4" ry="6" transform="rotate(50 72 66)" />
+        <ellipse cx="12" cy="44" rx="4.5" ry="8" transform="rotate(-25 12 44)" />
+        <ellipse cx="18" cy="54" rx="4" ry="6" transform="rotate(30 18 54)" />
+        <ellipse cx="8" cy="56" rx="3.5" ry="6" transform="rotate(-50 8 56)" />
+      </g>
+    </svg>
+  );
+}
+
+/** Section 03 decorations: brass push pin holding the third polaroid. */
+export function SamplesPin() {
+  return (
+    <svg className="samples-decor samples-decor--pin" viewBox="0 0 30 30" aria-hidden="true">
+      <circle cx="15" cy="15" r="11" fill="#9a6a3e" />
+      <circle cx="12" cy="12" r="4" fill="#c99b6e" />
+      <ellipse cx="17" cy="27" rx="8" ry="2" fill="rgba(45,33,24,0.18)" />
+    </svg>
+  );
+}
+
+/** Section 03 decorations: pencil scribble frame and small swirl near the third polaroid. */
+export function SamplesScribble() {
+  return (
+    <svg
+      className="samples-decor samples-decor--scribble"
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M20 20 C50 10 90 8 112 18 M108 14 C110 50 106 80 110 110 M30 18 C34 40 32 60 36 80"
+        stroke="#3d2616"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M86 30 L86 100 M96 26 L94 104"
+        stroke="#3d2616"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
