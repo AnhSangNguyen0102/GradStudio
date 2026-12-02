@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
+  <!-- GradStudio illustration: CV portrait frame on cream paper (placeholder avatar, no real person) -->
+  <rect width="720" height="600" fill="#ebdfc7"/>
+  <circle cx="540" cy="150" r="62" fill="#b9d1bc"/>
+  <!-- frame -->
+  <rect x="190" y="120" width="230" height="200" rx="10" fill="#fbf8f2" stroke="#2d2118" stroke-width="5"/>
+  <circle cx="305" cy="195" r="36" fill="#a9c2a3"/>
+  <path d="M235 300 C240 255 370 255 375 300 Z" fill="#9aa894"/>
+  <!-- hill -->
+  <path d="M0 600 L0 520 C120 430 260 430 360 480 C470 535 600 470 720 400 L720 600 Z" fill="#b9c2a0"/>
+</svg>

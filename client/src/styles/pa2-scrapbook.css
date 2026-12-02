@@ -2019,13 +2019,30 @@
   font-weight: 700;
   padding: var(--space-sm) var(--space-lg);
   box-shadow: 0 2px 4px rgba(60, 40, 20, 0.1);
-  cursor: not-allowed;
-  transition: transform 0.2s ease;
+  /* PA#3: "Xem chi tiết" is a real link to /packages/:id (PA#2 had a disabled button
+     with cursor: not-allowed). Only a disabled stamp keeps the "not allowed" cursor. */
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
   margin-top: auto;
 }
 
-.page-home .btn-stamp:disabled {
+.page-home a.btn-stamp:hover {
+  background-color: #cdb894;
+  color: #3d2616;
+  transform: translateY(-1px);
+}
+
+/* The dashed outline is decoration, so keyboard focus gets its own ring */
+.page-home a.btn-stamp:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.page-home .btn-stamp:disabled,
+.page-home .btn-stamp[aria-disabled='true'] {
   opacity: 0.95;
+  cursor: not-allowed;
 }
 
 .page-home .card-disabled-note {

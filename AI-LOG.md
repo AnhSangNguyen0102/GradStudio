@@ -781,3 +781,58 @@ Kept: Extras section removed from HomePage (markup, CSS, and the GET /api/extras
 Changed: (1) Section "Minh họa mẫu" reused the PA#2 .polaroid class, which pa2-scrapbook.css makes position: absolute for card decorations; caught by measuring the elements in the browser (grid 16 px tall, figures ~500 px, overlapping "Đánh giá"). Replaced with an in-flow .sample-polaroid frame (ivory border, thick bottom, slight tilt, max-width 22rem). (2) The accidental "gradstudio": "file:.." dependency came from the command "npm install --prefix client" I listed in the previous answer; the correct command is "cd client; npm install".
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S14 — G1, G7, G9 — Fill the empty image frames
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Find suitable images (internet allowed) and put them in the frames that were still empty; full text in brief.md Prompt S14
+Commits: 1d9c5d3, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: image scan of /, /packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi, /bookings/GS-1023/gallery, /chat, /staff/jobs, /admin/tu-van, /admin/bookings, /admin/bookings/GS-1023 before the change: 0 broken img, 3 sample frames on fallback art, the 18 PA#2 WebPs were 1.5–3.4 KB icon placeholders; Unsplash downloads (/photos/{id}/download and the photo page) answered 401 "Authorization required", so no Unsplash file was used; Wikimedia Commons API: 24 approved files downloaded to the scratchpad (about 4.2 MB), checked on a contact sheet and on zoomed crops; after the change: 19/19 img on / load (naturalWidth > 0), 3/3 on /bookings/GS-1023/gallery; npm run lint: 0 errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK, dist contains assets/img and assets/samples; git diff b7edf1e -- pa2 docs/api mock: empty.
+Kept: 18 cropped WebPs (2x the frame size, 616 KB in total with the samples) in client/public/assets/img/hero, img/services, img/booking, same file names so no code or mock change; credits table (file, Commons page, author, licence) in FRONTEND.md section 8; three original SVG illustrations in client/public/assets/samples matching the captions in mock/data.
+Changed: (1) Source changed from Unsplash to Wikimedia Commons because Unsplash blocks scripted downloads (HTTP 401); Sang approved the new source and file list before download. (2) Rejected on review: "Mortarboard (PSF)" is a drawing of a woman, replaced by Caillebotte's rose painting; "Tokai University Building No. 2" has several pedestrians and a worker (zoomed crop), replaced by "Sunflower bouquet arrangement"; "Color print film strip 02" had a gloved hand, cropped to the film only. (3) The sample photos first placed in /assets/samples/*.svg were replaced by original illustrations, because the mock data credits those files to "GradStudio Illustration" and the captions describe illustrations; showing a CC BY-SA photo under that credit would misattribute it. (4) chan-dung-01 crop moved up so the softbox head is in frame.
+Rejected: The downloaded spare "USVI minimalist desk" photo (not needed). Photos with people of any kind, as CLAUDE.md forbids them.
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S15 — G1 — Photo in the hero collage centre frame
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Explain the large "L" frame in the hero collage and replace it with a photo; full text in brief.md Prompt S15
+Commits: 28b71cd, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: pa2/index.html line 192–197: the centre frame has no img, only a pink box with the serif "L" (initials instead of a customer photo); after the change on / at 1280 px: centre image 163 x 201 px, naturalWidth 480, "L" tag 29 px, no sideways scroll; at 360 px: image 81 x 100 px, tag 14 px, no sideways scroll, one h1; npm run lint: 0 errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 3287981 -- pa2 docs/api mock: empty.
+Kept: Sang chose option 2 (photo instead of the large "L"). client/public/assets/img/hero/center-photo.webp (480 x 600, 40 KB) cropped from the already approved and downloaded Commons file "Sunflower bouquet arrangement.jpg" (DiwangPingkian, CC BY-SA 4.0, no people); the "L" stays as a small round tag in the corner; credit row added to FRONTEND.md section 8.
+Changed: none
+Rejected: Reusing the diploma photo of the "Tốt nghiệp" card, so the same image would not appear twice on the page.
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S16 — G1 — Redesign samples and reviews, review carousel
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Redesign sections 3 and 4 like the provided mock-up, add more reviews and make them slide sideways with 2 reviews on screen; full text in brief.md Prompt S16
+Commits: f31382f (mock data), 6809632, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: GET /api/reviews on a fresh mock (PORT=3005): 8 reviews; git diff -- mock/data/catalog.json: 54 insertions, 0 deletions after restoring the inline extras lines; iframe probes on / at 360/768/1024/1376: 8 review cards, 1 card visible at 360/768 (iframe inner width 765), 2 at 1024/1376, Next -> "2 / 8" / "2–3 / 8", Previous back, Pause holds the position for 5.6 s, aria-pressed true, buttons 44 px tall, viewport overflow-x hidden (no scrollbar), no focusable element in hidden slides, no sideways scroll, one h1; MOCK_MODE=slow loading first, then 3 samples + 8 cards; MOCK_MODE=empty EmptyState for services, samples, reviews (no carousel); MOCK_MODE=error ErrorState with Retry; screenshots at 1376 compared with the mock-up; npm run lint: 0 errors (4 existing warnings in Huy's pages); npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff afe2e1a -- docs/api pa2: empty. Not run: keyboard-only walk with a screen reader, prefers-reduced-motion emulation.
+Kept: mock/data/catalog.json rev-03..rev-08 (explicitly asked for "thêm nhiều đánh giá hơn"; same fields as docs/api/02-catalog.md, initials only, contract unchanged). Sections 03 and 04 on one paper sheet (no alternate band); polaroids tilted -3/0.5/2 deg with sage and pink tapes and a push pin on the third; pencil, dried flowers and scribble SVGs (aria-hidden, shown from 1024 px); three faceless sample illustrations redrawn to match the mock-up; ReviewCarousel.jsx with taped paper cards, brown initials avatar, star rating line, date as dd/mm/yyyy.
+Changed: (1) Writing catalog.json with JSON.stringify expanded the three one-line extras objects (git diff showed 6 deletions); restored them to one line so the diff is additions only. (2) A bash here-string ran the JSX template literals as commands and left two empty className={} (prettier SyntaxError); fixed with a quoted script. (3) Two reviews per view on phones would make each card about 150 px wide, so 360 px shows one card; two from 768 px as asked.
+Rejected: Hard-coding extra reviews in the component (CLAUDE.md: main-flow data comes from the API).
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S17 — G1 — Pointer cursor on "Xem chi tiết"
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: The "Xem chi tiết" buttons in section 01 work but show the "not allowed" cursor; full text in brief.md Prompt S17
+Commits: ba9a41a, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: grep in pa2-scrapbook.css: .page-home .btn-stamp had cursor: not-allowed (from the disabled PA#2 button); after the fix on /: the three a.btn-stamp have cursor pointer and hrefs /packages/pkg-ky-yeu-co-ban, /packages/pkg-tot-nghiep-premium, /packages/pkg-chan-dung-cv, 47–49 px tall; Tab from the package link focuses the stamp link, :focus-visible true, box-shadow 0 0 0 3px #8B5A2B; Enter opens /packages/pkg-tot-nghiep-premium (h1 "Gói Tốt nghiệp Premium"); remaining not-allowed rules apply only to :disabled / aria-disabled buttons; npm run lint: 0 errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK.
+Kept: cursor: pointer, hover colour and lift, and a 3 px focus ring on a.btn-stamp; not-allowed only on disabled stamps.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S18 — G3, G6 — Customer chat as a natural chat window
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Redesign the customer chat page to look like a natural chat, as in the provided mock-up; full text in brief.md Prompt S18
+Commits: 62a7ae6, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: fresh mock (PORT=3005, temporary Vite config) as linh on /chat: sent "Studio cho mình hỏi thêm về trang phục nhé." with keyboard (Tab from the textarea reaches "Gửi tin nhắn", Enter sends): new right-hand bubble with "16:45 02/12/2026", textarea cleared; conv-linh-prev shows customer bubbles right, GradStudio bubbles left with "Đề xuất lịch" / "Phản hồi đề xuất" tags and the accepted proposal card; POST /api/conversations/conv-linh-01/proposals as thao (contract example body), then "Đồng ý khung giờ này": proposal "Bạn đã đồng ý", conversation status "Đã chốt lịch", response bubble added; textarea label "Nhập tin nhắn…" is linked (labels[0]); iframe probes at 360/768/1280: no sideways scroll, one h1, no control under 44 px in the chat window, no element with its own scrollbar; MOCK_MODE=error: 3 ErrorState with Retry; MOCK_MODE=empty: 3 EmptyState; MOCK_MODE=slow: loading blocks first, chat window after about 10.6 s (sequential 2 s requests, loading code unchanged); npm run lint: 0 errors (4 existing warnings in Huy's pages); npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff bc2aefd -- docs/api mock pa2: empty.
+Kept: CustomerChatPage (Hiếu's G3/G6 page) detail column rebuilt as one .chat-window: header with h2, StatusBadge and "Gửi yêu cầu đặt lịch mới"; pinned request summary; bubbles with initials / "GradStudio" avatars; G6 proposal card and its accept/decline logic unchanged but shown as a studio message; composer box with icon send button and a calendar button that opens the request form; unused summary/bubble CSS removed; global .visually-hidden added to base.css.
+Changed: (1) The first layout put the send button before the textarea, so Tab from the textarea skipped it (caught by a keyboard walk); DOM order is now label -> textarea -> send -> tools and CSS grid keeps the button top right. (2) Two JSX template literals were mangled by bash quoting; rewritten with a quoted script.
+Rejected: The image and paperclip icons of the mock-up: docs/api has no upload endpoint for chat, and inactive buttons would be demo controls. Showing the admin's name (Thảo) on studio bubbles: the mock-up shows "GradStudio".
+By hand: (person to fill in)
