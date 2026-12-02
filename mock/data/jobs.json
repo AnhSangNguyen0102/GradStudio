@@ -1,0 +1,42 @@
+[
+  {
+    "id": "job-1023-shoot",
+    "bookingId": "GS-1023",
+    "bookingStatus": "BOOKED",
+    "customerName": "Nguyễn Thùy Linh",
+    "packageName": "Gói Chân dung / CV",
+    "taskType": "SHOOT",
+    "title": "Chụp Chân dung/CV — Nguyễn Thùy Linh",
+    "staffId": "u-tuan",
+    "staffName": "Tuấn",
+    "date": "2026-10-25",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": "Phòng B",
+    "notes": "Đã chụp xong và tải ảnh preview lên gallery.",
+    "status": "DONE",
+    "selectedPhotoCount": 2,
+    "previewPhotoCount": 3,
+    "updatedAt": "2026-10-25T11:00:00Z"
+  },
+  {
+    "id": "job-1022-shoot",
+    "bookingId": "GS-1022",
+    "bookingStatus": "BOOKED",
+    "customerName": "Tôn Nữ Hoàng Bảo Ngọc · Đại diện lớp 12A3 (kỷ yếu cả lớp)",
+    "packageName": "Gói Kỷ yếu lớp trọn gói",
+    "taskType": "SHOOT",
+    "title": "Chụp Kỷ yếu lớp — Lớp 12A3",
+    "staffId": "u-tuan",
+    "staffName": "Tuấn",
+    "date": "2026-10-27",
+    "startTime": "08:00",
+    "endTime": "11:00",
+    "location": "Phòng A",
+    "notes": "Chuẩn bị thêm áo cử nhân / lễ phục cho lớp 12A3.",
+    "status": "PENDING",
+    "selectedPhotoCount": 0,
+    "previewPhotoCount": 0,
+    "updatedAt": "2026-10-16T06:00:00Z"
+  }
+]
