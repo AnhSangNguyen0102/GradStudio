@@ -441,3 +441,9 @@ After pulling the newly merged dev branch (PR #19 with teammates' UI screens and
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 Proceed to complete the final remaining item for my part on the same branch (fix/pa3-hieu-g6-link): update FRONTEND.md for steps G3-G6 and G10 by listing all API endpoints called by my four screens (/chat, /admin/tu-van, /admin/bookings, and /admin/bookings/GS-1023 with real fresh-mock booking IDs and notes matching Huy's G7-G9 section), leaving changes uncommitted for my review.
+
+## Prompt H9 — 2026-12-02 17:17
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I just ran git fetch and my PR branch has merge conflicts with origin/dev. Please inspect what changed on origin/dev, pull/merge origin/dev into my branch to resolve all conflicts cleanly (without running git push), and log this merge task in brief.md and AI-LOG.md.

@@ -858,3 +858,14 @@ Kept: Added `### Endpoints called by the G3–G6 & G10 screens (Hiếu)` under `
 Changed: none (formatted `FRONTEND.md` with Prettier so the Markdown table aligns with `.prettierrc`).
 Rejected: Modifying Sang's shared routes table or Huy's G7–G9 section in `FRONTEND.md`, or touching `docs/api/`, `mock/`, or `client/`.
 By hand: Manually inspected accessibility (without a script), checked responsive layouts, and clicked through interactions on all assigned routes (`/chat`, `/admin/tu-van`, `/admin/bookings`, `/admin/bookings/GS-1023`) on the merged app before approving the commit.
+
+### 2026-12-02 — Prompt H9 — G3, G6 — Merge origin/dev (PR #20) and resolve conflicts
+
+Tool: Antigravity, Gemini 4 Neon (XHigh)
+Asked for: Inspect the fetched `origin/dev` (`a90ffa0`, PR #20), merge it into `fix/pa3-hieu-g6-link`, resolve all merge conflicts cleanly without pushing, and record this merge task in `brief.md` and `AI-LOG.md`; full text in `brief.md` Prompt H9 (original in Vietnamese).
+Commits: 6d29a08, (committed with "docs: log Prompt H9 in brief.md and AI-LOG.md")
+Checks run: `git grep -n "^<<<<<<<\|^>>>>>>>"` across the repo: empty (0 conflict markers); `git diff origin/dev -- client/src/pages/customer/CustomerChatPage.jsx`: strictly the single `/lich-chup-cua-toi` booking-link fix on top of Sang's PR #20 chat redesign; `git diff origin/dev -- docs/api mock`: empty; `npm run lint --prefix client`: 0 errors on all 38 files (0 warnings on Hiếu's files); `npx prettier --check client/src/pages/customer/CustomerChatPage.jsx FRONTEND.md brief.md AI-LOG.md`: PASS; temporary scratch production build via Vite (`224 ms`, 0 errors, leaving tracked `client/dist/` untouched).
+Kept: Merged `origin/dev` (`a90ffa0`) into `fix/pa3-hieu-g6-link` (`6d29a08`), preserving Sang's PR #20 natural chat window redesign in `CustomerChatPage.jsx` while keeping Hiếu's G6-to-G7 `/lich-chup-cua-toi` link fix, keeping both Hiếu's G3–G6/G10 endpoints table and Sang's `## 8. Image credits` section in `FRONTEND.md`, and keeping all `Prompt S14`–`S18` and `Prompt H7`–`H8` entries verbatim in `brief.md` and `AI-LOG.md`.
+Changed: Resolved three merge conflicts (`CustomerChatPage.jsx`, `brief.md`, `AI-LOG.md`) caused by PR #20 redesigning `/chat` and appending `Prompt S14`–`S18` on `origin/dev`; `FRONTEND.md` auto-merged cleanly.
+Rejected: Running `git push` (left for Hiếu), overwriting Sang's PR #20 chat window redesign or `client/dist/`, or dropping any log entries from either branch.
+By hand: Ran `git fetch`, spotted the PR merge conflict with `origin/dev`, and reviewed the conflict resolution summary.
