@@ -792,3 +792,14 @@ Kept: 18 cropped WebPs (2x the frame size, 616 KB in total with the samples) in 
 Changed: (1) Source changed from Unsplash to Wikimedia Commons because Unsplash blocks scripted downloads (HTTP 401); Sang approved the new source and file list before download. (2) Rejected on review: "Mortarboard (PSF)" is a drawing of a woman, replaced by Caillebotte's rose painting; "Tokai University Building No. 2" has several pedestrians and a worker (zoomed crop), replaced by "Sunflower bouquet arrangement"; "Color print film strip 02" had a gloved hand, cropped to the film only. (3) The sample photos first placed in /assets/samples/*.svg were replaced by original illustrations, because the mock data credits those files to "GradStudio Illustration" and the captions describe illustrations; showing a CC BY-SA photo under that credit would misattribute it. (4) chan-dung-01 crop moved up so the softbox head is in frame.
 Rejected: The downloaded spare "USVI minimalist desk" photo (not needed). Photos with people of any kind, as CLAUDE.md forbids them.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S15 — G1 — Photo in the hero collage centre frame
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Explain the large "L" frame in the hero collage and replace it with a photo; full text in brief.md Prompt S15
+Commits: 28b71cd, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: pa2/index.html line 192–197: the centre frame has no img, only a pink box with the serif "L" (initials instead of a customer photo); after the change on / at 1280 px: centre image 163 x 201 px, naturalWidth 480, "L" tag 29 px, no sideways scroll; at 360 px: image 81 x 100 px, tag 14 px, no sideways scroll, one h1; npm run lint: 0 errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 3287981 -- pa2 docs/api mock: empty.
+Kept: Sang chose option 2 (photo instead of the large "L"). client/public/assets/img/hero/center-photo.webp (480 x 600, 40 KB) cropped from the already approved and downloaded Commons file "Sunflower bouquet arrangement.jpg" (DiwangPingkian, CC BY-SA 4.0, no people); the "L" stays as a small round tag in the corner; credit row added to FRONTEND.md section 8.
+Changed: none
+Rejected: Reusing the diploma photo of the "Tốt nghiệp" card, so the same image would not appear twice on the page.
+By hand: (person to fill in)

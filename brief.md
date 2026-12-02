@@ -409,3 +409,11 @@ Bỏ và làm tiếp
 ## Prompt S14 — 2026-12-02 16:12
 
 Lấy các ảnh phù hợp và đưa vào dự án thay thế các mục còn trống trong các khung ảnh. Chọn ảnh phù hợp(tôi cho phép được dùng ảnh từ internet)
+
+## Prompt S15 — 2026-12-02 16:40
+
+ảnh chữ L bên kia là gì mà khong thay thế vậy
+
+Follow-up:
+
+Thay bằng ảnh
