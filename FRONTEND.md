@@ -10,28 +10,30 @@
 
 ## 2. How to run it
 
-Mở 2 terminal từ thư mục gốc repository:
+Two terminals, from the repository root. The mock uses Node built-in modules only (no `npm install` needed for it).
 
 ```sh
-# Terminal 1 — bật mock server (chọn normal | slow | error | empty)
+# Terminal 1 — mock API on http://localhost:3001
 node mock/server.mjs
-# hoặc: MOCK_MODE=slow node mock/server.mjs
+# other port / mode: PORT (default 3001), MOCK_MODE = normal | slow | error | empty
+MOCK_MODE=slow node mock/server.mjs        # PowerShell: $env:MOCK_MODE='slow'; node mock/server.mjs
+PORT=3001 MOCK_MODE=empty node mock/server.mjs
 
-# Terminal 2 — chạy React dev server
+# Terminal 2 — React client (dev server, opens on http://localhost:5173)
 cd client
 npm ci
 npm run dev
 ```
 
-Để build và xem bản preview giống khi chấm bài:
+Build and preview the production build (what is marked, `client/dist/`):
 
 ```sh
 cd client
 npm run build
-npx vite preview
+npx vite preview        # http://localhost:4173
 ```
 
-Cả `npm run dev` và `npx vite preview` đều forward `/api` sang `http://localhost:3001` qua `client/vite.config.js`.
+Both `npm run dev` and `npx vite preview` proxy `/api` to `http://localhost:3001` (`server.proxy` and `preview.proxy` in `client/vite.config.js`), so the mock must be running on port 3001. The mock keeps data in memory: restart it to get the starting data back (GS-1024 does not exist until step G6).
 
 ## 3. Demo accounts
 
@@ -74,13 +76,27 @@ All pages call relative `/api/...` paths through the shared client `client/src/a
 
 ## 5. Product owner decisions
 
-Xem [docs/DECISIONS.md](./docs/DECISIONS.md) (chưa có câu trả lời bổ sung nào từ product owner; ở chỗ brief để mở cho G7/G9 như thông báo thanh toán thất bại và quy trình test payment gateway, nhóm hiển thị banner lỗi rõ ràng kèm lý do từ API và giữ booking ở `Chờ cọc 30%`).
+From [docs/DECISIONS.md](./docs/DECISIONS.md). We have not received a product-owner answer yet, so there is no post to link.
+
+| Decision                                                                               | Source                                                                                                                           | What it decided                                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Product-owner answers (post "GradStudio — questions for the product owners", #WAD2431) | link: TODO (no answer recorded yet)                                                                                              | —                                                                                                         |
+| Cancelled booking status (team decision, 2026-12-02)                                   | [docs/DECISIONS.md](./docs/DECISIONS.md#team-decisions-made-where-the-brief-leaves-room) — link: TODO (not a product-owner post) | Code `CANCELLED`, label "Đã hủy", used by G10 cancellation (`docs/api/05-bookings.md`, `StatusBadge.jsx`) |
+| PA#2 built as static HTML/CSS (team decision, 2026-11-10)                              | [docs/DECISIONS.md](./docs/DECISIONS.md#team-decisions-made-where-the-brief-leaves-room) — link: TODO (not a product-owner post) | PA#2 pages stay static in `pa2/`; PA#3 is the React client                                                |
+
+Where the brief leaves G7/G9 open (failed test payment), the client shows the API's error message in a banner and the booking stays `Chờ cọc 30%`.
 
 ## 6. Libraries
 
-- `react-router-dom` (`BrowserRouter`) — điều hướng SPA nhiều màn hình và đọc query string (`?status=`, `?next=`, `?payment=`).
-- CSS thuần với [client/src/styles/tokens.css](./client/src/styles/tokens.css) — giữ đúng phong cách scrapbook / film-journal và bảng màu đạt chuẩn WCAG từ PA#2, không dùng thư viện CSS.
-- Không dùng thư viện form ngoài — kiểm tra hợp lệ theo contract bằng hàm thuần và component `Field` gắn `aria-describedby`.
+From `client/package.json`. No form library and no CSS framework.
+
+- `react`, `react-dom` — the UI library the course asks for.
+- `react-router-dom` — routing with `BrowserRouter`: one URL per screen, protected routes, reading query strings (`?status=`, `?conversationId=`, `?paymentId=`).
+- `vite` — dev server with the `/api` proxy and the production build in `client/dist/`.
+- `@vitejs/plugin-react` — JSX and fast refresh for Vite.
+- `oxlint` — the client linter run by `npm run lint` and CI.
+- `@types/react`, `@types/react-dom` — editor type hints only; not shipped in the build.
+- Styling is plain CSS with design tokens in [client/src/styles/tokens.css](./client/src/styles/tokens.css) (PA#2 scrapbook look); forms use plain React state with contract-based validation and the shared `Field` component.
 
 ## 7. Not done
 
