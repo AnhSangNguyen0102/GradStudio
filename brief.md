@@ -478,3 +478,9 @@ Proceed to complete the final remaining item for my part on the same branch (fix
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 I just ran git fetch and my PR branch has merge conflicts with origin/dev. Please inspect what changed on origin/dev, pull/merge origin/dev into my branch to resolve all conflicts cleanly (without running git push), and log this merge task in brief.md and AI-LOG.md.
+
+## Prompt H10 — 2026-12-02 18:14
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+After merging the previous PR into dev and fetching origin/dev, fix item P5 from checks/PA3-STATUS.md for my admin forms on a new branch: link the schedule segment inputs in AdminChatPage.jsx (`seg-*`) and AdminBookingDetailPage.jsx (`rseg-*`) to their segments validation error blocks via aria-describedby, prevent DeliveryLinkFormCard (and RescheduleFormCard) from remounting and clearing inline success messages after save, verify the fixes, and log the task in brief.md and AI-LOG.md.
