@@ -396,3 +396,12 @@ Follow-up:
 ## Prompt S12 — 2026-12-02 15:46
 
 kéo hai cái branch của 2 đồng đội tôi từ gihub về và merge vào code hiện tại. chỉnh sửa các xung đột,...
+
+## Prompt S13 — 2026-12-02 16:03
+
+1. Bỏ hiển thị dịch vụ kèm theo trên homepage.
+2. Điều chỉnh lại mục 4 cho phù hợp, mục 4 này đang bị lỗi hiển thị (kích thước,....)
+
+Follow-up:
+
+Bỏ và làm tiếp
