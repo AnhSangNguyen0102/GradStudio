@@ -53,40 +53,50 @@ export function HomePage() {
   const [selectedServiceId, setSelectedServiceId] = useState('ALL');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [failedSampleIds, setFailedSampleIds] = useState({});
 
-  const loadCatalog = useCallback(async () => {
+  const retryLoad = useCallback(() => {
     setLoading(true);
     setError('');
-    try {
-      const [servicesRes, packagesRes, extrasRes, samplesRes, reviewsRes] = await Promise.all([
-        api.get('/services'),
-        api.get('/packages'),
-        api.get('/extras'),
-        api.get('/samples'),
-        api.get('/reviews'),
-      ]);
-      setCatalog({
-        services: Array.isArray(servicesRes?.services) ? servicesRes.services : [],
-        packages: Array.isArray(packagesRes?.packages) ? packagesRes.packages : [],
-        extras: Array.isArray(extrasRes?.extras) ? extrasRes.extras : [],
-        samples: Array.isArray(samplesRes?.samples) ? samplesRes.samples : [],
-        reviews: Array.isArray(reviewsRes?.reviews) ? reviewsRes.reviews : [],
-      });
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError('Không thể tải danh mục dịch vụ. Vui lòng thử lại.');
-      }
-    } finally {
-      setLoading(false);
-    }
+    setReloadKey((k) => k + 1);
   }, []);
 
   useEffect(() => {
-    loadCatalog();
-  }, [loadCatalog]);
+    let active = true;
+    Promise.all([
+      api.get('/services'),
+      api.get('/packages'),
+      api.get('/extras'),
+      api.get('/samples'),
+      api.get('/reviews'),
+    ])
+      .then(([servicesRes, packagesRes, extrasRes, samplesRes, reviewsRes]) => {
+        if (!active) return;
+        setCatalog({
+          services: Array.isArray(servicesRes?.services) ? servicesRes.services : [],
+          packages: Array.isArray(packagesRes?.packages) ? packagesRes.packages : [],
+          extras: Array.isArray(extrasRes?.extras) ? extrasRes.extras : [],
+          samples: Array.isArray(samplesRes?.samples) ? samplesRes.samples : [],
+          reviews: Array.isArray(reviewsRes?.reviews) ? reviewsRes.reviews : [],
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (err instanceof ApiError) {
+          setError(err.message);
+        } else {
+          setError('Không thể tải danh mục dịch vụ. Vui lòng thử lại.');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
 
   const filteredPackages =
     selectedServiceId === 'ALL'
