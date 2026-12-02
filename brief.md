@@ -330,3 +330,9 @@ When previewing with npm run dev the page felt laggy at full width; skip the sha
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 Combine Phase 3 and the final verification pass into one review batch: implement the admin bookings list at /admin/bookings (client/src/pages/admin/AdminBookingsPage.jsx) and booking detail page at /admin/bookings/:code (client/src/pages/admin/AdminBookingDetailPage.jsx) for step G10 (list bookings with booking status and payment status, filters, reschedule with schedule clash re-check, cancel booking with reason, and attach final edited photo delivery link), then run full end-to-end verification across all four of my screens (G3-G6 and G10) covering all 4 mock modes, direct URLs + F5 reload, role protection, 360/768/1280 px viewports, rendered HTML5 validity, lint, format, and build, leaving the work uncommitted for my review.
+
+## Prompt H6 — 2026-12-02 14:06
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I want to double-check accessibility across my four screens by running an automated script (like Playwright's accessibility snapshot, or using Docker/local Chromium if needed) that outputs the accessibility trees to text files so I can inspect them. After reading through the generated accessibility report files and manually checking responsiveness across different viewport widths on each screen, please record this accessibility check task in brief.md and AI-LOG.md and update my By hand lines across Prompt H1 to H6 to accurately reflect what I reviewed myself (skimming notes and documents for contracts/mock data, and running the dev server to inspect each UI screen and its responsiveness myself, including reporting the lag on /admin/tu-van).
