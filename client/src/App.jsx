@@ -1,79 +1,144 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './components';
+import { AuthProvider } from './context/AuthContext';
+import NotFoundPage from './pages/NotFoundPage';
 import Styleguide from './pages/Styleguide';
-import { Button, Card, Badge } from './components';
+import AdminBookingDetailPage from './pages/admin/AdminBookingDetailPage';
+import AdminBookingsPage from './pages/admin/AdminBookingsPage';
+import AdminChatPage from './pages/admin/AdminChatPage';
+import BookingGalleryPage from './pages/customer/BookingGalleryPage';
+import CustomerBookingDetailPage from './pages/customer/CustomerBookingDetailPage';
+import CustomerChatPage from './pages/customer/CustomerChatPage';
+import MyBookingsPage from './pages/customer/MyBookingsPage';
+import TestPaymentPage from './pages/customer/TestPaymentPage';
+import HomePage from './pages/public/HomePage';
+import LoginPage from './pages/public/LoginPage';
+import PackageDetailPage from './pages/public/PackageDetailPage';
+import StaffJobDetailPage from './pages/staff/StaffJobDetailPage';
+import StaffJobsPage from './pages/staff/StaffJobsPage';
+import SuperadminAccountsPage from './pages/superadmin/SuperadminAccountsPage';
+import SuperadminSettingsPage from './pages/superadmin/SuperadminSettingsPage';
 import './App.css';
-
-function Home() {
-  return (
-    <div
-      className="section--paper"
-      style={{ minHeight: '100vh', padding: 'var(--space-64) var(--space-16)' }}
-    >
-      <div className="container" style={{ maxWidth: '800px', textAlign: 'center' }}>
-        <Badge variant="highlight" style={{ marginBottom: 'var(--space-16)' }}>
-          GradStudio Design System
-        </Badge>
-        <h1 style={{ marginBottom: 'var(--space-16)', fontSize: '2.5rem' }}>
-          GradStudio – Khoảnh khắc thanh xuân
-        </h1>
-        <p
-          style={{
-            fontSize: '1.125rem',
-            color: 'var(--color-text-muted)',
-            marginBottom: 'var(--space-32)',
-            lineHeight: 1.6,
-          }}
-        >
-          Hệ thống thiết kế client React theo phong cách scrapbook / film-journal. Bảng màu kem cổ
-          điển kết hợp màu nhấn đất nung (#A6461F) tạo độ tương phản rõ nét.
-        </p>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 'var(--space-16)',
-            justifyContent: 'center',
-            flexWrap: 'wrap',
-          }}
-        >
-          <Link to="/styleguide" style={{ textDecoration: 'none' }}>
-            <Button variant="primary">Mở trang Styleguide</Button>
-          </Link>
-          <a
-            href="https://github.com/AnhSangNguyen0102/GradStudio"
-            target="_blank"
-            rel="noreferrer"
-            style={{ textDecoration: 'none' }}
-          >
-            <Button variant="secondary">GitHub Repository</Button>
-          </a>
-        </div>
-
-        <div style={{ marginTop: 'var(--space-48)', textAlign: 'left' }}>
-          <Card variant="paper" torn>
-            <h2 style={{ fontSize: '1.25rem', marginBottom: 'var(--space-8)' }}>
-              Lối tắt kiểm tra giao diện (Styleguide)
-            </h2>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9375rem' }}>
-              Trang <code>/styleguide</code> hiển thị toàn bộ bảng màu kèm mã hex, tỉ lệ tương phản
-              WCAG, 3 kiểu khu vực (.section--paper, .section--kraft, .section--dark), các biến thể
-              của Button, Field (bình thường và lỗi), và toàn bộ các StatusBadge theo quy chuẩn
-              CLAUDE.md.
-            </p>
-          </Card>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/styleguide" element={<Styleguide />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          {/* Public (G1, G2, Styleguide) */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/packages/:id" element={<PackageDetailPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/styleguide" element={<Styleguide />} />
+
+          {/* Customer (G3, G6, G7, G9) */}
+          <Route
+            path="/chat"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <CustomerChatPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/lich-chup-cua-toi"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <MyBookingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/lich-chup-cua-toi/:code"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <CustomerBookingDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookings/:code/gallery"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <BookingGalleryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/test-payment/:id"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <TestPaymentPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin (G4, G5, G6, G10) */}
+          <Route
+            path="/admin/tu-van"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminChatPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/bookings"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminBookingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/bookings/:code"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminBookingDetailPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Staff (G8) */}
+          <Route
+            path="/staff/jobs"
+            element={
+              <ProtectedRoute allowedRoles={['staff']}>
+                <StaffJobsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/staff/jobs/:jobId"
+            element={
+              <ProtectedRoute allowedRoles={['staff']}>
+                <StaffJobDetailPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Superadmin (G11) */}
+          <Route
+            path="/superadmin/accounts"
+            element={
+              <ProtectedRoute allowedRoles={['superadmin']}>
+                <SuperadminAccountsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/superadmin/settings"
+            element={
+              <ProtectedRoute allowedRoles={['superadmin']}>
+                <SuperadminSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Fallback 404 */}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
