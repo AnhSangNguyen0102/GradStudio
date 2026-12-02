@@ -1,6 +1,6 @@
 /* G1 HomePage: the PA#2 layout comes from styles/pa2-scrapbook.css (scoped .page-home).
    This file only styles what PA#3 adds: API states, package links inside the service
-   cards, and the extras / samples / reviews sections (not in PA#2), drawn with the same
+   cards, and the samples / reviews sections (not in PA#2), drawn with the same
    paper, tape and polaroid pieces. */
 
 /* Loading / error / empty blocks sit on a paper note so they match the page */
@@ -46,54 +46,51 @@
   text-decoration: none;
 }
 
-/* 03 Dịch vụ kèm theo: one lined note with a washi tape */
-.page-home .extras-note {
-  position: relative;
-  max-width: 40rem;
-  padding: var(--space-32) var(--space-24) var(--space-24) var(--space-48);
-  background-color: var(--color-bg-note);
-  background-image:
-    repeating-linear-gradient(transparent, transparent 47px, var(--color-ruled-line) 48px),
-    linear-gradient(90deg, transparent 28px, var(--color-margin-line) 28px, transparent 30px);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-paper);
-  border-radius: var(--radius-xs);
-  transform: rotate(-0.6deg);
-}
-
-.page-home .extras-note__tape {
-  top: calc(var(--space-12) * -1);
-  left: 40%;
-  transform: rotate(-3deg);
-}
-
-.page-home .extras-list {
-  list-style: none;
-}
-
-.page-home .extras-list__item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4) var(--space-16);
-  min-height: 48px;
-  padding-top: var(--space-12);
-}
-
-.page-home .extras-list__price {
-  font-family: var(--font-heading);
-  color: var(--color-primary);
-  font-variant-numeric: lining-nums;
-}
-
-/* 04 Minh họa mẫu: polaroids pinned with tape */
+/* 03 Minh họa mẫu: polaroids pinned with tape, laid out in a normal grid */
 .page-home .samples-board {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-48) var(--space-32);
   padding-top: var(--space-16);
+}
+
+.page-home .samples-board__item {
+  display: flex;
+  justify-content: center;
+}
+
+/* PA#2 polaroid look (ivory frame, thick bottom, soft shadow, slight tilt),
+   but in the page flow; PA#2 .polaroid itself is position: absolute. */
+.page-home .sample-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  padding: var(--space-12) var(--space-12) var(--space-24);
+  background-color: var(--color-bg-ivory);
+  border: 1px solid rgba(45, 33, 24, 0.1);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-polaroid);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.page-home .sample-polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: var(--shadow-polaroid-hover);
+}
+
+.page-home .sample-polaroid--tilt-left {
+  transform: rotate(-2deg);
+}
+
+.page-home .sample-polaroid--tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.page-home .sample-polaroid--tilt-slight {
+  transform: rotate(-1deg);
 }
 
 .page-home .samples-board__tape {
@@ -130,7 +127,7 @@
   color: var(--color-text-light);
 }
 
-/* 05 Đánh giá: taped paper notes, initials only */
+/* 04 Đánh giá: taped paper notes, initials only */
 .page-home .reviews-board {
   list-style: none;
   display: grid;

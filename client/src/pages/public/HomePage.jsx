@@ -33,7 +33,12 @@ const CARD_DECOR = [
   { Decor: ServiceDecor3, className: 'card-kraft-3' },
 ];
 
-const POLAROID_ROTATIONS = ['polaroid-rot-neg2', 'polaroid-rot-pos2', 'polaroid-rot-neg4'];
+// Not PA#2 .polaroid: in pa2-scrapbook.css that class is absolutely positioned (card decoration).
+const SAMPLE_TILTS = [
+  'sample-polaroid--tilt-left',
+  'sample-polaroid--tilt-right',
+  'sample-polaroid--tilt-slight',
+];
 const TAPE_COLORS = ['tape-sage', 'tape-pink', 'tape-butter'];
 
 function CheckIcon() {
@@ -127,13 +132,13 @@ function ServiceCard({ service, packages, index }) {
 
 /**
  * G1 Studio Home & Public Catalog (/), ported from pa2/index.html.
- * Services, packages, extras, samples and reviews come from the catalog API.
+ * Services, packages, samples and reviews come from the catalog API.
+ * Extras are listed on the package detail page (/packages/:id), not on the home page.
  */
 export function HomePage() {
   const [catalog, setCatalog] = useState({
     services: [],
     packages: [],
-    extras: [],
     samples: [],
     reviews: [],
   });
@@ -153,16 +158,14 @@ export function HomePage() {
     Promise.all([
       api.get('/services'),
       api.get('/packages'),
-      api.get('/extras'),
       api.get('/samples'),
       api.get('/reviews'),
     ])
-      .then(([servicesRes, packagesRes, extrasRes, samplesRes, reviewsRes]) => {
+      .then(([servicesRes, packagesRes, samplesRes, reviewsRes]) => {
         if (!active) return;
         setCatalog({
           services: Array.isArray(servicesRes?.services) ? servicesRes.services : [],
           packages: Array.isArray(packagesRes?.packages) ? packagesRes.packages : [],
-          extras: Array.isArray(extrasRes?.extras) ? extrasRes.extras : [],
           samples: Array.isArray(samplesRes?.samples) ? samplesRes.samples : [],
           reviews: Array.isArray(reviewsRes?.reviews) ? reviewsRes.reviews : [],
         });
@@ -398,47 +401,11 @@ export function HomePage() {
 
         {catalogState ? null : (
           <>
-            {/* Section 03: Dịch vụ kèm theo — a lined note taped to the page */}
-            <section className="section section-alt" aria-labelledby="heading-extras">
+            {/* Section 03: Minh họa mẫu — taped polaroids in a grid */}
+            <section className="section section-alt" aria-labelledby="heading-samples">
               <div className="container">
                 <header className="section-header">
-                  <span className="section-tag">03 Dịch vụ kèm theo</span>
-                  <h2 id="heading-extras" className="section-title">
-                    Tùy chọn thêm cho buổi chụp
-                  </h2>
-                  <p className="section-desc">
-                    Chọn thêm khi gửi yêu cầu đặt lịch trong chat; giá cộng vào tổng booking.
-                  </p>
-                </header>
-
-                {catalog.extras.length === 0 ? (
-                  <div className="home-state">
-                    <EmptyState
-                      title="Chưa có dịch vụ kèm theo"
-                      message="Danh sách dịch vụ bổ sung hiện đang trống."
-                    />
-                  </div>
-                ) : (
-                  <div className="extras-note">
-                    <div className="tape tape-sage extras-note__tape" aria-hidden="true" />
-                    <ul className="extras-list">
-                      {catalog.extras.map((extra) => (
-                        <li key={extra.id} className="extras-list__item">
-                          <span className="extras-list__name">{extra.name}</span>
-                          <strong className="extras-list__price">{formatVnd(extra.price)}</strong>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* Section 04: Minh họa mẫu — polaroids */}
-            <section className="section" aria-labelledby="heading-samples">
-              <div className="container">
-                <header className="section-header">
-                  <span className="section-tag">04 Minh họa mẫu</span>
+                  <span className="section-tag">03 Minh họa mẫu</span>
                   <h2 id="heading-samples" className="section-title">
                     Phong cách bố cục scrapbook
                   </h2>
@@ -459,7 +426,7 @@ export function HomePage() {
                     {catalog.samples.map((sample, index) => (
                       <li key={sample.id} className="samples-board__item">
                         <figure
-                          className={`polaroid ${POLAROID_ROTATIONS[index % POLAROID_ROTATIONS.length]}`}
+                          className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
                         >
                           <div
                             className={`tape ${TAPE_COLORS[index % TAPE_COLORS.length]} samples-board__tape`}
@@ -495,11 +462,11 @@ export function HomePage() {
               </div>
             </section>
 
-            {/* Section 05: Đánh giá — paper notes with initials only */}
-            <section className="section section-alt" aria-labelledby="heading-reviews">
+            {/* Section 04: Đánh giá — paper notes with initials only */}
+            <section className="section" aria-labelledby="heading-reviews">
               <div className="container">
                 <header className="section-header">
-                  <span className="section-tag">05 Đánh giá</span>
+                  <span className="section-tag">04 Đánh giá</span>
                   <h2 id="heading-reviews" className="section-title">
                     Cảm nhận từ khách hàng
                   </h2>
