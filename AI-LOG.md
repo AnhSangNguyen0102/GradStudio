@@ -594,3 +594,14 @@ Kept: Created `mock/data/conversations.json` (`conv-linh-01`, `conv-ngoc-01`, `c
 Changed: none.
 Rejected: Starting React UI screens or writing `mock/server.mjs` (assigned to Huy) before the mock server and Sang's app shell are ready.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U2 — G1–G11 — Build mock/server.mjs and mock/data for payments, reminders, jobs, photos
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: build `mock/server.mjs` (4 `MOCK_MODE`s, token auth, request logging, Node built-ins only) and `mock/data/` for payments, reminders, jobs, and photos; full text in `brief.md` Prompt U2.
+Commits: (committed right after this entry)
+Checks run: `node docs/contract-check.mjs --base http://localhost:3099 --repo /tmp/cc-test` (using temporary `FRONTEND.md` demo accounts table because `FRONTEND.md` is not on `dev` yet): **88/88 examples PASS, 0 FAIL, README coverage 40/40**; `MOCK_MODE=error` (`login: 200`, `services: 500 SERVER_ERROR`); `MOCK_MODE=empty` (`GS-1023` gallery `photos: 0`, `jobs: 0`, single package `pkg-tot-nghiep-premium` still returns); `MOCK_MODE=slow` (`2012 ms`); `git diff origin/dev -- docs/api client`: empty.
+Kept: Created `mock/server.mjs` covering all 40 endpoints across `01-auth.md`–`10-admin.md` (with optional loading for `accounts.json`/`catalog.json`/`settings.json` and built-in defaults), plus `mock/data/payments.json`, `reminders.json`, `jobs.json`, and `photos.json`.
+Changed: Initial `contract-check.mjs` run caught 3 extra-field mismatches (`85/88 PASS`, `3 FAIL`): (1) `POST /api/bookings` included `notes` on the returned `booking` object (`05-bookings.md:312`); (2) `GET /api/payments` included `returnPath` (`06-payments.md:32`); (3) `GET /api/payments/{id}` included `gatewayUrl` (`06-payments.md:201`). Projected those three responses in `mock/server.mjs` to match the contract examples without modifying `docs/api/`, reaching `88/88 PASS`.
+Rejected: Modifying Hiếu's seeded files (`bookings.json`, `conversations.json`, `schedule.json`) or editing `docs/api/` to fit mock output.
+By hand: (person to fill in)
