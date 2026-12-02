@@ -429,3 +429,34 @@ tại phần 1 này, nhấn chọn được mục xem chi tiết, nhưng lại h
 ## Prompt S18 — 2026-12-02 17:15
 
 thiết kế lại giống một đoạn chat tự nhiên như hình ảnh được cung cấp
+
+## Prompt S19 — 2026-12-02 17:15
+
+Read CLAUDE.md, FRONTEND.md, docs/api/ (all files), brief.md, AI-LOG.md and the PA#3 rubric I paste below. I am S (Sang). The deadline is TODAY 22:00, so this is an audit only: DO NOT change any code. Log this prompt in brief.md and AI-LOG.md.
+
+Audit the project on dev against the rubric and write checks/PA3-STATUS.md:
+
+1. Steps G1–G11: for each step, Done / Partial / Missing, with the route and file, and what exactly does not work. Also check the open remote branches (git branch -r, origin/feat/*) and say which unmerged branch contains work for which step.
+2. Run it like the graders: npm run build --prefix client, start node mock/server.mjs fresh, npx vite preview (in client/). Sign in through the /login screen as linh, thao, mai, tuan, superadmin; open every route in FRONTEND.md section 4 directly (and after reload) at 360 / 768 / 1280 px. Report blank screens, horizontal scroll, tap targets under 44 px at 360 px, missing <h1>, skipped heading levels, inputs without labels.
+3. Restart the mock in slow, error and empty modes and open the data screens: report any screen with no loading state, no error+Retry, an error instead of an empty message, or repeated requests in the mock log.
+4. Forms (sign-in, chat message, booking request, clash check, booking form, preview upload, photo choice, booking change, file link, admin account, settings): visible labels, per-field messages tied with aria-describedby, API 400 field errors shown on fields, values kept after error, no double submit, upload type/size check from the contract.
+5. Contract & mock: run D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo . on a fresh mock; compare the mock request log during your walk with the README endpoint table (any request not in the contract); check every docs/api file has a "## Changes" section; check with git log that each docs/api file was committed before the first client code that calls it.
+6. Fix-these list from the brief: demo controls, links to #, photos of real people, chat box covering content at 360 px, cut-off labels, clash shown by colour only, the "giữ lịch" early promise, status names, one story (Linh, Thảo, Mai, Tuấn, Phòng B, GS-1024, 1.800.000đ / 540.000đ / 1.260.000đ).
+7. Hand-in files: FRONTEND.md sections 1–7 as the rubric lists them; CLAUDE.md updated for React and the contract with a never list; brief.md; AI-LOG.md has a "## PA#3" heading; SELF_ASSESSMENT_REPORT.md exists; git log authors (user.name/email) per member.
+   End with: an estimated score per rubric criterion (1–9) with a one-line reason, and a PRIORITIZED fix list (most points for least time first), each item with the file, the owner (Sang G1/G2/G11 + shared, Hiếu G3–G6/G10, Huy G7–G9) and an estimate in minutes. Commit only checks/PA3-STATUS.md and the logs.
+
+Extra checks for this audit:
+
+- mock/data/catalog.json changed in a recent commit: show the commit, who made it and why; check whether docs/api examples still pass and whether a "## Changes" line exists for it.
+- There are now two API layers: client/src/api/client.js and client/src/lib/api.js. List which pages use which. Report any request that does not send Authorization: Bearer from the AuthContext token, does not use relative /api paths, or does not handle 401 the same way.
+- There are now two state components: StateBlocks and StatePanel. Report which pages use which and whether both give loading / error with Retry / empty.
+- AppShell was changed by a teammate: check role-based links, sign-out, mobile menu and 44 px tap targets at 360 px.
+- client/dist is already committed: it must be rebuilt after the last change before hand-in (just note it).
+  <paste the full text of the PA#3 rubric here>
+
+Follow-up:
+
+1. The full rubric is in D:\Web\PA3-rubric.md (outside the repo). Read it from there; do not copy it into the repo.
+2. Audit the code at dev a90ffa0. I have already created branch chore/pa3-status from dev (a90ffa0) — check it out and work there (switch to chore/pa3-status-2 if that is the branch name I give you). Commit only checks/PA3-STATUS.md, brief.md and AI-LOG.md on that branch; I will merge it.
+3. Leave .claude/ untracked and do not commit it. (We will add it to .gitignore later.)
+   The deadline is 22:00 today: keep the audit to what the rubric scores, and put the prioritized fix list (points per minute, owner, file) at the top of the report.
