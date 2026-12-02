@@ -627,3 +627,14 @@ Kept: progress report, branch status report and remaining-work list given in cha
 Changed: first report (local dev at e13041e) said contracts 06-09 and mock/ were missing; git fetch --all showed origin/dev at 47351be already had them (PR #8-#11), so the report was corrected in chat. Log edits were stashed, local dev fast-forwarded to 47351be, and re-applied on chore/progress-log-s6 to avoid a brief.md/AI-LOG.md conflict
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up) — G7 — Port PA#2 scrapbook design into MyBookingsPage
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: restyle `MyBookingsPage` to match Huy's PA#2 Screen 3 scrapbook aesthetic (`pa2/lich-chup-cua-toi.html` & `screen3.css`) while keeping 100% dynamic API data and G7 functionality.
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`191ms`); Playwright E2E on `client/dist` (`GS-1024` + `GS-1023`, G7 deposit fail/succeed, widths `360`, `768`, `1024`, `1280` px): PASS (0 horizontal scroll, 1 `<h1>` per width, 0 page errors); `git diff origin/dev -- docs/api mock`: empty.
+Kept: Ported 2-column scrapbook spread (week calendar card with washi tape + dynamic Mon–Sun highlight + vertical segment timeline on the left; layered kraft/lined backing sheets, `GRAD 2026` postage stamp, paperclip, dashed arrow, status tape, overlapping polaroids, kraft info scrap, and enclosed pricing box on the right) into `client/src/pages/MyBookingsPage.jsx` and `MyBookingsPage.css` using `--space-*` and `--color-*` tokens from `tokens.css`.
+Changed: First Playwright check at `768px` caught `10px` horizontal overflow (`scrollW: 778 > clientW: 768`) caused by `-2deg` / `1.5deg` rotated `.card-backing-kraft` and `.card-backing-lined` negative right insets; adjusted right-column padding (`var(--space-8)`) and reduced backing sheet rotation (`-1deg` / `0.8deg`) and right inset so `scrollWidth <= clientWidth` across `360`, `768`, `1024`, and `1280` px without hiding overflow.
+Rejected: Hardcoding PA#2 static booking/timeline text or fixed `576px`/`736px` container widths from `screen3.css`.
+By hand: (person to fill in)
