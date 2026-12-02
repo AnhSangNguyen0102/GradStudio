@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '../../api/client';
-import { AppShell, Button, Card, ErrorState, Field } from '../../components';
+import { AppShell, Button, Card, ErrorState, Field, Loading } from '../../components';
 import { useAuth } from '../../context/useAuth';
 import './LoginPage.css';
 
@@ -9,7 +9,7 @@ import './LoginPage.css';
  * G2 Sign-in page using POST /api/auth/login and returning to the original route.
  */
 export function LoginPage() {
-  const { isAuthenticated, user, login, getLandingPath } = useAuth();
+  const { isAuthenticated, isLoading, user, login, getLandingPath } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
@@ -20,6 +20,16 @@ export function LoginPage() {
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  if (isLoading) {
+    return (
+      <AppShell>
+        <section aria-label="Đang kiểm tra phiên đăng nhập" className="login-page">
+          <Loading label="Đang kiểm tra phiên đăng nhập…" />
+        </section>
+      </AppShell>
+    );
+  }
+
   if (isAuthenticated && user) {
     return <Navigate to={from || getLandingPath(user.role)} replace />;
   }
@@ -27,13 +37,33 @@ export function LoginPage() {
   function validateClient() {
     const errors = {};
     const trimmedEmail = email.trim();
-    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (
+      !trimmedEmail ||
+      trimmedEmail.length > 120 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+    ) {
       errors.email = 'Email không đúng định dạng';
     }
     if (!password || password.length < 6 || password.length > 64) {
       errors.password = 'Mật khẩu phải từ 6 đến 64 ký tự';
     }
     return errors;
+  }
+
+  function handleEmailChange(event) {
+    setEmail(event.target.value);
+    if (fieldErrors.email) {
+      setFieldErrors((prev) => ({ ...prev, email: '' }));
+    }
+    if (submitError) setSubmitError('');
+  }
+
+  function handlePasswordChange(event) {
+    setPassword(event.target.value);
+    if (fieldErrors.password) {
+      setFieldErrors((prev) => ({ ...prev, password: '' }));
+    }
+    if (submitError) setSubmitError('');
   }
 
   async function handleSubmit(event) {
@@ -76,7 +106,7 @@ export function LoginPage() {
           <div className="login-card__intro">
             <h1 id="login-title">Đăng nhập GradStudio</h1>
             <p className="login-card__subtitle">
-              Đăng nhập bằng tài khoản demo để sử dụng đúng khu vực theo vai trò của bạn.
+              Đăng nhập bằng tài khoản của bạn để tiếp tục đặt lịch, tư vấn hoặc quản lý studio.
             </p>
           </div>
 
@@ -93,8 +123,9 @@ export function LoginPage() {
               required
               autoComplete="email"
               placeholder="linh@gradstudio.test"
+              hint="Địa chỉ email hợp lệ, tối đa 120 ký tự."
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={handleEmailChange}
               error={fieldErrors.email}
             />
 
@@ -105,8 +136,9 @@ export function LoginPage() {
               label="Mật khẩu"
               required
               autoComplete="current-password"
+              hint="Mật khẩu dài từ 6 đến 64 ký tự."
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={handlePasswordChange}
               error={fieldErrors.password}
             />
 
