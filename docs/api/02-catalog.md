@@ -345,3 +345,7 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-01: Initial catalog contract — services, packages, extras, samples, reviews (f0fa689). Why: G1 public catalogue.
+- 2026-12-02: Catalog data moved from `mock/server.mjs` into `mock/data/catalog.json` (35e675d). No request or response change. Why: all initial story data lives in `mock/data/`.
+- 2026-12-02: Six reviews added to the mock data, `rev-03`..`rev-08` (f31382f, Prompt S16). Initials only, same fields as `GET /api/reviews`; no contract change. Why: the home page review carousel needs more than two reviews.

@@ -162,3 +162,6 @@ HTTP/1.1 204 No Content
 ```
 
 ## Changes
+
+- 2026-12-01: Initial auth contract — login, current user, logout and the demo accounts (13d64d3). Why: G2 sign-in with demo accounts.
+- 2026-12-02: Demo accounts moved from `mock/server.mjs` into `mock/data/accounts.json` (35e675d). No request or response change. Why: all initial story data lives in `mock/data/`.

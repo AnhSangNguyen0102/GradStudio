@@ -129,3 +129,6 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 | `PUT`   | `/api/settings`                                  | `superadmin`                                               | `10-admin.md`     |
 
 ## Changes
+
+- 2026-12-01: Contract entry point — base path, auth header, error shape, status codes, endpoint index (90655c9).
+- 2026-12-01: Endpoint index rows for chat, schedule and bookings (9ed650c) and for payments, reminders, jobs and photos (4957b69). Why: each member added the rows for their contract files.
