@@ -100,7 +100,12 @@ From `client/package.json`. No form library and no CSS framework.
 
 ## 7. Not done
 
-- `/lich-chup-cua-toi/:code` and `/staff/jobs/:jobId` are still placeholder pages; the booking and job details are shown inside `/lich-chup-cua-toi` and `/staff/jobs`.
+Every step G1–G11 worked in a walk on a freshly started mock on 2026-12-02 (Prompt S22 in `AI-LOG.md`). Known gaps:
+
+- No product-owner answer has been recorded yet, so section 5 has no post to link (team decisions only).
+- The mock ignores uploaded file bytes (allowed by the rubric): a preview upload adds a photo record, not the image itself.
+- The browser tab title (`document.title`) is set only by some pages, so after moving between screens with the app's links it can keep the previous screen's title. The `<h1>` of every screen is correct.
+- `npm run lint` reports 4 `react(set-state-in-effect)` warnings (0 errors) in the G7–G9 pages.
 
 ## 8. Image credits
 
