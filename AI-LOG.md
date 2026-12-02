@@ -814,3 +814,14 @@ Kept: mock/data/catalog.json rev-03..rev-08 (explicitly asked for "thêm nhiều
 Changed: (1) Writing catalog.json with JSON.stringify expanded the three one-line extras objects (git diff showed 6 deletions); restored them to one line so the diff is additions only. (2) A bash here-string ran the JSX template literals as commands and left two empty className={} (prettier SyntaxError); fixed with a quoted script. (3) Two reviews per view on phones would make each card about 150 px wide, so 360 px shows one card; two from 768 px as asked.
 Rejected: Hard-coding extra reviews in the component (CLAUDE.md: main-flow data comes from the API).
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S17 — G1 — Pointer cursor on "Xem chi tiết"
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: The "Xem chi tiết" buttons in section 01 work but show the "not allowed" cursor; full text in brief.md Prompt S17
+Commits: ba9a41a, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: grep in pa2-scrapbook.css: .page-home .btn-stamp had cursor: not-allowed (from the disabled PA#2 button); after the fix on /: the three a.btn-stamp have cursor pointer and hrefs /packages/pkg-ky-yeu-co-ban, /packages/pkg-tot-nghiep-premium, /packages/pkg-chan-dung-cv, 47–49 px tall; Tab from the package link focuses the stamp link, :focus-visible true, box-shadow 0 0 0 3px #8B5A2B; Enter opens /packages/pkg-tot-nghiep-premium (h1 "Gói Tốt nghiệp Premium"); remaining not-allowed rules apply only to :disabled / aria-disabled buttons; npm run lint: 0 errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK.
+Kept: cursor: pointer, hover colour and lift, and a 3 px focus ring on a.btn-stamp; not-allowed only on disabled stamps.
+Changed: none
+Rejected: none
+By hand: (person to fill in)

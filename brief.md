@@ -421,3 +421,7 @@ Thay bằng ảnh
 ## Prompt S16 — 2026-12-02 16:50
 
 thiết kế lại mục 3 và 4 giống như bản mẫu(ảnh được cung cấp) và mục đánh giá thì thêm nhiều đánh giá hơn và sẽ chuyển động sang ngang (2 đánh giá trên màn hình) lướt ngang
+
+## Prompt S17 — 2026-12-02 17:05
+
+tại phần 1 này, nhấn chọn được mục xem chi tiết, nhưng lại hiển thị biểu tượng "hình tròn đỏ gạch chéo)
