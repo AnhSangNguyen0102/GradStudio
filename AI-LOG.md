@@ -606,6 +606,17 @@ Changed: Initial `contract-check.mjs` run caught 3 extra-field mismatches (`85/8
 Rejected: Modifying Hiếu's seeded files (`bookings.json`, `conversations.json`, `schedule.json`) or editing `docs/api/` to fit mock output.
 By hand: (person to fill in)
 
+### 2026-12-02 — Prompt U3 — G7–G9 — Build React UI for G7–G9, auth/proxy shell, and FRONTEND.md
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: build Huy's React screens for steps G7–G9 (`MyBookingsPage`, `TestPaymentPage`, `StaffJobsPage`, `BookingGalleryPage`), shared auth/routing/proxy setup, and `FRONTEND.md`; full text in `brief.md` Prompt U3.
+Commits: (committed right after this entry)
+Checks run: `npm run lint --prefix client`: 0 errors (5 `oxlint` warnings on existing hook/effect patterns); `npm run format:check`: PASS; `npm run build --prefix client`: PASS (`218ms`); `grep -rn "localhost" client/src`: empty; Playwright E2E against `npx vite preview` + `node mock/server.mjs` (`normal`, `slow`, `error` + Retry, `empty`) across `360`/`768`/`1280` px: PASS (0 horizontal scroll, 1 `<h1>` per screen, all tap targets `>= 44` px at `360` px, full G7 deposit fail/succeed, reminder mark-read, G8 `.pdf` client rejection + valid `.png` upload, G9 gallery selection + 70% payment + `Nhận ảnh` → `COMPLETED`); `node docs/contract-check.mjs --base http://localhost:3097`: 88/88 PASS, 0 FAIL; `git diff origin/dev -- docs/api mock`: empty.
+Kept: Updated `client/vite.config.js` (`server.proxy` & `preview.proxy` → `http://localhost:3001`), `client/index.html` (`lang="vi"`), copied illustration WebPs to `client/public/assets/img/`, added `client/src/lib/api.js`, `AuthContext.jsx`, `AppShell`, `ProtectedRoute`, `StatePanel`, `LoginPage`, `MyBookingsPage` (G7), `TestPaymentPage` (G7/G9), `StaffJobsPage` (G8), `BookingGalleryPage` (G9), `NotFoundPage`, and `FRONTEND.md`.
+Changed: Replaced `<Link><Button>` in `client/src/App.jsx` with `<Link className="btn btn--secondary">` before building to avoid invalid nested interactive `<button>` inside `<a>` HTML; moved `roleHomePath`/`isSafeInternalPath` out of `AuthContext.jsx` into `client/src/lib/api.js`.
+Rejected: Hardcoding demo passwords or booking data inside React components; touching `docs/api/` or `mock/`.
+By hand: (person to fill in)
+
 ### 2026-12-02 — Prompt S6 — none — Check current PA#3 progress
 
 Tool: Claude Code (Claude Opus 5.5)
@@ -615,6 +626,39 @@ Checks run: git status: clean at start (HEAD e13041e on dev); ls mock: "No such 
 Kept: progress report, branch status report and remaining-work list given in chat; push of chore/progress-log-s6 declined by Sang ("Chưa cần")
 Changed: first report (local dev at e13041e) said contracts 06-09 and mock/ were missing; git fetch --all showed origin/dev at 47351be already had them (PR #8-#11), so the report was corrected in chat. Log edits were stashed, local dev fast-forwarded to 47351be, and re-applied on chore/progress-log-s6 to avoid a brief.md/AI-LOG.md conflict
 Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up) — G7 — Port PA#2 scrapbook design into MyBookingsPage
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: restyle `MyBookingsPage` to match Huy's PA#2 Screen 3 scrapbook aesthetic (`pa2/lich-chup-cua-toi.html` & `screen3.css`) while keeping 100% dynamic API data and G7 functionality.
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`191ms`); Playwright E2E on `client/dist` (`GS-1024` + `GS-1023`, G7 deposit fail/succeed, widths `360`, `768`, `1024`, `1280` px): PASS (0 horizontal scroll, 1 `<h1>` per width, 0 page errors); `git diff origin/dev -- docs/api mock`: empty.
+Kept: Ported 2-column scrapbook spread (week calendar card with washi tape + dynamic Mon–Sun highlight + vertical segment timeline on the left; layered kraft/lined backing sheets, `GRAD 2026` postage stamp, paperclip, dashed arrow, status tape, overlapping polaroids, kraft info scrap, and enclosed pricing box on the right) into `client/src/pages/MyBookingsPage.jsx` and `MyBookingsPage.css` using `--space-*` and `--color-*` tokens from `tokens.css`.
+Changed: First Playwright check at `768px` caught `10px` horizontal overflow (`scrollW: 778 > clientW: 768`) caused by `-2deg` / `1.5deg` rotated `.card-backing-kraft` and `.card-backing-lined` negative right insets; adjusted right-column padding (`var(--space-8)`) and reduced backing sheet rotation (`-1deg` / `0.8deg`) and right inset so `scrollWidth <= clientWidth` across `360`, `768`, `1024`, and `1280` px without hiding overflow.
+Rejected: Hardcoding PA#2 static booking/timeline text or fixed `576px`/`736px` container widths from `screen3.css`.
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up 2) — G7 — Restyle AppShell header to match PA#2
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: restyle the shared `AppShell` header so it matches the PA#2 header (`pa2/assets/css/style.css` — warm cream `rgb(246, 238, 222)`, serif `Playfair Display` logo, centered underlined nav links, circular brown user avatar + short name, and `<details>` mobile menu).
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`191ms`); Playwright check on `client/dist` (`/login` signed-out & `/lich-chup-cua-toi` signed-in as `linh@gradstudio.test` at `360`, `768`, `1280` px): PASS (`scrollWidth === clientWidth`, 0 small tap targets `< 44px`, header background `rgb(246, 238, 222)`, 1 `<h1>`, 0 console/page errors).
+Kept: Restyled `client/src/components/AppShell.jsx` and `client/src/components/AppShell.css` using `--space-*` / `--color-*` tokens (`rgb(246, 238, 222)` `.site-header`, `.logo`, `.main-nav` with `.nav-link.active::after`, `.user-profile` + `.avatar-circle` + `.user-name`, `.mobile-menu-details` dropdown).
+Changed: First Playwright run at `360px` on `/login` showed `.header-login-btn` wrapping (`58px` height) beside `.mobile-menu-summary` (`69.2px` height); hid `.header-login-btn` below `768px` (since `Đăng nhập` is already inside `.mobile-dropdown-nav`) and added `white-space: nowrap; flex-shrink: 0` on `.mobile-menu-summary`, `.header-login-btn`, and `.header-logout-btn`, bringing `Menu` cleanly to `44px` tall.
+Rejected: Removing the `Đăng xuất` button or keeping the unstyled generic shell bar.
+By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up 3) — G8/G9 — Restore shared filter-tab and status styles in `base.css`
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: fix unstyled stuck-together filter buttons (`Tất cảChờ thực hiệnĐang thực hiệnĐã xong`) reported on `/nhan-vien` (G8) screenshot.
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`176ms`); Playwright check on `client/dist` (`/nhan-vien` with `mai@gradstudio.test` empty & `tuan@gradstudio.test` jobs, and `/bookings/GS-1023/gallery` with `linh@gradstudio.test` at `360`, `768`, `1280` px): PASS (`.filter-tabs` `8px` gap, `.filter-tab` `44px` tall with surface/accent border, `scrollWidth === clientWidth`, `smallTaps: []`, 1 `<h1>`, 0 console/page errors); `git diff origin/dev -- docs/api mock`: empty.
+Kept: Moved shared UI utility classes (`.page-intro__*`, `.filter-tabs`, `.filter-tab*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) into `client/src/styles/base.css` and removed duplicate rules from `MyBookingsPage.css`.
+Changed: Porting `MyBookingsPage.css` to the scrapbook layout earlier had dropped `.filter-tabs`/`.filter-tab` and `.page-intro__*` rules that `StaffJobsPage`, `BookingGalleryPage`, and `TestPaymentPage` still relied on; Playwright check on `/bookings/GS-1023/gallery` also caught `← Quay lại` `<Link>` at `25.6px` height (`< 44px`), fixed by adding `className="btn btn--ghost"` in `BookingGalleryPage.jsx`.
+Rejected: Duplicating `.filter-tab` and `.status-chip` definitions inside every page CSS file.
 By hand: (person to fill in)
 
 ### 2026-12-02 — Prompt S7 — G1–G11 — Split accounts, catalog, and settings out of mock/server.mjs

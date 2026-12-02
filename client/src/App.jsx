@@ -59,7 +59,7 @@ function App() {
           <Route
             path="/bookings/:code/gallery"
             element={
-              <ProtectedRoute allowedRoles={['customer']}>
+              <ProtectedRoute allowedRoles={['customer', 'staff', 'admin']}>
                 <BookingGalleryPage />
               </ProtectedRoute>
             }

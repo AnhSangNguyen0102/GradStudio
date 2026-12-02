@@ -222,6 +222,18 @@ Check the latest merged commits on dev to see what teammates have finished and w
 
 PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
 
+## Prompt U3 — 2026-12-02 09:51
+
+(Note: the original request was written in Vietnamese and translated to English here.)
+
+Build Huy's assigned React front-end screens in `client/` for steps G7–G9 (`Lịch chụp của tôi` with 30% deposit payment and customer reminders, `/test-payment/:paymentId` test payment gateway route, `/nhan-vien` staff assigned jobs and preview photo upload with client-side MIME/5 MB validation, `/bookings/:bookingId/gallery` photo selection up to package limit, 70% remainder payment, and `Nhận ảnh`), update `client/vite.config.js` (`/api` proxy to `http://localhost:3001` for both `server` and `preview`), add shared `AuthContext` + `ProtectedRoute` + `/login` shell so G7–G9 run end-to-end, and document Huy's G7–G9 section in `FRONTEND.md`. Do not modify `docs/api/` or `mock/`. Verify with `oxlint`, `format:check`, `vite build`, `contract-check.mjs`, and Playwright E2E across `360`/`768`/`1280` px and all 4 mock modes.
+
+Follow-up: Port the PA#2 Screen 3 scrapbook layout (`pa2/lich-chup-cua-toi.html` & `pa2/assets/css/screen3.css` — 2-column spread with week calendar, vertical timeline, layered kraft/lined backing sheets, postage stamp, paperclip, status washi tape, polaroids, and enclosed pricing box) into `MyBookingsPage` while keeping all data dynamic from the API and 0 sideways scroll at 360/768/1280 px.
+
+Follow-up 2: Restyle the shared `AppShell` header (`.site-header` warm cream background `rgb(246, 238, 222)`, `Playfair Display` `.logo`, centered `.main-nav` with bottom-underlined `.nav-link.active`, brown `.avatar-circle` + `.user-name`, and `<details>` mobile dropdown menu with `>= 44px` tap targets) to match PA#2 `pa2/assets/css/style.css`.
+
+Follow-up 3: Restore shared utility classes (`.filter-tabs`, `.filter-tab`, `.page-intro__*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) in `client/src/styles/base.css` so `StaffJobsPage` (G8), `BookingGalleryPage` (G9), and `TestPaymentPage` keep their filter pill styling without coupling to `MyBookingsPage.css`, and ensure the gallery back link meets the `>= 44px` tap-target height.
+
 ## Prompt S7 — 2026-12-02 09:32
 
 Read the project rules file (CLAUDE.md / rules) and the API contract files 01–10 first.
