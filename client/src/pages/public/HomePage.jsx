@@ -11,8 +11,13 @@ import {
   ServiceDecor2,
   ServiceDecor3,
   ServiceStarDoodle,
+  SamplesDriedFlowers,
+  SamplesPencil,
+  SamplesPin,
+  SamplesScribble,
   ServiceSunflower,
 } from './HomeDecor';
+import { ReviewCarousel } from './ReviewCarousel';
 import './HomePage.css';
 
 function formatVnd(amount) {
@@ -39,7 +44,7 @@ const SAMPLE_TILTS = [
   'sample-polaroid--tilt-right',
   'sample-polaroid--tilt-slight',
 ];
-const TAPE_COLORS = ['tape-sage', 'tape-pink', 'tape-butter'];
+const SAMPLE_TAPES = ['tape-sage', 'tape-pink'];
 
 function CheckIcon() {
   return (
@@ -401,111 +406,102 @@ export function HomePage() {
 
         {catalogState ? null : (
           <>
-            {/* Section 03: Minh họa mẫu — taped polaroids in a grid */}
-            <section className="section section-alt" aria-labelledby="heading-samples">
-              <div className="container">
-                <header className="section-header">
-                  <span className="section-tag">03 Minh họa mẫu</span>
-                  <h2 id="heading-samples" className="section-title">
-                    Phong cách bố cục scrapbook
-                  </h2>
-                  <p className="section-desc">
-                    Hình minh họa bố cục chụp studio, không sử dụng ảnh người thật.
-                  </p>
-                </header>
+            {/* Sections 03 + 04 share one paper sheet, as in the mock-up (S16) */}
+            <div className="samples-reviews">
+              {/* Section 03: Minh họa mẫu — taped / pinned polaroids with pencil and dried flowers */}
+              <section className="section samples-section" aria-labelledby="heading-samples">
+                <div className="container">
+                  <header className="section-header samples-section__header">
+                    <span className="section-tag">03 Minh họa mẫu</span>
+                    <h2 id="heading-samples" className="section-title">
+                      Phong cách bố cục scrapbook
+                    </h2>
+                    <p className="section-desc">
+                      Hình minh họa bố cục chụp studio, không sử dụng ảnh người thật.
+                    </p>
+                  </header>
 
-                {catalog.samples.length === 0 ? (
-                  <div className="home-state">
-                    <EmptyState
-                      title="Chưa có ảnh minh họa mẫu"
-                      message="Bộ sưu tập ảnh mẫu hiện đang trống."
-                    />
-                  </div>
-                ) : (
-                  <ul className="samples-board">
-                    {catalog.samples.map((sample, index) => (
-                      <li key={sample.id} className="samples-board__item">
-                        <figure
-                          className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
-                        >
-                          <div
-                            className={`tape ${TAPE_COLORS[index % TAPE_COLORS.length]} samples-board__tape`}
-                            aria-hidden="true"
-                          />
-                          <div className="samples-board__photo">
-                            {failedSampleIds[sample.id] ? (
-                              <SampleIllustration index={index} alt={sample.alt} />
-                            ) : (
-                              <img
-                                src={sample.url}
-                                alt={sample.alt}
-                                loading="lazy"
-                                onError={() =>
-                                  setFailedSampleIds((prev) => ({ ...prev, [sample.id]: true }))
-                                }
-                              />
-                            )}
-                          </div>
-                          <figcaption className="samples-board__caption">
-                            <span>{sample.alt}</span>
-                            {sample.credit ? (
-                              <span className="samples-board__credit">
-                                {sample.credit.author} · {sample.credit.site}
-                              </span>
-                            ) : null}
-                          </figcaption>
-                        </figure>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </section>
+                  {catalog.samples.length === 0 ? (
+                    <div className="home-state">
+                      <EmptyState
+                        title="Chưa có ảnh minh họa mẫu"
+                        message="Bộ sưu tập ảnh mẫu hiện đang trống."
+                      />
+                    </div>
+                  ) : (
+                    <div className="samples-board-wrap">
+                      <SamplesPencil />
+                      <SamplesDriedFlowers side="left" />
+                      <SamplesDriedFlowers side="right" />
+                      <SamplesScribble />
+                      <ul className="samples-board">
+                        {catalog.samples.map((sample, index) => (
+                          <li key={sample.id} className="samples-board__item">
+                            <figure
+                              className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
+                            >
+                              {index % 3 === 2 ? (
+                                <SamplesPin />
+                              ) : (
+                                <div
+                                  className={`tape ${SAMPLE_TAPES[index % SAMPLE_TAPES.length]} samples-board__tape`}
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <div className="samples-board__photo">
+                                {failedSampleIds[sample.id] ? (
+                                  <SampleIllustration index={index} alt={sample.alt} />
+                                ) : (
+                                  <img
+                                    src={sample.url}
+                                    alt={sample.alt}
+                                    loading="lazy"
+                                    onError={() =>
+                                      setFailedSampleIds((prev) => ({ ...prev, [sample.id]: true }))
+                                    }
+                                  />
+                                )}
+                              </div>
+                              <figcaption className="samples-board__caption">
+                                <span>{sample.alt}</span>
+                                {sample.credit ? (
+                                  <span className="samples-board__credit">
+                                    {sample.credit.author} · {sample.credit.site}
+                                  </span>
+                                ) : null}
+                              </figcaption>
+                            </figure>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </section>
 
-            {/* Section 04: Đánh giá — paper notes with initials only */}
-            <section className="section" aria-labelledby="heading-reviews">
-              <div className="container">
-                <header className="section-header">
-                  <span className="section-tag">04 Đánh giá</span>
-                  <h2 id="heading-reviews" className="section-title">
-                    Cảm nhận từ khách hàng
-                  </h2>
-                </header>
+              {/* Section 04: Đánh giá — taped paper cards sliding sideways (initials only) */}
+              <section className="section reviews-section" aria-labelledby="heading-reviews">
+                <div className="container">
+                  <header className="section-header">
+                    <span className="section-tag">04 Đánh giá</span>
+                    <h2 id="heading-reviews" className="section-title">
+                      Cảm nhận từ khách hàng
+                    </h2>
+                  </header>
 
-                {catalog.reviews.length === 0 ? (
-                  <div className="home-state">
-                    <EmptyState
-                      title="Chưa có đánh giá"
-                      message="Hiện chưa có đánh giá nào được hiển thị."
-                    />
-                  </div>
-                ) : (
-                  <ul className="reviews-board">
-                    {catalog.reviews.map((review, index) => (
-                      <li key={review.id} className="review-note paper">
-                        <div
-                          className={`tape ${TAPE_COLORS[(index + 1) % TAPE_COLORS.length]} review-note__tape`}
-                          aria-hidden="true"
-                        />
-                        <div className="review-note__author">
-                          <span className="avatar-circle" aria-hidden="true">
-                            {review.authorInitials}
-                          </span>
-                          <div>
-                            <p className="review-note__name">{review.authorName}</p>
-                            <p className="review-note__meta">
-                              <span aria-hidden="true">★ </span>Đánh giá {review.rating}/5 ·{' '}
-                              <time dateTime={review.date}>{review.date}</time>
-                            </p>
-                          </div>
-                        </div>
-                        <p className="review-note__text">{review.text}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </section>
+                  {catalog.reviews.length === 0 ? (
+                    <div className="home-state">
+                      <EmptyState
+                        title="Chưa có đánh giá"
+                        message="Hiện chưa có đánh giá nào được hiển thị."
+                      />
+                    </div>
+                  ) : (
+                    <ReviewCarousel reviews={catalog.reviews} />
+                  )}
+                </div>
+              </section>
+            </div>
           </>
         )}
       </div>

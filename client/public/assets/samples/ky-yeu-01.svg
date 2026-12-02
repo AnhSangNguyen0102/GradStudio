@@ -1,30 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
-  <!-- GradStudio illustration: yearbook layout with a film strip and warm polaroids (initials only, no people) -->
-  <rect width="720" height="600" fill="#efe3cd"/>
+  <!-- GradStudio illustration: faceless group of friends with a film strip, warm polaroid palette (no real people) -->
+  <rect width="720" height="600" fill="#f0cdd0"/>
+  <circle cx="560" cy="130" r="64" fill="#fbf4f0"/>
+  <circle cx="110" cy="410" r="12" fill="#fbf4f0"/>
+  <circle cx="610" cy="330" r="14" fill="#a8726f"/>
   <!-- film strip -->
-  <g transform="rotate(-6 360 160)">
-    <rect x="40" y="90" width="640" height="150" fill="#1c1815"/>
-    <g fill="#ede3ce">
-      <rect x="60" y="100" width="18" height="12" rx="3"/><rect x="120" y="100" width="18" height="12" rx="3"/><rect x="180" y="100" width="18" height="12" rx="3"/><rect x="240" y="100" width="18" height="12" rx="3"/><rect x="300" y="100" width="18" height="12" rx="3"/><rect x="360" y="100" width="18" height="12" rx="3"/><rect x="420" y="100" width="18" height="12" rx="3"/><rect x="480" y="100" width="18" height="12" rx="3"/><rect x="540" y="100" width="18" height="12" rx="3"/><rect x="600" y="100" width="18" height="12" rx="3"/>
-      <rect x="60" y="218" width="18" height="12" rx="3"/><rect x="120" y="218" width="18" height="12" rx="3"/><rect x="180" y="218" width="18" height="12" rx="3"/><rect x="240" y="218" width="18" height="12" rx="3"/><rect x="300" y="218" width="18" height="12" rx="3"/><rect x="360" y="218" width="18" height="12" rx="3"/><rect x="420" y="218" width="18" height="12" rx="3"/><rect x="480" y="218" width="18" height="12" rx="3"/><rect x="540" y="218" width="18" height="12" rx="3"/><rect x="600" y="218" width="18" height="12" rx="3"/>
+  <g transform="rotate(-18 190 200)">
+    <rect x="60" y="150" width="270" height="110" fill="#a5705a"/>
+    <g fill="#f0cdd0">
+      <rect x="72" y="158" width="14" height="10" rx="2"/><rect x="104" y="158" width="14" height="10" rx="2"/><rect x="136" y="158" width="14" height="10" rx="2"/><rect x="168" y="158" width="14" height="10" rx="2"/><rect x="200" y="158" width="14" height="10" rx="2"/><rect x="232" y="158" width="14" height="10" rx="2"/><rect x="264" y="158" width="14" height="10" rx="2"/><rect x="296" y="158" width="14" height="10" rx="2"/>
+      <rect x="72" y="242" width="14" height="10" rx="2"/><rect x="104" y="242" width="14" height="10" rx="2"/><rect x="136" y="242" width="14" height="10" rx="2"/><rect x="168" y="242" width="14" height="10" rx="2"/><rect x="200" y="242" width="14" height="10" rx="2"/><rect x="232" y="242" width="14" height="10" rx="2"/><rect x="264" y="242" width="14" height="10" rx="2"/><rect x="296" y="242" width="14" height="10" rx="2"/>
     </g>
-    <rect x="70" y="122" width="160" height="86" fill="#cfdec9"/>
-    <rect x="260" y="122" width="160" height="86" fill="#f3d3d3"/>
-    <rect x="450" y="122" width="160" height="86" fill="#f2c46d"/>
-    <text x="150" y="178" font-family="Georgia, serif" font-size="40" fill="#375336" text-anchor="middle">12A3</text>
-    <text x="340" y="178" font-family="Georgia, serif" font-size="40" fill="#7a3f3f" text-anchor="middle">2026</text>
-    <text x="530" y="178" font-family="Georgia, serif" font-size="40" fill="#6c572d" text-anchor="middle">K.Y</text>
+    <rect x="80" y="176" width="70" height="58" fill="#e7b9b6"/><rect x="160" y="176" width="70" height="58" fill="#e7b9b6"/><rect x="240" y="176" width="70" height="58" fill="#e7b9b6"/>
   </g>
-  <!-- polaroids with initials -->
-  <g transform="rotate(-5 200 420)">
-    <rect x="90" y="300" width="220" height="250" fill="#faf7f0" stroke="#dbcdbb" stroke-width="3"/>
-    <rect x="108" y="318" width="184" height="170" fill="#f3d3d3"/>
-    <text x="200" y="430" font-family="Georgia, serif" font-size="80" fill="#7a3f3f" text-anchor="middle">N</text>
+  <!-- four faceless friends (line + soft fill) -->
+  <g stroke="#8c4f4b" stroke-width="4" fill="#efb8b0">
+    <path d="M200 600 L200 480 C200 430 240 410 270 410 C300 410 330 430 330 480 L330 600 Z"/>
+    <ellipse cx="265" cy="370" rx="40" ry="48"/>
+    <path d="M225 360 C230 320 300 315 305 360 C300 345 240 345 225 360 Z" fill="#9c5a4c"/>
+    <path d="M300 600 L300 450 C300 395 345 370 385 370 C425 370 465 395 465 450 L465 600 Z" fill="#e7a99f"/>
+    <ellipse cx="385" cy="320" rx="44" ry="52"/>
+    <path d="M343 312 C345 262 425 258 428 312 C420 290 350 290 343 312 Z" fill="#8c4f4b"/>
+    <path d="M430 600 L430 490 C430 440 465 418 495 418 C525 418 560 440 560 490 L560 600 Z"/>
+    <ellipse cx="495" cy="378" rx="38" ry="46"/>
+    <path d="M455 380 C450 320 540 315 535 380 C540 420 530 450 520 470 C525 420 500 350 470 360 C465 400 462 430 455 460 Z" fill="#a86b5c"/>
+    <path d="M520 600 L520 500 C520 455 555 435 585 435 C615 435 650 455 650 500 L650 600 Z" fill="#e9b3a8"/>
+    <ellipse cx="585" cy="398" rx="36" ry="44"/>
+    <path d="M548 400 C545 340 625 338 622 400 C630 440 625 470 615 490 C615 440 600 380 570 378 C565 420 560 450 552 470 Z" fill="#a86b5c"/>
   </g>
-  <g transform="rotate(4 520 420)">
-    <rect x="410" y="300" width="220" height="250" fill="#faf7f0" stroke="#dbcdbb" stroke-width="3"/>
-    <rect x="428" y="318" width="184" height="170" fill="#cfdec9"/>
-    <text x="520" y="430" font-family="Georgia, serif" font-size="80" fill="#375336" text-anchor="middle">L</text>
-  </g>
-  <rect x="300" y="282" width="120" height="30" fill="#e1d2b6" opacity="0.85" transform="rotate(3 360 297)"/>
+  <!-- hill -->
+  <path d="M0 600 L0 540 C150 500 260 570 420 540 C560 515 640 470 720 500 L720 600 Z" fill="#c4a29f"/>
 </svg>

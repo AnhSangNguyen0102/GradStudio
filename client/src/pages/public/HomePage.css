@@ -46,13 +46,32 @@
   text-decoration: none;
 }
 
-/* 03 Minh họa mẫu: polaroids pinned with tape, laid out in a normal grid */
+/* 03 Minh họa mẫu + 04 Đánh giá (S16 mock-up): one paper sheet, no alternate band */
+.page-home .samples-reviews {
+  position: relative;
+}
+
+.page-home .samples-section {
+  padding-bottom: var(--space-48);
+}
+
+.page-home .reviews-section {
+  padding-top: 0;
+}
+
+/* Polaroid board with hand-drawn decorations around it */
+.page-home .samples-board-wrap {
+  position: relative;
+}
+
 .page-home .samples-board {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-48) var(--space-32);
-  padding-top: var(--space-16);
+  padding-top: var(--space-24);
+  position: relative;
+  z-index: 1;
 }
 
 .page-home .samples-board__item {
@@ -65,12 +84,14 @@
 .page-home .sample-polaroid {
   position: relative;
   width: 100%;
-  max-width: 22rem;
-  padding: var(--space-12) var(--space-12) var(--space-24);
-  background-color: var(--color-bg-ivory);
-  border: 1px solid rgba(45, 33, 24, 0.1);
+  max-width: 24rem;
+  padding: var(--space-16) var(--space-16) var(--space-12);
+  background-color: #fbf8f2;
+  border: 1px solid rgba(45, 33, 24, 0.12);
   border-radius: var(--radius-xs);
-  box-shadow: var(--shadow-polaroid);
+  box-shadow:
+    0 2px 4px rgba(45, 33, 24, 0.08),
+    0 14px 28px -8px rgba(45, 33, 24, 0.22);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -78,32 +99,31 @@
 
 .page-home .sample-polaroid:hover {
   transform: rotate(0deg) scale(1.02);
-  box-shadow: var(--shadow-polaroid-hover);
 }
 
 .page-home .sample-polaroid--tilt-left {
-  transform: rotate(-2deg);
+  transform: rotate(-3deg);
 }
 
 .page-home .sample-polaroid--tilt-right {
-  transform: rotate(1.5deg);
+  transform: rotate(0.5deg);
 }
 
 .page-home .sample-polaroid--tilt-slight {
-  transform: rotate(-1deg);
+  transform: rotate(2deg);
 }
 
 .page-home .samples-board__tape {
   top: calc(var(--space-12) * -1);
   left: 50%;
   margin-left: calc(var(--space-48) * -1);
-  transform: rotate(-4deg);
+  transform: rotate(-2deg);
 }
 
 .page-home .samples-board__photo {
   aspect-ratio: 6 / 5;
   overflow: hidden;
-  border: 1px solid rgba(45, 33, 24, 0.08);
+  border: 1px solid rgba(45, 33, 24, 0.12);
 }
 
 .page-home .samples-board__photo img,
@@ -127,53 +147,210 @@
   color: var(--color-text-light);
 }
 
-/* 04 Đánh giá: taped paper notes, initials only */
-.page-home .reviews-board {
+/* Decorations (aria-hidden SVG): pencil, dried flowers, push pin, scribble.
+   Shown only where there is room next to the board (>= 1024 px), except the pin. */
+.page-home .samples-decor {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+.page-home .samples-decor--pin {
+  display: block;
+  top: calc(var(--space-12) * -1);
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  z-index: 3;
+}
+
+@media (min-width: 1024px) {
+  .page-home .samples-decor {
+    display: block;
+  }
+
+  .page-home .samples-decor--pencil {
+    top: 0;
+    left: calc(var(--space-32) * -1);
+    width: 48px;
+    transform: rotate(-10deg);
+  }
+
+  .page-home .samples-decor--flowers {
+    bottom: var(--space-16);
+    width: 72px;
+    z-index: 2;
+  }
+
+  .page-home .samples-decor--flowers-left {
+    left: calc(var(--space-48) * -1);
+    transform: rotate(-12deg);
+  }
+
+  .page-home .samples-decor--flowers-right {
+    right: calc(var(--space-48) * -1);
+    transform: scaleX(-1) rotate(-8deg);
+  }
+
+  .page-home .samples-decor--scribble {
+    top: calc(var(--space-12) * -1);
+    right: calc(var(--space-24) * -1);
+    width: 96px;
+  }
+}
+
+/* 04 Đánh giá: horizontal carousel of taped paper cards */
+.page-home .review-carousel {
+  position: relative;
+}
+
+/* overflow: hidden, so no scrollbar of its own; padding keeps tapes and tilt visible */
+.page-home .review-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-24) var(--space-8) var(--space-16);
+}
+
+.page-home .review-carousel__track {
   list-style: none;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-48) var(--space-32);
-  padding-top: var(--space-16);
+  display: flex;
+  gap: var(--space-32);
 }
 
-.page-home .review-note {
-  padding: var(--space-32) var(--space-24) var(--space-24);
-  border-radius: var(--radius-xs);
+.page-home .review-card {
+  position: relative;
+  flex: 0 0 100%;
+  padding: var(--space-24);
+  background-color: #f7f2e8;
+  background-image: linear-gradient(180deg, #fbf8f2 0%, #f4eee2 100%);
+  border: 1px solid rgba(45, 33, 24, 0.1);
+  box-shadow:
+    0 2px 4px rgba(45, 33, 24, 0.06),
+    0 10px 22px -8px rgba(45, 33, 24, 0.2);
 }
 
-.page-home .review-note:nth-child(odd) {
-  transform: rotate(-0.8deg);
+.page-home .review-card--tilt-left {
+  transform: rotate(-0.6deg);
 }
 
-.page-home .review-note:nth-child(even) {
-  transform: rotate(0.8deg);
+.page-home .review-card--tilt-right {
+  transform: rotate(0.6deg);
 }
 
-.page-home .review-note__tape {
+.page-home .review-card__tape {
+  position: absolute;
   top: calc(var(--space-12) * -1);
   left: var(--space-32);
-  transform: rotate(-3deg);
+  width: 88px;
+  height: 22px;
+  clip-path: polygon(
+    4px 0%,
+    100% 0%,
+    calc(100% - 4px) 25%,
+    100% 50%,
+    calc(100% - 4px) 75%,
+    100% 100%,
+    4px 100%,
+    0% 75%,
+    4px 50%,
+    0% 25%
+  );
+  transform: rotate(-2deg);
 }
 
-.page-home .review-note__author {
+.page-home .review-card__tape--pink {
+  background-color: rgba(236, 184, 190, 0.85);
+}
+
+.page-home .review-card__tape--kraft {
+  left: auto;
+  right: var(--space-48);
+  width: 120px;
+  background-color: rgba(196, 160, 120, 0.8);
+  transform: rotate(1.5deg);
+}
+
+.page-home .review-card__tape--sage {
+  background-color: var(--color-washi-sage);
+}
+
+.page-home .review-card__author {
   display: flex;
   align-items: flex-start;
   gap: var(--space-12);
   margin-bottom: var(--space-12);
 }
 
-.page-home .review-note__name {
+.page-home .review-card__avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: #fbf8f2;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.page-home .review-card__name {
   font-weight: 700;
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
-.page-home .review-note__meta {
+.page-home .review-card__meta {
   font-size: 0.9375rem;
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
+  font-variant-numeric: lining-nums;
 }
 
-.page-home .review-note__text {
+.page-home .review-card__text {
+  color: var(--color-text);
+}
+
+.page-home .review-carousel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.page-home .review-carousel__btn {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: #fbf8f2;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.page-home .review-carousel__btn:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-hover);
+}
+
+.page-home .review-carousel__btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.page-home .review-carousel__status {
+  min-width: 8rem;
+  text-align: center;
   color: var(--color-text-muted);
+  font-variant-numeric: lining-nums;
 }
 
 @media (min-width: 768px) {
@@ -181,8 +358,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .page-home .reviews-board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .page-home .review-card {
+    flex-basis: calc((100% - var(--space-32)) / 2);
   }
 }
 
