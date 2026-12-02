@@ -325,3 +325,16 @@ Rules for every screen:
 - Texts and status names exactly as in the contracts.
 - No sideways scroll at 360 / 768 / 1280 px; one <h1> per page; every input has a label; no inline styles.
   One screen per commit (Conventional Commits). After each screen, test it against the mock in all 4 modes (normal, slow, error, empty) and tell me the result. Run npm run lint and npm run format:check before finishing. Do not touch docs/api or mock/. Append the AI-LOG.md entry at the end.
+
+Follow-up:
+
+The current G1 HomePage does not match our PA#2 design. Port it faithfully instead of re-designing it.
+
+1. First, read pa2/index.html and all CSS, font and image files it uses. Give me a short list of the visual differences between pa2/index.html and the current HomePage (layout per section, hero collage, fonts, paper texture/grain, washi tape, polaroids, torn edges, handwritten labels, header/menu, footer). Wait for my OK.
+2. Then port pa2/index.html to React section by section, keeping the same structure, class names where possible, the same CSS effects and the same visual order. Only change what React/data requires:
+   - Copy the PA#2 images, illustrations and self-hosted fonts (Playfair Display with Vietnamese subset, Caveat) into the client (client/public/assets/... or src/assets), so the same paths work; no photos of real people.
+   - Replace hard-coded services/packages/extras/samples/reviews with data from the catalog API, rendered into the same PA#2 markup. Keep loading/error/empty states using the shared StateBlocks, styled to fit the scrapbook look.
+   - Keep the photo-slot wrappers with fixed aspect-ratio from PA#2.
+3. Fonts and paper background are site-wide in PA#2: put the @font-face rules and base tokens in the global stylesheet (not inside HomePage.css) so every page gets them. You may restyle AppShell header/footer to match the PA#2 header, but keep its role-based links, user name and logout button working, and keep the no-JS-free mobile menu accessible.
+4. Check at 360 / 768 / 1280 px: no sideways scroll, one <h1>, labels on inputs, no inline styles. Compare side by side with pa2/index.html opened in the browser and tell me what is still different.
+Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
