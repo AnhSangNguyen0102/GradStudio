@@ -148,12 +148,14 @@ function renderStatusIcon(theme) {
  */
 export function CustomerChatPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialQueryConversationId = searchParams.get('conversationId') || '';
-  const initialQueryServiceId = searchParams.get('serviceId') || '';
+  const [initialQuery] = useState(() => ({
+    conversationId: searchParams.get('conversationId') || '',
+    serviceId: searchParams.get('serviceId') || '',
+  }));
 
   const requestSectionRef = useRef(null);
   const serviceSelectRef = useRef(null);
-  const selectedIdRef = useRef(initialQueryConversationId);
+  const selectedIdRef = useRef(initialQuery.conversationId);
 
   // Conversations list state
   const [conversations, setConversations] = useState([]);
@@ -161,7 +163,7 @@ export function CustomerChatPage() {
   const [listError, setListError] = useState('');
 
   // Selected conversation detail state
-  const [selectedId, setSelectedId] = useState(initialQueryConversationId);
+  const [selectedId, setSelectedId] = useState(initialQuery.conversationId);
   const [activeConversation, setActiveConversation] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState('');
@@ -306,7 +308,8 @@ export function CustomerChatPage() {
       setExtras(nextExtras);
 
       if (nextServices.length > 0) {
-        const matched = nextServices.find((s) => s.id === initialQueryServiceId) || nextServices[0];
+        const matched =
+          nextServices.find((s) => s.id === initialQuery.serviceId) || nextServices[0];
         setReqServiceId((prev) => {
           if (prev && nextServices.some((s) => s.id === prev)) return prev;
           return matched.id;
@@ -324,7 +327,7 @@ export function CustomerChatPage() {
     } finally {
       setCatalogLoading(false);
     }
-  }, [initialQueryServiceId]);
+  }, [initialQuery.serviceId]);
 
   // Initial load on mount
   useEffect(() => {
@@ -352,7 +355,7 @@ export function CustomerChatPage() {
         setCatalogError('');
         if (nextServices.length > 0) {
           const matched =
-            nextServices.find((s) => s.id === initialQueryServiceId) || nextServices[0];
+            nextServices.find((s) => s.id === initialQuery.serviceId) || nextServices[0];
           setReqServiceId(matched.id);
           setReqShootType(matched.name);
         }
@@ -379,8 +382,8 @@ export function CustomerChatPage() {
         setListLoading(false);
 
         const targetId =
-          initialQueryConversationId && list.some((c) => c.id === initialQueryConversationId)
-            ? initialQueryConversationId
+          initialQuery.conversationId && list.some((c) => c.id === initialQuery.conversationId)
+            ? initialQuery.conversationId
             : list[0]?.id || '';
 
         setSelectedId(targetId);
@@ -423,7 +426,7 @@ export function CustomerChatPage() {
     return () => {
       active = false;
     };
-  }, [initialQueryConversationId, initialQueryServiceId]);
+  }, [initialQuery]);
 
   function handleRetryAll() {
     fetchConversationsList({ preferredId: selectedId });
