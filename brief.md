@@ -244,3 +244,22 @@ Follow-up:
 3. contract-check.mjs is in the course starter, outside this repo: D:\Web\ia5-starter\tools\contract-check.mjs
    Read its header/usage first and tell me how it expects to be run (arguments, base URL, which docs folder it reads). Then run it from there against the freshly started mock (port 3001) using this repo's docs/api/. Do not copy it into the repo unless I ask. Do not modify it.
    FRONTEND.md does not exist yet — that is expected, it is a later task. Ignore it for now.
+
+## Prompt S8 — 2026-12-02 10:05
+
+Read the project rules file (CLAUDE.md) first. I am S (Sang). We are on branch chore/pa3-config, just created from dev (e21c27b). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+
+Make these config fixes, one commit each (Conventional Commits):
+
+1. client/vite.config.js: change the dev proxy target from port 3000 to 3001 (the mock server), and add an identical preview.proxy so `vite preview` also reaches /api.
+2. .gitignore: stop ignoring dist/ so client/dist/ can be committed (keep node_modules etc. ignored).
+3. Delete the old server/ folder (Express, port 3000). Update the root package.json dev/lint scripts that still point to it so they run the client and the mock instead. Also update .github/workflows (CI currently has "Install (root, client, server)" and "Server tests" steps) so CI still passes without server/. Search the repo for any other reference to server/ or port 3000 and fix it.
+4. docs/DECISIONS.md: record the decision on the cancelled booking status — code CANCELLED, display text "Đã hủy" — as already used in contract 05-bookings.md. Follow the existing entry format.
+5. Line endings: add a .gitattributes with `* text=auto eol=lf` (plus binary rules for images/fonts), set "endOfLine": "lf" in .prettierrc if not already set, then renormalize the repo (git add --renormalize .) in its own commit. After this, npm run format:check must pass on Windows as well.
+6. Create a minimal FRONTEND.md containing only the team section and the "Demo accounts" table (same accounts as in docs/api/01-auth.md and mock/data/accounts.json, in the exact table format contract-check.mjs expects — read D:\Web\ia5-starter\tools\contract-check.mjs to confirm). Mark the other sections as TODO. Do not modify contract-check.mjs.
+
+After the changes:
+
+- Start the mock fresh and run `node D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo .` directly on this repo; it must report 88/88.
+- Run the dev script, npm run lint and npm run format:check; show me they all pass.
+- Do not touch anything outside this list. Give me a short summary (commits, what was verified, anything still open) and append the AI-LOG.md entry.
