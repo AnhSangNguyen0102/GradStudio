@@ -272,3 +272,37 @@ client/dist/ is no longer git-ignored, so oxlint now scans the built bundle (952
 - oxlint: add an ignore for dist (client/.oxlintrc.json ignorePatterns or --ignore-pattern in the client lint script).
 - eslint (root eslint.config.js) and Prettier (.prettierignore): make sure client/dist/** is ignored too.
   Then run npm run lint (expect 0 warnings from dist) and npm run format:check, commit as `chore: ignore client/dist in lint and format tools`, and add a one-line note to the existing S8 AI-LOG entry.
+
+## Prompt S9 — 2026-12-02 10:33
+
+Read the project rules file (CLAUDE.md), the API contract files 01–10 in docs/api (especially 01-auth.md), FRONTEND.md, docs/DECISIONS.md, and the existing design tokens, components and Styleguide page in client/src. I am S (Sang). We are on branch feat/pa3-shared, just created from dev (391e940). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+
+Task: build the shared React foundation. FIRST show me a short plan — files to create, and a routing table (path, screen G1–G11, page component, allowed roles, protected or not) — and wait for my OK before writing any code.
+
+Requirements:
+
+1. src/api/client.js: a single fetch wrapper using relative paths under /api, attaching `Authorization: Bearer <token>` when logged in, parsing the error format defined in the contracts, and turning 401 into a logout + redirect to login.
+2. AuthContext + useAuth() hook: login, logout, current user and role, token persisted so a page reload keeps the session.
+3. ProtectedRoute: if not logged in, redirect to /login and return to the original URL after login; if logged in with the wrong role, block access (redirect or 403 page — follow CLAUDE.md if it says which).
+4. Reusable state blocks: <Loading />, <ErrorState onRetry /> with a "Thử lại" button, <EmptyState />. Use the existing design tokens, no inline styles.
+5. Router with all routes for G1–G11 (placeholder pages are fine for now), so every route can be opened directly and survives reload (also with `vite preview`).
+6. Replace the current Home page (design-system showcase with inline styles) with an empty G1 placeholder; keep the Styleguide at its own route.
+
+After implementing: verify with npm run dev against the mock in normal and error mode, test direct URL + reload for a protected route (logged out, logged in, wrong role), run npm run lint and npm run format:check, then commit (Conventional Commits, small commits) and append the AI-LOG.md entry. Do not touch docs/api or mock/.
+
+Follow-up:
+
+Plan is approved with these changes:
+
+1. Do not use one shared /bookings/:id page for three roles — different teammates own them and it would cause merge conflicts. Use role-specific routes instead:
+   - /lich-chup-cua-toi/:code — customer booking detail (G7)
+   - /staff/jobs/:jobId — staff job detail, status update, preview upload (G8)
+   - /admin/bookings/:code — admin booking detail, reschedule/cancel, photo link (G10)
+     Use the booking code (e.g. GS-1024) as the param wherever the contracts identify bookings by code.
+2. Create one placeholder component file per page, grouped by role (e.g. pages/public/, pages/customer/, pages/admin/, pages/staff/, pages/superadmin/), each rendering its own <h1> and a short "Đang xây dựng – G#" note. App.jsx imports them all now, so teammates later only edit their own page files, never App.jsx.
+3. Payment routes must match the contract exactly: take the test gateway path from gatewayUrl and the return path from returnPath in docs/api/06-payments.md / the mock responses. Do not invent /test-payment/:id if the contract uses a different path.
+4. Mark /chat as G3 + G6 (customer accepts/rejects proposals there) and /admin/tu-van as G4, G5, G6.
+5. Use the exact role values from docs/api/01-auth.md in allowed-roles checks and landing paths.
+6. Add the final routing table (path, G#, page file, roles, owner: Sang G1/G2/G11, Hiếu G3–G6/G10, Huy G7–G9) to FRONTEND.md section "4. Routes" so the team can see who owns which file.
+
+Go ahead and implement with these changes, then run the verification steps from my prompt.
