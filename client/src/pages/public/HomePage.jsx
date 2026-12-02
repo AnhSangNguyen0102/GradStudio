@@ -157,11 +157,7 @@ export function HomePage() {
           </section>
         ) : error ? (
           <section className="home-state" aria-label="Lỗi tải danh mục">
-            <ErrorState
-              title="Không thể tải danh mục studio"
-              message={error}
-              onRetry={loadCatalog}
-            />
+            <ErrorState title="Không thể tải danh mục studio" message={error} onRetry={retryLoad} />
           </section>
         ) : (
           <>
