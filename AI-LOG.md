@@ -803,3 +803,14 @@ Kept: Sang chose option 2 (photo instead of the large "L"). client/public/assets
 Changed: none
 Rejected: Reusing the diploma photo of the "Tốt nghiệp" card, so the same image would not appear twice on the page.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt S16 — G1 — Redesign samples and reviews, review carousel
+
+Tool: Claude Code (Claude Opus 5.5)
+Asked for: Redesign sections 3 and 4 like the provided mock-up, add more reviews and make them slide sideways with 2 reviews on screen; full text in brief.md Prompt S16
+Commits: f31382f (mock data), 6809632, and the final commit with client/dist, brief.md and AI-LOG.md
+Checks run: GET /api/reviews on a fresh mock (PORT=3005): 8 reviews; git diff -- mock/data/catalog.json: 54 insertions, 0 deletions after restoring the inline extras lines; iframe probes on / at 360/768/1024/1376: 8 review cards, 1 card visible at 360/768 (iframe inner width 765), 2 at 1024/1376, Next -> "2 / 8" / "2–3 / 8", Previous back, Pause holds the position for 5.6 s, aria-pressed true, buttons 44 px tall, viewport overflow-x hidden (no scrollbar), no focusable element in hidden slides, no sideways scroll, one h1; MOCK_MODE=slow loading first, then 3 samples + 8 cards; MOCK_MODE=empty EmptyState for services, samples, reviews (no carousel); MOCK_MODE=error ErrorState with Retry; screenshots at 1376 compared with the mock-up; npm run lint: 0 errors (4 existing warnings in Huy's pages); npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff afe2e1a -- docs/api pa2: empty. Not run: keyboard-only walk with a screen reader, prefers-reduced-motion emulation.
+Kept: mock/data/catalog.json rev-03..rev-08 (explicitly asked for "thêm nhiều đánh giá hơn"; same fields as docs/api/02-catalog.md, initials only, contract unchanged). Sections 03 and 04 on one paper sheet (no alternate band); polaroids tilted -3/0.5/2 deg with sage and pink tapes and a push pin on the third; pencil, dried flowers and scribble SVGs (aria-hidden, shown from 1024 px); three faceless sample illustrations redrawn to match the mock-up; ReviewCarousel.jsx with taped paper cards, brown initials avatar, star rating line, date as dd/mm/yyyy.
+Changed: (1) Writing catalog.json with JSON.stringify expanded the three one-line extras objects (git diff showed 6 deletions); restored them to one line so the diff is additions only. (2) A bash here-string ran the JSX template literals as commands and left two empty className={} (prettier SyntaxError); fixed with a quoted script. (3) Two reviews per view on phones would make each card about 150 px wide, so 360 px shows one card; two from 768 px as asked.
+Rejected: Hard-coding extra reviews in the component (CLAUDE.md: main-flow data comes from the API).
+By hand: (person to fill in)

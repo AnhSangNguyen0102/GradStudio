@@ -1,24 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600">
-  <!-- GradStudio illustration: CV portrait frame on cream paper (empty frame, no people) -->
-  <rect width="720" height="600" fill="#fffdf9"/>
-  <g stroke="#e8dcc9" stroke-width="2">
-    <line x1="0" y1="80" x2="720" y2="80"/><line x1="0" y1="140" x2="720" y2="140"/><line x1="0" y1="200" x2="720" y2="200"/><line x1="0" y1="260" x2="720" y2="260"/><line x1="0" y1="320" x2="720" y2="320"/><line x1="0" y1="380" x2="720" y2="380"/><line x1="0" y1="440" x2="720" y2="440"/><line x1="0" y1="500" x2="720" y2="500"/><line x1="0" y1="560" x2="720" y2="560"/>
-  </g>
-  <line x1="70" y1="0" x2="70" y2="600" stroke="#d78c8c" stroke-width="3" opacity="0.6"/>
-  <!-- photo frame (3x4) -->
-  <rect x="130" y="110" width="240" height="320" fill="#faf7f0" stroke="#8b5a2b" stroke-width="6"/>
-  <rect x="150" y="130" width="200" height="280" fill="#cfdec9"/>
-  <circle cx="250" cy="230" r="52" fill="#efe3cd"/>
-  <path d="M170 410 C170 320 330 320 330 410 Z" fill="#9fb89e"/>
-  <rect x="210" y="94" width="80" height="26" fill="#f3d3d3" opacity="0.85" transform="rotate(-4 250 107)"/>
-  <!-- CV lines -->
-  <rect x="420" y="130" width="200" height="22" rx="4" fill="#8b5a2b"/>
-  <rect x="420" y="180" width="230" height="12" rx="4" fill="#dbcdbb"/>
-  <rect x="420" y="210" width="190" height="12" rx="4" fill="#dbcdbb"/>
-  <rect x="420" y="240" width="215" height="12" rx="4" fill="#dbcdbb"/>
-  <rect x="420" y="300" width="150" height="18" rx="4" fill="#c9a24a"/>
-  <rect x="420" y="340" width="230" height="12" rx="4" fill="#dbcdbb"/>
-  <rect x="420" y="370" width="200" height="12" rx="4" fill="#dbcdbb"/>
-  <!-- paperclip -->
-  <path d="M155 470 V520 C155 545 195 545 195 520 V480 C195 465 175 465 175 480 V515" stroke="#525866" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- GradStudio illustration: CV portrait frame on cream paper (placeholder avatar, no real person) -->
+  <rect width="720" height="600" fill="#ebdfc7"/>
+  <circle cx="540" cy="150" r="62" fill="#b9d1bc"/>
+  <!-- frame -->
+  <rect x="190" y="120" width="230" height="200" rx="10" fill="#fbf8f2" stroke="#2d2118" stroke-width="5"/>
+  <circle cx="305" cy="195" r="36" fill="#a9c2a3"/>
+  <path d="M235 300 C240 255 370 255 375 300 Z" fill="#9aa894"/>
+  <!-- hill -->
+  <path d="M0 600 L0 520 C120 430 260 430 360 480 C470 535 600 470 720 400 L720 600 Z" fill="#b9c2a0"/>
 </svg>

@@ -417,3 +417,7 @@ Lấy các ảnh phù hợp và đưa vào dự án thay thế các mục còn t
 Follow-up:
 
 Thay bằng ảnh
+
+## Prompt S16 — 2026-12-02 16:50
+
+thiết kế lại mục 3 và 4 giống như bản mẫu(ảnh được cung cấp) và mục đánh giá thì thêm nhiều đánh giá hơn và sẽ chuyển động sang ngang (2 đánh giá trên màn hình) lướt ngang
