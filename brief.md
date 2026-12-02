@@ -227,3 +227,11 @@ kiểm tra các tình trạng các branch khác trong toàn bộ dự án, một
 Follow-up:
 
 Có, làm đi
+
+Follow-up:
+
+Chưa cần
+
+Follow-up:
+
+Như vậy tình trạng dự án pa3 hiện tại của tôi cơ bản còn cần làm những việc gì nữa
