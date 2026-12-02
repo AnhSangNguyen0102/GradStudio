@@ -263,3 +263,12 @@ After the changes:
 - Start the mock fresh and run `node D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo .` directly on this repo; it must report 88/88.
 - Run the dev script, npm run lint and npm run format:check; show me they all pass.
 - Do not touch anything outside this list. Give me a short summary (commits, what was verified, anything still open) and append the AI-LOG.md entry.
+
+Follow-up:
+
+Small follow-up on branch chore/pa3-config:
+client/dist/ is no longer git-ignored, so oxlint now scans the built bundle (952 warnings). Make every lint and format tool ignore build output while keeping dist/ committable:
+
+- oxlint: add an ignore for dist (client/.oxlintrc.json ignorePatterns or --ignore-pattern in the client lint script).
+- eslint (root eslint.config.js) and Prettier (.prettierignore): make sure client/dist/** is ignored too.
+  Then run npm run lint (expect 0 warnings from dist) and npm run format:check, commit as `chore: ignore client/dist in lint and format tools`, and add a one-line note to the existing S8 AI-LOG entry.
