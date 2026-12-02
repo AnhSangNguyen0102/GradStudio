@@ -17,6 +17,7 @@ const FILTER_OPTIONS = [
   { value: 'PENDING_DEPOSIT', label: 'Chờ cọc 30%' },
   { value: 'BOOKED', label: 'Đã đặt lịch' },
   { value: 'COMPLETED', label: 'Hoàn thành' },
+  { value: 'CANCELLED', label: 'Đã hủy' },
 ];
 
 const WEEKDAY_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -214,6 +215,7 @@ export default function MyBookingsPage() {
     PENDING_DEPOSIT: bookings.filter((b) => b.status === 'PENDING_DEPOSIT').length,
     BOOKED: bookings.filter((b) => b.status === 'BOOKED').length,
     COMPLETED: bookings.filter((b) => b.status === 'COMPLETED').length,
+    CANCELLED: bookings.filter((b) => b.status === 'CANCELLED').length,
   };
 
   const visibleBookings =
@@ -381,7 +383,11 @@ export default function MyBookingsPage() {
                               GradStudio · TP. Hồ Chí Minh ·{' '}
                               {b.status === 'PENDING_DEPOSIT'
                                 ? 'Địa chỉ chi tiết sẽ gửi sau khi đặt cọc'
-                                : 'Đã xác nhận giữ lịch tại studio'}
+                                : b.status === 'CANCELLED'
+                                  ? 'Đã hủy'
+                                  : b.status === 'COMPLETED'
+                                    ? 'Hoàn thành'
+                                    : 'Đã đặt lịch tại studio'}
                             </p>
                           </section>
                         </div>
@@ -475,8 +481,10 @@ export default function MyBookingsPage() {
                                 {b.status === 'PENDING_DEPOSIT'
                                   ? 'Đã thống nhất lịch · Chờ cọc 30%'
                                   : b.status === 'COMPLETED'
-                                    ? 'Đã hoàn thành buổi chụp'
-                                    : 'Đã đặt lịch · Studio đang giữ khung giờ'}
+                                    ? 'Hoàn thành'
+                                    : b.status === 'CANCELLED'
+                                      ? 'Đã hủy'
+                                      : 'Đã đặt lịch'}
                               </span>
                             </div>
 
