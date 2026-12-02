@@ -320,6 +320,10 @@ function RescheduleFormCard({
       });
       if (data?.booking) {
         onBookingUpdated(data.booking);
+        if (data.booking.date) setDate(data.booking.date);
+        if (Array.isArray(data.booking.segments)) {
+          setSegments(toEditableSegments(data.booking.segments));
+        }
       }
       setReason('');
       setClashResult(null);
@@ -430,6 +434,10 @@ function RescheduleFormCard({
                         className="field__input"
                         value={seg.type}
                         disabled={isLocked || submitting}
+                        aria-invalid={fieldErrors.segments ? 'true' : undefined}
+                        aria-describedby={
+                          fieldErrors.segments ? 'reschedule-segments-error' : undefined
+                        }
                         onChange={(e) => handleSegmentChange(idx, 'type', e.target.value)}
                       >
                         <option value="MAKEUP">Trang điểm</option>
@@ -447,6 +455,10 @@ function RescheduleFormCard({
                         className="field__input"
                         value={seg.startTime}
                         disabled={isLocked || submitting}
+                        aria-invalid={fieldErrors.segments ? 'true' : undefined}
+                        aria-describedby={
+                          fieldErrors.segments ? 'reschedule-segments-error' : undefined
+                        }
                         onChange={(e) => handleSegmentChange(idx, 'startTime', e.target.value)}
                       />
                     </div>
@@ -461,6 +473,10 @@ function RescheduleFormCard({
                         className="field__input"
                         value={seg.endTime}
                         disabled={isLocked || submitting}
+                        aria-invalid={fieldErrors.segments ? 'true' : undefined}
+                        aria-describedby={
+                          fieldErrors.segments ? 'reschedule-segments-error' : undefined
+                        }
                         onChange={(e) => handleSegmentChange(idx, 'endTime', e.target.value)}
                       />
                     </div>
@@ -474,6 +490,10 @@ function RescheduleFormCard({
                         className="field__input"
                         value={seg.staffId}
                         disabled={isLocked || submitting}
+                        aria-invalid={fieldErrors.segments ? 'true' : undefined}
+                        aria-describedby={
+                          fieldErrors.segments ? 'reschedule-segments-error' : undefined
+                        }
                         onChange={(e) => handleSegmentChange(idx, 'staffId', e.target.value)}
                       >
                         <option value="">— Chọn nhân sự —</option>
@@ -495,6 +515,10 @@ function RescheduleFormCard({
                           className="field__input"
                           value={seg.roomId}
                           disabled={isLocked || submitting}
+                          aria-invalid={fieldErrors.segments ? 'true' : undefined}
+                          aria-describedby={
+                            fieldErrors.segments ? 'reschedule-segments-error' : undefined
+                          }
                           onChange={(e) => handleSegmentChange(idx, 'roomId', e.target.value)}
                         >
                           <option value="">— Chọn phòng —</option>
@@ -513,7 +537,7 @@ function RescheduleFormCard({
           )}
 
           {fieldErrors.segments ? (
-            <div className="field__error" role="alert">
+            <div id="reschedule-segments-error" className="field__error" role="alert">
               {renderStatusIcon('danger')}
               <span>{fieldErrors.segments}</span>
             </div>
@@ -709,6 +733,8 @@ function DeliveryLinkFormCard({ booking, onBookingUpdated }) {
       });
       if (data?.booking) {
         onBookingUpdated(data.booking);
+        setFinalFileUrl(data.booking.finalFileUrl ?? trimmedUrl);
+        setFinalFileNote(data.booking.finalFileNote ?? trimmedNote);
       }
       setSuccessMsg(
         'Đã lưu link file ảnh chỉnh cuối. Khách hàng đã có thể bấm Nhận ảnh sau khi thanh toán đủ 70% còn lại.',
@@ -1257,7 +1283,7 @@ export function AdminBookingDetailPage() {
             </Card>
 
             <RescheduleFormCard
-              key={`reschedule-${booking.id}-${booking.date}-${booking.segments?.length || 0}`}
+              key={`reschedule-${booking.id}-${booking.status}`}
               booking={booking}
               staffList={staffList}
               roomsList={roomsList}
@@ -1268,7 +1294,7 @@ export function AdminBookingDetailPage() {
             />
 
             <DeliveryLinkFormCard
-              key={`delivery-${booking.id}-${booking.status}-${booking.finalFileUrl || ''}`}
+              key={`delivery-${booking.id}-${booking.status}`}
               booking={booking}
               onBookingUpdated={setBooking}
             />
