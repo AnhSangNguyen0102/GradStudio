@@ -65,6 +65,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-32);
   align-items: start;
+  margin-top: var(--space-24);
+}
+
+.booking-spreads .booking-spread:first-child {
+  margin-top: 0;
 }
 
 .booking-spread__left {
@@ -89,13 +94,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-paper);
-  padding: var(--space-24) var(--space-16);
+  padding: var(--space-32) var(--space-16) var(--space-24);
   position: relative;
 }
 
 .timeline-washi-tape {
   position: absolute;
-  top: -12px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%) rotate(-3deg);
   width: 110px;
@@ -418,10 +423,10 @@
 
 .paperclip-wrap {
   position: absolute;
-  top: -16px;
-  right: 16px;
-  width: 22px;
-  height: 52px;
+  top: 10px;
+  right: 12px;
+  width: 18px;
+  height: 42px;
   z-index: 8;
   pointer-events: none;
 }
@@ -441,6 +446,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
+  padding-right: 28px;
 }
 
 .booking-scrap .booking-card__code {
@@ -457,27 +463,35 @@
   color: var(--color-text);
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.4;
+  min-height: 40px;
   padding: var(--space-8) var(--space-16);
   transform: rotate(-1.5deg);
   box-shadow: 0 1px 3px rgba(45, 33, 24, 0.1);
   clip-path: polygon(
     0% 0%,
-    4px 4px,
-    0% 8px,
-    4px 12px,
-    0% 16px,
-    4px 20px,
-    0% 24px,
-    100% 24px,
-    calc(100% - 4px) 20px,
-    100% 16px,
-    calc(100% - 4px) 12px,
-    100% 8px,
-    calc(100% - 4px) 4px,
+    4px 17%,
+    0% 33%,
+    4px 50%,
+    0% 67%,
+    4px 83%,
+    0% 100%,
+    100% 100%,
+    calc(100% - 4px) 83%,
+    100% 67%,
+    calc(100% - 4px) 50%,
+    100% 33%,
+    calc(100% - 4px) 17%,
     100% 0%,
     0% 0%
   );
   width: fit-content;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.status-tape svg {
+  flex-shrink: 0;
 }
 
 .booking-card__hero {
@@ -733,6 +747,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+  margin-top: var(--space-16);
 }
 
 .reminder-item {
@@ -777,8 +792,8 @@
   .postage-stamp {
     display: block;
     position: absolute;
-    top: -18px;
-    right: 56px;
+    top: 14px;
+    right: 18px;
     width: 74px;
     height: 60px;
     background-color: #d8c3a7;
@@ -827,7 +842,12 @@
   }
 
   .paperclip-wrap {
-    right: 28px;
+    top: 10px;
+    right: 102px;
+  }
+
+  .booking-card__header {
+    padding-right: 108px;
   }
 
   .booking-card__hero {
