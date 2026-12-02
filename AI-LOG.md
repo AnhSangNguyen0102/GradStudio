@@ -638,3 +638,14 @@ Kept: Ported 2-column scrapbook spread (week calendar card with washi tape + dyn
 Changed: First Playwright check at `768px` caught `10px` horizontal overflow (`scrollW: 778 > clientW: 768`) caused by `-2deg` / `1.5deg` rotated `.card-backing-kraft` and `.card-backing-lined` negative right insets; adjusted right-column padding (`var(--space-8)`) and reduced backing sheet rotation (`-1deg` / `0.8deg`) and right inset so `scrollWidth <= clientWidth` across `360`, `768`, `1024`, and `1280` px without hiding overflow.
 Rejected: Hardcoding PA#2 static booking/timeline text or fixed `576px`/`736px` container widths from `screen3.css`.
 By hand: (person to fill in)
+
+### 2026-12-02 — Prompt U3 (Follow-up 2) — G7 — Restyle AppShell header to match PA#2
+
+Tool: Antigravity, Gemini 4 Hydrogen (High)
+Asked for: restyle the shared `AppShell` header so it matches the PA#2 header (`pa2/assets/css/style.css` — warm cream `rgb(246, 238, 222)`, serif `Playfair Display` logo, centered underlined nav links, circular brown user avatar + short name, and `<details>` mobile menu).
+Commits: (committed right after this entry)
+Checks run: `npm run format:check`: PASS; `npm run lint --prefix client`: 0 errors (6 warnings); `npm run build --prefix client`: PASS (`191ms`); Playwright check on `client/dist` (`/login` signed-out & `/lich-chup-cua-toi` signed-in as `linh@gradstudio.test` at `360`, `768`, `1280` px): PASS (`scrollWidth === clientWidth`, 0 small tap targets `< 44px`, header background `rgb(246, 238, 222)`, 1 `<h1>`, 0 console/page errors).
+Kept: Restyled `client/src/components/AppShell.jsx` and `client/src/components/AppShell.css` using `--space-*` / `--color-*` tokens (`rgb(246, 238, 222)` `.site-header`, `.logo`, `.main-nav` with `.nav-link.active::after`, `.user-profile` + `.avatar-circle` + `.user-name`, `.mobile-menu-details` dropdown).
+Changed: First Playwright run at `360px` on `/login` showed `.header-login-btn` wrapping (`58px` height) beside `.mobile-menu-summary` (`69.2px` height); hid `.header-login-btn` below `768px` (since `Đăng nhập` is already inside `.mobile-dropdown-nav`) and added `white-space: nowrap; flex-shrink: 0` on `.mobile-menu-summary`, `.header-login-btn`, and `.header-logout-btn`, bringing `Menu` cleanly to `44px` tall.
+Rejected: Removing the `Đăng xuất` button or keeping the unstyled generic shell bar.
+By hand: (person to fill in)
