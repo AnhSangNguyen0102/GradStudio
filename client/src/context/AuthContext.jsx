@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError, registerAuthHandlers } from '../api/client';
 import { AuthContext, getLandingPath } from './authShared';
@@ -125,9 +125,15 @@ export function AuthProvider({ children }) {
     } catch {
       // Clear local session even if mock is in error mode
     } finally {
-      clearSession();
+      tokenRef.current = null;
+      writeStoredAuth(null, null);
+      startTransition(() => {
+        navigate('/login', { replace: true, state: null });
+        setToken(null);
+        setUser(null);
+      });
     }
-  }, [clearSession]);
+  }, [navigate]);
 
   return (
     <AuthContext.Provider

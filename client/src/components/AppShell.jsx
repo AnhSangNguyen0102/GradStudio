@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 import { Button } from './Button';
 import './AppShell.css';
@@ -25,13 +25,11 @@ const ROLE_NAV_LINKS = {
  */
 export function AppShell({ children }) {
   const { user, isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
 
   const roleLinks = user ? ROLE_NAV_LINKS[user.role] || [] : [];
 
   async function handleLogout() {
     await logout();
-    navigate('/login');
   }
 
   return (
