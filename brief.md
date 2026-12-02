@@ -339,6 +339,36 @@ The current G1 HomePage does not match our PA#2 design. Port it faithfully inste
 4. Check at 360 / 768 / 1280 px: no sideways scroll, one <h1>, labels on inputs, no inline styles. Compare side by side with pa2/index.html opened in the browser and tell me what is still different.
    Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
 
+## Prompt H3 — 2026-12-02 12:09
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I have installed the client dependencies with npm ci --prefix client. Let's start Phase 1 of my React screens: implement the customer chat and booking request page at /chat (client/src/pages/customer/CustomerChatPage.jsx) covering steps G3 (send booking request with shoot type, preferred date and time, extras, and message; view and reply in conversations) and G6 (review the studio's proposed schedule in chat and accept or decline it). Follow the API contracts (02-catalog.md and 03-chat.md), design tokens, accessibility rules, and all 4 mock modes, and leave the work ready for my review before committing.
+
+## Prompt H4 — 2026-12-02 13:07
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Proceed to Phase 2 of my React screens: implement the admin consultation, scheduling, and booking creation page at /admin/tu-van (client/src/pages/admin/AdminChatPage.jsx) covering steps G4 (conversation list with status filters, full wrapping of long customer names, open and reply), G5 (daily resource schedule for staff and rooms, clash check explaining conflicts and suggesting free slots in words and icons rather than colour alone, and proposing shoot times in chat), and G6 (keep the "Tạo booking" button disabled with a visible reason until the customer agrees, then create a booking linked to the conversation in status Chờ cọc 30%). Follow contracts 02-catalog.md, 03-chat.md, 04-schedule.md, and 05-bookings.md, design tokens, accessibility rules, and all 4 mock modes, and leave the changes ready for my review before committing.
+
+Follow-up:
+
+(Note: the original follow-up was written in Vietnamese and translated to English here.)
+
+When previewing with npm run dev the page felt laggy at full width; skip the shared body SVG paper texture in base.css so we do not touch shared styles, and go ahead and apply the performance optimizations inside my chat pages as long as everything stays correct.
+
+## Prompt H5 — 2026-12-02 13:40
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+Combine Phase 3 and the final verification pass into one review batch: implement the admin bookings list at /admin/bookings (client/src/pages/admin/AdminBookingsPage.jsx) and booking detail page at /admin/bookings/:code (client/src/pages/admin/AdminBookingDetailPage.jsx) for step G10 (list bookings with booking status and payment status, filters, reschedule with schedule clash re-check, cancel booking with reason, and attach final edited photo delivery link), then run full end-to-end verification across all four of my screens (G3-G6 and G10) covering all 4 mock modes, direct URLs + F5 reload, role protection, 360/768/1280 px viewports, rendered HTML5 validity, lint, format, and build, leaving the work uncommitted for my review.
+
+## Prompt H6 — 2026-12-02 14:06
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+I want to double-check accessibility across my four screens by running an automated script (like Playwright's accessibility snapshot, or using Docker/local Chromium if needed) that outputs the accessibility trees to text files so I can inspect them. After reading through the generated accessibility report files and manually checking responsiveness across different viewport widths on each screen, please record this accessibility check task in brief.md and AI-LOG.md and update my By hand lines across Prompt H1 to H6 to accurately reflect what I reviewed myself (skimming notes and documents for contracts/mock data, and running the dev server to inspect each UI screen and its responsiveness myself, including reporting the lag on /admin/tu-van).
+
 ## Prompt S11 — 2026-12-02 15:25
 
 Giao diện dự án (G1, g2, G11) của pa3 hiện tại bị sai khác so với giao diện của pa2. Hãy điều chỉnh lại cho đúng với pa2.
