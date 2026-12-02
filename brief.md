@@ -221,4 +221,3 @@ Check the latest merged commits on dev to see what teammates have finished and w
 (Note: the original request was written in Vietnamese and translated to English here.)
 
 PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
-
