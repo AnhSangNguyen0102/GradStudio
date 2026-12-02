@@ -191,3 +191,31 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Hero collage centre frame: photo instead of PA#2's large pink "L"; the initial becomes a tag */
+.page-home .center-photo-content {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home .center-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-home .center-photo-initial--tag {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: 4.5cqw;
+  aspect-ratio: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: #fbf8f2;
+  box-shadow: var(--shadow-paper);
+  font-size: 2.6cqw;
+}

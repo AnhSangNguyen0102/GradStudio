@@ -257,8 +257,17 @@ export function HeroCollage() {
 
         {/* 4. Ảnh lớn ở giữa: left 40%, top 18%, width 28%, rotate 1deg (z-index: 5), mép dưới xé bằng clip-path. Ruột hồng, chữ "L" serif lớn */}
         <div className="collage-item collage-center-photo">
-          <div className="center-photo-content bg-pastel-pink">
-            <span className="center-photo-initial">L</span>
+          <div className="center-photo-content bg-pastel-pink photo-slot">
+            {/* PA#3: graduation bouquet photo (Wikimedia Commons, no people); the customer initial stays as a small tag */}
+            <img
+              src="/assets/img/hero/center-photo.webp"
+              alt=""
+              width="480"
+              height="600"
+              loading="eager"
+              className="center-photo-img"
+            />
+            <span className="center-photo-initial center-photo-initial--tag">L</span>
           </div>
         </div>
 
