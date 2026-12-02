@@ -215,3 +215,9 @@ Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `d
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 Check the latest merged commits on dev to see what teammates have finished and what I can work on next. Since all ten API contracts are now merged, go ahead and build my assigned mock data files (conversations, staff busy schedule, clash-check results, and seeded bookings) in mock/data/ so they match docs/api/03-chat.md, 04-schedule.md, 05-bookings.md, and Huy's 06-09 contracts without overlapping with Sang's or Huy's mock files. Do not commit yet so I can review first.
+
+## Prompt U2 — 2026-12-02 08:58
+
+(Note: the original request was written in Vietnamese and translated to English here.)
+
+PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.

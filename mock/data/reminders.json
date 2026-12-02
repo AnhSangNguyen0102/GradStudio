@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rem-1023-1",
+    "bookingId": "GS-1023",
+    "customerId": "u-linh",
+    "bookingTitle": "Gói Chân dung / CV",
+    "title": "Nhắc lịch chụp ngày 25/10/2026",
+    "message": "Lịch chụp Chân dung/CV với Tuấn tại Phòng B bắt đầu lúc 09:00.",
+    "scheduledAt": "2026-10-24T09:00:00Z",
+    "channels": ["in_app", "email"],
+    "emailStatus": "Đã gửi",
+    "sentAt": "2026-10-24T09:00:04Z",
+    "read": false
+  },
+  {
+    "id": "rem-1022-1",
+    "bookingId": "GS-1022",
+    "customerId": "u-ngoc",
+    "bookingTitle": "Gói Kỷ yếu lớp trọn gói",
+    "title": "Nhắc lịch chụp kỷ yếu lớp 12A3 ngày 27/10/2026",
+    "message": "Lịch chụp Kỷ yếu lớp với Tuấn tại Phòng A bắt đầu lúc 08:00.",
+    "scheduledAt": "2026-10-26T08:00:00Z",
+    "channels": ["in_app", "email"],
+    "emailStatus": "Đã gửi",
+    "sentAt": "2026-10-26T08:00:02Z",
+    "read": false
+  }
+]

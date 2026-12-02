@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ph-1023-1",
+    "bookingId": "GS-1023",
+    "url": "/assets/img/booking/premium-1.webp",
+    "filename": "preview-01.webp",
+    "caption": "Chân dung ánh sáng tự nhiên",
+    "selected": true,
+    "uploadedBy": "Tuấn",
+    "createdAt": "2026-10-25T10:30:00Z"
+  },
+  {
+    "id": "ph-1023-2",
+    "bookingId": "GS-1023",
+    "url": "/assets/img/booking/premium-2.webp",
+    "filename": "preview-02.webp",
+    "caption": "Góc nghiêng studio",
+    "selected": true,
+    "uploadedBy": "Tuấn",
+    "createdAt": "2026-10-25T10:32:00Z"
+  },
+  {
+    "id": "ph-1023-3",
+    "bookingId": "GS-1023",
+    "url": "/assets/img/services/chan-dung.webp",
+    "filename": "preview-03.webp",
+    "caption": "Cận cảnh hồ sơ CV",
+    "selected": false,
+    "uploadedBy": "Tuấn",
+    "createdAt": "2026-10-25T10:35:00Z"
+  }
+]
