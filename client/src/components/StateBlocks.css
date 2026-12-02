@@ -1,0 +1,79 @@
+.state-block {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  align-items: flex-start;
+}
+
+.state-block--loading {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.state-block--error {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.state-block--empty {
+  background-color: var(--color-kraft);
+}
+
+.state-block__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.state-block__icon {
+  flex-shrink: 0;
+}
+
+.state-block__title {
+  font-size: 1.125rem;
+  color: inherit;
+}
+
+.state-block__message {
+  color: inherit;
+  margin-bottom: 0;
+}
+
+.state-block--loading .state-block__message,
+.state-block--empty .state-block__message {
+  color: var(--color-text-muted);
+}
+
+.state-block__actions {
+  margin-top: var(--space-4);
+}
+
+.state-block__spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-brand);
+  flex-shrink: 0;
+  animation: state-spin 0.8s linear infinite;
+}
+
+@keyframes state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-block__spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,32 @@
+.login-page {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.login-card__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.login-card__subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.login-form__actions {
+  margin-top: var(--space-8);
+}
