@@ -221,3 +221,26 @@ Check the latest merged commits on dev to see what teammates have finished and w
 (Note: the original request was written in Vietnamese and translated to English here.)
 
 PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
+
+## Prompt S7 — 2026-12-02 09:32
+
+Read the project rules file (CLAUDE.md / rules) and the API contract files 01–10 first.
+
+Context: Huy's mock server was just merged into dev (commit 9fa501a, mock/server.mjs + mock/data/). We are on branch fix/mock-data-split.
+
+Task:
+
+1. Check mock/server.mjs for data that is hard-coded instead of loaded from mock/data/. At minimum, accounts, catalog and settings must move into mock/data/accounts.json, mock/data/catalog.json and mock/data/settings.json, loaded the same way as the existing data files. Report anything else that is hard-coded. Do not change any response shape.
+2. Start the mock server and exercise all 4 modes: normal, slow, error, empty. For each mode, list the endpoints you called and what came back.
+3. Run contract-check against the freshly started mock and report the result. If something fails, fix the mock (not the contracts), unless the contract itself is clearly wrong — then stop and tell me.
+4. Run npm run lint and npm run format:check and fix any issues in files you touched.
+5. Give me a short summary: what changed, what was verified, anything still open.
+   Commit with Conventional Commits messages and append an AI-LOG.md entry following the protocol in the rules file.
+
+Follow-up:
+
+1. S (Sang).
+2. Yes — create and check out fix/mock-data-split from dev (693912e).
+3. contract-check.mjs is in the course starter, outside this repo: D:\Web\ia5-starter\tools\contract-check.mjs
+   Read its header/usage first and tell me how it expects to be run (arguments, base URL, which docs folder it reads). Then run it from there against the freshly started mock (port 3001) using this repo's docs/api/. Do not copy it into the repo unless I ask. Do not modify it.
+   FRONTEND.md does not exist yet — that is expected, it is a later task. Ignore it for now.
