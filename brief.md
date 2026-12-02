@@ -484,3 +484,14 @@ I just ran git fetch and my PR branch has merge conflicts with origin/dev. Pleas
 (Note: the original prompt was written in Vietnamese and translated to English here.)
 
 After merging the previous PR into dev and fetching origin/dev, fix item P5 from checks/PA3-STATUS.md for my admin forms on a new branch: link the schedule segment inputs in AdminChatPage.jsx (`seg-*`) and AdminBookingDetailPage.jsx (`rseg-*`) to their segments validation error blocks via aria-describedby, prevent DeliveryLinkFormCard (and RescheduleFormCard) from remounting and clearing inline success messages after save, verify the fixes, and log the task in brief.md and AI-LOG.md.
+
+## Prompt S20 — 2026-12-02 20:10
+
+Read CLAUDE.md, docs/api (bookings, payments, reminders, jobs, photos), docs/DECISIONS.md, FRONTEND.md section 4 and checks/PA3-STATUS.md items P1 and P3. I am S (Sang), doing Huy's P1/P3 because of the 22:00 deadline — say so in the AI-LOG entry. Do not edit docs/api/ or mock/. Time limit: about 25 minutes.
+
+P1 (do first, own commit): in client/src/pages/customer/MyBookingsPage.jsx remove the wording "Đã xác nhận" (brief Fix these: status names); use only Chờ cọc 30% (may show as "Đã thống nhất lịch · Chờ cọc 30%"), Đã đặt lịch, Hoàn thành, Đã hủy; CANCELLED bookings must show "Đã hủy" instead of falling through to Đã đặt lịch; add CANCELLED to FILTER_OPTIONS.
+
+P3 (one commit per page): replace the placeholders on /lich-chup-cua-toi/:code (CustomerBookingDetailPage.jsx) and /staff/jobs/:jobId (StaffJobDetailPage.jsx) with real screens by REUSING the existing booking card from MyBookingsPage and job card from StaffJobsPage (extract them into components in the same folders, no copy-paste). Booking detail: package, agreed times, price, 30% deposit, remainder, status, payment action, reminders with e-mail status. Job detail: when, where, what, status update, preview upload. 404 → a clear message with a link back. Loading / error with Retry / empty with the shared state components.
+If P3 cannot be finished cleanly, STOP after P1 and tell me — I will remove the two routes instead.
+
+Check: /lich-chup-cua-toi and /lich-chup-cua-toi/GS-1023 as linh, /staff/jobs and a seeded job id as tuan — directly and after reload, at 360/768/1280, in normal, error and empty modes. Run npm run lint and npm run format:check. git diff dev -- docs/api mock must be empty. Log it under ## PA#3.
