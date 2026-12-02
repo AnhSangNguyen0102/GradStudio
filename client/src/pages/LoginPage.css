@@ -1,0 +1,11 @@
+.login-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: var(--space-24);
+}
