@@ -17,6 +17,7 @@ export function ProtectedRoute({ allowedRoles, children }) {
   if (isLoading) {
     return (
       <AppShell>
+        <h1 className="visually-hidden">Đang mở trang</h1>
         <Loading label="Đang kiểm tra phiên đăng nhập…" />
       </AppShell>
     );
