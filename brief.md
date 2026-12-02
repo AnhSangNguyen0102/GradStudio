@@ -306,3 +306,22 @@ Plan is approved with these changes:
 6. Add the final routing table (path, G#, page file, roles, owner: Sang G1/G2/G11, Hiếu G3–G6/G10, Huy G7–G9) to FRONTEND.md section "4. Routes" so the team can see who owns which file.
 
 Go ahead and implement with these changes, then run the verification steps from my prompt.
+
+## Prompt S10 — 2026-12-02 10:59
+
+Read CLAUDE.md, FRONTEND.md (sections 3 and 4), docs/DECISIONS.md, the API contracts 01-auth.md, 02-catalog.md, 10-admin.md and any settings contract, the PA#2 static pages in pa2/ (index.html and its CSS), and the shared foundation in client/src. I am S (Sang). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+
+Task on branch feat/pa3-sang-screens: replace my placeholder pages with real screens (only my files from FRONTEND.md section 4, plus new CSS/components inside pages/public and pages/superadmin):
+
+- G1 / and /packages/:id (guest): real home page with services, packages, extras, samples and reviews from the catalog API; package detail page. Reuse the scrapbook look from the PA#2 index.html where it fits, using the existing design tokens. No photos of real people.
+- G2 /login: review the existing LoginPage against the contract and the brief (field labels, validation messages, API error display, role-based landing, return to the original URL, logout from AppShell) and finish anything missing.
+- G11 /superadmin/accounts and /superadmin/settings: list / create / update admin accounts and edit system settings (opening hours, reminder hours) as defined in the contracts, with field-level validation errors from the API.
+- AppShell: remove the "Styleguide" link from the main navigation for all roles (keep the /styleguide route reachable by URL only). This is the only shared-file change allowed.
+
+Rules for every screen:
+
+- Data only through src/api, never hard-coded.
+- Every data screen handles loading, error (with "Thử lại") and empty states using the shared StateBlocks.
+- Texts and status names exactly as in the contracts.
+- No sideways scroll at 360 / 768 / 1280 px; one <h1> per page; every input has a label; no inline styles.
+  One screen per commit (Conventional Commits). After each screen, test it against the mock in all 4 modes (normal, slow, error, empty) and tell me the result. Run npm run lint and npm run format:check before finishing. Do not touch docs/api or mock/. Append the AI-LOG.md entry at the end.
