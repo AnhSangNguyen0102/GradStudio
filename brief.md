@@ -337,4 +337,16 @@ The current G1 HomePage does not match our PA#2 design. Port it faithfully inste
    - Keep the photo-slot wrappers with fixed aspect-ratio from PA#2.
 3. Fonts and paper background are site-wide in PA#2: put the @font-face rules and base tokens in the global stylesheet (not inside HomePage.css) so every page gets them. You may restyle AppShell header/footer to match the PA#2 header, but keep its role-based links, user name and logout button working, and keep the no-JS-free mobile menu accessible.
 4. Check at 360 / 768 / 1280 px: no sideways scroll, one <h1>, labels on inputs, no inline styles. Compare side by side with pa2/index.html opened in the browser and tell me what is still different.
-Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
+   Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
+
+## Prompt S11 — 2026-12-02 15:25
+
+Giao diện dự án (G1, g2, G11) của pa3 hiện tại bị sai khác so với giao diện của pa2. Hãy điều chỉnh lại cho đúng với pa2.
+
+Follow-up:
+
+Cách A
+
+Follow-up:
+
+Đồng ý, làm đi
