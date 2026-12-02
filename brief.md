@@ -405,3 +405,9 @@ kéo hai cái branch của 2 đồng đội tôi từ gihub về và merge vào 
 Follow-up:
 
 Bỏ và làm tiếp
+
+## Prompt H7 — 2026-12-02 16:48
+
+(Note: the original prompt was written in Vietnamese and translated to English here.)
+
+After pulling the newly merged dev branch (PR #19 with teammates' UI screens and the PA#2 theme updates), pick the highest-priority remaining task for my part and complete it first: fix the broken post-merge G6-to-G7 handoff link in client/src/pages/customer/CustomerChatPage.jsx (which pointed to the unbuilt /lich-chup-cua-toi/:code placeholder instead of /lich-chup-cua-toi) and re-verify all four of my screens (G3-G6, G10) across 360/768/1280 px, mock modes, and W3C HTML5 validation on the merged codebase, leaving changes uncommitted for my review.
