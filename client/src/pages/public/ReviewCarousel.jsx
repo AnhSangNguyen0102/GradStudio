@@ -103,9 +103,7 @@ export function ReviewCarousel({ reviews }) {
                   slideRefs.current[i] = el;
                 }}
                 className={`review-card ${TILTS[i % TILTS.length]}`}
-                role="group"
-                aria-roledescription="đánh giá"
-                aria-label={`${i + 1} trên ${reviews.length}`}
+                aria-label={`Đánh giá ${i + 1} trên ${reviews.length}`}
                 aria-hidden={visible ? undefined : 'true'}
               >
                 <span
