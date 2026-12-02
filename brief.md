@@ -495,3 +495,13 @@ P3 (one commit per page): replace the placeholders on /lich-chup-cua-toi/:code (
 If P3 cannot be finished cleanly, STOP after P1 and tell me — I will remove the two routes instead.
 
 Check: /lich-chup-cua-toi and /lich-chup-cua-toi/GS-1023 as linh, /staff/jobs and a seeded job id as tuan — directly and after reload, at 360/768/1280, in normal, error and empty modes. Run npm run lint and npm run format:check. git diff dev -- docs/api mock must be empty. Log it under ## PA#3.
+
+## Prompt S21 — 2026-12-02 20:41
+
+Read D:\Web\PA3-rubric.md ("What FRONTEND.md must contain" and criterion 7), checks/PA3-STATUS.md, FRONTEND.md, docs/api/, docs/DECISIONS.md, CLAUDE.md and the page code in client/src. I am S (Sang). Deadline 22:00 — max 15 minutes. One commit each:
+1. FRONTEND.md section 4 Routes: one row per route with the path as the browser shows it using ids the mock starts with (/packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi/GS-1023, /admin/bookings/GS-1023, /bookings/GS-1023/gallery, /staff/jobs/job-1023-shoot, /test-payment/<id> marked "after G7"), the role, steps G1–G11 and the endpoints each page calls (read them from the code). Keep the owner column.
+2. FRONTEND.md sections 2 (node mock/server.mjs with PORT/MOCK_MODE; in client/: npm ci, npm run dev; npm run build, npx vite preview), 5 (product owner decisions from DECISIONS.md with links — "link: TODO" if missing, never invent URLs), 6 (libraries from client/package.json, one line why each). Leave section 7 as is.
+3. "## Changes" at the end of every docs/api/*.md that lacks it; add lines for 35e675d (accounts/catalog/settings moved into mock/data, no response change) in the related files and f31382f (six reviews rev-03..rev-08, Prompt S16, initials only) in 02-catalog.md. Change nothing else in docs/api/.
+4. CLAUDE.md: check against rubric criterion 7 (stack, never list, how done is checked); add only what is missing.
+5. .gitignore: add .claude/.
+Do not edit client/ code or mock/. Commit and log it under ## PA#3.
