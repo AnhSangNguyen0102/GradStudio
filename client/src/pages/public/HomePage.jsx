@@ -2,46 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../../api/client';
 import { AppShell, EmptyState, ErrorState, Loading } from '../../components';
-import {
-  ProcessHeader,
-  ProcessSteps,
-  SamplesDriedFlowers,
-  SamplesPencil,
-  SamplesPin,
-  SamplesScribble,
-} from './HomeDecor';
 import { HomeHero } from './HomeHero';
 import { HomeIcon } from './HomeIcon';
+import { ProcessSection } from './ProcessSection';
 import { ReviewCarousel } from './ReviewCarousel';
+import { SamplesSection } from './SamplesSection';
+import { SectionTag } from './SectionTag';
 import { ServiceCard } from './ServiceCard';
 import './HomePage.css';
-
-// Not PA#2 .polaroid: in pa2-scrapbook.css that class is absolutely positioned (card decoration).
-const SAMPLE_TILTS = [
-  'sample-polaroid--tilt-left',
-  'sample-polaroid--tilt-right',
-  'sample-polaroid--tilt-slight',
-];
-const SAMPLE_TAPES = ['tape-sage', 'tape-pink'];
-
-function SampleIllustration({ index, alt }) {
-  const palettes = [
-    { bg: '#CFDEC9', accent: '#8B5A2B', shape: '#EFE3CD' },
-    { bg: '#F3D3D3', accent: '#655243', shape: '#FFFDF9' },
-    { bg: '#EFE3CD', accent: '#5E7354', shape: '#CFDEC9' },
-  ];
-  const palette = palettes[index % palettes.length];
-  return (
-    <svg className="sample-art" viewBox="0 0 240 200" role="img" aria-label={alt}>
-      <rect width="240" height="200" fill={palette.bg} />
-      <circle cx="176" cy="56" r="26" fill={palette.shape} />
-      <path d="M0 200 Q72 120 144 160 T240 140 L240 200 Z" fill={palette.accent} opacity="0.3" />
-      <rect x="32" y="48" width="88" height="80" rx="4" fill="#FFFDF9" stroke="#8B5A2B" />
-      <circle cx="76" cy="80" r="14" fill={palette.shape} stroke="#8B5A2B" />
-      <path d="M48 116 C48 100 104 100 104 116" fill={palette.accent} opacity="0.45" />
-    </svg>
-  );
-}
 
 /**
  * G1 Studio Home & Public Catalog (/), laid out after the S25 mock-ups.
@@ -58,7 +26,6 @@ export function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
-  const [failedSampleIds, setFailedSampleIds] = useState({});
 
   const retryLoad = useCallback(() => {
     setLoading(true);
@@ -158,126 +125,42 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section 02: Quy trình — stepped paper notes */}
-        <section id="quy-trinh" className="section" aria-labelledby="heading-quy-trinh">
+        <ProcessSection />
+
+        <SamplesSection
+          samples={catalog.samples}
+          serviceNames={serviceNames}
+          state={samplesState}
+        />
+
+        {/* Section 04: Đánh giá — taped paper cards sliding sideways (initials only) */}
+        <section
+          id="danh-gia"
+          className="section reviews-section"
+          aria-labelledby="heading-reviews"
+        >
           <div className="container">
-            <ProcessHeader />
-            <ProcessSteps />
+            <header className="section-header">
+              <SectionTag number="04">Đánh giá</SectionTag>
+              <h2 id="heading-reviews" className="section-title">
+                Cảm nhận từ khách hàng
+              </h2>
+            </header>
+
+            {reviewsState ? (
+              <div className="home-state">{reviewsState}</div>
+            ) : catalog.reviews.length === 0 ? (
+              <div className="home-state">
+                <EmptyState
+                  title="Chưa có đánh giá"
+                  message="Hiện chưa có đánh giá nào được hiển thị."
+                />
+              </div>
+            ) : (
+              <ReviewCarousel reviews={catalog.reviews} serviceNames={serviceNames} />
+            )}
           </div>
         </section>
-
-        {/* Sections 03 + 04 share one paper sheet, as in the mock-up (S16) */}
-        <div className="samples-reviews">
-          {/* Section 03: Minh họa mẫu — taped / pinned polaroids with pencil and dried flowers */}
-          <section
-            id="thu-vien"
-            className="section samples-section"
-            aria-labelledby="heading-samples"
-          >
-            <div className="container">
-              <header className="section-header samples-section__header">
-                <span className="section-tag">03 Minh họa mẫu</span>
-                <h2 id="heading-samples" className="section-title">
-                  Phong cách bố cục scrapbook
-                </h2>
-                <p className="section-desc">
-                  Hình minh họa bố cục chụp studio, không sử dụng ảnh người thật.
-                </p>
-              </header>
-
-              {samplesState ? (
-                <div className="home-state">{samplesState}</div>
-              ) : catalog.samples.length === 0 ? (
-                <div className="home-state">
-                  <EmptyState
-                    title="Chưa có ảnh minh họa mẫu"
-                    message="Bộ sưu tập ảnh mẫu hiện đang trống."
-                  />
-                </div>
-              ) : (
-                <div className="samples-board-wrap">
-                  <SamplesPencil />
-                  <SamplesDriedFlowers side="left" />
-                  <SamplesDriedFlowers side="right" />
-                  <SamplesScribble />
-                  <ul className="samples-board">
-                    {catalog.samples.map((sample, index) => (
-                      <li key={sample.id} className="samples-board__item">
-                        <figure
-                          className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
-                        >
-                          {index % 3 === 2 ? (
-                            <SamplesPin />
-                          ) : (
-                            <div
-                              className={`tape ${SAMPLE_TAPES[index % SAMPLE_TAPES.length]} samples-board__tape`}
-                              aria-hidden="true"
-                            />
-                          )}
-                          <div className="samples-board__photo">
-                            {failedSampleIds[sample.id] ? (
-                              <SampleIllustration index={index} alt={sample.alt} />
-                            ) : (
-                              <img
-                                src={sample.url}
-                                alt={sample.alt}
-                                loading="lazy"
-                                onError={() =>
-                                  setFailedSampleIds((prev) => ({ ...prev, [sample.id]: true }))
-                                }
-                              />
-                            )}
-                          </div>
-                          <figcaption className="samples-board__caption">
-                            <span>{sample.alt}</span>
-                            {sample.credit ? (
-                              <span className="samples-board__credit">
-                                {sample.credit.author} · {sample.credit.site}
-                              </span>
-                            ) : null}
-                          </figcaption>
-                        </figure>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* Section 04: Đánh giá — taped paper cards sliding sideways (initials only) */}
-          <section
-            id="danh-gia"
-            className="section reviews-section"
-            aria-labelledby="heading-reviews"
-          >
-            <div className="container">
-              <header className="section-header">
-                <p className="hp-eyebrow hp-eyebrow--lined">
-                  <HomeIcon name="star" />
-                  <span className="hp-eyebrow__num">04</span>
-                  <span>Đánh giá</span>
-                </p>
-                <h2 id="heading-reviews" className="section-title">
-                  Cảm nhận từ khách hàng
-                </h2>
-              </header>
-
-              {reviewsState ? (
-                <div className="home-state">{reviewsState}</div>
-              ) : catalog.reviews.length === 0 ? (
-                <div className="home-state">
-                  <EmptyState
-                    title="Chưa có đánh giá"
-                    message="Hiện chưa có đánh giá nào được hiển thị."
-                  />
-                </div>
-              ) : (
-                <ReviewCarousel reviews={catalog.reviews} serviceNames={serviceNames} />
-              )}
-            </div>
-          </section>
-        </div>
 
         <section className="hp-cta-wrap" aria-labelledby="heading-cta">
           <div className="container">

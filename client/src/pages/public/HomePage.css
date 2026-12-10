@@ -1,6 +1,5 @@
 /* G1 HomePage (S25 mock-ups): terracotta accent on cream paper, taped cards.
-   New blocks are prefixed hp-; sections 02 and 03 keep their scrapbook pieces
-   (section 02 and the shared .btn / .section rules are in styles/pa2-scrapbook.css). */
+   Blocks are prefixed hp-; the shared .btn / .section rules are in styles/pa2-scrapbook.css. */
 
 /* Loading / error / empty blocks sit on a paper note so they match the page */
 .page-home .home-state {
@@ -81,7 +80,10 @@
 .page-home .hp-eyebrow--lined {
   padding-bottom: var(--space-4);
   border-bottom: 2px solid var(--color-primary);
-  color: var(--color-text);
+}
+
+.page-home .hp-eyebrow__label {
+  color: var(--color-primary);
 }
 
 .page-home .hp-actions {
@@ -464,165 +466,172 @@
   margin-top: auto;
 }
 
-/* 03 Minh họa mẫu + 04 Đánh giá (S16 mock-up): one paper sheet, no alternate band */
-/* The decorations beside the board reach past the page edge below ~1296 px:
-   clip them there (clip, not hidden, so this block never becomes a scroll area). */
-.page-home .samples-reviews {
-  position: relative;
-  overflow-x: clip;
-}
-
-.page-home .samples-section {
+/* 02 Quy trình: torn paper notes; arrows only when the four sit in one row */
+.page-home .hp-process {
   padding-bottom: var(--space-48);
 }
 
-.page-home .reviews-section {
-  padding-top: 0;
-  scroll-margin-top: var(--space-32);
-}
-
-/* Polaroid board with hand-drawn decorations around it */
-.page-home .samples-board-wrap {
-  position: relative;
-}
-
-.page-home .samples-board {
+.page-home .hp-steps {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-48) var(--space-32);
-  padding-top: var(--space-24);
+  gap: var(--space-32);
+}
+
+.page-home .hp-step {
   position: relative;
-  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(60, 42, 22, 0.2));
 }
 
-.page-home .samples-board__item {
-  display: flex;
-  justify-content: center;
+.page-home .hp-step__paper {
+  height: 100%;
+  padding: var(--space-24) var(--space-16) var(--space-32);
+  background-color: #fbf7ea;
+  clip-path: polygon(
+    0 2%,
+    12% 0,
+    38% 1.5%,
+    64% 0,
+    88% 1.5%,
+    100% 0,
+    99.2% 30%,
+    100% 62%,
+    99.4% 97%,
+    93% 95%,
+    86% 98.5%,
+    77% 96%,
+    68% 99%,
+    58% 96.5%,
+    47% 100%,
+    37% 96.5%,
+    27% 98.5%,
+    18% 95.5%,
+    9% 99%,
+    0.6% 96%,
+    0 60%,
+    0.8% 28%
+  );
 }
 
-/* PA#2 polaroid look (ivory frame, thick bottom, soft shadow, slight tilt),
-   but in the page flow; PA#2 .polaroid itself is position: absolute. */
-.page-home .sample-polaroid {
-  position: relative;
-  width: 100%;
-  max-width: 24rem;
-  padding: var(--space-16) var(--space-16) var(--space-12);
-  background-color: #fbf8f2;
-  border: 1px solid rgba(45, 33, 24, 0.12);
-  border-radius: var(--radius-xs);
-  box-shadow:
-    0 2px 4px rgba(45, 33, 24, 0.08),
-    0 14px 28px -8px rgba(45, 33, 24, 0.22);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+.page-home .hp-step h3 {
+  margin-bottom: var(--space-8);
+  font-size: 1.125rem;
+  font-variant-numeric: lining-nums;
 }
 
-.page-home .sample-polaroid:hover {
-  transform: rotate(0deg) scale(1.02);
+.page-home .hp-step__num {
+  color: var(--color-primary);
 }
 
-.page-home .sample-polaroid--tilt-left {
-  transform: rotate(-3deg);
+.page-home .hp-tape--dots {
+  background-color: #e6d9bd;
+  background-image: radial-gradient(#b89a6c 1.2px, transparent 1.6px);
+  background-size: 8px 8px;
 }
 
-.page-home .sample-polaroid--tilt-right {
-  transform: rotate(0.5deg);
+.page-home .hp-step__arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 44px;
+  margin: calc(var(--space-12) * -1) 0 0 2px;
+  color: var(--color-primary);
 }
 
-.page-home .sample-polaroid--tilt-slight {
-  transform: rotate(2deg);
-}
-
-.page-home .samples-board__tape {
+.page-home .hp-step__clip {
+  position: absolute;
   top: calc(var(--space-12) * -1);
-  left: 50%;
-  margin-left: calc(var(--space-48) * -1);
-  transform: rotate(-2deg);
+  right: var(--space-12);
+  width: 20px;
+  transform: rotate(14deg);
 }
 
-.page-home .samples-board__photo {
-  aspect-ratio: 6 / 5;
-  overflow: hidden;
-  border: 1px solid rgba(45, 33, 24, 0.12);
+/* 03 Thư viện ảnh: title beside the filter chips and polaroids */
+.page-home .hp-samples {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-48);
 }
 
-.page-home .samples-board__photo img,
-.page-home .samples-board__photo svg {
+.page-home .hp-samples__layout {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.page-home .hp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.page-home .hp-filters button {
+  min-height: 2.75rem;
+  padding: var(--space-4) var(--space-16);
+  font: inherit;
+  color: var(--color-text);
+  background-color: rgba(255, 253, 249, 0.5);
+  border: 1px solid #c9a48f;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.page-home .hp-filters button:hover {
+  border-color: var(--color-primary);
+}
+
+.page-home .hp-filters button[aria-pressed='true'] {
+  color: #fffdf9;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.page-home .hp-filters button:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+.page-home .hp-samples__grid {
+  list-style: none;
+  display: grid;
+  gap: var(--space-32) var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.page-home .hp-sample {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-12) var(--space-12) var(--space-16);
+  background-color: #fffefb;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 2px 8px rgba(60, 42, 22, 0.2);
+}
+
+.page-home .hp-sample img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
   object-fit: cover;
 }
 
-.page-home .samples-board__caption {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.page-home .hp-sample figcaption {
   padding-top: var(--space-12);
-  color: var(--color-text);
+  text-align: center;
+  line-height: 1.4;
 }
 
-.page-home .samples-board__credit {
-  font-size: 0.875rem;
-  color: var(--color-text-light);
-}
-
-/* Decorations (aria-hidden SVG): pencil, dried flowers, push pin, scribble.
-   Shown only where there is room next to the board (>= 1024 px), except the pin. */
-.page-home .samples-decor {
-  position: absolute;
-  display: none;
-  pointer-events: none;
-}
-
-.page-home .samples-decor--pin {
+.page-home .hp-sample small {
   display: block;
-  top: calc(var(--space-12) * -1);
-  left: 50%;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  z-index: 3;
-}
-
-@media (min-width: 1024px) {
-  .page-home .samples-decor {
-    display: block;
-  }
-
-  .page-home .samples-decor--pencil {
-    top: 0;
-    left: calc(var(--space-32) * -1);
-    width: 48px;
-    transform: rotate(-10deg);
-  }
-
-  .page-home .samples-decor--flowers {
-    bottom: var(--space-16);
-    width: 72px;
-    z-index: 2;
-  }
-
-  .page-home .samples-decor--flowers-left {
-    left: calc(var(--space-48) * -1);
-    transform: rotate(-12deg);
-  }
-
-  .page-home .samples-decor--flowers-right {
-    right: calc(var(--space-48) * -1);
-    transform: scaleX(-1) rotate(-8deg);
-  }
-
-  .page-home .samples-decor--scribble {
-    top: calc(var(--space-12) * -1);
-    right: calc(var(--space-24) * -1);
-    width: 96px;
-  }
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
 }
 
 /* 04 Đánh giá: taped cards, moved by the arrows */
+.page-home .reviews-section {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-48);
+}
+
 .page-home .review-carousel {
   margin-top: var(--space-8);
 }
@@ -787,8 +796,12 @@
 }
 
 @media (min-width: 768px) {
-  .page-home .samples-board {
+  .page-home .hp-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-home .hp-samples__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .page-home .hp-services__grid {
@@ -801,8 +814,22 @@
 }
 
 @media (min-width: 1024px) {
-  .page-home .samples-board {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .page-home .hp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-48);
+  }
+
+  .page-home .hp-step__arrow {
+    display: block;
+  }
+
+  .page-home .hp-samples__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--space-32);
+  }
+
+  .page-home .hp-filters {
+    justify-content: flex-end;
   }
 
   .page-home .hp-hero__grid {
