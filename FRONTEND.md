@@ -10,30 +10,49 @@
 
 ## 2. How to run it
 
-Two terminals, from the repository root. The mock uses Node built-in modules only (no `npm install` needed for it).
+Use two terminals and keep both open: each server runs until you press `Ctrl+C`. Run the blocks one at a time, each from the repository root. They work as written in PowerShell, bash and zsh unless a block says otherwise.
+
+**Terminal 1 — mock API** on http://localhost:3001 (Node built-in modules only, no `npm install` needed):
 
 ```sh
-# Terminal 1 — mock API on http://localhost:3001
 node mock/server.mjs
-# other port / mode: PORT (default 3001), MOCK_MODE = normal | slow | error | empty
-MOCK_MODE=slow node mock/server.mjs        # PowerShell: $env:MOCK_MODE='slow'; node mock/server.mjs
-PORT=3001 MOCK_MODE=empty node mock/server.mjs
+```
 
-# Terminal 2 — React client (dev server, opens on http://localhost:5173)
+**Terminal 2 — React client** (dev server on http://localhost:5173):
+
+```sh
 cd client
 npm ci
 npm run dev
 ```
 
-Build and preview the production build (what is marked, `client/dist/`):
+`npm ci` is needed only the first time or after `client/package-lock.json` changes. Stop the dev server before running it: on Windows a running Vite locks files in `node_modules` and `npm ci` fails with `EPERM`.
+
+**Build and preview the production build** (what is marked, `client/dist/`), in terminal 2 instead of the dev server, on http://localhost:4173:
 
 ```sh
 cd client
 npm run build
-npx vite preview        # http://localhost:4173
+npx vite preview
+```
+
+**Other mock modes:** `MOCK_MODE` = `normal` (default) | `slow` | `error` | `empty`; `PORT` defaults to 3001. Stop the mock with `Ctrl+C`, then start it again in the mode you want.
+
+PowerShell (the variable stays set in that terminal; set it back to `normal` afterwards):
+
+```powershell
+$env:MOCK_MODE='slow'; node mock/server.mjs
+```
+
+bash / zsh:
+
+```sh
+MOCK_MODE=slow node mock/server.mjs
 ```
 
 Both `npm run dev` and `npx vite preview` proxy `/api` to `http://localhost:3001` (`server.proxy` and `preview.proxy` in `client/vite.config.js`), so the mock must be running on port 3001. The mock keeps data in memory: restart it to get the starting data back (GS-1024 does not exist until step G6).
+
+If the mock stops with `EADDRINUSE`, another mock is already running on port 3001: use that one, or stop it first.
 
 ## 3. Demo accounts
 
