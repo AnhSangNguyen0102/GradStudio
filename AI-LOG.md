@@ -957,3 +957,25 @@ Kept: `overflow-x: clip` on `.page-home .samples-reviews` in `client/src/pages/p
 Changed: the first width measurement after the fix loaded 14 frames at once and read some before their data arrived (`.samples-reviews` was null); re-run waiting for the sample and review cards, in groups of 4–5.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 2 — none — Repair the local run after EADDRINUSE and EPERM
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Solve the errors in a pasted PowerShell session that ran FRONTEND.md section 2; see brief.md Prompt S24.
+Commits: none when this entry was written (no code change)
+Checks run: after stopping the two servers started in Prompt S24, nothing listened on 3001 or 5173; `npm ci` in `client/`: "added 28 packages", 0 vulnerabilities; mock and Vite started: `GET http://localhost:5173/` 200 and `GET http://localhost:5173/api/services` 200 through the proxy; both stopped, ports free again.
+Kept: `client/node_modules` reinstalled.
+Changed: the assistant's servers were left running after Prompt S24; they held port 3001 and locked the rolldown file, so `npm ci` stopped halfway and removed `vite`. Both were stopped before the reinstall.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 3 — none — FRONTEND.md section 2: run steps that work on Windows
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Rewrite FRONTEND.md section 2 as proposed in Follow-up 2 (separate terminals, PowerShell commands) and commit it with the logs; see brief.md Prompt S24.
+Commits: 7eb8efe, plus the commit that adds this entry and the Follow-up 2 entry
+Checks run: in Windows PowerShell, `node mock/server.mjs` + `npm run dev`: `/` 200 and `/api/services` 200 (187 ms) on port 5173; `$env:MOCK_MODE='slow'; node mock/server.mjs` + `npx vite preview`: `/` 200 and `/api/services` 200 (2035 ms) on port 4173; ports free afterwards; `npx prettier --check` on the three files: pass; `git diff 2bff7af -- docs/api mock`: empty. The bash/zsh variant was not run.
+Kept: one block per terminal, separate PowerShell and bash commands for `MOCK_MODE`, notes on `EPERM` and `EADDRINUSE`.
+Changed: the old single block mixed both terminals and bash-only `MOCK_MODE=slow node …` lines, which failed when pasted into PowerShell (the person's terminal output).
+Rejected: none.
+By hand: (person to fill in)
