@@ -537,3 +537,5 @@ Follow-up: (screenshot of the home page: "Không thể tải danh mục studio" 
 (Four mock-up images attached: hero and header; "01 Dịch vụ" cards, sent twice; "04 Đánh giá" with the call-to-action band and footer.)
 
 Điều chỉnh lại giao diện như hình ảnh được cung cấp
+
+Follow-up: (mock-up image attached: "02 Quy trình" and "03 Thư viện ảnh") chỉnh thêm hai mục này nữa

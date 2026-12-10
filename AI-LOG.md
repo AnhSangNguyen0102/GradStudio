@@ -1001,3 +1001,14 @@ Kept: terracotta accent (the #a6461f of docs/DESIGN.md) on the home page only; n
 Changed: the review pages were scrolled 8 px too far left (screenshot at 1280 px) and the film roll was cut at the top (screenshot at 768 px): both fixed; home CSS, components and 16 photos left unused by the redesign were removed.
 Rejected: from the mock-ups: photos of people (course rule: illustrations only), replaced by nine drawn SVGs; "Mở cửa 08:30–20:00" (the API needs sign-in and says 08:00–18:00, Sunday 09:00–17:00); Zalo/Facebook/Instagram/TikTok (no real addresses to link); "(30–40 bạn)" in a package name and shortened reviewer names (names come from the API); "gửi địa chỉ … khi xác nhận lịch" (the address is sent after the deposit). Review autoplay and its pause button were removed, as the mock-up has neither.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 follow-up — G1 — Home sections 02 and 03 after a fifth mock-up image
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Adjust the "Quy trình" and "Thư viện ảnh" sections too; see brief.md Prompt S25, Follow-up.
+Commits: ea343ea, plus the commit that adds this entry
+Checks run: built `client/dist` with fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360, no duplicate id, no image without `alt`; filter chips: "Tất cả" shows 3 pictures, each service chip shows its own one; MOCK_MODE=empty: section 03 shows its empty message and no chips; MOCK_MODE=error: three alerts, section 03 with "Thử lại"; sections 02 and 03 viewed at 360, 768, 1024 and 1280 px; `npm run lint`: 0 errors; `npm run format:check`: pass; `git diff 84053a6 -- docs/api mock pa2`: empty. Not run: W3C checker, MOCK_MODE=slow after this change, G1–G11 walk.
+Kept: four torn paper notes with arrows (arrows from 1024 px, where the four sit in one row); sample pictures as taped polaroids with filter chips built from the services of the API; the three sample SVGs redrawn in the style of the other home drawings, same file names.
+Changed: the sample frame was 4:3 and cut the film strip of the class picture (screenshot at 1280 px), now 6:5; `HomeDecor.jsx` and the old home styles in `pa2-scrapbook.css` were no longer used and were removed.
+Rejected: from the mock-up: photos of people (drawn instead); the title "Khoảnh khắc thật" (the pictures are drawings, so "thật" would be untrue), with a line saying they are illustrations; the short captions and the chip names "Kỷ yếu" and "Chân dung / CV" (captions and service names come from the API).
+By hand: (person to fill in)
