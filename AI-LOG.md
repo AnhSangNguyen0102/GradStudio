@@ -979,3 +979,14 @@ Kept: one block per terminal, separate PowerShell and bash commands for `MOCK_MO
 Changed: the old single block mixed both terminals and bash-only `MOCK_MODE=slow node …` lines, which failed when pasted into PowerShell (the person's terminal output).
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 4 — G1 — Home page error state and missing section 03
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Explain the error card on the home page and the missing section 03; see brief.md Prompt S24.
+Commits: only the commit that adds this entry (no code change)
+Checks run: listening ports: Vite on 5173, nothing on 3001; `GET http://localhost:3001/api/services`: no connection; `GET http://localhost:5173/api/services` and `/api/samples`: 502 from the proxy; `HomePage.jsx` read: sections 03 and 04 are rendered only when the catalog has loaded.
+Kept: none, the mock was not running; the person was given the command to start it.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

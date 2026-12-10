@@ -529,3 +529,5 @@ Follow-up: Sửa lỗi cuộn ngang
 Follow-up: (a PowerShell session pasted without other words: the whole FRONTEND.md section 2 block run at once in one terminal; the output is not repeated here. Errors: `EADDRINUSE :::3001`, `MOCK_MODE=slow` and `PORT=3001` not recognized, `npm ci` EPERM on the rolldown binding, `'vite' is not recognized`.)
 
 Follow-up: Có, sửa đi
+
+Follow-up: (screenshot of the home page: "Không thể tải danh mục studio" in section 01) và mất mục 3
