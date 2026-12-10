@@ -935,3 +935,25 @@ Kept: the 30 notes as given, word for word, each in the entry it names.
 Changed: in brief.md the pasted `<h1>` is wrapped in backticks, as decided in Prompt U4, so the Markdown preview does not render it as a heading.
 Rejected: none. The 4 By hand lines above `## PA#3` (2026-11-14 to 2026-11-16 entries) were not in the list and were left as they are.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 — G1–G11 (opened only) — Start the project and report current progress
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Check and start the project and report current progress; full text in brief.md Prompt S24.
+Commits: none (start 2bff7af; no code change)
+Checks run: `git diff --stat dev origin/dev`: empty (local `dev` is 2 merge commits behind, same files); `npm run lint`: 0 errors, 4 `react(set-state-in-effect)` warnings; `npm run format:check`: all files pass (before this entry); `vite build` into a temp folder compared with `client/dist`: identical; `contract-check.mjs` on a fresh mock (port 3002): "88/88 examples answered as written; 0 FAIL line(s)", README 40/40; mock on 3001 and client dev server on 5173 started; 16 route/role combinations (signed out, linh, thao, tuan, superadmin; session set through `POST /api/auth/login`) opened directly at 360 and 1100 px in normal mode: each shows its `<h1>`, no alert, no sideways scroll; linh on `/admin/bookings` gets the 403 page, signed out on `/lich-chup-cua-toi` goes to `/login`. Home page `/` measured at 13+ widths from 360 to 1440. Not run: G1–G11 walk through the buttons, slow/error/empty modes, W3C checker.
+Kept: project left running on the mock (3001) and the client (5173).
+Changed: none in code. Found, not fixed: `/` scrolls sideways by up to 34 px from 1024 px to about 1280 px wide (0 at 1296 and above); caught by a screenshot and `scrollWidth - clientWidth`; cause `.samples-decor--flowers-right` with `right: calc(var(--space-48) * -1)` in `client/src/pages/public/HomePage.css:191` (commit 6809632).
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up — G1 — Stop the home page scrolling sideways
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Fix the sideways scroll found in Prompt S24; full text in brief.md Prompt S24, Follow-up.
+Commits: 024e383, plus the commit that adds this entry
+Checks run: `/` on the dev server at 360, 768, 900, 1023, 1024, 1100, 1200, 1250, 1280, 1296, 1320, 1366, 1440 px: `scrollWidth - clientWidth` = 0 everywhere, and `scrollTo(500, 0)` leaves `scrollX` at 0; with the new rule switched off in the same run it was 33 px at 1024–1200, 16 at 1250, 1 at 1280; screenshots at 1100 px before and after: decorations look the same; review carousel still moves after "Đánh giá tiếp theo"; `npm run lint`: 0 errors, the same 4 warnings; `npm run format:check`: all files pass; `npm run build`: built, new CSS in `client/dist` contains the rule; `git diff 2bff7af -- docs/api mock`: empty. The rebuilt `client/dist` itself was not opened in the browser.
+Kept: `overflow-x: clip` on `.page-home .samples-reviews` in `client/src/pages/public/HomePage.css`, `client/dist` rebuilt.
+Changed: the first width measurement after the fix loaded 14 frames at once and read some before their data arrived (`.samples-reviews` was null); re-run waiting for the sample and review cards, in groups of 4–5.
+Rejected: none.
+By hand: (person to fill in)
