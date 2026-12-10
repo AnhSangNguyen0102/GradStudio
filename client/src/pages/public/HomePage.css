@@ -47,8 +47,11 @@
 }
 
 /* 03 Minh họa mẫu + 04 Đánh giá (S16 mock-up): one paper sheet, no alternate band */
+/* The decorations beside the board reach past the page edge below ~1296 px:
+   clip them there (clip, not hidden, so this block never becomes a scroll area). */
 .page-home .samples-reviews {
   position: relative;
+  overflow-x: clip;
 }
 
 .page-home .samples-section {
