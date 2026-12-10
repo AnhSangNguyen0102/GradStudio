@@ -3,40 +3,18 @@ import { Link } from 'react-router-dom';
 import { api, ApiError } from '../../api/client';
 import { AppShell, EmptyState, ErrorState, Loading } from '../../components';
 import {
-  HeroCollage,
   ProcessHeader,
   ProcessSteps,
-  ServiceArrow1,
-  ServiceDecor1,
-  ServiceDecor2,
-  ServiceDecor3,
-  ServiceStarDoodle,
   SamplesDriedFlowers,
   SamplesPencil,
   SamplesPin,
   SamplesScribble,
-  ServiceSunflower,
 } from './HomeDecor';
+import { HomeHero } from './HomeHero';
+import { HomeIcon } from './HomeIcon';
 import { ReviewCarousel } from './ReviewCarousel';
+import { ServiceCard } from './ServiceCard';
 import './HomePage.css';
-
-function formatVnd(amount) {
-  if (typeof amount !== 'number' || Number.isNaN(amount)) return '';
-  return `${amount.toLocaleString('vi-VN')}đ`;
-}
-
-function formatDuration(minutes) {
-  if (typeof minutes !== 'number') return '';
-  if (minutes % 60 === 0) return `${minutes / 60} giờ`;
-  return `${minutes} phút`;
-}
-
-// PA#2 had three hand-decorated service cards; the decorations follow the card's position.
-const CARD_DECOR = [
-  { Decor: ServiceDecor1, className: 'card-kraft-1', Arrow: ServiceArrow1 },
-  { Decor: ServiceDecor2, className: 'card-kraft-2' },
-  { Decor: ServiceDecor3, className: 'card-kraft-3' },
-];
 
 // Not PA#2 .polaroid: in pa2-scrapbook.css that class is absolutely positioned (card decoration).
 const SAMPLE_TILTS = [
@@ -45,23 +23,6 @@ const SAMPLE_TILTS = [
   'sample-polaroid--tilt-slight',
 ];
 const SAMPLE_TAPES = ['tape-sage', 'tape-pink'];
-
-function CheckIcon() {
-  return (
-    <svg
-      className="card-feature-icon"
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
 
 function SampleIllustration({ index, alt }) {
   const palettes = [
@@ -82,61 +43,8 @@ function SampleIllustration({ index, alt }) {
   );
 }
 
-function ServiceCard({ service, packages, index }) {
-  const { Decor, className, Arrow } = CARD_DECOR[index % CARD_DECOR.length];
-  const titleId = `service-${service.id}-title`;
-  const firstPackage = packages[0];
-
-  return (
-    <article className={`service-card card-kraft ${className}`} aria-labelledby={titleId}>
-      <Decor />
-
-      <h3 id={titleId} className="card-title">
-        {service.name}
-      </h3>
-
-      <p className="card-price">
-        <span className="price-prefix">từ</span>{' '}
-        <strong className="price-amount">{formatVnd(service.fromPrice)}</strong>
-        {service.priceUnit === 'per_person' ? <span className="price-unit">/người</span> : null}
-      </p>
-
-      {service.shortDescription ? <p className="card-desc">{service.shortDescription}</p> : null}
-
-      {packages.length > 0 ? (
-        <ul className="card-features">
-          {packages.map((pkg) => (
-            <li key={pkg.id} className="card-feature">
-              <CheckIcon />
-              <span>
-                <Link to={`/packages/${pkg.id}`} className="card-package-link">
-                  {pkg.name}
-                </Link>
-                <span className="card-package-meta">
-                  {formatDuration(pkg.durationMinutes)} · {pkg.editedPhotos} ảnh chỉnh ·{' '}
-                  {formatVnd(pkg.price)}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="card-disabled-note">Dịch vụ này chưa có gói chụp.</p>
-      )}
-
-      {Arrow ? <Arrow /> : null}
-
-      {firstPackage ? (
-        <Link to={`/packages/${firstPackage.id}`} className="btn btn-stamp">
-          Xem chi tiết
-        </Link>
-      ) : null}
-    </article>
-  );
-}
-
 /**
- * G1 Studio Home & Public Catalog (/), ported from pa2/index.html.
+ * G1 Studio Home & Public Catalog (/), laid out after the S25 mock-ups.
  * Services, packages, samples and reviews come from the catalog API.
  * Extras are listed on the package detail page (/packages/:id), not on the home page.
  */
@@ -196,183 +104,43 @@ export function HomePage() {
     return catalog.packages.filter((pkg) => pkg.serviceId === service.id);
   }
 
-  let catalogState = null;
-  if (loading) {
-    catalogState = <Loading label="Đang tải danh mục dịch vụ và gói chụp…" />;
-  } else if (error) {
-    catalogState = (
-      <ErrorState title="Không thể tải danh mục studio" message={error} onRetry={retryLoad} />
-    );
+  // Every catalogue section stays on the page with its own state, so the header links always land.
+  function catalogState(loadingLabel, errorTitle) {
+    if (loading) return <Loading label={loadingLabel} />;
+    if (error) return <ErrorState title={errorTitle} message={error} onRetry={retryLoad} />;
+    return null;
   }
 
+  const servicesState = catalogState(
+    'Đang tải danh mục dịch vụ và gói chụp…',
+    'Không thể tải danh mục studio',
+  );
+  const samplesState = catalogState('Đang tải ảnh minh họa…', 'Không thể tải ảnh minh họa');
+  const reviewsState = catalogState('Đang tải đánh giá…', 'Không thể tải đánh giá');
+  const serviceNames = Object.fromEntries(catalog.services.map((item) => [item.id, item.name]));
+
   return (
-    <AppShell fullBleed className="app-shell--home">
+    <AppShell home>
       <div className="page-home">
-        {/* Hero: intro, scrapbook collage, call to action + features */}
-        <section className="section hero" aria-labelledby="hero-title">
-          <div className="container hero-grid">
-            <div className="hero-intro">
-              <p className="hero-eyebrow">
-                <svg
-                  className="hero-feature-icon"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-              </p>
+        <HomeHero />
 
-              <h1 id="hero-title" className="hero-title">
-                Lưu lại ngày <em>ra trường</em> <br />
-                theo cách của bạn
-              </h1>
-
-              <p className="hero-desc">
-                Đặt lịch chụp tốt nghiệp cá nhân, kỷ yếu lớp và chân dung studio nhanh chóng. Kiểm
-                tra lịch trực tiếp, thống nhất khung giờ và nhận ảnh trọn vẹn trong một trải nghiệm
-                ấm áp.
-              </p>
-            </div>
-
-            <div className="collage" aria-hidden="true">
-              <HeroCollage />
-            </div>
-
-            <div className="hero-actions">
-              <div className="hero-cta">
-                <a href="#dich-vu" className="btn btn-primary">
-                  <svg
-                    className="btn-icon"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
-                  <span>Xem gói chụp</span>
-                </a>
-
-                <Link to="/chat" className="btn btn-secondary">
-                  <svg
-                    className="btn-icon"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                  </svg>
-                  <span>Chat với studio</span>
-                </Link>
-              </div>
-
-              <ul className="hero-features">
-                <li className="hero-feature-item">
-                  <svg
-                    className="hero-feature-icon"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                  </svg>
-                  <span>Tư vấn trực tiếp trên web</span>
-                </li>
-                <li className="hero-feature-item">
-                  <svg
-                    className="hero-feature-icon"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  <span>Không lo trùng lịch</span>
-                </li>
-                <li className="hero-feature-item">
-                  <svg
-                    className="hero-feature-icon"
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
-                  <span>Chọn ảnh ngay trong tài khoản</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 01: Dịch vụ — kraft cards with washi tape, stickers and polaroids */}
-        <section
-          id="dich-vu"
-          className="section section-alt section-dich-vu"
-          aria-labelledby="heading-dich-vu"
-        >
-          <div className="container dich-vu-container">
-            <header className="section-header dich-vu-header">
-              <ServiceStarDoodle />
+        {/* Section 01: Dịch vụ — one taped card per service */}
+        <section id="dich-vu" className="section" aria-labelledby="heading-dich-vu">
+          <div className="container hp-services">
+            <header className="section-header">
+              <HomeIcon name="star" className="hp-services__star" />
               <span className="section-tag">01 Dịch vụ</span>
               <h2 id="heading-dich-vu" className="section-title">
                 Các gói chụp tại GradStudio
               </h2>
               <p className="section-desc">
                 Bảng giá minh bạch, hỗ trợ trang phục cử nhân và trang điểm chuyên nghiệp. Mọi gói
-                chụp đều bao gồm dịch vụ kiểm tra khung giờ trống và{' '}
-                <span className="doodle-underline-wrap">
-                  chọn ảnh trong tài khoản
-                  <svg
-                    className="doodle-squiggly-svg"
-                    viewBox="0 0 190 12"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M 2 8 C 35 2, 70 12, 105 4 C 138 0, 168 8, 188 5"
-                      stroke="#3D2B1F"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                .
+                chụp đều bao gồm dịch vụ kiểm tra khung giờ trống và chọn ảnh trong tài khoản.
               </p>
             </header>
 
-            {catalogState ? (
-              <div className="home-state">{catalogState}</div>
+            {servicesState ? (
+              <div className="home-state">{servicesState}</div>
             ) : catalog.services.length === 0 ? (
               <div className="home-state">
                 <EmptyState
@@ -381,16 +149,10 @@ export function HomePage() {
                 />
               </div>
             ) : (
-              <div className="cards-grid">
-                {catalog.services.map((service, index) => (
-                  <ServiceCard
-                    key={service.id}
-                    service={service}
-                    packages={packagesOf(service)}
-                    index={index}
-                  />
+              <div className="hp-services__grid">
+                {catalog.services.map((service) => (
+                  <ServiceCard key={service.id} service={service} packages={packagesOf(service)} />
                 ))}
-                {catalog.services.length >= 2 ? <ServiceSunflower /> : null}
               </div>
             )}
           </div>
@@ -404,106 +166,139 @@ export function HomePage() {
           </div>
         </section>
 
-        {catalogState ? null : (
-          <>
-            {/* Sections 03 + 04 share one paper sheet, as in the mock-up (S16) */}
-            <div className="samples-reviews">
-              {/* Section 03: Minh họa mẫu — taped / pinned polaroids with pencil and dried flowers */}
-              <section className="section samples-section" aria-labelledby="heading-samples">
-                <div className="container">
-                  <header className="section-header samples-section__header">
-                    <span className="section-tag">03 Minh họa mẫu</span>
-                    <h2 id="heading-samples" className="section-title">
-                      Phong cách bố cục scrapbook
-                    </h2>
-                    <p className="section-desc">
-                      Hình minh họa bố cục chụp studio, không sử dụng ảnh người thật.
-                    </p>
-                  </header>
+        {/* Sections 03 + 04 share one paper sheet, as in the mock-up (S16) */}
+        <div className="samples-reviews">
+          {/* Section 03: Minh họa mẫu — taped / pinned polaroids with pencil and dried flowers */}
+          <section
+            id="thu-vien"
+            className="section samples-section"
+            aria-labelledby="heading-samples"
+          >
+            <div className="container">
+              <header className="section-header samples-section__header">
+                <span className="section-tag">03 Minh họa mẫu</span>
+                <h2 id="heading-samples" className="section-title">
+                  Phong cách bố cục scrapbook
+                </h2>
+                <p className="section-desc">
+                  Hình minh họa bố cục chụp studio, không sử dụng ảnh người thật.
+                </p>
+              </header>
 
-                  {catalog.samples.length === 0 ? (
-                    <div className="home-state">
-                      <EmptyState
-                        title="Chưa có ảnh minh họa mẫu"
-                        message="Bộ sưu tập ảnh mẫu hiện đang trống."
-                      />
-                    </div>
-                  ) : (
-                    <div className="samples-board-wrap">
-                      <SamplesPencil />
-                      <SamplesDriedFlowers side="left" />
-                      <SamplesDriedFlowers side="right" />
-                      <SamplesScribble />
-                      <ul className="samples-board">
-                        {catalog.samples.map((sample, index) => (
-                          <li key={sample.id} className="samples-board__item">
-                            <figure
-                              className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
-                            >
-                              {index % 3 === 2 ? (
-                                <SamplesPin />
-                              ) : (
-                                <div
-                                  className={`tape ${SAMPLE_TAPES[index % SAMPLE_TAPES.length]} samples-board__tape`}
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <div className="samples-board__photo">
-                                {failedSampleIds[sample.id] ? (
-                                  <SampleIllustration index={index} alt={sample.alt} />
-                                ) : (
-                                  <img
-                                    src={sample.url}
-                                    alt={sample.alt}
-                                    loading="lazy"
-                                    onError={() =>
-                                      setFailedSampleIds((prev) => ({ ...prev, [sample.id]: true }))
-                                    }
-                                  />
-                                )}
-                              </div>
-                              <figcaption className="samples-board__caption">
-                                <span>{sample.alt}</span>
-                                {sample.credit ? (
-                                  <span className="samples-board__credit">
-                                    {sample.credit.author} · {sample.credit.site}
-                                  </span>
-                                ) : null}
-                              </figcaption>
-                            </figure>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+              {samplesState ? (
+                <div className="home-state">{samplesState}</div>
+              ) : catalog.samples.length === 0 ? (
+                <div className="home-state">
+                  <EmptyState
+                    title="Chưa có ảnh minh họa mẫu"
+                    message="Bộ sưu tập ảnh mẫu hiện đang trống."
+                  />
                 </div>
-              </section>
-
-              {/* Section 04: Đánh giá — taped paper cards sliding sideways (initials only) */}
-              <section className="section reviews-section" aria-labelledby="heading-reviews">
-                <div className="container">
-                  <header className="section-header">
-                    <span className="section-tag">04 Đánh giá</span>
-                    <h2 id="heading-reviews" className="section-title">
-                      Cảm nhận từ khách hàng
-                    </h2>
-                  </header>
-
-                  {catalog.reviews.length === 0 ? (
-                    <div className="home-state">
-                      <EmptyState
-                        title="Chưa có đánh giá"
-                        message="Hiện chưa có đánh giá nào được hiển thị."
-                      />
-                    </div>
-                  ) : (
-                    <ReviewCarousel reviews={catalog.reviews} />
-                  )}
+              ) : (
+                <div className="samples-board-wrap">
+                  <SamplesPencil />
+                  <SamplesDriedFlowers side="left" />
+                  <SamplesDriedFlowers side="right" />
+                  <SamplesScribble />
+                  <ul className="samples-board">
+                    {catalog.samples.map((sample, index) => (
+                      <li key={sample.id} className="samples-board__item">
+                        <figure
+                          className={`sample-polaroid ${SAMPLE_TILTS[index % SAMPLE_TILTS.length]}`}
+                        >
+                          {index % 3 === 2 ? (
+                            <SamplesPin />
+                          ) : (
+                            <div
+                              className={`tape ${SAMPLE_TAPES[index % SAMPLE_TAPES.length]} samples-board__tape`}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <div className="samples-board__photo">
+                            {failedSampleIds[sample.id] ? (
+                              <SampleIllustration index={index} alt={sample.alt} />
+                            ) : (
+                              <img
+                                src={sample.url}
+                                alt={sample.alt}
+                                loading="lazy"
+                                onError={() =>
+                                  setFailedSampleIds((prev) => ({ ...prev, [sample.id]: true }))
+                                }
+                              />
+                            )}
+                          </div>
+                          <figcaption className="samples-board__caption">
+                            <span>{sample.alt}</span>
+                            {sample.credit ? (
+                              <span className="samples-board__credit">
+                                {sample.credit.author} · {sample.credit.site}
+                              </span>
+                            ) : null}
+                          </figcaption>
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </section>
+              )}
             </div>
-          </>
-        )}
+          </section>
+
+          {/* Section 04: Đánh giá — taped paper cards sliding sideways (initials only) */}
+          <section
+            id="danh-gia"
+            className="section reviews-section"
+            aria-labelledby="heading-reviews"
+          >
+            <div className="container">
+              <header className="section-header">
+                <p className="hp-eyebrow hp-eyebrow--lined">
+                  <HomeIcon name="star" />
+                  <span className="hp-eyebrow__num">04</span>
+                  <span>Đánh giá</span>
+                </p>
+                <h2 id="heading-reviews" className="section-title">
+                  Cảm nhận từ khách hàng
+                </h2>
+              </header>
+
+              {reviewsState ? (
+                <div className="home-state">{reviewsState}</div>
+              ) : catalog.reviews.length === 0 ? (
+                <div className="home-state">
+                  <EmptyState
+                    title="Chưa có đánh giá"
+                    message="Hiện chưa có đánh giá nào được hiển thị."
+                  />
+                </div>
+              ) : (
+                <ReviewCarousel reviews={catalog.reviews} serviceNames={serviceNames} />
+              )}
+            </div>
+          </section>
+        </div>
+
+        <section className="hp-cta-wrap" aria-labelledby="heading-cta">
+          <div className="container">
+            <div className="hp-cta">
+              <div>
+                <h2 id="heading-cta">Sẵn sàng lưu lại dấu ấn ngày ra trường?</h2>
+                <p>Kiểm tra lịch trống và nhận tư vấn gói chụp phù hợp ngay hôm nay.</p>
+              </div>
+              <div className="hp-actions">
+                <a href="#dich-vu" className="btn btn-primary">
+                  <HomeIcon name="calendar" />
+                  <span>Xem gói chụp</span>
+                </a>
+                <Link to="/chat" className="btn btn-secondary">
+                  <HomeIcon name="message" />
+                  <span>Chat tư vấn ngay</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </AppShell>
   );
