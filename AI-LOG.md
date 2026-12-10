@@ -990,3 +990,14 @@ Kept: none, the mock was not running; the person was given the command to start 
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 — G1 — Home page redesign after four mock-up images
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Change the interface to match the attached mock-ups; see brief.md Prompt S25.
+Commits: 2172e2b, plus the commit that adds this entry
+Checks run: built `client/dist` served with a small static server + fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium`, `/khong-ton-tai` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360; as linh, thao, tuan and superadmin: home at 360/1024/1280 and the landing page at 1024: 0 sideways scroll, the account menu lists the role's links and "Đăng xuất"; MOCK_MODE=error: sections 01, 03, 04 each show an alert with "Thử lại"; empty: each shows its empty message; slow: three loading messages, then 3 service cards and 8 reviews; review arrows move one page and wrap at both ends (1280 px), and move at 360 px; `npm run lint`: 0 errors, the same 4 warnings; `npm run format:check`: pass; `git diff dev -- docs/api mock pa2`: empty. Not run: W3C checker, "Thử lại" after the API recovers, G1–G11 walk. After the last browser check only the unused photos and their FRONTEND.md credits were removed, and dist was rebuilt.
+Kept: terracotta accent (the #a6461f of docs/DESIGN.md) on the home page only; new header (four section links, "Đặt lịch ngay", account menu), hero collage, service cards, review cards with dots, call-to-action band, footer; sections 03 and 04 stay visible with their own state when the API fails.
+Changed: the review pages were scrolled 8 px too far left (screenshot at 1280 px) and the film roll was cut at the top (screenshot at 768 px): both fixed; home CSS, components and 16 photos left unused by the redesign were removed.
+Rejected: from the mock-ups: photos of people (course rule: illustrations only), replaced by nine drawn SVGs; "Mở cửa 08:30–20:00" (the API needs sign-in and says 08:00–18:00, Sunday 09:00–17:00); Zalo/Facebook/Instagram/TikTok (no real addresses to link); "(30–40 bạn)" in a package name and shortened reviewer names (names come from the API); "gửi địa chỉ … khi xác nhận lịch" (the address is sent after the deposit). Review autoplay and its pause button were removed, as the mock-up has neither.
+By hand: (person to fill in)

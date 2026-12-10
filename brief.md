@@ -531,3 +531,9 @@ Follow-up: (a PowerShell session pasted without other words: the whole FRONTEND.
 Follow-up: Có, sửa đi
 
 Follow-up: (screenshot of the home page: "Không thể tải danh mục studio" in section 01) và mất mục 3
+
+## Prompt S25 — 2026-12-10 20:41
+
+(Four mock-up images attached: hero and header; "01 Dịch vụ" cards, sent twice; "04 Đánh giá" with the call-to-action band and footer.)
+
+Điều chỉnh lại giao diện như hình ảnh được cung cấp
