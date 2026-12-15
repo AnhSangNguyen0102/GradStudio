@@ -957,3 +957,58 @@ Kept: `overflow-x: clip` on `.page-home .samples-reviews` in `client/src/pages/p
 Changed: the first width measurement after the fix loaded 14 frames at once and read some before their data arrived (`.samples-reviews` was null); re-run waiting for the sample and review cards, in groups of 4–5.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 2 — none — Repair the local run after EADDRINUSE and EPERM
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Solve the errors in a pasted PowerShell session that ran FRONTEND.md section 2; see brief.md Prompt S24.
+Commits: none when this entry was written (no code change)
+Checks run: after stopping the two servers started in Prompt S24, nothing listened on 3001 or 5173; `npm ci` in `client/`: "added 28 packages", 0 vulnerabilities; mock and Vite started: `GET http://localhost:5173/` 200 and `GET http://localhost:5173/api/services` 200 through the proxy; both stopped, ports free again.
+Kept: `client/node_modules` reinstalled.
+Changed: the assistant's servers were left running after Prompt S24; they held port 3001 and locked the rolldown file, so `npm ci` stopped halfway and removed `vite`. Both were stopped before the reinstall.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 3 — none — FRONTEND.md section 2: run steps that work on Windows
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Rewrite FRONTEND.md section 2 as proposed in Follow-up 2 (separate terminals, PowerShell commands) and commit it with the logs; see brief.md Prompt S24.
+Commits: 7eb8efe, plus the commit that adds this entry and the Follow-up 2 entry
+Checks run: in Windows PowerShell, `node mock/server.mjs` + `npm run dev`: `/` 200 and `/api/services` 200 (187 ms) on port 5173; `$env:MOCK_MODE='slow'; node mock/server.mjs` + `npx vite preview`: `/` 200 and `/api/services` 200 (2035 ms) on port 4173; ports free afterwards; `npx prettier --check` on the three files: pass; `git diff 2bff7af -- docs/api mock`: empty. The bash/zsh variant was not run.
+Kept: one block per terminal, separate PowerShell and bash commands for `MOCK_MODE`, notes on `EPERM` and `EADDRINUSE`.
+Changed: the old single block mixed both terminals and bash-only `MOCK_MODE=slow node …` lines, which failed when pasted into PowerShell (the person's terminal output).
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 4 — G1 — Home page error state and missing section 03
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Explain the error card on the home page and the missing section 03; see brief.md Prompt S24.
+Commits: only the commit that adds this entry (no code change)
+Checks run: listening ports: Vite on 5173, nothing on 3001; `GET http://localhost:3001/api/services`: no connection; `GET http://localhost:5173/api/services` and `/api/samples`: 502 from the proxy; `HomePage.jsx` read: sections 03 and 04 are rendered only when the catalog has loaded.
+Kept: none, the mock was not running; the person was given the command to start it.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 — G1 — Home page redesign after four mock-up images
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Change the interface to match the attached mock-ups; see brief.md Prompt S25.
+Commits: 2172e2b, plus the commit that adds this entry
+Checks run: built `client/dist` served with a small static server + fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium`, `/khong-ton-tai` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360; as linh, thao, tuan and superadmin: home at 360/1024/1280 and the landing page at 1024: 0 sideways scroll, the account menu lists the role's links and "Đăng xuất"; MOCK_MODE=error: sections 01, 03, 04 each show an alert with "Thử lại"; empty: each shows its empty message; slow: three loading messages, then 3 service cards and 8 reviews; review arrows move one page and wrap at both ends (1280 px), and move at 360 px; `npm run lint`: 0 errors, the same 4 warnings; `npm run format:check`: pass; `git diff dev -- docs/api mock pa2`: empty. Not run: W3C checker, "Thử lại" after the API recovers, G1–G11 walk. After the last browser check only the unused photos and their FRONTEND.md credits were removed, and dist was rebuilt.
+Kept: terracotta accent (the #a6461f of docs/DESIGN.md) on the home page only; new header (four section links, "Đặt lịch ngay", account menu), hero collage, service cards, review cards with dots, call-to-action band, footer; sections 03 and 04 stay visible with their own state when the API fails.
+Changed: the review pages were scrolled 8 px too far left (screenshot at 1280 px) and the film roll was cut at the top (screenshot at 768 px): both fixed; home CSS, components and 16 photos left unused by the redesign were removed.
+Rejected: from the mock-ups: photos of people (course rule: illustrations only), replaced by nine drawn SVGs; "Mở cửa 08:30–20:00" (the API needs sign-in and says 08:00–18:00, Sunday 09:00–17:00); Zalo/Facebook/Instagram/TikTok (no real addresses to link); "(30–40 bạn)" in a package name and shortened reviewer names (names come from the API); "gửi địa chỉ … khi xác nhận lịch" (the address is sent after the deposit). Review autoplay and its pause button were removed, as the mock-up has neither.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 follow-up — G1 — Home sections 02 and 03 after a fifth mock-up image
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Adjust the "Quy trình" and "Thư viện ảnh" sections too; see brief.md Prompt S25, Follow-up.
+Commits: ea343ea, plus the commit that adds this entry
+Checks run: built `client/dist` with fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360, no duplicate id, no image without `alt`; filter chips: "Tất cả" shows 3 pictures, each service chip shows its own one; MOCK_MODE=empty: section 03 shows its empty message and no chips; MOCK_MODE=error: three alerts, section 03 with "Thử lại"; sections 02 and 03 viewed at 360, 768, 1024 and 1280 px; `npm run lint`: 0 errors; `npm run format:check`: pass; `git diff 84053a6 -- docs/api mock pa2`: empty. Not run: W3C checker, MOCK_MODE=slow after this change, G1–G11 walk.
+Kept: four torn paper notes with arrows (arrows from 1024 px, where the four sit in one row); sample pictures as taped polaroids with filter chips built from the services of the API; the three sample SVGs redrawn in the style of the other home drawings, same file names.
+Changed: the sample frame was 4:3 and cut the film strip of the class picture (screenshot at 1280 px), now 6:5; `HomeDecor.jsx` and the old home styles in `pa2-scrapbook.css` were no longer used and were removed.
+Rejected: from the mock-up: photos of people (drawn instead); the title "Khoảnh khắc thật" (the pictures are drawings, so "thật" would be untrue), with a line saying they are illustrations; the short captions and the chip names "Kỷ yếu" and "Chân dung / CV" (captions and service names come from the API).
+By hand: (person to fill in)

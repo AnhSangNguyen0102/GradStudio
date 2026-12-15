@@ -10,30 +10,49 @@
 
 ## 2. How to run it
 
-Two terminals, from the repository root. The mock uses Node built-in modules only (no `npm install` needed for it).
+Use two terminals and keep both open: each server runs until you press `Ctrl+C`. Run the blocks one at a time, each from the repository root. They work as written in PowerShell, bash and zsh unless a block says otherwise.
+
+**Terminal 1 — mock API** on http://localhost:3001 (Node built-in modules only, no `npm install` needed):
 
 ```sh
-# Terminal 1 — mock API on http://localhost:3001
 node mock/server.mjs
-# other port / mode: PORT (default 3001), MOCK_MODE = normal | slow | error | empty
-MOCK_MODE=slow node mock/server.mjs        # PowerShell: $env:MOCK_MODE='slow'; node mock/server.mjs
-PORT=3001 MOCK_MODE=empty node mock/server.mjs
+```
 
-# Terminal 2 — React client (dev server, opens on http://localhost:5173)
+**Terminal 2 — React client** (dev server on http://localhost:5173):
+
+```sh
 cd client
 npm ci
 npm run dev
 ```
 
-Build and preview the production build (what is marked, `client/dist/`):
+`npm ci` is needed only the first time or after `client/package-lock.json` changes. Stop the dev server before running it: on Windows a running Vite locks files in `node_modules` and `npm ci` fails with `EPERM`.
+
+**Build and preview the production build** (what is marked, `client/dist/`), in terminal 2 instead of the dev server, on http://localhost:4173:
 
 ```sh
 cd client
 npm run build
-npx vite preview        # http://localhost:4173
+npx vite preview
+```
+
+**Other mock modes:** `MOCK_MODE` = `normal` (default) | `slow` | `error` | `empty`; `PORT` defaults to 3001. Stop the mock with `Ctrl+C`, then start it again in the mode you want.
+
+PowerShell (the variable stays set in that terminal; set it back to `normal` afterwards):
+
+```powershell
+$env:MOCK_MODE='slow'; node mock/server.mjs
+```
+
+bash / zsh:
+
+```sh
+MOCK_MODE=slow node mock/server.mjs
 ```
 
 Both `npm run dev` and `npx vite preview` proxy `/api` to `http://localhost:3001` (`server.proxy` and `preview.proxy` in `client/vite.config.js`), so the mock must be running on port 3001. The mock keeps data in memory: restart it to get the starting data back (GS-1024 does not exist until step G6).
+
+If the mock stops with `EADDRINUSE`, another mock is already running on port 3001: use that one, or stop it first.
 
 ## 3. Demo accounts
 
@@ -109,26 +128,10 @@ Every step G1–G11 worked in a walk on a freshly started mock on 2026-12-02 (Pr
 
 ## 8. Image credits
 
-Photos in `client/public/assets/img/hero`, `img/services` and `img/booking` come from Wikimedia Commons (no people in any of them; cropped to the frame ratio and saved as WebP). Images marked CC BY-SA are shared under the same licence after cropping. The three files in `client/public/assets/samples/` are original GradStudio SVG illustrations, matching the "GradStudio Illustration" credit in the mock data. `img/paper-bg.webp` is the PA#2 paper texture (see `pa2/PROTOTYPE.md`).
+Photos in `client/public/assets/img/services` and `img/booking` come from Wikimedia Commons (no people in any of them; cropped to the frame ratio and saved as WebP). Images marked CC BY-SA are shared under the same licence after cropping. The drawings in `client/public/assets/img/home/` (home page, Prompt S25) and the three files in `client/public/assets/samples/` are original GradStudio SVG illustrations of invented characters, not photos. `img/paper-bg.webp` is the PA#2 paper texture (see `pa2/PROTOTYPE.md`).
 
-| File                                   | Source on Wikimedia Commons                                                                                                                                                                                                | Author                                                 | Licence                                                         |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------- |
-| `assets/img/hero/polaroid-small.webp`  | [Bouquet of Sunflowers MET DP130800.jpg](https://commons.wikimedia.org/wiki/File:Bouquet_of_Sunflowers_MET_DP130800.jpg)                                                                                                   | Claude Monet                                           | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `assets/img/hero/strip-left-1.webp`    | [Kodak-Max-400-35mm-Film.jpg](https://commons.wikimedia.org/wiki/File:Kodak-Max-400-35mm-Film.jpg)                                                                                                                         | Evan-Amos                                              | Public domain                                                   |
-| `assets/img/hero/strip-left-2.webp`    | [Gustave Caillebotte - Bouquet de roses dans un vase de christal.jpg](https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Bouquet_de_roses_dans_un_vase_de_christal.jpg)                                         | Gustave Caillebotte                                    | Public domain                                                   |
-| `assets/img/hero/strip-left-3.webp`    | [Appareil photo instantané Polaroid Spirit 600 (1).jpg](<https://commons.wikimedia.org/wiki/File:Appareil_photo_instantan%C3%A9_Polaroid_Spirit_600_(1).jpg>)                                                              | Pierre André Leclercq                                  | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `assets/img/hero/polaroid-camera.webp` | [Agfa-box-45 Vintage analog film camera Nemat Zadeh Mohammad 03.jpg](https://commons.wikimedia.org/wiki/File:Agfa-box-45_Vintage_analog_film_camera_Nemat_Zadeh_Mohammad_03.jpg)                                           | Unknown author                                         | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `assets/img/hero/card-phong-b.webp`    | [Professionelle Produktfotografie im Fotostudio.jpg](https://commons.wikimedia.org/wiki/File:Professionelle_Produktfotografie_im_Fotostudio.jpg)                                                                           | Klaus Ohlenschläger                                    | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/hero/strip-right-1.webp`   | [Color print film strip 02 - positive.jpg](https://commons.wikimedia.org/wiki/File:Color_print_film_strip_02_-_positive.jpg)                                                                                               | LoMit                                                  | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)        |
-| `assets/img/hero/strip-right-2.webp`   | [Leica M6 2301050876 ecf639c427 o.jpg](https://commons.wikimedia.org/wiki/File:Leica_M6_2301050876_ecf639c427_o.jpg)                                                                                                       | Clemson                                                | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)        |
-| `assets/img/hero/strip-right-3.webp`   | [A bunch of white lilies on a black table.jpg](https://commons.wikimedia.org/wiki/File:A_bunch_of_white_lilies_on_a_black_table.jpg)                                                                                       | George E. Koronaios                                    | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/hero/center-photo.webp`    | [Sunflower bouquet arrangement.jpg](https://commons.wikimedia.org/wiki/File:Sunflower_bouquet_arrangement.jpg)                                                                                                             | DiwangPingkian                                         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/services/ky-yeu-1.webp`    | [Tokai University Isehara Campus Building No. 3.jpg](https://commons.wikimedia.org/wiki/File:Tokai_University_Isehara_Campus_Building_No._3.jpg)                                                                           | Mzaki                                                  | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `assets/img/services/ky-yeu-2.webp`    | [Burton Hall, University of Minnesota, Minneapolis Campus, 1901.jpg](https://commons.wikimedia.org/wiki/File:Burton_Hall,_University_of_Minnesota,_Minneapolis_Campus,_1901.jpg)                                           | Unknown                                                | Public domain                                                   |
-| `assets/img/services/tot-nghiep.webp`  | [Graduation diploma, graduation cap and senior ring of Robert Paul Rowan (10009396).jpg](<https://commons.wikimedia.org/wiki/File:Graduation_diploma,_graduation_cap_and_senior_ring_of_Robert_Paul_Rowan_(10009396).jpg>) | University of Texas at Arlington Photograph Collection | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)        |
-| `assets/img/services/chan-dung.webp`   | [Photo studio equipment - octabox.jpg](https://commons.wikimedia.org/wiki/File:Photo_studio_equipment_-_octabox.jpg)                                                                                                       | Dmitry Makeev                                          | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/services/cv-strip-1.webp`  | [Desk-laptop-notebook-pen (23958719819).jpg](<https://commons.wikimedia.org/wiki/File:Desk-laptop-notebook-pen_(23958719819).jpg>)                                                                                         | www.Pixel.la Free Stock Photos                         | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| `assets/img/services/cv-strip-2.webp`  | [Desk with notebook pens and glasses.jpg](https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg)                                                                                                 | Shixart1985                                            | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)        |
-| `assets/img/services/cv-strip-3.webp`  | [Studio Flash.jpg](https://commons.wikimedia.org/wiki/File:Studio_Flash.jpg)                                                                                                                                               | Dmitry Makeev                                          | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/booking/premium-1.webp`    | [Lilies and roses.jpg](https://commons.wikimedia.org/wiki/File:Lilies_and_roses.jpg)                                                                                                                                       | Amauu Villarruel                                       | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| `assets/img/booking/premium-2.webp`    | [Clothes rack.jpg](https://commons.wikimedia.org/wiki/File:Clothes_rack.jpg)                                                                                                                                               | UNIFORM Studio                                         | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)        |
+| File                                 | Source on Wikimedia Commons                                                                                          | Author           | Licence                                                        |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------- |
+| `assets/img/services/chan-dung.webp` | [Photo studio equipment - octabox.jpg](https://commons.wikimedia.org/wiki/File:Photo_studio_equipment_-_octabox.jpg) | Dmitry Makeev    | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `assets/img/booking/premium-1.webp`  | [Lilies and roses.jpg](https://commons.wikimedia.org/wiki/File:Lilies_and_roses.jpg)                                 | Amauu Villarruel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `assets/img/booking/premium-2.webp`  | [Clothes rack.jpg](https://commons.wikimedia.org/wiki/File:Clothes_rack.jpg)                                         | UNIFORM Studio   | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)       |

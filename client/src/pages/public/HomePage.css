@@ -1,7 +1,5 @@
-/* G1 HomePage: the PA#2 layout comes from styles/pa2-scrapbook.css (scoped .page-home).
-   This file only styles what PA#3 adds: API states, package links inside the service
-   cards, and the samples / reviews sections (not in PA#2), drawn with the same
-   paper, tape and polaroid pieces. */
+/* G1 HomePage (S25 mock-ups): terracotta accent on cream paper, taped cards.
+   Blocks are prefixed hp-; the shared .btn / .section rules are in styles/pa2-scrapbook.css. */
 
 /* Loading / error / empty blocks sit on a paper note so they match the page */
 .page-home .home-state {
@@ -14,388 +12,842 @@
   border-radius: var(--radius-xs);
 }
 
-/* Service cards: short description + package links (PA#2 had static feature lines) */
-.page-home .card-desc {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-16);
-  position: relative;
-  z-index: 2;
+/* Shared small pieces */
+.page-home .hp-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
-.page-home .card-package-link {
+.page-home .hp-tape {
+  position: absolute;
+  top: calc(var(--space-12) * -1);
+  left: 50%;
+  width: 80px;
+  height: 24px;
+  margin-left: -40px;
+  transform: rotate(-2deg);
+  z-index: 2;
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.2), transparent 40%);
+  box-shadow: 0 1px 3px rgba(60, 42, 22, 0.14);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 17%,
+    100% 33%,
+    97% 50%,
+    100% 67%,
+    97% 83%,
+    100% 100%,
+    0 100%,
+    3% 83%,
+    0 67%,
+    3% 50%,
+    0 33%,
+    3% 17%
+  );
+}
+
+.page-home .hp-tape--sage {
+  background-color: #a9b795;
+}
+
+.page-home .hp-tape--clay {
+  background-color: #d08a6b;
+}
+
+.page-home .hp-tape--kraft {
+  background-color: #d9c19a;
+}
+
+.page-home .hp-eyebrow {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.page-home .card-package-link:hover {
-  color: var(--color-primary-hover);
-}
-
-.page-home .card-package-meta {
-  display: block;
+  gap: var(--space-8);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
-  font-variant-numeric: lining-nums;
 }
 
-.page-home a.btn-stamp {
-  text-decoration: none;
+.page-home .hp-eyebrow .hp-icon {
+  color: var(--color-primary);
 }
 
-/* 03 Minh họa mẫu + 04 Đánh giá (S16 mock-up): one paper sheet, no alternate band */
-/* The decorations beside the board reach past the page edge below ~1296 px:
-   clip them there (clip, not hidden, so this block never becomes a scroll area). */
-.page-home .samples-reviews {
-  position: relative;
+.page-home .hp-eyebrow__num {
+  margin-right: var(--space-4);
+}
+
+.page-home .hp-eyebrow--lined {
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.page-home .hp-eyebrow__label {
+  color: var(--color-primary);
+}
+
+.page-home .hp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.page-home .hp-actions .btn {
+  min-height: 2.75rem;
+}
+
+.page-home .btn-primary {
+  box-shadow: 0 2px 6px rgba(166, 70, 31, 0.22);
+}
+
+.page-home .btn-secondary {
+  border-width: 1.5px;
+  background-color: rgba(255, 253, 249, 0.5);
+}
+
+/* Hero */
+.page-home .hp-hero {
+  padding: var(--space-48) 0;
   overflow-x: clip;
 }
 
-.page-home .samples-section {
-  padding-bottom: var(--space-48);
+.page-home .hp-hero__grid {
+  display: grid;
+  gap: var(--space-48);
+  align-items: center;
 }
 
-.page-home .reviews-section {
-  padding-top: 0;
+.page-home .hp-hero__title {
+  margin: var(--space-16) 0 var(--space-24);
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.18;
 }
 
-/* Polaroid board with hand-drawn decorations around it */
-.page-home .samples-board-wrap {
-  position: relative;
+.page-home .hp-hero__title em {
+  color: var(--color-primary);
 }
 
-.page-home .samples-board {
+.page-home .hp-hero__desc {
+  max-width: 34rem;
+  margin-bottom: var(--space-24);
+  line-height: 1.65;
+}
+
+.page-home .hp-hero__features {
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-48) var(--space-32);
+  gap: var(--space-12);
+  max-width: 34rem;
+  margin-top: var(--space-24);
   padding-top: var(--space-24);
-  position: relative;
-  z-index: 1;
+  border-top: 1px solid var(--color-border);
 }
 
-.page-home .samples-board__item {
+.page-home .hp-hero__features li {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
 }
 
-/* PA#2 polaroid look (ivory frame, thick bottom, soft shadow, slight tilt),
-   but in the page flow; PA#2 .polaroid itself is position: absolute. */
-.page-home .sample-polaroid {
+.page-home .hp-hero__features .hp-icon {
+  color: var(--color-primary);
+}
+
+/* Collage: every piece is placed in % of the box, text in cqw, so it scales as one picture */
+.page-home .hp-collage {
   position: relative;
   width: 100%;
-  max-width: 24rem;
-  padding: var(--space-16) var(--space-16) var(--space-12);
-  background-color: #fbf8f2;
-  border: 1px solid rgba(45, 33, 24, 0.12);
-  border-radius: var(--radius-xs);
-  box-shadow:
-    0 2px 4px rgba(45, 33, 24, 0.08),
-    0 14px 28px -8px rgba(45, 33, 24, 0.22);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  max-width: 600px;
+  margin: 0 auto;
+  aspect-ratio: 530 / 485;
+  container-type: inline-size;
 }
 
-.page-home .sample-polaroid:hover {
-  transform: rotate(0deg) scale(1.02);
+.page-home .hp-collage > * {
+  position: absolute;
 }
 
-.page-home .sample-polaroid--tilt-left {
-  transform: rotate(-3deg);
-}
-
-.page-home .sample-polaroid--tilt-right {
-  transform: rotate(0.5deg);
-}
-
-.page-home .sample-polaroid--tilt-slight {
-  transform: rotate(2deg);
-}
-
-.page-home .samples-board__tape {
-  top: calc(var(--space-12) * -1);
-  left: 50%;
-  margin-left: calc(var(--space-48) * -1);
-  transform: rotate(-2deg);
-}
-
-.page-home .samples-board__photo {
-  aspect-ratio: 6 / 5;
-  overflow: hidden;
-  border: 1px solid rgba(45, 33, 24, 0.12);
-}
-
-.page-home .samples-board__photo img,
-.page-home .samples-board__photo svg {
+.page-home .hp-collage img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+}
+
+.page-home .hp-collage__note {
+  display: block;
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 4.2cqw;
+  line-height: 1.2;
+  text-align: center;
+  color: #3d2616;
+}
+
+.page-home .hp-collage .hp-tape {
+  width: 13cqw;
+  height: 4.4cqw;
+  top: -2.2cqw;
+  margin-left: -6.5cqw;
+}
+
+.page-home .hp-collage > .hp-collage__roll {
+  left: 8%;
+  top: -5%;
+  width: 30%;
+  filter: drop-shadow(0 4px 6px rgba(45, 33, 24, 0.25));
+}
+
+.page-home .hp-collage__room,
+.page-home .hp-collage__main {
+  background-color: #fffdf9;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-polaroid);
+}
+
+.page-home .hp-collage__room {
+  left: 62%;
+  top: 2%;
+  width: 36%;
+  padding: 2cqw 2cqw 2.4cqw;
+  transform: rotate(4deg);
+}
+
+.page-home .hp-collage__room .hp-collage__note {
+  padding-top: 2cqw;
+  text-align: right;
+}
+
+.page-home .hp-collage__lined {
+  left: 62%;
+  top: 46%;
+  width: 18%;
+  height: 24%;
+  transform: rotate(5deg);
+  border: 1px solid rgba(139, 90, 43, 0.15);
+  background: repeating-linear-gradient(
+    to bottom,
+    #fbf6ea 0,
+    #fbf6ea 2.8cqw,
+    rgba(139, 90, 43, 0.2) 2.8cqw,
+    rgba(139, 90, 43, 0.2) 3cqw
+  );
+}
+
+.page-home .hp-collage__strip {
+  left: 3%;
+  top: 33%;
+  width: 24%;
+  padding: 2.4cqw 3cqw;
+  display: grid;
+  gap: 1.4cqw;
+  transform: rotate(-7deg);
+  border-radius: var(--radius-xs);
+  background-color: #2a1f1a;
+  box-shadow: var(--shadow-polaroid);
+}
+
+.page-home .hp-collage__strip::before,
+.page-home .hp-collage__strip::after {
+  content: '';
+  position: absolute;
+  top: 1.2cqw;
+  bottom: 1.2cqw;
+  width: 1.3cqw;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-film-hole) 0,
+    var(--color-film-hole) 1.5cqw,
+    transparent 1.5cqw,
+    transparent 2.9cqw
+  );
+}
+
+.page-home .hp-collage__strip::before {
+  left: 0.8cqw;
+}
+
+.page-home .hp-collage__strip::after {
+  right: 0.8cqw;
+}
+
+.page-home .hp-collage__strip img {
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
-.page-home .samples-board__caption {
+.page-home .hp-collage__main {
+  left: 25%;
+  top: 15%;
+  width: 46%;
+  padding: 2.8cqw 2.8cqw 3cqw;
+  transform: rotate(0.5deg);
+}
+
+.page-home .hp-collage__main .hp-collage__note {
+  padding-top: 2.4cqw;
+  font-size: 4.8cqw;
+}
+
+.page-home .hp-collage__kraft {
+  left: 53%;
+  top: 66%;
+  width: 36%;
+  height: 25%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4cqw;
+  transform: rotate(-3deg);
+  background-color: #eadbbd;
+  clip-path: polygon(
+    0 2%,
+    100% 0,
+    98% 18%,
+    100% 40%,
+    98% 62%,
+    100% 92%,
+    84% 96%,
+    66% 93%,
+    48% 98%,
+    30% 95%,
+    14% 100%,
+    0 96%
+  );
+}
+
+.page-home .hp-collage__kraft .hp-collage__note {
+  font-size: 3.4cqw;
+}
+
+.page-home .hp-collage__clip {
+  left: 80%;
+  top: 62%;
+  width: 5%;
+  z-index: 1;
+  transform: rotate(14deg);
+}
+
+/* 01 Dịch vụ */
+.page-home .hp-services {
+  position: relative;
+}
+
+.page-home .hp-services__star {
+  display: none;
+}
+
+.page-home .hp-services__grid {
+  display: grid;
+  gap: var(--space-32) var(--space-24);
+  padding-top: var(--space-12);
+}
+
+.page-home .hp-service {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-12);
+  padding: var(--space-24) var(--space-16) var(--space-16);
+  background-color: #fbf7ea;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 10px rgba(60, 42, 22, 0.18);
+}
+
+.page-home .hp-service__photo {
+  position: relative;
+  border: 4px solid #fff;
+  box-shadow: 0 1px 5px rgba(60, 42, 22, 0.2);
+}
+
+.page-home .hp-service__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.page-home .hp-service__badge {
+  position: absolute;
+  top: calc(var(--space-12) * -1);
+  right: calc(var(--space-8) * -1);
+  padding: var(--space-4) var(--space-12);
+  font-size: 0.875rem;
+  color: #fffdf9;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.page-home .hp-service__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.page-home .hp-service__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding: var(--space-8);
+  border-radius: var(--radius-full);
+}
+
+.page-home .hp-service__icon--sage {
+  color: #8a4b1d;
+  background-color: #f3e0c8;
+}
+
+.page-home .hp-service__icon--clay {
+  color: #375336;
+  background-color: #d9dfc9;
+}
+
+.page-home .hp-service__icon--kraft {
+  color: #7a3f3f;
+  background-color: #f0d9d0;
+}
+
+.page-home .hp-service__price {
+  margin-top: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.page-home .hp-service__price strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-variant-numeric: lining-nums;
+  color: var(--color-primary);
+}
+
+.page-home .hp-service__desc {
+  margin-top: var(--space-8);
+}
+
+.page-home .hp-service__packages {
+  list-style: none;
+  margin: var(--space-16) 0;
+}
+
+.page-home .hp-service__packages li {
+  padding: var(--space-8) 0 var(--space-8) var(--space-16);
+  border-top: 1px solid var(--color-border);
+  position: relative;
+}
+
+.page-home .hp-service__packages li::before {
+  content: '';
+  position: absolute;
+  left: var(--space-4);
+  top: 1.125rem;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+.page-home .hp-service__packages a {
+  display: block;
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.page-home .samples-board__credit {
-  font-size: 0.875rem;
-  color: var(--color-text-light);
+.page-home .hp-service__packages a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
-/* Decorations (aria-hidden SVG): pencil, dried flowers, push pin, scribble.
-   Shown only where there is room next to the board (>= 1024 px), except the pin. */
-.page-home .samples-decor {
-  position: absolute;
-  display: none;
-  pointer-events: none;
-}
-
-.page-home .samples-decor--pin {
+.page-home .hp-service__packages span {
   display: block;
+  color: var(--color-text-muted);
+}
+
+.page-home .hp-service__more {
+  min-height: 2.75rem;
+  margin-top: auto;
+}
+
+/* 02 Quy trình: torn paper notes; arrows only when the four sit in one row */
+.page-home .hp-process {
+  padding-bottom: var(--space-48);
+}
+
+.page-home .hp-steps {
+  list-style: none;
+  display: grid;
+  gap: var(--space-32);
+}
+
+.page-home .hp-step {
+  position: relative;
+  filter: drop-shadow(0 2px 4px rgba(60, 42, 22, 0.2));
+}
+
+.page-home .hp-step__paper {
+  height: 100%;
+  padding: var(--space-24) var(--space-16) var(--space-32);
+  background-color: #fbf7ea;
+  clip-path: polygon(
+    0 2%,
+    12% 0,
+    38% 1.5%,
+    64% 0,
+    88% 1.5%,
+    100% 0,
+    99.2% 30%,
+    100% 62%,
+    99.4% 97%,
+    93% 95%,
+    86% 98.5%,
+    77% 96%,
+    68% 99%,
+    58% 96.5%,
+    47% 100%,
+    37% 96.5%,
+    27% 98.5%,
+    18% 95.5%,
+    9% 99%,
+    0.6% 96%,
+    0 60%,
+    0.8% 28%
+  );
+}
+
+.page-home .hp-step h3 {
+  margin-bottom: var(--space-8);
+  font-size: 1.125rem;
+  font-variant-numeric: lining-nums;
+}
+
+.page-home .hp-step__num {
+  color: var(--color-primary);
+}
+
+.page-home .hp-tape--dots {
+  background-color: #e6d9bd;
+  background-image: radial-gradient(#b89a6c 1.2px, transparent 1.6px);
+  background-size: 8px 8px;
+}
+
+.page-home .hp-step__arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 44px;
+  margin: calc(var(--space-12) * -1) 0 0 2px;
+  color: var(--color-primary);
+}
+
+.page-home .hp-step__clip {
+  position: absolute;
   top: calc(var(--space-12) * -1);
-  left: 50%;
-  width: 28px;
-  height: 28px;
-  margin-left: -14px;
-  z-index: 3;
+  right: var(--space-12);
+  width: 20px;
+  transform: rotate(14deg);
 }
 
-@media (min-width: 1024px) {
-  .page-home .samples-decor {
-    display: block;
-  }
-
-  .page-home .samples-decor--pencil {
-    top: 0;
-    left: calc(var(--space-32) * -1);
-    width: 48px;
-    transform: rotate(-10deg);
-  }
-
-  .page-home .samples-decor--flowers {
-    bottom: var(--space-16);
-    width: 72px;
-    z-index: 2;
-  }
-
-  .page-home .samples-decor--flowers-left {
-    left: calc(var(--space-48) * -1);
-    transform: rotate(-12deg);
-  }
-
-  .page-home .samples-decor--flowers-right {
-    right: calc(var(--space-48) * -1);
-    transform: scaleX(-1) rotate(-8deg);
-  }
-
-  .page-home .samples-decor--scribble {
-    top: calc(var(--space-12) * -1);
-    right: calc(var(--space-24) * -1);
-    width: 96px;
-  }
+/* 03 Thư viện ảnh: title beside the filter chips and polaroids */
+.page-home .hp-samples {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-48);
 }
 
-/* 04 Đánh giá: horizontal carousel of taped paper cards */
+.page-home .hp-samples__layout {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.page-home .hp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.page-home .hp-filters button {
+  min-height: 2.75rem;
+  padding: var(--space-4) var(--space-16);
+  font: inherit;
+  color: var(--color-text);
+  background-color: rgba(255, 253, 249, 0.5);
+  border: 1px solid #c9a48f;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.page-home .hp-filters button:hover {
+  border-color: var(--color-primary);
+}
+
+.page-home .hp-filters button[aria-pressed='true'] {
+  color: #fffdf9;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.page-home .hp-filters button:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+.page-home .hp-samples__grid {
+  list-style: none;
+  display: grid;
+  gap: var(--space-32) var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.page-home .hp-sample {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-12) var(--space-12) var(--space-16);
+  background-color: #fffefb;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 2px 8px rgba(60, 42, 22, 0.2);
+}
+
+.page-home .hp-sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+
+.page-home .hp-sample figcaption {
+  padding-top: var(--space-12);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.page-home .hp-sample small {
+  display: block;
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* 04 Đánh giá: taped cards, moved by the arrows */
+.page-home .reviews-section {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-48);
+}
+
 .page-home .review-carousel {
-  position: relative;
+  margin-top: var(--space-8);
 }
 
-/* overflow: hidden, so no scrollbar of its own; padding keeps tapes and tilt visible */
+/* overflow: hidden, not auto: the page has one scrollbar. The padding keeps tape and shadow visible. */
 .page-home .review-carousel__viewport {
-  position: relative;
   overflow: hidden;
-  padding: var(--space-24) var(--space-8) var(--space-16);
+  margin: 0 calc(var(--space-8) * -1);
+  padding: var(--space-16) var(--space-8) var(--space-24);
 }
 
 .page-home .review-carousel__track {
   list-style: none;
   display: flex;
-  gap: var(--space-32);
+  gap: var(--space-24);
 }
 
 .page-home .review-card {
   position: relative;
   flex: 0 0 100%;
   padding: var(--space-24);
-  background-color: #f7f2e8;
-  background-image: linear-gradient(180deg, #fbf8f2 0%, #f4eee2 100%);
-  border: 1px solid rgba(45, 33, 24, 0.1);
-  box-shadow:
-    0 2px 4px rgba(45, 33, 24, 0.06),
-    0 10px 22px -8px rgba(45, 33, 24, 0.2);
-}
-
-.page-home .review-card--tilt-left {
-  transform: rotate(-0.6deg);
-}
-
-.page-home .review-card--tilt-right {
-  transform: rotate(0.6deg);
-}
-
-.page-home .review-card__tape {
-  position: absolute;
-  top: calc(var(--space-12) * -1);
-  left: var(--space-32);
-  width: 88px;
-  height: 22px;
-  clip-path: polygon(
-    4px 0%,
-    100% 0%,
-    calc(100% - 4px) 25%,
-    100% 50%,
-    calc(100% - 4px) 75%,
-    100% 100%,
-    4px 100%,
-    0% 75%,
-    4px 50%,
-    0% 25%
-  );
-  transform: rotate(-2deg);
-}
-
-.page-home .review-card__tape--pink {
-  background-color: rgba(236, 184, 190, 0.85);
-}
-
-.page-home .review-card__tape--kraft {
-  left: auto;
-  right: var(--space-48);
-  width: 120px;
-  background-color: rgba(196, 160, 120, 0.8);
-  transform: rotate(1.5deg);
-}
-
-.page-home .review-card__tape--sage {
-  background-color: var(--color-washi-sage);
+  background-color: #fcf9ee;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 8px rgba(60, 42, 22, 0.16);
 }
 
 .page-home .review-card__author {
   display: flex;
   align-items: flex-start;
   gap: var(--space-12);
-  margin-bottom: var(--space-12);
 }
 
 .page-home .review-card__avatar {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  border-radius: var(--radius-full);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-primary);
-  color: #fbf8f2;
+  border-radius: var(--radius-full);
   font-weight: 600;
-  font-size: 0.9375rem;
+  color: #fffdf9;
+  background-color: var(--color-brand-hover);
 }
 
 .page-home .review-card__name {
-  font-weight: 700;
-  color: var(--color-text);
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.page-home .review-card__meta {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-  font-variant-numeric: lining-nums;
+.page-home .review-card__service {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border-radius: var(--radius-full);
+  background-color: #efe0d0;
 }
 
-.page-home .review-card__text {
-  color: var(--color-text);
+.page-home .review-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: var(--space-12) 0 var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.page-home .review-card__stars {
+  display: inline-flex;
+}
+
+.page-home .review-card__stars svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #b97a16;
+  stroke-width: 1.6;
+}
+
+.page-home .review-card__stars .is-on {
+  fill: #e5a12e;
 }
 
 .page-home .review-carousel__controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-12);
-  margin-top: var(--space-16);
+  gap: var(--space-16);
 }
 
 .page-home .review-carousel__btn {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-16);
-  font: inherit;
-  font-weight: 600;
-  color: var(--color-primary);
-  background-color: #fbf8f2;
-  border: 1.5px solid var(--color-primary);
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #6f451f;
+  background-color: transparent;
+  border: 1.5px solid #a58a6c;
   border-radius: var(--radius-full);
   cursor: pointer;
 }
 
 .page-home .review-carousel__btn:hover {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary-hover);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .page-home .review-carousel__btn:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+  border-radius: var(--radius-full);
 }
 
-.page-home .review-carousel__status {
-  min-width: 8rem;
-  text-align: center;
-  color: var(--color-text-muted);
-  font-variant-numeric: lining-nums;
+.page-home .review-carousel__dots {
+  display: inline-flex;
+  gap: var(--space-8);
+}
+
+.page-home .review-carousel__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: #d8c8b0;
+}
+
+.page-home .review-carousel__dots .is-current {
+  background-color: var(--color-primary);
+}
+
+/* Closing call to action */
+.page-home .hp-cta-wrap {
+  padding-bottom: var(--space-48);
+}
+
+.page-home .hp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  background-color: rgba(246, 226, 214, 0.45);
+  border: 1px solid #dcc3b2;
+  border-radius: var(--radius-lg);
+}
+
+.page-home .hp-cta h2 {
+  margin-bottom: var(--space-4);
+  font-size: 1.625rem;
+}
+
+@media (max-width: 767px) {
+  .page-home .hp-service__packages a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .page-home .hp-service__packages li::before {
+    top: 1.75rem;
+  }
 }
 
 @media (min-width: 768px) {
-  .page-home .samples-board {
+  .page-home .hp-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .page-home .hp-samples__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-home .hp-services__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .page-home .review-card {
-    flex-basis: calc((100% - var(--space-32)) / 2);
+    flex-basis: calc((100% - var(--space-24)) / 2);
   }
 }
 
 @media (min-width: 1024px) {
-  .page-home .samples-board {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .page-home .hp-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-48);
   }
-}
 
-/* Hero collage centre frame: photo instead of PA#2's large pink "L"; the initial becomes a tag */
-.page-home .center-photo-content {
-  position: relative;
-  overflow: hidden;
-}
+  .page-home .hp-step__arrow {
+    display: block;
+  }
 
-.page-home .center-photo-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  .page-home .hp-samples__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--space-32);
+  }
 
-.page-home .center-photo-initial--tag {
-  position: absolute;
-  top: 6%;
-  left: 6%;
-  width: 4.5cqw;
-  aspect-ratio: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-full);
-  background-color: #fbf8f2;
-  box-shadow: var(--shadow-paper);
-  font-size: 2.6cqw;
+  .page-home .hp-filters {
+    justify-content: flex-end;
+  }
+
+  .page-home .hp-hero__grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .page-home .hp-services {
+    padding-left: var(--space-80);
+    padding-right: var(--space-80);
+  }
+
+  .page-home .hp-services__star {
+    display: block;
+    position: absolute;
+    left: calc(var(--space-64) * -1);
+    top: 0;
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.3;
+  }
 }

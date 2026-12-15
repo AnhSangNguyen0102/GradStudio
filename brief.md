@@ -525,3 +525,17 @@ By hand: Reviewed SELF_ASSESSMENT_REPORT.md and AI-LOG.md, and filled in the rem
 Kiểm tra và khởi động dự án, tiến độ hiện tại
 
 Follow-up: Sửa lỗi cuộn ngang
+
+Follow-up: (a PowerShell session pasted without other words: the whole FRONTEND.md section 2 block run at once in one terminal; the output is not repeated here. Errors: `EADDRINUSE :::3001`, `MOCK_MODE=slow` and `PORT=3001` not recognized, `npm ci` EPERM on the rolldown binding, `'vite' is not recognized`.)
+
+Follow-up: Có, sửa đi
+
+Follow-up: (screenshot of the home page: "Không thể tải danh mục studio" in section 01) và mất mục 3
+
+## Prompt S25 — 2026-12-10 20:41
+
+(Four mock-up images attached: hero and header; "01 Dịch vụ" cards, sent twice; "04 Đánh giá" with the call-to-action band and footer.)
+
+Điều chỉnh lại giao diện như hình ảnh được cung cấp
+
+Follow-up: (mock-up image attached: "02 Quy trình" and "03 Thư viện ảnh") chỉnh thêm hai mục này nữa
