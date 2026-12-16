@@ -1069,3 +1069,14 @@ Kept: `docs/api/01-auth.md` updated with 7 demo accounts, HS256 JWT (exp ≤ 24h
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U11 — 10-admin, S4, S1 — Admin accounts, settings, and Superadmin role checks
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `10-admin` (Superadmin accounts & studio settings) with S4 role authorization; full text in brief.md Prompt U11.
+Commits: a2d59bc (contract update), 1d45831 (red tests + `--no-file-parallelism` for DB tests), e6bbc03 (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/10-admin.md`: pass; `npx vitest run --no-file-parallelism` after red test commit `1d45831`: 4 failed in `test/10-admin.test.js` (404), 12 passed; `npm test` after implementation `e6bbc03`: 5 files, 16 passed; `git diff 1d45831 -- server/test docs/api`: empty; `git diff 0487f51 -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/data/admin.repo.js server/src/routes/admin.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/10-admin.md` updated to include `u-staff3` and JWT auth with `## Changes`; `server/test/10-admin.test.js` (4 tests covering S4 401/403 for `thao`/`linh` + 200/201 for `superadmin`, S1 SQLi on `?role=`, `POST /api/admin/accounts` 400/409 + hashed password + sign-in of created account, `PUT /api/settings` 400 validation); `vitest run --no-file-parallelism` in `server/package.json` so DB-seeding test files do not race; `server/src/data/admin.repo.js` (parameterised queries, never returning `password_hash`) and `server/src/routes/admin.routes.js` mounted at `/api/admin` and `/api/settings`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
