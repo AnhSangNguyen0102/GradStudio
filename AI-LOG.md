@@ -1012,3 +1012,16 @@ Kept: four torn paper notes with arrows (arrows from 1024 px, where the four sit
 Changed: the sample frame was 4:3 and cut the film strip of the class picture (screenshot at 1280 px), now 6:5; `HomeDecor.jsx` and the old home styles in `pa2-scrapbook.css` were no longer used and were removed.
 Rejected: from the mock-up: photos of people (drawn instead); the title "Khoảnh khắc thật" (the pictures are drawings, so "thật" would be untrue), with a line saying they are illustrations; the short captions and the chip names "Kỷ yếu" and "Chân dung / CV" (captions and service names come from the API).
 By hand: (person to fill in)
+
+## PA#4
+
+### 2026-12-16 — Prompt U6 — none — Read the PA#4 rubric, scaffold server/, PA#4 rules in CLAUDE.md
+
+Tool: Antigravity (Claude Opus 5.5)
+Asked for: Read the PA#4 rubric and say what Huy must do; confirm whether the server skeleton needs tests first; create a new branch, scaffold the server and record it in brief.md, AI-LOG.md and CLAUDE.md; full text in brief.md Prompt U6.
+Commits: 153373b (server scaffold), plus the commit that adds this entry; branch `feat/server-scaffold` from `dev` at b308b16
+Checks run: `pdftotext PA4-rubric-express-back-end.pdf`: read in full; in `server/`: `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 1 file, 3 tests passed (unknown `/api` path → 404 `NOT_FOUND`; broken JSON → 400 `VALIDATION_ERROR` with `fields.body`; no stack trace, no `X-Powered-By`); `PORT=3999 node src/index.js` + curl `/api/nope`: 404 in the error shape; `npx prettier --check server`: pass. Not run: no database yet, so no seed or DB test.
+Kept: answer that the rubric only checks "test first" for tests named R1–R9 / S1–S5, so the rule-free skeleton is committed without a red test, while S1, S2, S3 and the JWT checks get their red test first; `server/` with Express 5, `pg`, Vitest + Supertest, `createApp()` in `src/app.js`, `src/index.js` listening on `PORT`, one env module `src/config.js` (PORT, DATABASE_URL only), one error handler in the contract error shape, `src/db/pool.js`, `.env.example`; CLAUDE.md rewritten for PA#4 (deliverables, server stack, `npm ci --ignore-scripts` rule, NEVER list for secrets/CORS/string queries/editing tests/role from body, a "Tests first" section, how done is checked, AI-LOG heading `## PA#4`, `git diff -- docs/api server/test mock` after each task); brief.md reset for PA#4 as the rubric asks.
+Changed: `git checkout -b` first failed (the sandbox mounts `.git` read-only); rerun with permission. No `/api/health` endpoint was added, since it is not in `docs/api/`; the skeleton test uses an unknown path and broken JSON instead.
+Rejected: `JWT_SECRET` check and CORS left out of the skeleton on purpose: they belong to S2 and S3 and must arrive after their red test.
+By hand: (person to fill in)
