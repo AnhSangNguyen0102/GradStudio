@@ -1,10 +1,29 @@
-// The only module that reads process.env. Every other module imports from here.
-// Rule-specific variables (JWT_SECRET, CORS_ORIGIN, UPLOAD_DIR, gateway, SMTP, APP_NOW)
-// are added together with the test that requires them.
+import fs from 'node:fs';
+import path from 'node:path';
 
-const env = process.env;
+// The only module that reads process.env. Every other module imports from here.
+// Load .env from the current working directory when present (never overrides existing env vars).
+const envFile = path.resolve(process.cwd(), '.env');
+if (fs.existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
+
+export function requireJwtSecret(env = process.env) {
+  const secret = typeof env.JWT_SECRET === 'string' ? env.JWT_SECRET.trim() : '';
+  if (!secret) {
+    throw new Error('Missing required environment variable: JWT_SECRET');
+  }
+  return secret;
+}
 
 export const config = {
-  port: Number(env.PORT) || 3001,
-  databaseUrl: env.DATABASE_URL,
+  get port() {
+    return Number(process.env.PORT) || 3001;
+  },
+  get databaseUrl() {
+    return process.env.DATABASE_URL;
+  },
+  get jwtSecret() {
+    return requireJwtSecret();
+  },
 };

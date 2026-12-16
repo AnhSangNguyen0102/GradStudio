@@ -1,5 +1,12 @@
 import { createApp } from './app.js';
-import { config } from './config.js';
+import { config, requireJwtSecret } from './config.js';
+
+try {
+  requireJwtSecret();
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
 
 const app = createApp();
 
