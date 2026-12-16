@@ -1,6 +1,7 @@
 import express from 'express';
 import { corsMiddleware } from './middleware/cors.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
+import { authRouter } from './routes/auth.routes.js';
 
 // Builds the Express app without listening, so tests can send requests with supertest.
 export function createApp() {
@@ -11,6 +12,7 @@ export function createApp() {
 
   const api = express.Router();
   // Resource routers (docs/api/01-auth.md ... 10-admin.md) are mounted here.
+  api.use('/auth', authRouter);
   app.use('/api', api);
 
   app.use('/api', notFoundHandler);
