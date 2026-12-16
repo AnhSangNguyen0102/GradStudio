@@ -1036,3 +1036,14 @@ Kept: `server/test/s2-config.test.js` spawning `src/index.js` from `os.tmpdir()`
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U8 — none — Install bcryptjs and jsonwebtoken in server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `bcryptjs` and `jsonwebtoken` in `server/`; full text in brief.md Prompt U8.
+Commits: (committed together with this entry)
+Checks run: `cd server && npm install bcryptjs jsonwebtoken`: added 16 packages, 0 vulnerabilities (`bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`); `rm -rf node_modules && npm ci --ignore-scripts --offline`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 3 files, 6 passed; `npx prettier --check server/package.json brief.md AI-LOG.md`: pass; `git diff 41fceaa -- docs/api server/test mock`: empty.
+Kept: `bcryptjs@^3.0.3` and `jsonwebtoken@^9.0.3` added to `server/package.json` and `server/package-lock.json`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

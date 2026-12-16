@@ -22,3 +22,7 @@ Chạy npm test thấy đỏ → commit test.
 Code kiểm tra JWT_SECRET trong server/src/config.js + thêm vào server/.env.example → chạy xanh → commit code.
 S3 (CORS từ CORS_ORIGIN):
 Viết test kiểm tra Origin: http://attacker.example không bị echo và không có *, đồng thời origin trong CORS_ORIGIN được phép → chạy đỏ → commit → code → commit.
+
+## Prompt U8 — 2026-12-16 09:48
+
+Cài bcryptjs + jsonwebtoken
