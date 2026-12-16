@@ -1,6 +1,6 @@
 # 10 — Admin Accounts & System Settings (`/api/admin/accounts`, `/api/settings`)
 
-See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
+See [README.md](./README.md) for the base path (`/api`), shared error shape, and status codes, and [01-auth.md](./01-auth.md) for JWT authentication.
 
 ---
 
@@ -46,6 +46,13 @@ Content-Type: application/json
       "id": "u-tuan",
       "name": "Tuấn",
       "email": "tuan@gradstudio.test",
+      "role": "staff",
+      "isActive": true
+    },
+    {
+      "id": "u-staff3",
+      "name": "Hùng",
+      "email": "staff3@gradstudio.test",
       "role": "staff",
       "isActive": true
     }
@@ -357,3 +364,4 @@ Content-Type: application/json
 
 - 2026-12-01: Initial admin accounts and settings contract (620d361). Why: G11.
 - 2026-12-02: Accounts and settings moved from `mock/server.mjs` into `mock/data/accounts.json` and `mock/data/settings.json` (35e675d). No request or response change. Why: all initial story data lives in `mock/data/`.
+- 2026-12-16: Updated `GET /api/admin/accounts?role=staff` example to include PA#4 demo account `staff3` (`u-staff3`), and updated token reference to JWT. Why: PA#4 rubric adds `staff3` to seeded accounts and switches from PA#3 mock tokens to JWT.
