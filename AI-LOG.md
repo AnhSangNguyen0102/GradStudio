@@ -1047,3 +1047,14 @@ Kept: `bcryptjs@^3.0.3` and `jsonwebtoken@^9.0.3` added to `server/package.json`
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U9 — none — PostgreSQL 17 schema and idempotent npm run seed
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Start building the database schema and `npm run seed`; full text in brief.md Prompt U9.
+Commits: f462459 (schema + seed), plus the commit that adds this entry
+Checks run: `docker ps --filter name=postgres17`: Up; `cd server && npm run seed && npm run seed`: succeeded twice cleanly against PostgreSQL 17; `psql` row check: 7 users (`u-customer2`, `u-linh`, `u-mai`, `u-staff3`, `u-superadmin`, `u-thao`, `u-tuan`, all `password_hash` starting with `$2b$10$`), 2 rooms, 3 services, 4 packages, 3 extras, 3 samples, 8 reviews, 1 settings row; `npm test`: 3 files, 6 passed; `npx prettier --check server/src/db/seed.js server/src/db/seed-data.js server/src/config.js server/package.json brief.md AI-LOG.md`: pass; `git diff be75103 -- docs/api server/test mock`: empty; `git check-ignore -v server/.env`: ignored by `.gitignore:2`.
+Kept: `server/src/db/schema.sql` covering all 17 tables for the whole team (`users`, `rooms`, `services`, `packages`, `extras`, `samples`, `reviews`, `settings`, `conversations`, `proposals`, `messages`, `bookings`, `busy_blocks`, `payments`, `reminders`, `jobs`, `photos`); `server/src/db/seed-data.js` and transactional `TRUNCATE ... CASCADE` + insert in `server/src/db/seed.js` (`npm run seed` in `server/package.json`); `APP_NOW=2026-10-23T14:00` in `server/.env.example` and `config.appNow` in `server/src/config.js`.
+Changed: none.
+Rejected: `server/.env` and untracked `server/src/db/docker-compose.yml` were kept out of git (S2: no secrets or local compose passwords in commits).
+By hand: (person to fill in)

@@ -26,3 +26,7 @@ Viết test kiểm tra Origin: http://attacker.example không bị echo và khô
 ## Prompt U8 — 2026-12-16 09:48
 
 Cài bcryptjs + jsonwebtoken
+
+## Prompt U9 — 2026-12-16 10:34
+
+bắt đầu làm schema + npm run seed
