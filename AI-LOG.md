@@ -1025,3 +1025,14 @@ Kept: answer that the rubric only checks "test first" for tests named R1–R9 / 
 Changed: `git checkout -b` first failed (the sandbox mounts `.git` read-only); rerun with permission. No `/api/health` endpoint was added, since it is not in `docs/api/`; the skeleton test uses an unknown path and broken JSON instead.
 Rejected: `JWT_SECRET` check and CORS left out of the skeleton on purpose: they belong to S2 and S3 and must arrive after their red test.
 By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U7 — S2, S3 — Test-first JWT_SECRET startup check and CORS_ORIGIN middleware
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement S2 (JWT_SECRET required at startup, added to `.env.example`) and S3 (CORS restricted to `CORS_ORIGIN`, rejecting `http://attacker.example`), each following red test → commit → code → commit; full text in brief.md Prompt U7.
+Commits: 6f321a5 (S2 red test), 069327d (S2 code), 17b7628 (S3 red test), f444786 (S3 code), plus the commit that adds this entry
+Checks run: `npm test` after S2 red test: 1 failed (`S2 server refuses to start without JWT_SECRET and starts when JWT_SECRET is set`: `expected true to be false`), 3 passed; `npm test` after S2 code: 4 passed (2 files); `git diff 6f321a5..069327d -- server/test docs/api`: empty; `npm test` after S3 red test: 1 failed (`S3 rejects attacker origin and allows only the origin listed in CORS_ORIGIN`: `expected undefined to be 'http://localhost:4173'`), 5 passed; `npm test` after S3 code: 6 passed (3 files); `git diff 17b7628..f444786 -- server/test docs/api`: empty; `git diff 7cbb00c -- docs/api mock`: empty; `npx prettier --check server brief.md AI-LOG.md`: pass.
+Kept: `server/test/s2-config.test.js` spawning `src/index.js` from `os.tmpdir()` without `JWT_SECRET` (must exit non-zero with `JWT_SECRET` message) and with `JWT_SECRET` (must listen and answer HTTP); `requireJwtSecret()` in `server/src/config.js` (also loading `.env` via Node's built-in `process.loadEnvFile` when present) called in `server/src/index.js`; `server/test/s3-cors.test.js` checking attacker origin rejected, `CORS_ORIGIN` allowed with `Vary: Origin`, preflight `OPTIONS` 204, and empty `CORS_ORIGIN`; custom zero-dependency `server/src/middleware/cors.js` wired in `server/src/app.js`; `JWT_SECRET` and `CORS_ORIGIN` placeholders in `server/.env.example`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

@@ -13,3 +13,12 @@ Follow-up: Khung sv thi vcit test truoc dung ko
 Follow-up: ok, nho them vao brief, log va claud.md
 
 Follow-up: tao nhanh moi,nho them vao brief, log va claud.md
+
+## Prompt U7 — 2026-12-16 09:44
+
+S2 (thiếu JWT_SECRET):
+Viết test kiểm tra khi chạy server không có JWT_SECRET thì process phải thoát với mã lỗi kèm thông báo (kèm case có JWT_SECRET thì khởi động được).
+Chạy npm test thấy đỏ → commit test.
+Code kiểm tra JWT_SECRET trong server/src/config.js + thêm vào server/.env.example → chạy xanh → commit code.
+S3 (CORS từ CORS_ORIGIN):
+Viết test kiểm tra Origin: http://attacker.example không bị echo và không có *, đồng thời origin trong CORS_ORIGIN được phép → chạy đỏ → commit → code → commit.
