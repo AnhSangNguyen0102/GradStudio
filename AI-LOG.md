@@ -1058,3 +1058,14 @@ Kept: `server/src/db/schema.sql` covering all 17 tables for the whole team (`use
 Changed: none.
 Rejected: `server/.env` and untracked `server/src/db/docker-compose.yml` were kept out of git (S2: no secrets or local compose passwords in commits).
 By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U10 — 01-auth, S1, JWT — Contract update, red tests, and auth implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/01-auth.md` (add `customer2`, `staff3`, switch to JWT, add `## Changes`, commit first), then write red tests for `01-auth`, S1 (`' OR '1'='1`, `'; DROP TABLE users; --`), and JWT checks (`alg: none`, expired, wrong secret, edited payload, identical 401 for wrong password and unknown email), and implement them; full text in brief.md Prompt U10.
+Commits: 838a9c0 (contract update), f6f028a (red tests), 373fe2b (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/01-auth.md`: pass; `npm test` after red test commit `f6f028a`: 6 failed in `test/01-auth.test.js` (all 404 Not Found), 6 passed; `npm test` after implementation `373fe2b`: 4 files, 12 passed; `git diff f6f028a -- server/test docs/api`: empty; `git diff d0b578c -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/middleware/auth.js server/src/data/users.repo.js server/src/routes/auth.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/01-auth.md` updated with 7 demo accounts, HS256 JWT (exp ≤ 24h), and `## Changes`; `server/test/01-auth.test.js` (6 tests covering login + exp ≤ 24h + bcrypt hash check, validation 400, identical 401 for wrong password vs unknown email, S1 SQLi payloads + follow-up valid login, `/me` + all 5 bad-token 401 cases, `/logout` 204/401); `server/src/middleware/auth.js` (`signAccessToken`, `requireAuth` pinning `algorithms: ['HS256']`, `requireRole` reading role from verified token only); `server/src/data/users.repo.js` (parameterised `$1` queries); `server/src/routes/auth.routes.js` mounted at `/api/auth`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

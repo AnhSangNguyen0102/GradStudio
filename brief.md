@@ -30,3 +30,7 @@ Cài bcryptjs + jsonwebtoken
 ## Prompt U9 — 2026-12-16 10:34
 
 bắt đầu làm schema + npm run seed
+
+## Prompt U10 — 2026-12-16 10:42
+
+Làm 01-auth (JWT + S1): cập nhật docs/api/01-auth.md (thêm customer2, staff3 và JWT thay cho token-<userId>, ghi ## Changes, commit trước) → viết test đỏ cho 01-auth + S1 (' OR '1'='1, ; DROP TABLE users; --) + JWT (alg: none, hết hạn, sai secret, sửa payload, sai pass vs email không tồn tại trả cùng câu trả lời)
