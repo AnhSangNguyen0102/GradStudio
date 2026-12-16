@@ -1,0 +1,22 @@
+{
+  "name": "gradstudio-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GradStudio Express API (PA#4)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.12"
+  }
+}
