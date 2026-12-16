@@ -26,4 +26,11 @@ export const config = {
   get jwtSecret() {
     return requireJwtSecret();
   },
+  get corsOrigins() {
+    const raw = typeof process.env.CORS_ORIGIN === 'string' ? process.env.CORS_ORIGIN : '';
+    return raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0 && s !== '*');
+  },
 };

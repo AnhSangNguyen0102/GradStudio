@@ -1,10 +1,12 @@
 import express from 'express';
+import { corsMiddleware } from './middleware/cors.js';
 import { errorHandler, notFoundHandler } from './middleware/errors.js';
 
 // Builds the Express app without listening, so tests can send requests with supertest.
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  app.use(corsMiddleware);
   app.use(express.json({ limit: '100kb' }));
 
   const api = express.Router();
