@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node src/index.js",
+    "seed": "node src/db/seed.js",
     "test": "vitest run"
   },
   "dependencies": {

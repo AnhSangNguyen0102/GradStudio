@@ -33,4 +33,7 @@ export const config = {
       .map((s) => s.trim())
       .filter((s) => s.length > 0 && s !== '*');
   },
+  get appNow() {
+    return process.env.APP_NOW ? new Date(process.env.APP_NOW) : new Date();
+  },
 };
