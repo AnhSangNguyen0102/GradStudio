@@ -54,3 +54,10 @@ tạo luôn BACKEND.md
 ## Prompt H11 — 2026-12-17 14:36
 
 Trên nền khung server Huy vừa merge vào `dev`, tách nhánh `feat/pa4-hieu-backend` và khai báo đầy đủ các biến môi trường cho phần của tôi (S5 uploads, R9 SMTP reminders, R8 VNPay sandbox với `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) vào `server/.env.example`, nối getter đọc tập trung trong `server/src/config.js` (không fallback secret), ignore `server/uploads/`, và cập nhật danh sách biến trong `BACKEND.md` mục 2.
+
+## Prompt H12 — 2026-12-17 14:55
+
+Cập nhật hợp đồng API PA#4 phần của tôi (`docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md`) trước khi viết test và code:
+- Đổi xác nhận thanh toán từ endpoint mock `/complete` sang `POST /api/payments/vnpay-return` kiểm tra chữ ký HMAC-SHA512 trên Return URL và so số tiền với số server tự tính từ booking (R3, R4, R8), bổ sung điều kiện R6 cho đợt 70% (job `SHOOT` đã `DONE` và đã chọn ≥ 1 ảnh), và giữ ví dụ từ chối chữ ký sai cho chạy hợp đồng tĩnh.
+- Thêm `GET /api/bookings/{bookingId}/photos/{photoId}/file` trả file ảnh có kiểm tra JWT & quyền sở hữu kèm quy định magic bytes, giới hạn 5 MB, `UPLOAD_DIR`, `X-Content-Type-Options: nosniff` (S4, S5).
+- Chỉnh ví dụ trong `06`, `08`, `09` để mỗi file chạy độc lập được trên seed sạch (và vẫn chạy tuần tự được từ `01` đến `10`), ghi đầy đủ `## Changes` và thêm ghi chú phối hợp cho phần seed / R6 của Sang.

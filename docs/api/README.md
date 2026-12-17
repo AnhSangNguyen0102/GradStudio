@@ -9,13 +9,12 @@ This directory is the single source of truth between the React client (`client/`
 
 ## Authentication and roles
 
-- `POST /api/auth/login` validates demo credentials and returns a token and user object.
+- `POST /api/auth/login` validates credentials and returns a signed HS256 JWT (`exp` ≤ 24h) and user object. (The PA#3 mock used `token-<userId>`; PA#4 uses JWT signed with `JWT_SECRET`.)
 - Every other protected request sends the header:
   ```text
   Authorization: Bearer <token>
   ```
-- Tokens have the form `token-<userId>` (for example `token-u-linh`) so they remain valid across mock server restarts.
-- **Roles:** `customer`, `admin`, `staff`, `superadmin`.
+- **Roles:** `customer`, `admin`, `staff`, `superadmin`. Role and user ID are always read from the verified token.
 
 ## Error shape
 
@@ -44,7 +43,7 @@ Every error response across the entire API uses one JSON shape:
 | `200`  | OK                                                                                                 | Request succeeded and returns a JSON body.                                                                     |
 | `201`  | Created                                                                                            | Resource created successfully.                                                                                 |
 | `204`  | No Content                                                                                         | Action succeeded with no response body.                                                                        |
-| `400`  | `VALIDATION_ERROR`                                                                                 | Request body or query parameters fail validation (`fields` includes one Vietnamese message per invalid field). |
+| `400`  | `VALIDATION_ERROR` / `INVALID_SIGNATURE`                                                           | Request body or query parameters fail validation (`fields` included on `VALIDATION_ERROR`), or a payment gateway callback signature/amount fails verification (`INVALID_SIGNATURE`). |
 | `401`  | `UNAUTHENTICATED`                                                                                  | Missing or unknown `Authorization: Bearer <token>` header.                                                     |
 | `403`  | `FORBIDDEN`                                                                                        | Authenticated user has the wrong role or tries to access data that is not theirs.                              |
 | `404`  | `NOT_FOUND`                                                                                        | Requested resource does not exist.                                                                             |
@@ -110,19 +109,20 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 | `PATCH` | `/api/bookings/{id}/reschedule`                  | `admin`                                                    | `05-bookings.md`  |
 | `PATCH` | `/api/bookings/{id}/cancel`                      | `admin`                                                    | `05-bookings.md`  |
 | `PATCH` | `/api/bookings/{id}/delivery-link`               | `admin`                                                    | `05-bookings.md`  |
-| `GET`   | `/api/payments`                                  | `customer`, `admin`                                        | `06-payments.md`  |
-| `POST`  | `/api/payments`                                  | `customer`                                                 | `06-payments.md`  |
-| `GET`   | `/api/payments/{id}`                             | `customer` (owner), `admin`                                | `06-payments.md`  |
-| `POST`  | `/api/payments/{id}/complete`                    | `customer` (owner)                                         | `06-payments.md`  |
-| `GET`   | `/api/reminders`                                 | `customer` (owner), `admin`                                | `07-reminders.md` |
-| `PATCH` | `/api/reminders/{id}/read`                       | `customer` (owner)                                         | `07-reminders.md` |
-| `GET`   | `/api/jobs`                                      | `staff`, `admin`                                           | `08-jobs.md`      |
-| `GET`   | `/api/jobs/{id}`                                 | `staff` (assigned), `admin`                                | `08-jobs.md`      |
-| `PATCH` | `/api/jobs/{id}`                                 | `staff` (assigned), `admin`                                | `08-jobs.md`      |
-| `GET`   | `/api/bookings/{bookingId}/photos`               | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
-| `POST`  | `/api/bookings/{bookingId}/photos`               | `staff` (assigned), `admin`                                | `09-photos.md`    |
-| `PUT`   | `/api/bookings/{bookingId}/photos/selection`     | `customer` (owner)                                         | `09-photos.md`    |
-| `POST`  | `/api/bookings/{bookingId}/receive`              | `customer` (owner)                                         | `09-photos.md`    |
+| `GET`   | `/api/payments`                                           | `customer`, `admin`                                        | `06-payments.md`  |
+| `POST`  | `/api/payments`                                           | `customer`                                                 | `06-payments.md`  |
+| `GET`   | `/api/payments/{id}`                                      | `customer` (owner), `admin`                                | `06-payments.md`  |
+| `POST`  | `/api/payments/vnpay-return`                              | `customer` (owner)                                         | `06-payments.md`  |
+| `GET`   | `/api/reminders`                                          | `customer` (owner), `admin`                                | `07-reminders.md` |
+| `PATCH` | `/api/reminders/{id}/read`                                | `customer` (owner)                                         | `07-reminders.md` |
+| `GET`   | `/api/jobs`                                               | `staff`, `admin`                                           | `08-jobs.md`      |
+| `GET`   | `/api/jobs/{id}`                                          | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `PATCH` | `/api/jobs/{id}`                                          | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `GET`   | `/api/bookings/{bookingId}/photos`                        | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/photos`                        | `staff` (assigned), `admin`                                | `09-photos.md`    |
+| `GET`   | `/api/bookings/{bookingId}/photos/{photoId}/file`         | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
+| `PUT`   | `/api/bookings/{bookingId}/photos/selection`              | `customer` (owner)                                         | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/receive`                       | `customer` (owner)                                         | `09-photos.md`    |
 | `GET`   | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
 | `POST`  | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
 | `GET`   | `/api/settings`                                  | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
@@ -132,3 +132,4 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 
 - 2026-12-01: Contract entry point — base path, auth header, error shape, status codes, endpoint index (90655c9).
 - 2026-12-01: Endpoint index rows for chat, schedule and bookings (9ed650c) and for payments, reminders, jobs and photos (4957b69). Why: each member added the rows for their contract files.
+- 2026-12-17: PA#4 update — replaced `POST /api/payments/{id}/complete` with `POST /api/payments/vnpay-return` (VNPay sandbox Return URL signature check, R8), added `GET /api/bookings/{bookingId}/photos/{photoId}/file` (authenticated image serving, S4/S5), documented `INVALID_SIGNATURE` and JWT auth. Why: PA#4 real gateway and protected upload requirements.

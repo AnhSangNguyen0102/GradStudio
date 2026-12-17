@@ -1118,9 +1118,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Branch `feat/pa4-hieu-backend` off `dev` and configure placeholder env variables (`UPLOAD_DIR`, `SMTP_*`, `MAIL_FROM`, `VNP_*` with `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) in `server/.env.example`, central getters in `server/src/config.js` (no secret fallbacks), `server/.gitignore` for `uploads/`, and section 2 of `BACKEND.md`; full text in brief.md Prompt H11.
-Commits: (to be committed by Hiếu on `feat/pa4-hieu-backend`)
+Commits: 251b7f1
 Checks run: `node --check server/src/config.js`: exit 0; `git diff e114e81 -- docs/api server/test mock`: empty. Not run: `npm test` (PostgreSQL test container deferred until test phase).
 Kept: New branch `feat/pa4-hieu-backend` from `dev` (`e114e81`); placeholder env variables (`UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`) added to `server/.env.example` and documented in `BACKEND.md` section 2; matching read-only getters (`uploadDir`, `smtp`, `vnpay`, no fallback secrets) added to `server/src/config.js`; `server/.gitignore` ignoring `uploads/`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H12 — Contract (06–09) — Update PA#4 API contracts before tests and code
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/README.md` and `06-payments.md`–`09-photos.md` for PA#4 before writing tests/code: VNPay Return URL HMAC-SHA512 verification (`POST /api/payments/vnpay-return`), R6 shoot+selection gate on remainder payment, authenticated preview image serving (`GET /api/bookings/{bookingId}/photos/{photoId}/file`) with S5 magic-byte/size rules, standalone fresh-seed examples, `## Changes` entries, and coordination notes for Sang; full text in brief.md Prompt H12.
+Commits: (to be committed by Hiếu after review)
+Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoint row in `docs/api/README.md` against `06`–`09` examples and verified JSON syntax of every request/response block. Not run: live contract runner (server endpoints `06`–`09` not implemented yet).
+Kept: Updated `docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` with PA#4 JWT auth, VNPay Return URL contract (signed return tested via refusal examples + automated tests), R6 remainder prerequisites, S5/S4 authenticated photo file route, standalone fresh-seed examples (`GS-1021`, `GS-1023`, `pay-1023-deposit-1`, `rem-1023-1`, `job-1023-shoot`, `ph-1023-1`), `## Changes` log lines, and inline handoff notes for Sang's seed and R6 conventions.
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
