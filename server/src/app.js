@@ -1,0 +1,26 @@
+import express from 'express';
+import { corsMiddleware } from './middleware/cors.js';
+import { errorHandler, notFoundHandler } from './middleware/errors.js';
+import { adminRouter, settingsRouter } from './routes/admin.routes.js';
+import { authRouter } from './routes/auth.routes.js';
+import { catalogRouter } from './routes/catalog.routes.js';
+
+// Builds the Express app without listening, so tests can send requests with supertest.
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(corsMiddleware);
+  app.use(express.json({ limit: '100kb' }));
+
+  const api = express.Router();
+  // Resource routers (docs/api/01-auth.md ... 10-admin.md) are mounted here.
+  api.use('/auth', authRouter);
+  api.use(catalogRouter);
+  api.use('/admin', adminRouter);
+  api.use('/settings', settingsRouter);
+  app.use('/api', api);
+
+  app.use('/api', notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}

@@ -1012,3 +1012,82 @@ Kept: four torn paper notes with arrows (arrows from 1024 px, where the four sit
 Changed: the sample frame was 4:3 and cut the film strip of the class picture (screenshot at 1280 px), now 6:5; `HomeDecor.jsx` and the old home styles in `pa2-scrapbook.css` were no longer used and were removed.
 Rejected: from the mock-up: photos of people (drawn instead); the title "Khoảnh khắc thật" (the pictures are drawings, so "thật" would be untrue), with a line saying they are illustrations; the short captions and the chip names "Kỷ yếu" and "Chân dung / CV" (captions and service names come from the API).
 By hand: (person to fill in)
+
+## PA#4
+
+### 2026-12-16 — Prompt U6 — none — Read the PA#4 rubric, scaffold server/, PA#4 rules in CLAUDE.md
+
+Tool: Antigravity (Claude Opus 5.5)
+Asked for: Read the PA#4 rubric and say what Huy must do; confirm whether the server skeleton needs tests first; create a new branch, scaffold the server and record it in brief.md, AI-LOG.md and CLAUDE.md; full text in brief.md Prompt U6.
+Commits: 153373b (server scaffold), plus the commit that adds this entry; branch `feat/server-scaffold` from `dev` at b308b16
+Checks run: `pdftotext PA4-rubric-express-back-end.pdf`: read in full; in `server/`: `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 1 file, 3 tests passed (unknown `/api` path → 404 `NOT_FOUND`; broken JSON → 400 `VALIDATION_ERROR` with `fields.body`; no stack trace, no `X-Powered-By`); `PORT=3999 node src/index.js` + curl `/api/nope`: 404 in the error shape; `npx prettier --check server`: pass. Not run: no database yet, so no seed or DB test.
+Kept: answer that the rubric only checks "test first" for tests named R1–R9 / S1–S5, so the rule-free skeleton is committed without a red test, while S1, S2, S3 and the JWT checks get their red test first; `server/` with Express 5, `pg`, Vitest + Supertest, `createApp()` in `src/app.js`, `src/index.js` listening on `PORT`, one env module `src/config.js` (PORT, DATABASE_URL only), one error handler in the contract error shape, `src/db/pool.js`, `.env.example`; CLAUDE.md rewritten for PA#4 (deliverables, server stack, `npm ci --ignore-scripts` rule, NEVER list for secrets/CORS/string queries/editing tests/role from body, a "Tests first" section, how done is checked, AI-LOG heading `## PA#4`, `git diff -- docs/api server/test mock` after each task); brief.md reset for PA#4 as the rubric asks.
+Changed: `git checkout -b` first failed (the sandbox mounts `.git` read-only); rerun with permission. No `/api/health` endpoint was added, since it is not in `docs/api/`; the skeleton test uses an unknown path and broken JSON instead.
+Rejected: `JWT_SECRET` check and CORS left out of the skeleton on purpose: they belong to S2 and S3 and must arrive after their red test.
+By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U7 — S2, S3 — Test-first JWT_SECRET startup check and CORS_ORIGIN middleware
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement S2 (JWT_SECRET required at startup, added to `.env.example`) and S3 (CORS restricted to `CORS_ORIGIN`, rejecting `http://attacker.example`), each following red test → commit → code → commit; full text in brief.md Prompt U7.
+Commits: 6f321a5 (S2 red test), 069327d (S2 code), 17b7628 (S3 red test), f444786 (S3 code), plus the commit that adds this entry
+Checks run: `npm test` after S2 red test: 1 failed (`S2 server refuses to start without JWT_SECRET and starts when JWT_SECRET is set`: `expected true to be false`), 3 passed; `npm test` after S2 code: 4 passed (2 files); `git diff 6f321a5..069327d -- server/test docs/api`: empty; `npm test` after S3 red test: 1 failed (`S3 rejects attacker origin and allows only the origin listed in CORS_ORIGIN`: `expected undefined to be 'http://localhost:4173'`), 5 passed; `npm test` after S3 code: 6 passed (3 files); `git diff 17b7628..f444786 -- server/test docs/api`: empty; `git diff 7cbb00c -- docs/api mock`: empty; `npx prettier --check server brief.md AI-LOG.md`: pass.
+Kept: `server/test/s2-config.test.js` spawning `src/index.js` from `os.tmpdir()` without `JWT_SECRET` (must exit non-zero with `JWT_SECRET` message) and with `JWT_SECRET` (must listen and answer HTTP); `requireJwtSecret()` in `server/src/config.js` (also loading `.env` via Node's built-in `process.loadEnvFile` when present) called in `server/src/index.js`; `server/test/s3-cors.test.js` checking attacker origin rejected, `CORS_ORIGIN` allowed with `Vary: Origin`, preflight `OPTIONS` 204, and empty `CORS_ORIGIN`; custom zero-dependency `server/src/middleware/cors.js` wired in `server/src/app.js`; `JWT_SECRET` and `CORS_ORIGIN` placeholders in `server/.env.example`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U8 — none — Install bcryptjs and jsonwebtoken in server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `bcryptjs` and `jsonwebtoken` in `server/`; full text in brief.md Prompt U8.
+Commits: (committed together with this entry)
+Checks run: `cd server && npm install bcryptjs jsonwebtoken`: added 16 packages, 0 vulnerabilities (`bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`); `rm -rf node_modules && npm ci --ignore-scripts --offline`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 3 files, 6 passed; `npx prettier --check server/package.json brief.md AI-LOG.md`: pass; `git diff 41fceaa -- docs/api server/test mock`: empty.
+Kept: `bcryptjs@^3.0.3` and `jsonwebtoken@^9.0.3` added to `server/package.json` and `server/package-lock.json`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U9 — none — PostgreSQL 17 schema and idempotent npm run seed
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Start building the database schema and `npm run seed`; full text in brief.md Prompt U9.
+Commits: f462459 (schema + seed), plus the commit that adds this entry
+Checks run: `docker ps --filter name=postgres17`: Up; `cd server && npm run seed && npm run seed`: succeeded twice cleanly against PostgreSQL 17; `psql` row check: 7 users (`u-customer2`, `u-linh`, `u-mai`, `u-staff3`, `u-superadmin`, `u-thao`, `u-tuan`, all `password_hash` starting with `$2b$10$`), 2 rooms, 3 services, 4 packages, 3 extras, 3 samples, 8 reviews, 1 settings row; `npm test`: 3 files, 6 passed; `npx prettier --check server/src/db/seed.js server/src/db/seed-data.js server/src/config.js server/package.json brief.md AI-LOG.md`: pass; `git diff be75103 -- docs/api server/test mock`: empty; `git check-ignore -v server/.env`: ignored by `.gitignore:2`.
+Kept: `server/src/db/schema.sql` covering all 17 tables for the whole team (`users`, `rooms`, `services`, `packages`, `extras`, `samples`, `reviews`, `settings`, `conversations`, `proposals`, `messages`, `bookings`, `busy_blocks`, `payments`, `reminders`, `jobs`, `photos`); `server/src/db/seed-data.js` and transactional `TRUNCATE ... CASCADE` + insert in `server/src/db/seed.js` (`npm run seed` in `server/package.json`); `APP_NOW=2026-10-23T14:00` in `server/.env.example` and `config.appNow` in `server/src/config.js`.
+Changed: none.
+Rejected: `server/.env` and untracked `server/src/db/docker-compose.yml` were kept out of git (S2: no secrets or local compose passwords in commits).
+By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U10 — 01-auth, S1, JWT — Contract update, red tests, and auth implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/01-auth.md` (add `customer2`, `staff3`, switch to JWT, add `## Changes`, commit first), then write red tests for `01-auth`, S1 (`' OR '1'='1`, `'; DROP TABLE users; --`), and JWT checks (`alg: none`, expired, wrong secret, edited payload, identical 401 for wrong password and unknown email), and implement them; full text in brief.md Prompt U10.
+Commits: 838a9c0 (contract update), f6f028a (red tests), 373fe2b (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/01-auth.md`: pass; `npm test` after red test commit `f6f028a`: 6 failed in `test/01-auth.test.js` (all 404 Not Found), 6 passed; `npm test` after implementation `373fe2b`: 4 files, 12 passed; `git diff f6f028a -- server/test docs/api`: empty; `git diff d0b578c -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/middleware/auth.js server/src/data/users.repo.js server/src/routes/auth.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/01-auth.md` updated with 7 demo accounts, HS256 JWT (exp ≤ 24h), and `## Changes`; `server/test/01-auth.test.js` (6 tests covering login + exp ≤ 24h + bcrypt hash check, validation 400, identical 401 for wrong password vs unknown email, S1 SQLi payloads + follow-up valid login, `/me` + all 5 bad-token 401 cases, `/logout` 204/401); `server/src/middleware/auth.js` (`signAccessToken`, `requireAuth` pinning `algorithms: ['HS256']`, `requireRole` reading role from verified token only); `server/src/data/users.repo.js` (parameterised `$1` queries); `server/src/routes/auth.routes.js` mounted at `/api/auth`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-16 — Prompt U11 — 10-admin, S4, S1 — Admin accounts, settings, and Superadmin role checks
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `10-admin` (Superadmin accounts & studio settings) with S4 role authorization; full text in brief.md Prompt U11.
+Commits: a2d59bc (contract update), 1d45831 (red tests + `--no-file-parallelism` for DB tests), e6bbc03 (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/10-admin.md`: pass; `npx vitest run --no-file-parallelism` after red test commit `1d45831`: 4 failed in `test/10-admin.test.js` (404), 12 passed; `npm test` after implementation `e6bbc03`: 5 files, 16 passed; `git diff 1d45831 -- server/test docs/api`: empty; `git diff 0487f51 -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/data/admin.repo.js server/src/routes/admin.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/10-admin.md` updated to include `u-staff3` and JWT auth with `## Changes`; `server/test/10-admin.test.js` (4 tests covering S4 401/403 for `thao`/`linh` + 200/201 for `superadmin`, S1 SQLi on `?role=`, `POST /api/admin/accounts` 400/409 + hashed password + sign-in of created account, `PUT /api/settings` 400 validation); `vitest run --no-file-parallelism` in `server/package.json` so DB-seeding test files do not race; `server/src/data/admin.repo.js` (parameterised queries, never returning `password_hash`) and `server/src/routes/admin.routes.js` mounted at `/api/admin` and `/api/settings`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt U12 — 02-catalog, S1 — Public catalog endpoints and S1 serviceId filter validation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `02-catalog` (`GET /api/services`, `/api/packages`, `/api/packages/:id`, `/api/extras`, `/api/samples`, `/api/reviews`) with S1 validation on `?serviceId=`; full text in brief.md Prompt U12.
+Commits: 2878505 (red tests), 9885cac (implementation), plus the commit that adds this entry
+Checks run: `npm test` after red test commit `2878505`: 4 failed in `test/02-catalog.test.js` (404), 16 passed; `npm test` after implementation `9885cac`: 6 files, 20 passed; `git diff 2878505 -- server/test docs/api`: empty; `git diff ea29617 -- docs/api mock`: empty; `npx prettier --check server/src/app.js server/src/data/catalog.repo.js server/src/routes/catalog.routes.js server/test/02-catalog.test.js brief.md AI-LOG.md`: pass.
+Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints, `?serviceId=` filtering + 400 validation + 404 unknown package id, and S1 SQLi strings `' OR '1'='1` and `'; DROP TABLE packages; --`); `server/src/data/catalog.repo.js` (parameterised `$1` queries); `server/src/routes/catalog.routes.js` (`parseOptionalServiceId` checking `^[a-z0-9-]{2,64}$`) mounted on `/api` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

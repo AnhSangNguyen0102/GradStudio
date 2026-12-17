@@ -1,25 +1,29 @@
-# Project Rules – GradStudio (PA#3: React + Contract + Mock)
+# Project Rules – GradStudio (PA#4: Express back end + PA#3 front end)
 
-Read `brief.md` first, then `docs/api/` and `docs/DECISIONS.md`. These rules are mandatory. If a request conflicts with a rule, say so instead of silently ignoring the rule.
+Read `brief.md` first, then `PA4-rubric-express-back-end.pdf`, `docs/api/` and `docs/DECISIONS.md`. These rules are mandatory. If a request conflicts with a rule, say so instead of silently ignoring the rule.
 
 The PA#2 static pages live in `pa2/` and are frozen (tag `pa2`). Do not edit anything in `pa2/`.
 
-## PA#3 deliverables
+## PA#4 deliverables
 
-- `client/dist/` — production build committed after your last change (graders evaluate this build directly without running `npm`).
-- `mock/server.mjs` and `mock/data/` — standalone Node mock server and initial story data.
-- `docs/api/` — API contract (`README.md` and resource markdown files with examples and `## Changes`).
-- `CLAUDE.md` — project rules updated for React and the contract.
-- `FRONTEND.md` — team, how to run, demo accounts, routes table, decisions, libraries, not done.
-- `brief.md` — exact prompts given to the assistant for PA#3.
-- `AI-LOG.md` — log entries under `## PA#3` heading (PA#2 entries kept above).
-- `SELF_ASSESSMENT_REPORT.md` — self-assessment report for PA#3.
+- `server/` — Express server with its own `package.json` and committed `package-lock.json`; `server/src/` split into routes, middleware, data access, and ONE module that reads the environment (`server/src/config.js`); `server/test/`; `server/.env.example` listing every variable the server reads, with placeholders.
+- Schema/migrations in the repository and `npm run seed` (same state on an empty and on a seeded database), with the 7 demo accounts: `linh`, `customer2`, `thao`, `mai`, `tuan`, `staff3`, `superadmin`.
+- `docs/api/` — the contract, kept current; every change has its line under `## Changes`, committed before the code.
+- `client/dist/` — rebuilt against the real server (relative `/api` paths, 401 → sign-in with a message, server refusal reasons shown on screen).
+- `BACKEND.md` — sections 1–10 of the PA#4 rubric.
+- `brief.md` — exact prompts given to the assistant for PA#4 (replaces the PA#3 one, which stays in the history).
+- `AI-LOG.md` — log entries under `## PA#4` heading (earlier entries kept above).
+- `SELF_ASSESSMENT_REPORT.md` — for PA#4. `marking.env` (gateway sandbox credentials) goes beside the zip, never in git.
+- The PA#3 mock (`mock/`) may stay for front-end work; it is not marked in PA#4.
 
 ## Stack and commands
 
 - Client: React + Vite in `client/`, React Router with `BrowserRouter`, plain CSS using `client/src/styles/tokens.css`, no form library, no CSS framework. No new npm dependency without asking the team first.
 - API: `docs/api/` is the contract and the only source of truth. Base path `/api`, header `"Authorization: Bearer <token>"`.
-- Mock: `mock/server.mjs`, Node built-in modules only (`node:http`, `node:fs`...), port 3001 (`PORT` env, default 3001), `MOCK_MODE` = `normal` | `slow` | `error` | `empty`, data in `mock/data/`.
+- Server: Node 22 (grader runs `node:22-slim`), Express 5 in `server/`, ES modules, PostgreSQL 17 through `pg` (parameterised queries), `bcryptjs` for passwords, `jsonwebtoken` for JWT, Vitest + Supertest for tests. Reached only through `DATABASE_URL`; no cloud database, no database file in the repository. Listens on `PORT` on every interface (`app.listen(PORT)`), API under `/api`. `server/src/app.js` exports `createApp()` (no listen) for tests; `server/src/index.js` listens.
+- Server packages: only packages that work with `npm ci --ignore-scripts` (no native `bcrypt`, `sharp`, `better-sqlite3`, ORMs that download an engine). No new dependency without asking the team first.
+- Server commands (inside `server/`): `npm ci --ignore-scripts`, `npm run seed`, `npm start`, `npm test` (offline, on an empty database, under 5 minutes).
+- Mock (PA#3, kept for front-end work): `mock/server.mjs`, Node built-in modules only (`node:http`, `node:fs`...), port 3001 (`PORT` env, default 3001), `MOCK_MODE` = `normal` | `slow` | `error` | `empty`, data in `mock/data/`.
 - Proxy: The client calls only relative paths (`/api/...`). Vite proxies `/api` to `http://localhost:3001` in both `server.proxy` and `preview.proxy`.
 - Commands:
   - Mock server: `node mock/server.mjs`
@@ -30,7 +34,7 @@ The PA#2 static pages live in `pa2/` and are frozen (tag `pa2`). Do not edit any
 
 ## Contract first (`docs/api/`)
 
-- `docs/api/` is the contract between client and mock.
+- `docs/api/` is the contract between client and server (mock in PA#3, Express in PA#4).
 - Base path `/api`, header `Authorization: Bearer <token>`.
 - One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
 - `docs/api/README.md` specifies base path, auth header, error format, HTTP status codes, and an endpoint index table: method, path, allowed roles, and the file describing it.
@@ -58,7 +62,7 @@ The names, package, times, and prices follow the brief's example story:
 Business rules:
 
 - Clash check: two time ranges overlap when `a.start < b.end && b.start < a.end`.
-- Payments go through a test gateway route inside the app answered by the mock (offers success and failure buttons).
+- Payments go through a real gateway sandbox (VNPay); the server confirms a payment by checking the signature on the Return URL and compares the amount with the one it computes from the booking (R3, R8). Return URL: `http://localhost:4173/...`.
 - Signed-in user and token live in one React context, read via hook; protected routes redirect to sign-in and back; unauthorized roles are turned away.
 
 ## Content and data
@@ -92,15 +96,30 @@ Business rules:
 - Never use absolute URLs like `http://localhost:3001` in client code.
 - Never add demo controls (role switchers, "simulate" buttons). Changing role = sign out and sign in.
 - Never claim a check passed without pasting its real output.
+- Never commit `.env`, `marking.env` or any real secret; never a fallback secret in code (`process.env.JWT_SECRET || 'secret'`). Without `JWT_SECRET` the server stops with a message.
+- Never `cors()` with no options and never `Access-Control-Allow-Origin: *`; an allowed origin comes from `CORS_ORIGIN` only.
+- Never build a query from strings (template strings or `+`): request data always goes in as `$1, $2…` parameters; sort/filter field names are checked against an allow-list.
+- Never edit, weaken, skip (`.skip`, `.only`, todo) or delete a test, the contract or the seed to make something pass. If a test looks wrong, STOP and say so.
+- Never take the role (or user id) from the request body or query: it comes from the verified token (`jwt.verify`, never `jwt.decode`).
+- Never send a stack trace or an internal error message in a response; one error handler, one error shape.
+- Never trust a client amount, price or status: the server computes money (R3) and status changes (R6).
+- Never store an upload under the client's file name or trust its declared type: check size and first bytes, make up the name, keep files in `UPLOAD_DIR` outside `server/src/`.
+
+## Tests first (PA#4)
+
+- Infrastructure with no rule in it (package.json, app skeleton, db pool, error handler, test runner) may be committed without a red test first.
+- Every rule R1–R9 and flaw S1–S5: write the test, run it, see it FAIL for the right reason, COMMIT it; only then write the code that makes it pass, in a later commit.
+- Name each test with its id first: `R3 deposit amount comes from the package`, `S2 server refuses to start without JWT_SECRET`. Each test sends real HTTP requests to the app (Supertest on `createApp()`).
+- A test must not pass on an endpoint that does not exist yet: in the same test, include a request that must SUCCEED (e.g. correct sign-in returns 200 with a token) next to the request that must be refused.
+- After every assistant change run `git diff -- server/test docs/api`; any change there that was not asked for is rejected and logged.
+- Commit before each request to the assistant, so each of its changes is its own diff.
 
 ## How done is checked
 
-- Walk steps G1–G11 with the demo accounts.
-- Restart the mock in normal, slow, error and empty modes and reopen each data screen.
-- Open every route directly after sign-in and after a reload.
-- Check 360, 768 and 1280 px (no sideways scroll, tap targets ≥ 44 px).
-- Run contract-check against a fresh mock.
-- W3C checker on rendered HTML of main screens (0 errors).
+- In `server/`, from a clean copy: `rm -rf node_modules && npm ci --ignore-scripts`, copy `.env.example` to `.env` (set `DATABASE_URL`, a long random `JWT_SECRET`), `npm test` on an empty database, then `npm run seed && npm start` on a fresh database (seed run twice gives the same state).
+- Send every example in `docs/api/` (contract-check against the real server) and every check in `BACKEND.md` section 5.
+- Walk G1–G11 from `client/dist/` (`npx vite preview`) on the real server with the network off; restart the server without seeding and the data is still there; restart with another `JWT_SECRET` and pages send the user to sign-in with a message.
+- Front end: open every route directly after sign-in and after a reload; check 360, 768 and 1280 px (no sideways scroll, tap targets ≥ 44 px).
 
 ## Git
 
@@ -123,9 +142,9 @@ At the START of every task:
 
 At the END of every task, BEFORE your final reply:
 
-4. Run `git diff --stat <start>` and `git diff <start> -- docs/api mock`.
-   If docs/api/ or mock/ changed and the task did not explicitly ask for it, revert those changes and record it under Rejected.
-5. Append ONE entry at the end of AI-LOG.md, under the `## PA#3` heading (create the heading once if it is missing; never edit or reorder entries above it):
+4. Run `git diff --stat <start>` and `git diff <start> -- docs/api server/test mock`.
+   If docs/api/, server/test/ or mock/ changed and the task did not explicitly ask for it, revert those changes and record it under Rejected.
+5. Append ONE entry at the end of AI-LOG.md, under the `## PA#4` heading (create the heading once if it is missing; never edit or reorder entries above it):
 
 ```md
 ### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
@@ -135,7 +154,7 @@ Asked for: <one sentence; full text in brief.md Prompt <prefix><n>>
 Commits: <short hashes of the commits made in this task>
 Checks run: <each check and its REAL result, e.g. "MOCK_MODE=empty on /khach/lich-chup: EmptyState shown", "git diff -- docs/api mock: empty">
 Kept: <what was delivered as written>
-Changed: <what was wrong, WHICH CHECK caught it (mock mode, mock request log, route opened directly, git diff -- docs/api mock, width, contract-check), and what was done>
+Changed: <what was wrong, WHICH CHECK caught it (a named test such as "S4 customer2 cannot read GS-1024", a request, git diff -- server/test docs/api, contract-check), and what was done>
 Rejected: <what was thrown away and why>
 By hand: (person to fill in)
 ```
