@@ -1146,3 +1146,14 @@ Kept: `multer@^2.5.0` and `nodemailer@^10.6.7` in `server/package.json` and `ser
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H14 — 08-jobs, S4, S1 — Staff jobs red tests and implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) following test-first workflow with independent DB test fixtures, S4 staff ownership enforcement (`staff3` denied on `GS-1024`), S1 parameterised filter validation, and 409 status guard; full text in brief.md Prompt H14.
+Commits: 47f087c (red tests), plus implementation commit by Hiếu
+Checks run: `npm test --prefix server` after red test commit `47f087c`: 1 failed (`test/08-jobs.test.js`: 4/4 failed with 404 Not Found), 6 passed (20/24); `npm test --prefix server` after implementation: 7 files, 24/24 passed (9.78s); `git diff 47f087c -- server/test docs/api mock`: empty.
+Kept: `server/test/helpers/fixtures.js` (`ON CONFLICT DO UPDATE` fixture helpers independent of story seed); `server/test/08-jobs.test.js` (4 tests covering S4 ownership, staff vs admin scoping, S1 SQLi query filters, 400/404/409 validation); `server/src/data/jobs.repo.js` (parameterised `$1` queries + aggregated photo counts); `server/src/routes/jobs.routes.js` mounted at `/api/jobs` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

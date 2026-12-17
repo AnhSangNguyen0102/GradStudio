@@ -4,6 +4,7 @@ import { errorHandler, notFoundHandler } from './middleware/errors.js';
 import { adminRouter, settingsRouter } from './routes/admin.routes.js';
 import { authRouter } from './routes/auth.routes.js';
 import { catalogRouter } from './routes/catalog.routes.js';
+import { jobsRouter } from './routes/jobs.routes.js';
 
 // Builds the Express app without listening, so tests can send requests with supertest.
 export function createApp() {
@@ -16,6 +17,7 @@ export function createApp() {
   // Resource routers (docs/api/01-auth.md ... 10-admin.md) are mounted here.
   api.use('/auth', authRouter);
   api.use(catalogRouter);
+  api.use('/jobs', jobsRouter);
   api.use('/admin', adminRouter);
   api.use('/settings', settingsRouter);
   app.use('/api', api);

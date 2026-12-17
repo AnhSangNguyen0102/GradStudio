@@ -65,3 +65,9 @@ Cập nhật hợp đồng API PA#4 phần của tôi (`docs/api/README.md`, `06
 ## Prompt H13 — 2026-12-17 15:05
 
 Cài `multer` (xử lý upload `multipart/form-data` cho S5) và `nodemailer` (gửi email nhắc lịch SMTP cho R9) trong `server/`, kiểm tra toàn bộ `server/node_modules` không có gói nào dùng install script (`preinstall`/`install`/`postinstall`), kiểm tra cài lại sạch với `npm ci --ignore-scripts --offline`, dựng container PostgreSQL 17 cục bộ (`postgres:17`) để chạy thử bộ test hiện có (`npm test`).
+
+## Prompt H14 — 2026-12-17 15:17
+
+Triển khai `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) theo quy trình test đỏ trước rồi mới code:
+- Viết helper fixture DB độc lập trong `server/test/helpers/fixtures.js` và bộ test đỏ `server/test/08-jobs.test.js` (kiểm tra S4 với `staff3` không đọc/sửa được job của `GS-1024`, nhân viên chỉ thấy job của mình, S1 chặn SQLi trên `?status=`, `?bookingId=`, `?staffId=`, validation 400, 404 và 409 khi booking không ở `BOOKED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/data/jobs.repo.js` (truy vấn có tham số `$1`, tính `selectedPhotoCount`/`previewPhotoCount`) và `server/src/routes/jobs.routes.js`, gắn vào `server/src/app.js`, giữ nguyên file test và hợp đồng.
