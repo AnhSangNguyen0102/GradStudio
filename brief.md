@@ -71,3 +71,9 @@ Cài `multer` (xử lý upload `multipart/form-data` cho S5) và `nodemailer` (g
 Triển khai `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) theo quy trình test đỏ trước rồi mới code:
 - Viết helper fixture DB độc lập trong `server/test/helpers/fixtures.js` và bộ test đỏ `server/test/08-jobs.test.js` (kiểm tra S4 với `staff3` không đọc/sửa được job của `GS-1024`, nhân viên chỉ thấy job của mình, S1 chặn SQLi trên `?status=`, `?bookingId=`, `?staffId=`, validation 400, 404 và 409 khi booking không ở `BOOKED`), chạy đỏ rồi commit riêng.
 - Viết `server/src/data/jobs.repo.js` (truy vấn có tham số `$1`, tính `selectedPhotoCount`/`previewPhotoCount`) và `server/src/routes/jobs.routes.js`, gắn vào `server/src/app.js`, giữ nguyên file test và hợp đồng.
+
+## Prompt H15 — 2026-12-17 15:36
+
+Triển khai `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) theo quy trình test đỏ trước rồi mới code:
+- Viết bộ test đỏ `server/test/09-photos.test.js` kiểm tra S5 (chặn file > 5 MB và file HTML/PDF đổi đuôi `photo.jpg` gửi `image/jpeg` mà không lưu rác vào `UPLOAD_DIR`, nhận JPEG/PNG/WebP thật và khử đường dẫn `../../index.js`, phục vụ kèm `Content-Type: image/...` và `X-Content-Type-Options: nosniff`), S4 (`401` anonymous, `403` `customer2` và `staff3`), R5 (chỉ chủ booking chọn `1..maxSelectable` ảnh duy nhất thuộc booking), và R6 (`/receive` chặn thiếu 70% hoặc thiếu `finalFileUrl`, khóa sau `COMPLETED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/lib/uploads.js`, `server/src/data/photos.repo.js`, `server/src/routes/photos.routes.js`, bổ sung `withTransaction` vào `server/src/db/pool.js` và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.

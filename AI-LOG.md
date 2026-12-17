@@ -1151,9 +1151,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Implement `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) following test-first workflow with independent DB test fixtures, S4 staff ownership enforcement (`staff3` denied on `GS-1024`), S1 parameterised filter validation, and 409 status guard; full text in brief.md Prompt H14.
-Commits: 47f087c (red tests), plus implementation commit by Hiếu
+Commits: 47f087c (red tests), bd206a4 (implementation)
 Checks run: `npm test --prefix server` after red test commit `47f087c`: 1 failed (`test/08-jobs.test.js`: 4/4 failed with 404 Not Found), 6 passed (20/24); `npm test --prefix server` after implementation: 7 files, 24/24 passed (9.78s); `git diff 47f087c -- server/test docs/api mock`: empty.
 Kept: `server/test/helpers/fixtures.js` (`ON CONFLICT DO UPDATE` fixture helpers independent of story seed); `server/test/08-jobs.test.js` (4 tests covering S4 ownership, staff vs admin scoping, S1 SQLi query filters, 400/404/409 validation); `server/src/data/jobs.repo.js` (parameterised `$1` queries + aggregated photo counts); `server/src/routes/jobs.routes.js` mounted at `/api/jobs` in `server/src/app.js`.
 Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H15 — 09-photos, S5, S4, R5, R6 — Preview uploads, protected image serving, selection, and delivery receipt
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) following test-first workflow for S5 (magic bytes, 5 MB limit, `UPLOAD_DIR` random filenames, `nosniff`), S4 ownership, R5 selection limits, and R6 `/receive` gates; full text in brief.md Prompt H15.
+Commits: 919db52 (red tests), plus implementation commit by Hiếu
+Checks run: `npm test --prefix server` after red test commit `919db52`: 1 failed (`test/09-photos.test.js`: 4/4 failed with 404), 7 passed (24/28); first green attempt failed 2/4 upload tests (`500` on `NOT NULL` constraint for `photos.uploaded_by`); after fixing uploader name lookup via `findUserById(req.user.id)`, `npm test --prefix server`: 8 files, 28/28 passed (12.11s); `git diff 919db52 -- server/test docs/api mock`: empty.
+Kept: `server/test/09-photos.test.js` (4 tests for S5, S4, R5, R6 using an isolated temp `UPLOAD_DIR`); `withTransaction` helper in `server/src/db/pool.js`; `server/src/lib/uploads.js` (magic-byte detection for JPEG/PNG/WebP, 5 MB limit, UUID disk filenames strictly inside `UPLOAD_DIR`, rollback cleanup on DB error, and minimal seeded-image fallback); `server/src/data/photos.repo.js`; `server/src/routes/photos.routes.js` mounted on `/api/bookings` in `server/src/app.js`.
+Changed: Two assistant mistakes caught by test runs and fixed — (1) during red test authoring, the R5 fixture initially used `srv-chan-dung-cv` instead of `srv-chan-dung`, hitting `bookings_service_id_fkey` before commit and corrected against `seed-data.js`; (2) during implementation, `POST /api/bookings/:bookingId/photos` assumed `req.user.name` existed on the JWT payload, causing `null value in column "uploaded_by"` (`500`) on upload tests, fixed by looking up the uploader's display name via `findUserById(req.user.id)` in `users.repo.js`.
 Rejected: none.
 By hand: (person to fill in)
