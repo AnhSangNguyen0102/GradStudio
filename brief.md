@@ -38,3 +38,7 @@ Làm 01-auth (JWT + S1): cập nhật docs/api/01-auth.md (thêm customer2, staf
 ## Prompt U11 — 2026-12-16 10:59
 
 làm 10-admin (S4 + phân quyền)
+
+## Prompt U12 — 2026-12-17 08:55
+
+viet 02-catalog (GET /api/services, /api/packages, /api/packages/:id, /api/extras, /api/samples, /api/reviews + S1 cho ?serviceId=),

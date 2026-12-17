@@ -1080,3 +1080,14 @@ Kept: `docs/api/10-admin.md` updated to include `u-staff3` and JWT auth with `##
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt U12 — 02-catalog, S1 — Public catalog endpoints and S1 serviceId filter validation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `02-catalog` (`GET /api/services`, `/api/packages`, `/api/packages/:id`, `/api/extras`, `/api/samples`, `/api/reviews`) with S1 validation on `?serviceId=`; full text in brief.md Prompt U12.
+Commits: 2878505 (red tests), 9885cac (implementation), plus the commit that adds this entry
+Checks run: `npm test` after red test commit `2878505`: 4 failed in `test/02-catalog.test.js` (404), 16 passed; `npm test` after implementation `9885cac`: 6 files, 20 passed; `git diff 2878505 -- server/test docs/api`: empty; `git diff ea29617 -- docs/api mock`: empty; `npx prettier --check server/src/app.js server/src/data/catalog.repo.js server/src/routes/catalog.routes.js server/test/02-catalog.test.js brief.md AI-LOG.md`: pass.
+Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints, `?serviceId=` filtering + 400 validation + 404 unknown package id, and S1 SQLi strings `' OR '1'='1` and `'; DROP TABLE packages; --`); `server/src/data/catalog.repo.js` (parameterised `$1` queries); `server/src/routes/catalog.routes.js` (`parseOptionalServiceId` checking `^[a-z0-9-]{2,64}$`) mounted on `/api` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
