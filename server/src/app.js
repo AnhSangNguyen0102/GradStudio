@@ -5,6 +5,7 @@ import { adminRouter, settingsRouter } from './routes/admin.routes.js';
 import { authRouter } from './routes/auth.routes.js';
 import { catalogRouter } from './routes/catalog.routes.js';
 import { jobsRouter } from './routes/jobs.routes.js';
+import { paymentsRouter } from './routes/payments.routes.js';
 import { photosRouter } from './routes/photos.routes.js';
 import { remindersRouter } from './routes/reminders.routes.js';
 
@@ -20,6 +21,7 @@ export function createApp() {
   api.use('/auth', authRouter);
   api.use(catalogRouter);
   api.use('/bookings', photosRouter);
+  api.use('/payments', paymentsRouter);
   api.use('/reminders', remindersRouter);
   api.use('/jobs', jobsRouter);
   api.use('/admin', adminRouter);

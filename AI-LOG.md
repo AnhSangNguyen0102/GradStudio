@@ -1173,9 +1173,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Implement `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) and the R9 SMTP email reminder dispatcher (`npm run reminders`) following test-first workflow with S4 ownership checks, S1 query validation, `APP_NOW` reference time, idempotency on re-run, and skipping `CANCELLED` bookings; full text in brief.md Prompt H16.
-Commits: ec49f3f (red tests), plus implementation commit by Hiếu
+Commits: ec49f3f (red tests), 50bd33a (implementation)
 Checks run: `npm test --prefix server` after red test commit `ec49f3f`: 1 failed (`test/07-reminders.test.js`: 3/3 failed — 404 and missing `src/scripts/send-reminders.js`), 8 passed (28/31); `npm test --prefix server` after implementation: 9 files, 31/31 passed (14.38s); `git diff ec49f3f -- server/test docs/api mock`: empty.
 Kept: `server/test/07-reminders.test.js` (3 tests with an in-process `node:net` SMTP sink testing real `nodemailer` delivery offline); `server/src/data/reminders.repo.js` (parameterised `$1` queries joining `bookings` to always skip `CANCELLED` rows); `server/src/lib/mailer.js` (`nodemailer` transport configured via `config.smtp`); `server/src/routes/reminders.routes.js` mounted at `/api/reminders`; `server/src/scripts/send-reminders.js` and `"reminders"` script in `server/package.json`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H17 — 06-payments, R3, R4, R6, R8, S4, S1 — VNPay sandbox payments, transactional clash re-check, and shared schedule helper
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) and shared `server/src/lib/schedule.js` clash helper (with handoff note for Sang) following test-first workflow for R3, R4, R6, R8, S4, and S1; full text in brief.md Prompt H17.
+Commits: 1458621 (red tests), plus implementation commit by Hiếu
+Checks run: `npm test --prefix server` after red test commit `1458621`: 1 failed (`test/06-payments.test.js`: 5/5 failed with 404), 9 passed (31/36); `npm test --prefix server` after implementation: 10 files, 36/36 passed (17.64s); `git diff 1458621 -- server/test docs/api mock`: empty.
+Kept: `server/test/06-payments.test.js` (5 tests covering R3 server-side amounts, R4 free vs clashed deposit confirmation, R6 remainder shoot+selection gate, R8 HMAC-SHA512 verification, altered-amount refusal, cancelled payment, and duplicate-callback idempotency, plus S4 and S1); `server/src/lib/schedule.js` (reusable `busy_blocks` overlap checker with `excludeBookingId` and handoff note for Sang); `server/src/lib/vnpay.js` (VNPay v2.1.0 URL builder and constant-time HMAC-SHA512 return verifier); `server/src/data/payments.repo.js` (transactional `FOR UPDATE` confirmation creating `busy_blocks`, `jobs`, and `reminders`); `server/src/routes/payments.routes.js` mounted at `/api/payments` in `server/src/app.js`.
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
