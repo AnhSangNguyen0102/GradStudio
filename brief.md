@@ -46,3 +46,7 @@ viet 02-catalog (GET /api/services, /api/packages, /api/packages/:id, /api/extra
 ## Prompt U13 — 2026-12-17 09:08
 
 làm tiếp phần Front end (401 + hiện lỗi server)
+
+## Prompt U14 — 2026-12-17 09:12
+
+tạo luôn BACKEND.md
