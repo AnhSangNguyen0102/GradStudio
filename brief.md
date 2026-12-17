@@ -89,3 +89,11 @@ Triển khai `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/rea
 Triển khai `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) cùng helper kiểm tra trùng lịch dùng chung `server/src/lib/schedule.js` (ghi chú handoff cho Sang ở R1/R7) theo quy trình test đỏ trước rồi mới code:
 - Viết bộ test đỏ `server/test/06-payments.test.js` kiểm tra R3 (bỏ qua `amount`/`price` từ client), R4 (tái kiểm tra trùng nhân sự/phòng trên `busy_blocks` trong transaction khi xác nhận cọc: trống thì chuyển `BOOKED` + chèn `busy_blocks`, `jobs`, `reminders`; trùng thì trả `409 SLOT_CONFLICT` giữ nguyên `PENDING_DEPOSIT`), R6 (đợt 70% chỉ mở khi `SHOOT` job `DONE` và đã chọn ≥ 1 ảnh), R8 (chặn chữ ký giả / sửa `vnp_Amount` với `400 INVALID_SIGNATURE`, hủy trên VNPay giữ nguyên booking, callback gửi trùng 2 lần xử lý idempotent không nhân đôi dòng), S4 và S1; chạy đỏ rồi commit riêng.
 - Viết `server/src/lib/schedule.js`, `server/src/lib/vnpay.js` (ký & kiểm tra HMAC-SHA512 constant-time theo chuẩn VNPay sandbox), `server/src/data/payments.repo.js`, `server/src/routes/payments.routes.js`, và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.
+
+## Prompt H18 — 2026-12-17 16:07
+
+Cập nhật phần giao diện front end tương ứng cho PA#4 và hoàn thiện các mục của tôi trong `BACKEND.md`:
+- Thêm trang `client/src/pages/customer/PaymentReturnPage.jsx` cho tuyến `/thanh-toan/ket-qua` trong `client/src/App.jsx` để chuyển tiếp tham số `vnp_*` lên `POST /api/payments/vnpay-return` và hiển thị lỗi rõ ràng từ server khi có sự cố chữ ký hoặc trùng lịch.
+- Cập nhật `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, `BookingGalleryPage.jsx` để chuyển hướng ngoài trình duyệt (`window.location.assign`) tới URL VNPay sandbox và hiển thị thông báo khi khách hủy giao dịch (`cancelled`).
+- Thêm `apiFetchBlob` trong `client/src/api/client.js` và `ProtectedPhotoImg` trong `BookingGalleryPage.jsx` để tải ảnh preview qua endpoint có JWT (`Authorization: Bearer <token>`) kèm dọn `URL.revokeObjectURL`.
+- Chạy `oxlint` và build lại `client/dist/`, sau đó điền đầy đủ bảng kiểm tra và hướng dẫn cho phần của tôi trong `BACKEND.md` (mục 5 cho R4–R6, R8, R9, S4 `06`–`09`, S5; mục 6 Uploads; mục 8 Payments & reminders; mục 10 trạng thái hiện tại).

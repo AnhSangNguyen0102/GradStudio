@@ -132,6 +132,39 @@ export async function apiFetch(path, options = {}) {
   return data;
 }
 
+export async function apiFetchBlob(path, options = {}) {
+  const { skipAuthRedirect = false, signal } = options;
+  const url = normalizeApiPath(path);
+  const headers = {};
+  const token = authHandlers.getToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  let response;
+  try {
+    response = await fetch(url, { method: 'GET', headers, signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    throw new ApiError('Không thể tải tệp từ máy chủ. Vui lòng thử lại.', {
+      status: 0,
+      code: 'NETWORK_ERROR',
+    });
+  }
+
+  if (!response.ok) {
+    if (response.status === 401 && !skipAuthRedirect) {
+      authHandlers.onUnauthorized('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+    }
+    throw new ApiError('Không thể tải ảnh preview.', {
+      status: response.status,
+      code: response.status === 401 ? 'UNAUTHENTICATED' : 'SERVER_ERROR',
+    });
+  }
+
+  return response.blob();
+}
+
 export const api = {
   get: (path, options) => apiFetch(path, { ...options, method: 'GET' }),
   post: (path, body, options) => apiFetch(path, { ...options, method: 'POST', body }),

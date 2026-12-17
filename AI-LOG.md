@@ -1184,9 +1184,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Implement `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) and shared `server/src/lib/schedule.js` clash helper (with handoff note for Sang) following test-first workflow for R3, R4, R6, R8, S4, and S1; full text in brief.md Prompt H17.
-Commits: 1458621 (red tests), plus implementation commit by Hiếu
+Commits: 1458621 (red tests), 0259ad2 (implementation)
 Checks run: `npm test --prefix server` after red test commit `1458621`: 1 failed (`test/06-payments.test.js`: 5/5 failed with 404), 9 passed (31/36); `npm test --prefix server` after implementation: 10 files, 36/36 passed (17.64s); `git diff 1458621 -- server/test docs/api mock`: empty.
 Kept: `server/test/06-payments.test.js` (5 tests covering R3 server-side amounts, R4 free vs clashed deposit confirmation, R6 remainder shoot+selection gate, R8 HMAC-SHA512 verification, altered-amount refusal, cancelled payment, and duplicate-callback idempotency, plus S4 and S1); `server/src/lib/schedule.js` (reusable `busy_blocks` overlap checker with `excludeBookingId` and handoff note for Sang); `server/src/lib/vnpay.js` (VNPay v2.1.0 URL builder and constant-time HMAC-SHA512 return verifier); `server/src/data/payments.repo.js` (transactional `FOR UPDATE` confirmation creating `busy_blocks`, `jobs`, and `reminders`); `server/src/routes/payments.routes.js` mounted at `/api/payments` in `server/src/app.js`.
 Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H18 — Client VNPay & JWT gallery, BACKEND.md — Front-end payment return/auth photos and BACKEND.md sections 5, 6, 8
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `client/` for VNPay external redirect, `/thanh-toan/ket-qua` return verification page, and JWT-authenticated preview photo loading; rebuild `client/dist/`; complete Hiếu's sections in `BACKEND.md` (section 5 rows & runnable checks for R4–R6, R8, R9, S4 `06`–`09`, S5; section 6 Uploads; section 8 Payments & reminders; section 10 status); full text in brief.md Prompt H18.
+Commits: (committed together with this entry by Hiếu)
+Checks run: `npm ci --prefix client --ignore-scripts`: 28 packages, 0 vulnerabilities; first `npm run lint --prefix client` caught 2 new `react(set-state-in-effect)` warnings in `PaymentReturnPage.jsx` and `BookingGalleryPage.jsx` (6 warnings, 0 errors); after refactoring both to derive initial state instead of calling `setState` synchronously in `useEffect`, `npm run lint --prefix client`: 0 errors, 4 pre-existing PA#3 warnings (0 new warnings); `npm run build --prefix client`: built `client/dist/` in 392ms; `npm test --prefix server`: 10 files, 36/36 passed; `git diff 0259ad2 -- server/test docs/api mock`: empty.
+Kept: `apiFetchBlob` in `client/src/api/client.js`; `client/src/pages/customer/PaymentReturnPage.jsx` mounted at `/thanh-toan/ket-qua` in `client/src/App.jsx`; external `window.location.assign` redirect + `cancelled` notice handling in `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, and `BookingGalleryPage.jsx`; `ProtectedPhotoImg` in `BookingGalleryPage.jsx` loading protected preview images with Bearer token + object URL cleanup; rebuilt `client/dist/`; completed Hiếu's sections (5, 6, 8, 10) in `BACKEND.md`.
+Changed: Assistant initially called `setState` synchronously inside `useEffect` in both `PaymentReturnPage.jsx` (missing `vnp_*` params check) and `ProtectedPhotoImg` in `BookingGalleryPage.jsx` (non-API `src` branch); `oxlint` flagged both with `react(set-state-in-effect)`, fixed by deriving `vnpParams` via `useMemo` for initial state and deriving `imgSrc` during render.
 Rejected: none.
 By hand: (person to fill in)

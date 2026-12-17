@@ -4,8 +4,38 @@ import { AppShell } from '../../components/AppShell';
 import { BannerNotice, EmptyState, ErrorState, LoadingState } from '../../components/StatePanel';
 import { Button, Card, StatusBadge } from '../../components';
 import { useAuth } from '../../context/useAuth';
+import { apiFetchBlob } from '../../api/client';
 import { apiRequest, formatVnd, PAYMENT_STATUS_LABELS, roleHomePath } from '../../lib/api';
 import './BookingGalleryPage.css';
+
+function ProtectedPhotoImg({ src, alt, className }) {
+  const isProtectedApi = typeof src === 'string' && src.startsWith('/api/');
+  const [blobUrl, setBlobUrl] = useState('');
+
+  useEffect(() => {
+    if (!isProtectedApi) return undefined;
+
+    const controller = new AbortController();
+    let objectUrl = '';
+
+    apiFetchBlob(src, { signal: controller.signal })
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob);
+        setBlobUrl(objectUrl);
+      })
+      .catch(() => {
+        // Ignore abort or load errors; alt text stays visible.
+      });
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isProtectedApi, src]);
+
+  const imgSrc = isProtectedApi ? blobUrl || undefined : src;
+  return <img src={imgSrc} alt={alt} className={className} />;
+}
 
 export default function BookingGalleryPage() {
   // Route is /bookings/:code/gallery; the booking code is the booking id (e.g. GS-1024).
@@ -55,11 +85,14 @@ export default function BookingGalleryPage() {
               title: 'Thanh toán 70% còn lại thành công',
               message: `Đã thanh toán ${formatVnd(p.amount)} cho ${p.bookingId}.`,
             });
-          } else if (p?.status === 'failed') {
+          } else if (p?.status === 'failed' || p?.status === 'cancelled') {
             setPaymentNotice({
               variant: 'error',
-              title: 'Thanh toán 70% chưa thành công',
-              message: `${p.failureReason || 'Giao dịch thất bại.'} Bạn có thể thử thanh toán lại.`,
+              title:
+                p.status === 'cancelled'
+                  ? 'Đã hủy thanh toán 70% còn lại'
+                  : 'Thanh toán 70% chưa thành công',
+              message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Bạn có thể thử thanh toán lại.`,
             });
           }
         } catch {
@@ -163,7 +196,12 @@ export default function BookingGalleryPage() {
           returnPath: `/bookings/${gallery.bookingId}/gallery`,
         },
       });
-      navigate(res.payment.gatewayUrl);
+      const url = res.payment.gatewayUrl;
+      if (/^https?:\/\//i.test(url)) {
+        window.location.assign(url);
+      } else {
+        navigate(url);
+      }
     } catch (err) {
       setReceiveError(err?.message || 'Không thể khởi tạo thanh toán 70% còn lại.');
       setPayingRemainder(false);
@@ -285,7 +323,7 @@ export default function BookingGalleryPage() {
                       const checkId = `photo-pick-${photo.id}`;
                       return (
                         <Card key={photo.id} variant="polaroid" as="article">
-                          <img
+                          <ProtectedPhotoImg
                             src={photo.url}
                             alt={photo.caption || `Ảnh preview ${photo.filename}`}
                             className="photo-card__img"

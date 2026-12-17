@@ -10,6 +10,7 @@ import BookingGalleryPage from './pages/customer/BookingGalleryPage';
 import CustomerBookingDetailPage from './pages/customer/CustomerBookingDetailPage';
 import CustomerChatPage from './pages/customer/CustomerChatPage';
 import MyBookingsPage from './pages/customer/MyBookingsPage';
+import PaymentReturnPage from './pages/customer/PaymentReturnPage';
 import TestPaymentPage from './pages/customer/TestPaymentPage';
 import HomePage from './pages/public/HomePage';
 import LoginPage from './pages/public/LoginPage';
@@ -61,6 +62,14 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={['customer', 'staff', 'admin']}>
                 <BookingGalleryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/thanh-toan/ket-qua"
+            element={
+              <ProtectedRoute allowedRoles={['customer']}>
+                <PaymentReturnPage />
               </ProtectedRoute>
             }
           />

@@ -67,11 +67,14 @@ export function CustomerBookingDetailPage() {
                     ? `Đã ghi nhận cọc ${formatVnd(p.amount)} cho ${p.bookingId}. Lịch chụp đã chuyển sang Đã đặt lịch.`
                     : `Đã thanh toán phần còn lại ${formatVnd(p.amount)} cho ${p.bookingId}.`,
               });
-            } else if (p?.status === 'failed') {
+            } else if (p?.status === 'failed' || p?.status === 'cancelled') {
               setPaymentNotice({
                 variant: 'error',
-                title: 'Thanh toán cọc chưa thành công',
-                message: `${p.failureReason || 'Giao dịch thất bại.'} Booking ${p.bookingId} vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.`,
+                title:
+                  p.status === 'cancelled'
+                    ? 'Đã hủy thanh toán'
+                    : 'Thanh toán cọc chưa thành công',
+                message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Booking ${p.bookingId} vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.`,
               });
             }
           } catch {
@@ -119,7 +122,12 @@ export function CustomerBookingDetailPage() {
           returnPath: `/lich-chup-cua-toi/${encodeURIComponent(code || bookingId)}`,
         },
       });
-      navigate(res.payment.gatewayUrl);
+      const url = res.payment.gatewayUrl;
+      if (/^https?:\/\//i.test(url)) {
+        window.location.assign(url);
+      } else {
+        navigate(url);
+      }
     } catch (err) {
       setActionError(err?.message || 'Không thể tạo phiên thanh toán.');
       setPayingBookingId(null);

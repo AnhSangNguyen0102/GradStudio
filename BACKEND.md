@@ -76,24 +76,24 @@ Seeded by `npm run seed` (idempotent: running on an empty or already-seeded data
 
 ## 5. Rules and checks
 
-> **TODO (Sang & Hiếu):** Fill in rows for R1–R9, S4 (bookings/chat/jobs/photos), and S5 as each rule is implemented. Huy's checks (S1, S2, S3, and S4 for Superadmin endpoints) are filled below.
+> **TODO (Sang):** Fill in rows and checks for R1, R2, R3 (booking creation), R7, and S4 (`03-chat`/`05-bookings`). Huy's checks (S1–S3, S4 Superadmin) and Hiếu's checks (R4–R6, R8, R9, S4 `06`–`09`, S5) are filled below.
 
-| Rule / Flaw                                          | Enforced in                                                                                                                                                                     | Proved by test                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1 — Clash check by person and room                  | _(TODO — Sang)_                                                                                                                                                                 | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                             |
-| R2 — Booking only after customer agrees              | _(TODO — Sang)_                                                                                                                                                                 | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                             |
-| R3 — Server decides the money                        | _(TODO — Sang)_                                                                                                                                                                 | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                             |
-| R4 — Deposit holds the slot                          | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
-| R5 — Photo choice                                    | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
-| R6 — Steps in order                                  | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
-| R7 — Changes and cancellations                       | _(TODO — Sang)_                                                                                                                                                                 | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                             |
-| R8 — Real payment gateway                            | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
-| R9 — Reminder e-mails                                | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
-| S1 — Parameterised queries & allow-lists             | `server/src/data/users.repo.js`, `server/src/data/catalog.repo.js`, `server/src/data/admin.repo.js`, `server/src/routes/catalog.routes.js`, `server/src/routes/admin.routes.js` | `S1 sign-in rejects SQL injection strings (' OR '1'='1, '; DROP TABLE users; --) without 500`, `S1 catalog ?serviceId= filters reject SQL injection strings (' OR '1'='1, '; DROP TABLE packages; --) without 500`, `S1 GET /api/admin/accounts?role= rejects SQL injection strings (' OR '1'='1, '; DROP TABLE users; --)` |
-| S2 — No secret in code or git; `JWT_SECRET` required | `server/src/config.js`, `server/src/index.js`, `server/.env.example`                                                                                                            | `S2 server refuses to start without JWT_SECRET and starts when JWT_SECRET is set`                                                                                                                                                                                                                                           |
-| S3 — CORS restricted to `CORS_ORIGIN`                | `server/src/middleware/cors.js`, `server/src/config.js`, `server/src/app.js`                                                                                                    | `S3 rejects attacker origin and allows only the origin listed in CORS_ORIGIN`, `S3 sends no Access-Control-Allow-Origin header when CORS_ORIGIN is empty`                                                                                                                                                                   |
-| S4 — Role & ownership checks                         | `server/src/middleware/auth.js`, `server/src/routes/admin.routes.js` _(+ TODO Sang & Hiếu)_                                                                                     | `S4 thao and linh cannot manage admin accounts or change settings (403) while superadmin can` _(+ TODO Sang & Hiếu)_                                                                                                                                                                                                        |
-| S5 — Safe uploads                                    | _(TODO — Hiếu)_                                                                                                                                                                 | _(TODO — Hiếu)_                                                                                                                                                                                                                                                                                                             |
+| Rule / Flaw                                          | Enforced in                                                                                                                                                                                                                                                                  | Proved by test                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1 — Clash check by person and room                  | `server/src/lib/schedule.js` _(+ TODO Sang)_                                                                                                                                                                                                                                 | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| R2 — Booking only after customer agrees              | _(TODO — Sang)_                                                                                                                                                                                                                                                              | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| R3 — Server decides the money                        | `server/src/routes/payments.routes.js`, `server/src/data/payments.repo.js` _(+ TODO Sang for bookings/proposals)_                                                                                                                                                            | `R3 & S4 & S1: creates signed VNPay session ignoring client amount/price, enforces ownership, and validates filters` _(+ TODO Sang)_                                                                                                                                                                                                                                                                                                                                               |
+| R4 — Deposit holds the slot                          | `server/src/data/payments.repo.js`, `server/src/lib/schedule.js`, `server/src/routes/payments.routes.js`                                                                                                                                                                     | `R4 confirmed deposit when slots are free transitions booking to BOOKED + DEPOSIT_PAID and creates busy_blocks, jobs, and reminder`, `R4 confirmed deposit when a staff or room slot was taken in the meantime returns 409 SLOT_CONFLICT and keeps booking PENDING_DEPOSIT`                                                                                                                                                                                                        |
+| R5 — Photo choice                                    | `server/src/routes/photos.routes.js`, `server/src/data/photos.repo.js`                                                                                                                                                                                                       | `R5 photo selection enforces owner-only, booking membership, uniqueness, and package editedPhotos limit`                                                                                                                                                                                                                                                                                                                                                                           |
+| R6 — Steps in order                                  | `server/src/routes/payments.routes.js`, `server/src/data/payments.repo.js`, `server/src/routes/photos.routes.js`                                                                                                                                                             | `R6 remainder 70% is refused until SHOOT job is DONE and >=1 photo is selected, then marks booking FULLY_PAID`, `R6 /receive refuses unpaid remainder or missing finalFileUrl, completes when both present, and refuses repeat`                                                                                                                                                                                                                                                    |
+| R7 — Changes and cancellations                       | _(TODO — Sang)_                                                                                                                                                                                                                                                              | _(TODO — Sang)_                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| R8 — Real payment gateway                            | `server/src/lib/vnpay.js`, `server/src/routes/payments.routes.js`, `server/src/data/payments.repo.js`                                                                                                                                                                        | `R3 & S4 & S1: creates signed VNPay session ignoring client amount/price, enforces ownership, and validates filters`, `R8 refuses tampered signature and altered amount (400), leaves booking unchanged on cancelled payment, and handles duplicate callback idempotently`                                                                                                                                                                                                          |
+| R9 — Reminder e-mails                                | `server/src/scripts/send-reminders.js`, `server/src/lib/mailer.js`, `server/src/data/reminders.repo.js`, `server/src/routes/reminders.routes.js`                                                                                                                             | `R9 sends due reminder e-mails via SMTP using APP_NOW, prevents duplicates on re-run, and skips CANCELLED bookings`                                                                                                                                                                                                                                                                                                                                                                |
+| S1 — Parameterised queries & allow-lists             | `server/src/data/{users,catalog,admin,jobs,photos,reminders,payments}.repo.js`, `server/src/routes/{catalog,admin,jobs,reminders,payments}.routes.js`                                                                                                                        | `S1 sign-in rejects SQL injection strings ...`, `S1 catalog ?serviceId= filters ...`, `S1 GET /api/admin/accounts?role= ...`, `S1 GET /api/jobs filters reject SQL injection strings ...`, `S1 GET /api/reminders?bookingId= rejects SQL injection strings ...`, `R3 & S4 & S1: creates signed VNPay session ...`                                                                                                                                                                    |
+| S2 — No secret in code or git; `JWT_SECRET` required | `server/src/config.js`, `server/src/index.js`, `server/.env.example`                                                                                                                                                                                                         | `S2 server refuses to start without JWT_SECRET and starts when JWT_SECRET is set`                                                                                                                                                                                                                                                                                                                                                                                                  |
+| S3 — CORS restricted to `CORS_ORIGIN`                | `server/src/middleware/cors.js`, `server/src/config.js`, `server/src/app.js`                                                                                                                                                                                                 | `S3 rejects attacker origin and allows only the origin listed in CORS_ORIGIN`, `S3 sends no Access-Control-Allow-Origin header when CORS_ORIGIN is empty`                                                                                                                                                                                                                                                                                                                         |
+| S4 — Role & ownership checks                         | `server/src/middleware/auth.js`, `server/src/routes/{admin,jobs,photos,reminders,payments}.routes.js` _(+ TODO Sang)_                                                                                                                                                        | `S4 thao and linh cannot manage admin accounts or change settings (403) while superadmin can`, `S4 staff3 cannot read or update GS-1024 job while assigned staff and admin can`, `S4 ownership: anonymous (401), customer2 (403), and unassigned staff3 (403) are blocked from gallery, file, and upload`, `S4 enforces customer ownership, admin read-all, staff/superadmin 403, and owner-only mark-as-read`, `R3 & S4 & S1: creates signed VNPay session ...` _(+ TODO Sang)_ |
+| S5 — Safe uploads                                    | `server/src/lib/uploads.js`, `server/src/routes/photos.routes.js`                                                                                                                                                                                                            | `S5 rejects >5 MB and spoofed HTML/PDF without storing, accepts JPEG/PNG/WebP and sanitizes ../../index.js`                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### S1 check
 
@@ -189,9 +189,95 @@ Content-Type: application/json
 {"error": {"code": "FORBIDDEN", "message": "Bạn không có quyền thực hiện thao tác này"}}
 ```
 
+### S4 check (Jobs & protected preview photos)
+
+```http
+PATCH /api/jobs/job-1023-shoot
+Authorization: Bearer {{token:staff3}}
+Content-Type: application/json
+
+{"status": "DONE"}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "Bạn không được phân công công việc này"}}
+```
+
+```http
+GET /api/bookings/GS-1023/photos/ph-1023-1/file
+Authorization: Bearer {{token:customer2}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error": {"code": "FORBIDDEN", "message": "Bạn không có quyền xem ảnh của booking này"}}
+```
+
+### S5 check (Spoofed HTML-as-JPEG and >5 MB uploads refused without storing)
+
+```sh
+# 1. HTML renamed photo.jpg sent as image/jpeg -> 400 VALIDATION_ERROR, not written to UPLOAD_DIR
+printf '<html><script>alert(1)</script></html>' > /tmp/photo.jpg
+curl -i -X POST http://localhost:3001/api/bookings/GS-1023/photos \
+  -H "Authorization: Bearer $TUAN_TOKEN" \
+  -F "file=@/tmp/photo.jpg;type=image/jpeg"
+
+# 2. 5 MB + 1 byte file -> 400 VALIDATION_ERROR, not written to UPLOAD_DIR
+node -e "const fs=require('fs'),b=Buffer.alloc(5242881);Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]).copy(b);fs.writeFileSync('/tmp/over5mb.png',b);"
+curl -i -X POST http://localhost:3001/api/bookings/GS-1023/photos \
+  -H "Authorization: Bearer $TUAN_TOKEN" \
+  -F "file=@/tmp/over5mb.png;type=image/png"
+```
+
+### R4 / R6 / R8 check (Tampered VNPay Return URL & premature /receive refused)
+
+```http
+POST /api/payments/vnpay-return
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "params": {
+    "vnp_TmnCode": "DEMO",
+    "vnp_TxnRef": "pay-1023-deposit-1",
+    "vnp_Amount": "100000",
+    "vnp_ResponseCode": "00",
+    "vnp_TransactionStatus": "00",
+    "vnp_SecureHash": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": {"code": "INVALID_SIGNATURE", "message": "Chữ ký hoặc số tiền thanh toán từ VNPay không hợp lệ"}}
+```
+
+### R9 check (SMTP reminder dispatch, idempotency, skipping CANCELLED bookings)
+
+```sh
+# With Mailpit (or SMTP_HOST/SMTP_PORT in server/.env) running and APP_NOW=2026-10-23T14:00:
+cd server && npm run reminders
+# Re-running immediately sends 0 duplicate e-mails:
+cd server && npm run reminders
+```
+
 ## 6. Uploads
 
-> **TODO (Hiếu):** Document accepted MIME types/magic bytes, max file size, `UPLOAD_DIR` storage layout (outside `server/src/`), and who is allowed to open each preview photo.
+- **Accepted formats & magic-byte verification (S5):** `server/src/lib/uploads.js` inspects the leading magic bytes of every uploaded buffer rather than trusting the client filename or `Content-Type` header:
+  - JPEG (`FF D8 FF`) → served as `image/jpeg` (`.jpg`)
+  - PNG (`89 50 4E 47 0D 0A 1A 0A`) → served as `image/png` (`.png`)
+  - WebP (`RIFF....WEBP`) → served as `image/webp` (`.webp`)
+- **Size limit & zero-residue refusal:** `multer.memoryStorage()` enforces a strict **5 MB** (`5,242,880` bytes) cap (`limits.fileSize`). Oversized files (even 1 byte over) and files failing magic-byte checks are rejected with `400 VALIDATION_ERROR` before anything is written to disk. If the database insert fails after writing, the stored file is deleted immediately.
+- **Storage layout (`UPLOAD_DIR`):** Validated images are saved inside `UPLOAD_DIR` (configured via `.env`, default `server/uploads/` — outside `server/src/` and gitignored via `server/.gitignore`) using a server-generated random UUID filename (`<uuid>.<ext>`). Client filenames such as `../../index.js` are stripped for display metadata only and are never used as disk paths.
+- **Authenticated delivery (S4 & S5):** `UPLOAD_DIR` is never mounted as a static directory. Preview images are served exclusively through `GET /api/bookings/:bookingId/photos/:photoId/file`, which requires a valid JWT (`401` if anonymous) and authorizes only the booking's owner customer, a staff member assigned to that booking, or `admin` (`403` for `customer2`, `staff3`, or other roles). Responses always include `Content-Type: image/...`, `X-Content-Type-Options: nosniff`, and `Cache-Control: private, no-store`. In the front end (`BookingGalleryPage.jsx`), `ProtectedPhotoImg` fetches `/api/.../file` via `apiFetchBlob` with `Authorization: Bearer <token>` and renders an object URL cleaned up on unmount.
 
 ## 7. Sign-in
 
@@ -203,7 +289,30 @@ Content-Type: application/json
 
 ## 8. Payments and reminders
 
-> **TODO (Hiếu):** Document the VNPay sandbox host, test card/account, Return URL signature verification + server-computed amount check (R3/R8), idempotency on repeated results, and how reminders are sent via SMTP (`npm run reminders` or scheduler interval).
+### Payment gateway — VNPay sandbox (R3, R4, R6, R8)
+
+- **Gateway host:** `https://sandbox.vnpayment.vn/paymentv2/vpcpay.html` (`VNP_URL` in `server/.env`).
+- **Return URL:** `http://localhost:4173/thanh-toan/ket-qua` (`VNP_RETURN_URL`), handled by `client/src/pages/customer/PaymentReturnPage.jsx`.
+- **Sandbox credentials:** `VNP_TMN_CODE` and `VNP_HASH_SECRET` are supplied in `marking.env` (outside git); `server/.env.example` contains placeholders only.
+- **VNPay sandbox test card (NCB):**
+  - Bank: `NCB`
+  - Card number: `9704198526191432198`
+  - Cardholder: `NGUYEN VAN A`
+  - Issue date: `07/15`
+  - OTP: `123456`
+- **Server-side verification & state transitions:**
+  1. `POST /api/payments` computes the payable amount from PostgreSQL (`bookings.deposit_amount` for `deposit`, `bookings.remaining_amount` for `remainder`) and ignores any client-supplied `amount`/`price` (**R3**). For `remainder`, it also requires the booking's `SHOOT` job to be `DONE` and at least one preview photo selected (**R6**). It signs a VNPay v2.1.0 request with HMAC-SHA512 (`server/src/lib/vnpay.js`) and returns `gatewayUrl`.
+  2. After the customer pays or cancels on VNPay sandbox, the browser returns to `/thanh-toan/ket-qua?vnp_...`, which posts all `vnp_*` parameters to `POST /api/payments/vnpay-return`.
+  3. The server checks ownership (**S4**), verifies `vnp_TmnCode` and `vnp_SecureHash` in constant time (`crypto.timingSafeEqual`), and verifies `Number(vnp_Amount) === expectedBookingAmount * 100` (**R3**, **R8**). Missing fields return `400 VALIDATION_ERROR`; tampered signatures or altered amounts return `400 INVALID_SIGNATURE` without modifying any record.
+  4. Cancelled/failed transactions (`vnp_ResponseCode !== "00"`, e.g. `24`) mark the payment `cancelled`/`failed` and leave the booking, `busy_blocks`, `jobs`, and `reminders` untouched.
+  5. Confirmed deposits run inside a PostgreSQL transaction (`FOR UPDATE`) that re-checks `busy_blocks` for staff and room clashes via `server/src/lib/schedule.js` (**R4**). If free, the booking becomes `BOOKED` + `DEPOSIT_PAID` and inserts `busy_blocks` (`kind = 'BOOKED'`), staff `jobs`, and a scheduled `reminders` row. If another booking took a slot in the meantime, the booking remains `PENDING_DEPOSIT` / `UNPAID`, the payment is marked `failed`, and the API returns `409 SLOT_CONFLICT`.
+  6. **Idempotency (R8):** Submitting the same confirmed Return URL parameters more than once returns `200 OK` with the existing succeeded payment and inserts zero duplicate `busy_blocks`, `jobs`, or `reminders`.
+
+### Booking reminder e-mails — SMTP (R9)
+
+- **Transport & configuration:** `server/src/lib/mailer.js` uses `nodemailer` configured solely from `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM` in `server/src/config.js` (leaving `SMTP_USER`/`SMTP_PASS` empty works directly against a local Mailpit container; setting them authenticates against hosted SMTP).
+- **Dispatch command:** Run `cd server && npm run reminders` (`node src/scripts/send-reminders.js`), using `APP_NOW` (e.g. `2026-10-23T14:00`) as the reference current time.
+- **Rules enforced:** `findDueRemindersForDispatch` joins `reminders` with `bookings` and `users`, selects only rows where `scheduled_at <= APP_NOW`, `sent_at IS NULL`, `email_status <> 'Đã gửi'`, and `bookings.status <> 'CANCELLED'`. Each e-mail names the booking ID, shoot date/time, and studio room/location. After sending, the row is updated to `email_status = 'Đã gửi'` and `sent_at = APP_NOW`, so re-running sends no duplicates and `GET /api/reminders` reflects the same reminder and status.
 
 ## 9. Product owner decisions
 
@@ -214,8 +323,8 @@ Content-Type: application/json
 
 ## 10. Not done
 
-_(Status as of Huy's foundation branch `feat/server-scaffold` — update before final submission once Sang and Hiếu merge their branches.)_
+_(Status on `feat/pa4-hieu-backend` — update once Sang merges `03`–`05` and the team runs the final combined browser walk.)_
 
-- `03-chat`, `04-schedule`, `05-bookings` and rules R1, R2, R3, R7 (in progress — Sang).
-- `06-payments`, `07-reminders`, `08-jobs`, `09-photos` and rules R4, R5, R6, R8, R9, S5 (in progress — Hiếu).
-- Final G1–G11 end-to-end browser walk and `client/dist/` rebuild after all routes are merged.
+- `03-chat`, `04-schedule`, `05-bookings`, rules R1, R2, R3 (booking/proposal pricing), R7, and story seed `GS-1021`/`GS-1023` (in progress — Sang).
+- Final G1–G11 end-to-end browser walk and `docs/api/` contract run after all branches are merged into `dev`/`main`.
+- Paste exact Google Classroom comment URL into Section 9 and assemble external `marking.env` outside the repository before submission.
