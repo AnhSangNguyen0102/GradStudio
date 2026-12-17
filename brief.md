@@ -50,3 +50,7 @@ làm tiếp phần Front end (401 + hiện lỗi server)
 ## Prompt U14 — 2026-12-17 09:12
 
 tạo luôn BACKEND.md
+
+## Prompt H11 — 2026-12-17 14:36
+
+Trên nền khung server Huy vừa merge vào `dev`, tách nhánh `feat/pa4-hieu-backend` và khai báo đầy đủ các biến môi trường cho phần của tôi (S5 uploads, R9 SMTP reminders, R8 VNPay sandbox với `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) vào `server/.env.example`, nối getter đọc tập trung trong `server/src/config.js` (không fallback secret), ignore `server/uploads/`, và cập nhật danh sách biến trong `BACKEND.md` mục 2.

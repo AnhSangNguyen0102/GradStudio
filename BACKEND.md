@@ -45,7 +45,16 @@ npx vite preview
 - `JWT_SECRET` — Secret used to sign and verify HS256 JWTs; the server refuses to start if unset or empty (S2).
 - `CORS_ORIGIN` — Comma-separated allowed origins (e.g. `http://localhost:4173`); leave empty to send no `Access-Control-Allow-Origin` header (S3).
 - `APP_NOW` — Reference "today" timestamp for the brief's October 2026 example story (`2026-10-23T14:00`).
-- _(To be added by Hiếu when implementing R8, R9, and S5: `UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and VNPay sandbox variables.)_
+- `UPLOAD_DIR` — Directory outside `server/src/` where uploaded preview photo binaries are stored (default `./uploads`; S5).
+- `SMTP_HOST` — SMTP server hostname used to send booking reminder e-mails (R9; e.g. Mailpit host).
+- `SMTP_PORT` — SMTP server port (default `1025`).
+- `SMTP_USER` — Optional SMTP username (empty for local Mailpit).
+- `SMTP_PASS` — Optional SMTP password (empty for local Mailpit).
+- `MAIL_FROM` — Sender e-mail address for booking reminders (`no-reply@gradstudio.test`).
+- `VNP_TMN_CODE` — VNPay sandbox terminal/merchant code (R8; supplied via `marking.env`, placeholder only in `.env.example`).
+- `VNP_HASH_SECRET` — VNPay sandbox HMAC-SHA512 secret used to sign requests and verify Return URL signatures (R8; supplied via `marking.env`).
+- `VNP_URL` — VNPay sandbox payment gateway URL (`https://sandbox.vnpayment.vn/paymentv2/vpcpay.html`).
+- `VNP_RETURN_URL` — Browser return URL after VNPay payment (`http://localhost:4173/thanh-toan/ket-qua`).
 
 ## 3. Demo accounts
 

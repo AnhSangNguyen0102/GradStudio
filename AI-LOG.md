@@ -1113,3 +1113,14 @@ Kept: `BACKEND.md` with all 10 rubric sections: team table (from `FRONTEND.md`),
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H11 — Config — Add upload, SMTP, and VNPay environment variables to .env.example and config.js
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Branch `feat/pa4-hieu-backend` off `dev` and configure placeholder env variables (`UPLOAD_DIR`, `SMTP_*`, `MAIL_FROM`, `VNP_*` with `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) in `server/.env.example`, central getters in `server/src/config.js` (no secret fallbacks), `server/.gitignore` for `uploads/`, and section 2 of `BACKEND.md`; full text in brief.md Prompt H11.
+Commits: (to be committed by Hiếu on `feat/pa4-hieu-backend`)
+Checks run: `node --check server/src/config.js`: exit 0; `git diff e114e81 -- docs/api server/test mock`: empty. Not run: `npm test` (PostgreSQL test container deferred until test phase).
+Kept: New branch `feat/pa4-hieu-backend` from `dev` (`e114e81`); placeholder env variables (`UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`) added to `server/.env.example` and documented in `BACKEND.md` section 2; matching read-only getters (`uploadDir`, `smtp`, `vnpay`, no fallback secrets) added to `server/src/config.js`; `server/.gitignore` ignoring `uploads/`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
