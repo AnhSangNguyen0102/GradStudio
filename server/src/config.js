@@ -36,4 +36,35 @@ export const config = {
   get appNow() {
     return process.env.APP_NOW ? new Date(process.env.APP_NOW) : new Date();
   },
+  get uploadDir() {
+    const raw = typeof process.env.UPLOAD_DIR === 'string' ? process.env.UPLOAD_DIR.trim() : '';
+    return path.resolve(process.cwd(), raw || './uploads');
+  },
+  get smtp() {
+    return {
+      host: typeof process.env.SMTP_HOST === 'string' ? process.env.SMTP_HOST.trim() : '',
+      port: Number(process.env.SMTP_PORT) || 1025,
+      user: typeof process.env.SMTP_USER === 'string' ? process.env.SMTP_USER.trim() : '',
+      pass: typeof process.env.SMTP_PASS === 'string' ? process.env.SMTP_PASS : '',
+      from:
+        typeof process.env.MAIL_FROM === 'string' && process.env.MAIL_FROM.trim()
+          ? process.env.MAIL_FROM.trim()
+          : 'no-reply@gradstudio.test',
+    };
+  },
+  get vnpay() {
+    return {
+      tmnCode: typeof process.env.VNP_TMN_CODE === 'string' ? process.env.VNP_TMN_CODE.trim() : '',
+      hashSecret:
+        typeof process.env.VNP_HASH_SECRET === 'string' ? process.env.VNP_HASH_SECRET.trim() : '',
+      url:
+        typeof process.env.VNP_URL === 'string' && process.env.VNP_URL.trim()
+          ? process.env.VNP_URL.trim()
+          : 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+      returnUrl:
+        typeof process.env.VNP_RETURN_URL === 'string' && process.env.VNP_RETURN_URL.trim()
+          ? process.env.VNP_RETURN_URL.trim()
+          : 'http://localhost:4173/thanh-toan/ket-qua',
+    };
+  },
 };

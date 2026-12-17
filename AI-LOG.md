@@ -176,8 +176,8 @@ By hand: visual verification of Figma inspector values for W 280 Fill, H 34 Hug,
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: fix W3C HTML validator error "Element hr not allowed as child of element dl in this context" inside the pricing breakdown box, and append a new entry to AI-LOG.md without modifying earlier entries.
 Kept: exact visual divider appearance between "Giá gói" and "Cọc 30%".
-Changed: removed the invalid <hr> element from inside <dl class="pricing-list">; replaced it with a CSS border-bottom and padding-bottom on .pricing-row--package.
-Rejected: using <hr> directly as a child of <dl> (violates HTML5 content model).
+Changed: removed the invalid `<hr>` element from inside `<dl class="pricing-list">`; replaced it with a CSS border-bottom and padding-bottom on .pricing-row--package.
+Rejected: using `<hr>` directly as a child of `<dl>` (violates HTML5 content model).
 By hand: verification with W3C validator rules for dl element content model.
 
 ## 2026-11-11 — Rename CSS file to screen3.css (screen3.css)
@@ -247,7 +247,7 @@ By hand: verified against user reference screenshots (media_1794368992943_a17b6b
 
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: redesign right column ("CHI TIẾT LỊCH CHỤP" / .booking-card) on lich-chup-cua-toi.html according to reference image 1 (layered paper, postage stamp with radial-gradient teeth, metallic paperclip, status washi tape, serif title, graduation cap sticker & doodle stars, photo cluster with 2 overlapping polaroids & vintage camera sticker, darker kraft info scrap with ruled dividers, left curved dashed arrow doodle), harmonize timeline card with cream paper & washi tape, resolve broken "tốt nghiệp" diacritics via NFC and font fallback, and keep 100% data intact.
-Kept: exact booking data (GS-1024, Chờ cọc 30%, 1.800.000đ, 540.000đ, 1.260.000đ, times, notes, disabled button), semantic <article> and <dl>, timeline events, mobile-first responsive structure, 0 W3C errors, full functionality without JS.
+Kept: exact booking data (GS-1024, Chờ cọc 30%, 1.800.000đ, 540.000đ, 1.260.000đ, times, notes, disabled button), semantic `<article>` and `<dl>`, timeline events, mobile-first responsive structure, 0 W3C errors, full functionality without JS.
 Changed: removed Georgia font override in screen3.css to restore Playfair Display and system serif fallback with full Vietnamese diacritic support (resolving "tố´t nghiệp" diacritic splitting); normalized all text to Unicode NFC; removed git conflict marker; restructured .booking-card with .card-backing-kraft and .card-backing-lined peeking behind, main cream paper sheet with torn edges (clip-path polygon); added postage stamp with radial-gradient teeth and metallic paperclip; styled status washi tape rotated -2deg; set 2-line large serif title with sketch cap & stars; added photo cluster with 2 overlapping polaroids (pastel SVGs, no real people) and vintage camera sticker with thick white border; placed booking details on darker kraft scrap with ruled dividers; added hand-drawn dashed curved arrow on left margin; synced .timeline-card with textured cream paper and washi tape; added responsive rules hiding decorative stamp/arrow and stacking photos on mobile (<768px), collapsing to 1 column (<1024px) with overflow-x: clip.
 Rejected: using real people photos, using external JS/frameworks, deleting copy or prices.
 By hand: verified W3C balance, checked NFC normalization, verified 0 horizontal scroll across 360px, 768px, 1024px, 1440px.
@@ -311,7 +311,7 @@ By hand: đã kiểm tra lại toàn bộ danh sách mục log trước và sau 
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: sửa các lỗi Nu Html Checker (validator.w3.org/nu) trên cả 3 file index.html, admin-tu-van.html, lich-chup-cua-toi.html gồm thêm role="group" cho div có aria-label, xoá role="list" trên ul/ol, và xoá aria-disabled="true" thừa trên button disabled.
 Kept: toàn bộ nội dung chữ, class, cấu trúc bố cục, CSS, thuộc tính disabled và aria-describedby trên các nút vô hiệu hoá.
-Changed: thêm role="group" cho <div class="user-profile"> có aria-label trên index.html và lich-chup-cua-toi.html; chuẩn hoá khối profile trên admin-tu-van.html thành div có role="group"; xoá bỏ thuộc tính role="list" trên 4 thẻ <ul> và 1 thẻ <ol> trong index.html; xoá thuộc tính aria-disabled="true" trên 3 nút <button class="btn btn-stamp"> trong index.html.
+Changed: thêm role="group" cho `<div class="user-profile">` có aria-label trên index.html và lich-chup-cua-toi.html; chuẩn hoá khối profile trên admin-tu-van.html thành div có role="group"; xoá bỏ thuộc tính role="list" trên 4 thẻ `<ul>` và 1 thẻ `<ol>` trong index.html; xoá thuộc tính aria-disabled="true" trên 3 nút `<button class="btn btn-stamp">` trong index.html.
 Rejected: không đổi nội dung chữ hay CSS, không xoá disabled và aria-describedby của các nút chức năng.
 By hand: none.
 
@@ -754,8 +754,8 @@ By hand: Read through all four exported accessibility report `.txt` files and ch
 Tool: Claude Code (Claude Opus 5.5)
 Asked for: Make the PA#3 G1, G2 and G11 screens match the PA#2 design; full text in brief.md Prompt S11
 Commits: 78ea6f2 (uncommitted S10 follow-up in brief.md, committed as found before starting, Sang chose option A), bfcdee8, 5a9cad8, 504e54e, and the final commit with client/dist, brief.md and AI-LOG.md
-Checks run: side-by-side with pa2/screenshots/index-1280.png and admin-tu-van-1280.png in the browser pane: header, hero collage, kraft service cards, stepped process notes match; scrollWidth vs innerWidth in iframes at 360/768/1024/1280 on /: no sideways scroll, one h1 each; mock on PORT=3005 + temporary Vite config (scratchpad, proxy to 3005) for /, /packages/pkg-tot-nghiep-premium, /superadmin/accounts, /superadmin/settings: MOCK_MODE=normal data shown (3 service cards, 3 accounts, 7 hour rows), slow loading block shown first, error ErrorState with Retry on all 4, empty EmptyState on all 4 (home: services, extras, samples, reviews); tap targets at 360 px: no standalone link/button under 44 px on the 5 routes after the checkbox fix; sign-out from header (1280) and from <details> menu (360): localStorage cleared, back on /login; node scripts/check-contrast.js: 19/19 pairs pass with caramel accent (cream on #8B5A2B 5.11:1); npm run lint: no errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 78ea6f2 -- docs/api mock: empty; git diff 78ea6f2 -- pa2: empty. Not run: W3C validator, contract-check.
-Kept: PA#2 header/footer in AppShell (logo, centre nav with active underline, avatar + name, <details> menu on phones) keeping role links, user name and sign-out; pa2/assets/css/style.css ported to client/src/styles/pa2-scrapbook.css with the same class names, scoped .pa2 (shell) / .page-home (home) so .btn and .container on other screens are untouched; HomePage rebuilt on the pa2/index.html markup (HomeDecor.jsx holds the converted decorative SVG) with catalog data rendered into the kraft cards; extras, samples and reviews (not in PA#2) drawn as lined note, taped polaroids and paper notes; pa2-studio.css (from admin-tu-van.css) applied to package detail, login and both superadmin pages; accent token changed from terracotta #A6461F to PA#2 caramel #8B5A2B (Styleguide text updated).
+Checks run: side-by-side with pa2/screenshots/index-1280.png and admin-tu-van-1280.png in the browser pane: header, hero collage, kraft service cards, stepped process notes match; scrollWidth vs innerWidth in iframes at 360/768/1024/1280 on /: no sideways scroll, one h1 each; mock on PORT=3005 + temporary Vite config (scratchpad, proxy to 3005) for /, /packages/pkg-tot-nghiep-premium, /superadmin/accounts, /superadmin/settings: MOCK_MODE=normal data shown (3 service cards, 3 accounts, 7 hour rows), slow loading block shown first, error ErrorState with Retry on all 4, empty EmptyState on all 4 (home: services, extras, samples, reviews); tap targets at 360 px: no standalone link/button under 44 px on the 5 routes after the checkbox fix; sign-out from header (1280) and from `<details>` menu (360): localStorage cleared, back on /login; node scripts/check-contrast.js: 19/19 pairs pass with caramel accent (cream on #8B5A2B 5.11:1); npm run lint: no errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 78ea6f2 -- docs/api mock: empty; git diff 78ea6f2 -- pa2: empty. Not run: W3C validator, contract-check.
+Kept: PA#2 header/footer in AppShell (logo, centre nav with active underline, avatar + name, `<details>` menu on phones) keeping role links, user name and sign-out; pa2/assets/css/style.css ported to client/src/styles/pa2-scrapbook.css with the same class names, scoped .pa2 (shell) / .page-home (home) so .btn and .container on other screens are untouched; HomePage rebuilt on the pa2/index.html markup (HomeDecor.jsx holds the converted decorative SVG) with catalog data rendered into the kraft cards; extras, samples and reviews (not in PA#2) drawn as lined note, taped polaroids and paper notes; pa2-studio.css (from admin-tu-van.css) applied to package detail, login and both superadmin pages; accent token changed from terracotta #A6461F to PA#2 caramel #8B5A2B (Styleguide text updated).
 Changed: (1) handwriting text fell back to Comic Sans because Caveat is not self-hosted (seen in the browser screenshot of the hero caption); --font-hand fallback changed to Playfair Display, as the PA#2 screenshot shows. (2) /packages/:id had no h1 while loading, on error and empty (caught by the MOCK_MODE=error iframe check, h1: 0); added a "Chi tiết gói chụp" h1 for those states. (3) "Nghỉ cả ngày" checkboxes were 20 px at 360 px (tap-target check); now 44 x 44 px as PA#2 .choice input. (4) Superadmin accounts subtitle showed literal backticks around admin/staff; removed. (5) npm run format:check failed on brief.md line 340 (indent of the S10 follow-up list item); prettier --write applied, whitespace only.
 Rejected: Porting the PA#2 "03 Chat với studio" section onto the home page (chat is G3 and needs sign-in; the hero keeps the "Chat với studio" link to /chat). Package filter chips from the previous HomePage (not in PA#2; packages are now listed inside their service card).
 By hand: Chose option A to commit the earlier brief.md follow-up first, then compared the rebuilt home, login, and superadmin screens in the browser against PA#2 screenshots.
@@ -908,7 +908,7 @@ By hand: Viewed `/lich-chup-cua-toi/GS-1023` in the browser at 1280 px, which ca
 Tool: Claude Code (Claude Opus 5.5)
 Asked for: Bring FRONTEND.md sections 2, 4, 5, 6 in line with the PA#3 rubric, fill missing `## Changes` in docs/api, check CLAUDE.md against criterion 7, ignore .claude/; full text in brief.md Prompt S21
 Commits: 8ef760c (routes), cc810b6 (sections 2, 5, 6), 94104e4 (docs/api Changes), ea706e5 (.gitignore), and the final commit with brief.md and AI-LOG.md
-Checks run: endpoints per page extracted from client/src (api.get/post/put/patch and apiRequest calls, plus variable paths read by hand: /packages/{id}, /admin/accounts?role=, /settings, /bookings?status=, /reminders?bookingId=, /jobs/{id}, /auth/me); route roles read from App.jsx allowedRoles; ids checked in mock/data and mock/server.mjs (job-1023-shoot exists; payment ids are pay-{num}-{phase}-{attempt}, so pay-1024-deposit-1 exists only after G7); docs/api: 11 files had the heading, 7 (01–05, 10, README) had nothing under it; histories from git log -- docs/api/<file>; git diff -- docs/api: 19 insertions, 0 deletions; CLAUDE.md grep for the criterion-7 items (docs/api as source, STOP and say so, never edit docs/api or mock, relative /api, no data in components, loading/error/empty, no new dependency, BrowserRouter / no form library / no CSS framework, PA#2 semantic and responsive rules, G1–G11, four mock modes, routes opened directly, 360/768/1280, contract-check, W3C): all present; npx prettier --check FRONTEND.md docs/api: "All matched files use Prettier code style!"; git diff 945009d -- mock client: empty.
+Checks run: endpoints per page extracted from client/src (api.get/post/put/patch and apiRequest calls, plus variable paths read by hand: /packages/{id}, /admin/accounts?role=, /settings, /bookings?status=, /reminders?bookingId=, /jobs/{id}, /auth/me); route roles read from App.jsx allowedRoles; ids checked in mock/data and mock/server.mjs (job-1023-shoot exists; payment ids are pay-{num}-{phase}-{attempt}, so pay-1024-deposit-1 exists only after G7); docs/api: 11 files had the heading, 7 (01–05, 10, README) had nothing under it; histories from `git log -- docs/api/<file>`; git diff -- docs/api: 19 insertions, 0 deletions; CLAUDE.md grep for the criterion-7 items (docs/api as source, STOP and say so, never edit docs/api or mock, relative /api, no data in components, loading/error/empty, no new dependency, BrowserRouter / no form library / no CSS framework, PA#2 semantic and responsive rules, G1–G11, four mock modes, routes opened directly, 360/768/1280, contract-check, W3C): all present; npx prettier --check FRONTEND.md docs/api: "All matched files use Prettier code style!"; git diff 945009d -- mock client: empty.
 Kept: FRONTEND.md section 4 as one table, one row per route as the browser shows it (/packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi/GS-1023, /admin/bookings/GS-1023, /bookings/GS-1023/gallery, /staff/jobs/job-1023-shoot, /test-payment/pay-1024-deposit-1 marked after G7), with role, steps, endpoints from the code, page file and owner; section 2 with PORT/MOCK_MODE, npm ci, npm run dev, npm run build, npx vite preview; section 5 from DECISIONS.md with "link: TODO" (no product-owner answer recorded, no URL invented); section 6 one line per package in client/package.json; section 7 unchanged; `## Changes` entries in 01-auth, 02-catalog, 03-chat, 04-schedule, 05-bookings, 10-admin, README including 35e675d and f31382f; `.claude/` in .gitignore.
 Changed: (1) Every docs/api file already had a `## Changes` heading, so "lacks it" was read as "heading with no entries" (7 files); 06–09 already had entries and were left alone. (2) The two per-member endpoint tables in FRONTEND.md section 4 were merged into the single routes table so each route has one row.
 Rejected: Editing CLAUDE.md — nothing required by criterion 7 is missing.
@@ -1113,3 +1113,102 @@ Kept: `BACKEND.md` with all 10 rubric sections: team table (from `FRONTEND.md`),
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H11 — Config — Add upload, SMTP, and VNPay environment variables to .env.example and config.js
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Branch `feat/pa4-hieu-backend` off `dev` and configure placeholder env variables (`UPLOAD_DIR`, `SMTP_*`, `MAIL_FROM`, `VNP_*` with `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) in `server/.env.example`, central getters in `server/src/config.js` (no secret fallbacks), `server/.gitignore` for `uploads/`, and section 2 of `BACKEND.md`; full text in brief.md Prompt H11.
+Commits: 251b7f1
+Checks run: `node --check server/src/config.js`: exit 0; `git diff e114e81 -- docs/api server/test mock`: empty. Not run: `npm test` (PostgreSQL test container deferred until test phase).
+Kept: New branch `feat/pa4-hieu-backend` from `dev` (`e114e81`); placeholder env variables (`UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`) added to `server/.env.example` and documented in `BACKEND.md` section 2; matching read-only getters (`uploadDir`, `smtp`, `vnpay`, no fallback secrets) added to `server/src/config.js`; `server/.gitignore` ignoring `uploads/`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H12 — Contract (06–09) — Update PA#4 API contracts before tests and code
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/README.md` and `06-payments.md`–`09-photos.md` for PA#4 before writing tests/code: VNPay Return URL HMAC-SHA512 verification (`POST /api/payments/vnpay-return`), R6 shoot+selection gate on remainder payment, authenticated preview image serving (`GET /api/bookings/{bookingId}/photos/{photoId}/file`) with S5 magic-byte/size rules, standalone fresh-seed examples, `## Changes` entries, and coordination notes for Sang; full text in brief.md Prompt H12.
+Commits: 475941b
+Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoint row in `docs/api/README.md` against `06`–`09` examples and verified request/answer pairing across `06`–`09` (35/35 pairs valid). Not run: live contract runner (server endpoints `06`–`09` not implemented yet).
+Kept: Updated `docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` with PA#4 JWT auth, VNPay Return URL contract (signed return tested via refusal examples + automated tests), R6 remainder prerequisites, S5/S4 authenticated photo file route, standalone fresh-seed examples (`GS-1021`, `GS-1023`, `pay-1023-deposit-1`, `rem-1023-1`, `job-1023-shoot`, `ph-1023-1`), `## Changes` log lines, and inline handoff notes for Sang's seed and R6 conventions.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H13 — Dependencies — Install multer and nodemailer in server/ and verify local PostgreSQL 17 test suite
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `multer` and `nodemailer` in `server/`, audit all installed packages for install scripts, verify clean `npm ci --ignore-scripts --offline`, start a local `postgres:17` container, and run existing `npm test`; full text in brief.md Prompt H13.
+Commits: 0ed018f
+Checks run: `npm install --prefix server multer nodemailer`: added 168 packages, 0 vulnerabilities (`multer@^2.5.0`, `nodemailer@^10.6.7`); install-script audit across `server/node_modules`: 0 packages with `preinstall`/`install`/`postinstall`; `Remove-Item -Recurse -Force server/node_modules; npm ci --prefix server --ignore-scripts --offline`: added 168 packages in 2s, 0 vulnerabilities; `git check-ignore -v server/.env`: ignored by `.gitignore:2`; `npm test --prefix server` against local `postgres:17`: 6 files, 20 passed (6.96s); `git diff 475941b -- docs/api server/test mock`: empty.
+Kept: `multer@^2.5.0` and `nodemailer@^10.6.7` in `server/package.json` and `server/package-lock.json`; local gitignored `server/.env` pointed at Docker `postgres:17` (`gradstudio-pg17`, never committed).
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H14 — 08-jobs, S4, S1 — Staff jobs red tests and implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) following test-first workflow with independent DB test fixtures, S4 staff ownership enforcement (`staff3` denied on `GS-1024`), S1 parameterised filter validation, and 409 status guard; full text in brief.md Prompt H14.
+Commits: 47f087c (red tests), bd206a4 (implementation)
+Checks run: `npm test --prefix server` after red test commit `47f087c`: 1 failed (`test/08-jobs.test.js`: 4/4 failed with 404 Not Found), 6 passed (20/24); `npm test --prefix server` after implementation: 7 files, 24/24 passed (9.78s); `git diff 47f087c -- server/test docs/api mock`: empty.
+Kept: `server/test/helpers/fixtures.js` (`ON CONFLICT DO UPDATE` fixture helpers independent of story seed); `server/test/08-jobs.test.js` (4 tests covering S4 ownership, staff vs admin scoping, S1 SQLi query filters, 400/404/409 validation); `server/src/data/jobs.repo.js` (parameterised `$1` queries + aggregated photo counts); `server/src/routes/jobs.routes.js` mounted at `/api/jobs` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H15 — 09-photos, S5, S4, R5, R6 — Preview uploads, protected image serving, selection, and delivery receipt
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) following test-first workflow for S5 (magic bytes, 5 MB limit, `UPLOAD_DIR` random filenames, `nosniff`), S4 ownership, R5 selection limits, and R6 `/receive` gates; full text in brief.md Prompt H15.
+Commits: 919db52 (red tests), cd1bbc8 (implementation)
+Checks run: `npm test --prefix server` after red test commit `919db52`: 1 failed (`test/09-photos.test.js`: 4/4 failed with 404), 7 passed (24/28); first green attempt failed 2/4 upload tests (`500` on `NOT NULL` constraint for `photos.uploaded_by`); after fixing uploader name lookup via `findUserById(req.user.id)`, `npm test --prefix server`: 8 files, 28/28 passed (12.11s); `git diff 919db52 -- server/test docs/api mock`: empty.
+Kept: `server/test/09-photos.test.js` (4 tests for S5, S4, R5, R6 using an isolated temp `UPLOAD_DIR`); `withTransaction` helper in `server/src/db/pool.js`; `server/src/lib/uploads.js` (magic-byte detection for JPEG/PNG/WebP, 5 MB limit, UUID disk filenames strictly inside `UPLOAD_DIR`, rollback cleanup on DB error, and minimal seeded-image fallback); `server/src/data/photos.repo.js`; `server/src/routes/photos.routes.js` mounted on `/api/bookings` in `server/src/app.js`.
+Changed: Two assistant mistakes caught by test runs and fixed — (1) during red test authoring, the R5 fixture initially used `srv-chan-dung-cv` instead of `srv-chan-dung`, hitting `bookings_service_id_fkey` before commit and corrected against `seed-data.js`; (2) during implementation, `POST /api/bookings/:bookingId/photos` assumed `req.user.name` existed on the JWT payload, causing `null value in column "uploaded_by"` (`500`) on upload tests, fixed by looking up the uploader's display name via `findUserById(req.user.id)` in `users.repo.js`.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H16 — 07-reminders, S4, S1, R9 — Reminders API and SMTP email dispatch
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) and the R9 SMTP email reminder dispatcher (`npm run reminders`) following test-first workflow with S4 ownership checks, S1 query validation, `APP_NOW` reference time, idempotency on re-run, and skipping `CANCELLED` bookings; full text in brief.md Prompt H16.
+Commits: ec49f3f (red tests), 50bd33a (implementation)
+Checks run: `npm test --prefix server` after red test commit `ec49f3f`: 1 failed (`test/07-reminders.test.js`: 3/3 failed — 404 and missing `src/scripts/send-reminders.js`), 8 passed (28/31); `npm test --prefix server` after implementation: 9 files, 31/31 passed (14.38s); `git diff ec49f3f -- server/test docs/api mock`: empty.
+Kept: `server/test/07-reminders.test.js` (3 tests with an in-process `node:net` SMTP sink testing real `nodemailer` delivery offline); `server/src/data/reminders.repo.js` (parameterised `$1` queries joining `bookings` to always skip `CANCELLED` rows); `server/src/lib/mailer.js` (`nodemailer` transport configured via `config.smtp`); `server/src/routes/reminders.routes.js` mounted at `/api/reminders`; `server/src/scripts/send-reminders.js` and `"reminders"` script in `server/package.json`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H17 — 06-payments, R3, R4, R6, R8, S4, S1 — VNPay sandbox payments, transactional clash re-check, and shared schedule helper
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) and shared `server/src/lib/schedule.js` clash helper (with handoff note for Sang) following test-first workflow for R3, R4, R6, R8, S4, and S1; full text in brief.md Prompt H17.
+Commits: 1458621 (red tests), 0259ad2 (implementation)
+Checks run: `npm test --prefix server` after red test commit `1458621`: 1 failed (`test/06-payments.test.js`: 5/5 failed with 404), 9 passed (31/36); `npm test --prefix server` after implementation: 10 files, 36/36 passed (17.64s); `git diff 1458621 -- server/test docs/api mock`: empty.
+Kept: `server/test/06-payments.test.js` (5 tests covering R3 server-side amounts, R4 free vs clashed deposit confirmation, R6 remainder shoot+selection gate, R8 HMAC-SHA512 verification, altered-amount refusal, cancelled payment, and duplicate-callback idempotency, plus S4 and S1); `server/src/lib/schedule.js` (reusable `busy_blocks` overlap checker with `excludeBookingId` and handoff note for Sang); `server/src/lib/vnpay.js` (VNPay v2.1.0 URL builder and constant-time HMAC-SHA512 return verifier); `server/src/data/payments.repo.js` (transactional `FOR UPDATE` confirmation creating `busy_blocks`, `jobs`, and `reminders`); `server/src/routes/payments.routes.js` mounted at `/api/payments` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H18 — Client VNPay & JWT gallery, BACKEND.md — Front-end payment return/auth photos and BACKEND.md sections 5, 6, 8
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `client/` for VNPay external redirect, `/thanh-toan/ket-qua` return verification page, and JWT-authenticated preview photo loading; rebuild `client/dist/`; complete Hiếu's sections in `BACKEND.md` (section 5 rows & runnable checks for R4–R6, R8, R9, S4 `06`–`09`, S5; section 6 Uploads; section 8 Payments & reminders; section 10 status); full text in brief.md Prompt H18.
+Commits: 27d8d44
+Checks run: `npm ci --prefix client --ignore-scripts`: 28 packages, 0 vulnerabilities; first `npm run lint --prefix client` caught 2 new `react(set-state-in-effect)` warnings in `PaymentReturnPage.jsx` and `BookingGalleryPage.jsx` (6 warnings, 0 errors); after refactoring both to derive initial state instead of calling `setState` synchronously in `useEffect`, `npm run lint --prefix client`: 0 errors, 4 pre-existing PA#3 warnings (0 new warnings); `npm run build --prefix client`: built `client/dist/` in 392ms; `npm test --prefix server`: 10 files, 36/36 passed; `git diff 0259ad2 -- server/test docs/api mock`: empty.
+Kept: `apiFetchBlob` in `client/src/api/client.js`; `client/src/pages/customer/PaymentReturnPage.jsx` mounted at `/thanh-toan/ket-qua` in `client/src/App.jsx`; external `window.location.assign` redirect + `cancelled` notice handling in `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, and `BookingGalleryPage.jsx`; `ProtectedPhotoImg` in `BookingGalleryPage.jsx` loading protected preview images with Bearer token + object URL cleanup; rebuilt `client/dist/`; completed Hiếu's sections (5, 6, 8, 10) in `BACKEND.md`.
+Changed: Assistant initially called `setState` synchronously inside `useEffect` in both `PaymentReturnPage.jsx` (missing `vnp_*` params check) and `ProtectedPhotoImg` in `BookingGalleryPage.jsx` (non-API `src` branch); `oxlint` flagged both with `react(set-state-in-effect)`, fixed by deriving `vnpParams` via `useMemo` for initial state and deriving `imgSrc` during render.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H19 — R8, R4, S5 — Live browser verification of VNPay sandbox and S5 preview uploads
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Add a temporary deposit button on `BookingGalleryPage.jsx` so Hiếu could click through VNPay checkout before Sang's `05-bookings` branch merges, and guide local browser testing against Express (`:3001`), client preview (`:4173`), and PostgreSQL 17 using VNPay sandbox credentials Hiếu configured in local `server/.env`; after Hiếu manually verified both the live VNPay sandbox round-trip and S5 uploads, revert the temporary client changes and record the verification in `brief.md` and `AI-LOG.md` only; full text in brief.md Prompt H19.
+Commits: (committed together with this entry by Hiếu)
+Checks run: Live manual browser verification by Hiếu against local PostgreSQL 17, Express (`:3001`), and `vite preview` (`:4173`): (1) VNPay sandbox round-trip (`sandbox.vnpayment.vn` with NCB test card → return to `/thanh-toan/ket-qua` → `POST /api/payments/vnpay-return` verified HMAC-SHA512 signature and confirmed the booking); (2) S5 preview upload verification accepted a real PNG file and refused an HTML file renamed to `.png`.
+Kept: Verification records in `brief.md` and `AI-LOG.md` only.
+Changed: none.
+Rejected: A temporary deposit trigger added on `BookingGalleryPage.jsx` to test before `05-bookings` is merged was reverted cleanly (`git checkout HEAD`) so the client stays aligned with the team's existing screen boundaries.
+By hand: Hiếu configured local `server/.env` with real VNPay sandbox credentials (gitignored), ran the live VNPay sandbox checkout in the browser, and verified both real PNG and spoofed HTML-renamed-to-`.png` preview uploads end-to-end.

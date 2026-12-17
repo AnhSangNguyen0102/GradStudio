@@ -1,8 +1,10 @@
 # 08 — Staff Jobs (`/api/jobs`)
 
-See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
+See [README.md](./README.md) for the base path (`/api`), JWT bearer authentication (`Authorization: Bearer <token>`), shared error shape, and status codes.
 
-Covers PA#3 main-flow step **G8**: studio staff (`mai`, `tuan`) view their assigned work (when, where, what they do) and update job progress.
+Covers main-flow step **G8** and rule **S4**: studio staff (`mai`, `tuan`, `staff3`) view only their own assigned work (when, where, what they do) and update job progress; Admin sees and manages all jobs.
+
+_(Handoff note for Sang's story seed: standalone per-file examples below use seeded job `job-1023-shoot` on `GS-1023` assigned to `u-tuan`, and test S4 denial with `staff3` (`u-staff3`).)_
 
 ## Job `status` codes
 
@@ -16,29 +18,28 @@ Covers PA#3 main-flow step **G8**: studio staff (`mai`, `tuan`) view their assig
 
 ## `GET /api/jobs`
 
-List assigned jobs. Staff (`mai`, `tuan`) see only their own assigned jobs; Admin sees all jobs.
+List assigned jobs. Staff see only their own assigned jobs; Admin sees all jobs.
 
 - **Who may call:** `staff`, `admin`.
 - **Query parameters:**
-  - `status` (string, optional) — `PENDING`, `IN_PROGRESS`, or `DONE`.
-  - `bookingId` (string, optional) — filter by booking code.
-  - `staffId` (string, optional, `admin` only) — filter by staff user ID.
+  - `status` (string, optional) — allow-listed: `PENDING`, `IN_PROGRESS`, or `DONE` (S1).
+  - `bookingId` (string, optional) — filter by booking code (`^[A-Za-z0-9-]{2,32}$`, S1).
+  - `staffId` (string, optional, `admin` only) — filter by staff user ID (`^[A-Za-z0-9-]{2,64}$`, S1).
 - **Request body:** none.
 - **Success response (`200 OK`):**
-  - `jobs`: array of job objects (`[]` in `MOCK_MODE=empty`).
+  - `jobs`: array of job objects.
 - **Error responses:**
-  - `400` `VALIDATION_ERROR` — invalid `status` filter (`fields.status`).
-  - `401` `UNAUTHENTICATED` — missing or unknown token.
+  - `400` `VALIDATION_ERROR` — invalid `status`, `bookingId`, or `staffId` filter (`fields`).
+  - `401` `UNAUTHENTICATED` — missing or invalid JWT.
   - `403` `FORBIDDEN` — caller is not `staff` or `admin`.
-  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
 ### Examples
 
-#### 200 OK (Staff Mai views her assigned jobs)
+#### 200 OK (Staff Tuấn views his assigned jobs)
 
 ```http
 GET /api/jobs
-Authorization: Bearer {{token:mai}}
+Authorization: Bearer {{token:tuan}}
 ```
 
 ```http
@@ -48,23 +49,23 @@ Content-Type: application/json
 {
   "jobs": [
     {
-      "id": "job-1024-makeup",
-      "bookingId": "GS-1024",
+      "id": "job-1023-shoot",
+      "bookingId": "GS-1023",
       "bookingStatus": "BOOKED",
       "customerName": "Nguyễn Thùy Linh",
-      "packageName": "Gói Tốt nghiệp Premium",
-      "taskType": "MAKEUP",
-      "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
-      "staffId": "u-mai",
-      "staffName": "Mai",
-      "date": "2026-10-24",
-      "startTime": "13:00",
-      "endTime": "14:00",
-      "location": "Khu vực Makeup",
-      "notes": "Khách chọn trang điểm nhẹ tông tự nhiên.",
-      "status": "PENDING",
-      "selectedPhotoCount": 0,
-      "previewPhotoCount": 0,
+      "packageName": "Gói Chân dung / CV",
+      "taskType": "SHOOT",
+      "title": "Chụp Chân dung/CV — Nguyễn Thùy Linh",
+      "staffId": "u-tuan",
+      "staffName": "Tuấn",
+      "date": "2026-10-25",
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "location": "Phòng B",
+      "notes": "…",
+      "status": "DONE",
+      "selectedPhotoCount": 2,
+      "previewPhotoCount": 3,
       "updatedAt": "…"
     },
     …
@@ -105,18 +106,17 @@ Return details of a single assigned job.
 - **Success response (`200 OK`):**
   - `job`: job object.
 - **Error responses:**
-  - `401` `UNAUTHENTICATED` — missing or unknown token.
-  - `403` `FORBIDDEN` — job is assigned to another staff member.
+  - `401` `UNAUTHENTICATED` — missing or invalid JWT.
+  - `403` `FORBIDDEN` — job is assigned to another staff member (S4).
   - `404` `NOT_FOUND` — job does not exist.
-  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
 ### Examples
 
-#### 200 OK (Mai loads her job on GS-1024)
+#### 200 OK (Tuấn loads his seeded job on GS-1023)
 
 ```http
-GET /api/jobs/job-1024-makeup
-Authorization: Bearer {{token:mai}}
+GET /api/jobs/job-1023-shoot
+Authorization: Bearer {{token:tuan}}
 ```
 
 ```http
@@ -125,33 +125,33 @@ Content-Type: application/json
 
 {
   "job": {
-    "id": "job-1024-makeup",
-    "bookingId": "GS-1024",
+    "id": "job-1023-shoot",
+    "bookingId": "GS-1023",
     "bookingStatus": "BOOKED",
     "customerName": "Nguyễn Thùy Linh",
-    "packageName": "Gói Tốt nghiệp Premium",
-    "taskType": "MAKEUP",
-    "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
-    "staffId": "u-mai",
-    "staffName": "Mai",
-    "date": "2026-10-24",
-    "startTime": "13:00",
-    "endTime": "14:00",
-    "location": "Khu vực Makeup",
-    "notes": "Khách chọn trang điểm nhẹ tông tự nhiên.",
-    "status": "PENDING",
-    "selectedPhotoCount": 0,
-    "previewPhotoCount": 0,
+    "packageName": "Gói Chân dung / CV",
+    "taskType": "SHOOT",
+    "title": "Chụp Chân dung/CV — Nguyễn Thùy Linh",
+    "staffId": "u-tuan",
+    "staffName": "Tuấn",
+    "date": "2026-10-25",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": "Phòng B",
+    "notes": "…",
+    "status": "DONE",
+    "selectedPhotoCount": 2,
+    "previewPhotoCount": 3,
     "updatedAt": "…"
   }
 }
 ```
 
-#### 403 FORBIDDEN (Tuấn tries to open Mai's job)
+#### 403 FORBIDDEN (S4 — unassigned `staff3` tries to open Tuấn's job)
 
 ```http
-GET /api/jobs/job-1024-makeup
-Authorization: Bearer {{token:tuan}}
+GET /api/jobs/job-1023-shoot
+Authorization: Bearer {{token:staff3}}
 ```
 
 ```http
@@ -188,24 +188,23 @@ Update a job's status and optional progress notes (step **G8**).
   - `job`: updated job object.
 - **Error responses:**
   - `400` `VALIDATION_ERROR` — invalid `status` or `notes` > 500 chars (`fields`).
-  - `401` `UNAUTHENTICATED` — missing or unknown token.
-  - `403` `FORBIDDEN` — job assigned to someone else, or caller is not `staff`/`admin`.
+  - `401` `UNAUTHENTICATED` — missing or invalid JWT.
+  - `403` `FORBIDDEN` — job assigned to someone else, or caller is not `staff`/`admin` (S4).
   - `404` `NOT_FOUND` — job does not exist.
   - `409` `INVALID_STATUS` — linked booking is not `BOOKED`.
-  - `500` `SERVER_ERROR` — when `MOCK_MODE=error`.
 
 ### Examples
 
-#### 200 OK (Mai updates job-1024-makeup to IN_PROGRESS)
+#### 200 OK (Tuấn updates progress note on `job-1023-shoot`, keeping it `DONE`)
 
 ```http
-PATCH /api/jobs/job-1024-makeup
-Authorization: Bearer {{token:mai}}
+PATCH /api/jobs/job-1023-shoot
+Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
 {
-  "status": "IN_PROGRESS",
-  "notes": "Đã đón khách tại phòng trang điểm."
+  "status": "DONE",
+  "notes": "Đã chụp xong và tải ảnh preview lên gallery cho khách chọn."
 }
 ```
 
@@ -215,23 +214,23 @@ Content-Type: application/json
 
 {
   "job": {
-    "id": "job-1024-makeup",
-    "bookingId": "GS-1024",
+    "id": "job-1023-shoot",
+    "bookingId": "GS-1023",
     "bookingStatus": "BOOKED",
     "customerName": "Nguyễn Thùy Linh",
-    "packageName": "Gói Tốt nghiệp Premium",
-    "taskType": "MAKEUP",
-    "title": "Makeup tốt nghiệp — Nguyễn Thùy Linh",
-    "staffId": "u-mai",
-    "staffName": "Mai",
-    "date": "2026-10-24",
-    "startTime": "13:00",
-    "endTime": "14:00",
-    "location": "Khu vực Makeup",
-    "notes": "Đã đón khách tại phòng trang điểm.",
-    "status": "IN_PROGRESS",
-    "selectedPhotoCount": 0,
-    "previewPhotoCount": 0,
+    "packageName": "Gói Chân dung / CV",
+    "taskType": "SHOOT",
+    "title": "Chụp Chân dung/CV — Nguyễn Thùy Linh",
+    "staffId": "u-tuan",
+    "staffName": "Tuấn",
+    "date": "2026-10-25",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": "Phòng B",
+    "notes": "Đã chụp xong và tải ảnh preview lên gallery cho khách chọn.",
+    "status": "DONE",
+    "selectedPhotoCount": 2,
+    "previewPhotoCount": 3,
     "updatedAt": "…"
   }
 }
@@ -240,8 +239,8 @@ Content-Type: application/json
 #### 400 VALIDATION_ERROR
 
 ```http
-PATCH /api/jobs/job-1024-makeup
-Authorization: Bearer {{token:mai}}
+PATCH /api/jobs/job-1023-shoot
+Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
 {
@@ -268,7 +267,7 @@ Content-Type: application/json
 
 ```http
 PATCH /api/jobs/job-missing
-Authorization: Bearer {{token:mai}}
+Authorization: Bearer {{token:tuan}}
 Content-Type: application/json
 
 {
@@ -292,3 +291,4 @@ Content-Type: application/json
 
 - 2026-12-01: Initial contract for PA#3 staff jobs (`08-jobs.md`).
 - 2026-12-01: Aligned `GS-1024`, `PENDING`/`IN_PROGRESS`/`DONE` status codes, `401 UNAUTHENTICATED`, and `409 INVALID_STATUS` with `README.md` and `05-bookings.md`.
+- 2026-12-17: PA#4 update — switched examples from `job-1024-makeup` (which only exists after a live VNPay deposit) to seeded `job-1023-shoot` (`u-tuan` on `GS-1023`) and `staff3` for S4 denial so `08-jobs.md` runs standalone on a fresh seed as well as sequentially; added S1 filter validation note for `bookingId` and `staffId`.

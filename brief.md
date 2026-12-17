@@ -50,3 +50,60 @@ làm tiếp phần Front end (401 + hiện lỗi server)
 ## Prompt U14 — 2026-12-17 09:12
 
 tạo luôn BACKEND.md
+
+## Prompt H11 — 2026-12-17 14:36
+
+Trên nền khung server Huy vừa merge vào `dev`, tách nhánh `feat/pa4-hieu-backend` và khai báo đầy đủ các biến môi trường cho phần của tôi (S5 uploads, R9 SMTP reminders, R8 VNPay sandbox với `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) vào `server/.env.example`, nối getter đọc tập trung trong `server/src/config.js` (không fallback secret), ignore `server/uploads/`, và cập nhật danh sách biến trong `BACKEND.md` mục 2.
+
+## Prompt H12 — 2026-12-17 14:55
+
+Cập nhật hợp đồng API PA#4 phần của tôi (`docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md`) trước khi viết test và code:
+
+- Đổi xác nhận thanh toán từ endpoint mock `/complete` sang `POST /api/payments/vnpay-return` kiểm tra chữ ký HMAC-SHA512 trên Return URL và so số tiền với số server tự tính từ booking (R3, R4, R8), bổ sung điều kiện R6 cho đợt 70% (job `SHOOT` đã `DONE` và đã chọn ≥ 1 ảnh), và giữ ví dụ từ chối chữ ký sai cho chạy hợp đồng tĩnh.
+- Thêm `GET /api/bookings/{bookingId}/photos/{photoId}/file` trả file ảnh có kiểm tra JWT & quyền sở hữu kèm quy định magic bytes, giới hạn 5 MB, `UPLOAD_DIR`, `X-Content-Type-Options: nosniff` (S4, S5).
+- Chỉnh ví dụ trong `06`, `08`, `09` để mỗi file chạy độc lập được trên seed sạch (và vẫn chạy tuần tự được từ `01` đến `10`), ghi đầy đủ `## Changes` và thêm ghi chú phối hợp cho phần seed / R6 của Sang.
+
+## Prompt H13 — 2026-12-17 15:05
+
+Cài `multer` (xử lý upload `multipart/form-data` cho S5) và `nodemailer` (gửi email nhắc lịch SMTP cho R9) trong `server/`, kiểm tra toàn bộ `server/node_modules` không có gói nào dùng install script (`preinstall`/`install`/`postinstall`), kiểm tra cài lại sạch với `npm ci --ignore-scripts --offline`, dựng container PostgreSQL 17 cục bộ (`postgres:17`) để chạy thử bộ test hiện có (`npm test`).
+
+## Prompt H14 — 2026-12-17 15:17
+
+Triển khai `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) theo quy trình test đỏ trước rồi mới code:
+
+- Viết helper fixture DB độc lập trong `server/test/helpers/fixtures.js` và bộ test đỏ `server/test/08-jobs.test.js` (kiểm tra S4 với `staff3` không đọc/sửa được job của `GS-1024`, nhân viên chỉ thấy job của mình, S1 chặn SQLi trên `?status=`, `?bookingId=`, `?staffId=`, validation 400, 404 và 409 khi booking không ở `BOOKED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/data/jobs.repo.js` (truy vấn có tham số `$1`, tính `selectedPhotoCount`/`previewPhotoCount`) và `server/src/routes/jobs.routes.js`, gắn vào `server/src/app.js`, giữ nguyên file test và hợp đồng.
+
+## Prompt H15 — 2026-12-17 15:36
+
+Triển khai `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) theo quy trình test đỏ trước rồi mới code:
+
+- Viết bộ test đỏ `server/test/09-photos.test.js` kiểm tra S5 (chặn file > 5 MB và file HTML/PDF đổi đuôi `photo.jpg` gửi `image/jpeg` mà không lưu rác vào `UPLOAD_DIR`, nhận JPEG/PNG/WebP thật và khử đường dẫn `../../index.js`, phục vụ kèm `Content-Type: image/...` và `X-Content-Type-Options: nosniff`), S4 (`401` anonymous, `403` `customer2` và `staff3`), R5 (chỉ chủ booking chọn `1..maxSelectable` ảnh duy nhất thuộc booking), và R6 (`/receive` chặn thiếu 70% hoặc thiếu `finalFileUrl`, khóa sau `COMPLETED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/lib/uploads.js`, `server/src/data/photos.repo.js`, `server/src/routes/photos.routes.js`, bổ sung `withTransaction` vào `server/src/db/pool.js` và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.
+
+## Prompt H16 — 2026-12-17 15:52
+
+Triển khai `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) và tác vụ gửi email nhắc lịch R9 qua SMTP (`npm run reminders`) theo quy trình test đỏ trước rồi mới code:
+
+- Viết bộ test đỏ `server/test/07-reminders.test.js` kiểm tra S4 (chủ sở hữu, quyền `admin`, chặn `staff`/`superadmin`), S1 (chặn SQLi trên `?bookingId=`), và R9 (dựng local SMTP sink bằng `node:net`, chạy `src/scripts/send-reminders.js` với `APP_NOW` để xác minh gửi email nêu booking/giờ/địa điểm, cập nhật `emailStatus: "Đã gửi"` trên `GET /api/reminders`, chạy lại không gửi trùng, bỏ qua booking `CANCELLED` và lịch chưa đến hạn), chạy đỏ rồi commit riêng.
+- Viết `server/src/data/reminders.repo.js`, `server/src/lib/mailer.js` (dùng `nodemailer` đọc `config.smtp`), `server/src/routes/reminders.routes.js`, `server/src/scripts/send-reminders.js`, thêm script `"reminders"` trong `server/package.json` và gắn router vào `server/src/app.js`.
+
+## Prompt H17 — 2026-12-17 16:00
+
+Triển khai `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) cùng helper kiểm tra trùng lịch dùng chung `server/src/lib/schedule.js` (ghi chú handoff cho Sang ở R1/R7) theo quy trình test đỏ trước rồi mới code:
+
+- Viết bộ test đỏ `server/test/06-payments.test.js` kiểm tra R3 (bỏ qua `amount`/`price` từ client), R4 (tái kiểm tra trùng nhân sự/phòng trên `busy_blocks` trong transaction khi xác nhận cọc: trống thì chuyển `BOOKED` + chèn `busy_blocks`, `jobs`, `reminders`; trùng thì trả `409 SLOT_CONFLICT` giữ nguyên `PENDING_DEPOSIT`), R6 (đợt 70% chỉ mở khi `SHOOT` job `DONE` và đã chọn ≥ 1 ảnh), R8 (chặn chữ ký giả / sửa `vnp_Amount` với `400 INVALID_SIGNATURE`, hủy trên VNPay giữ nguyên booking, callback gửi trùng 2 lần xử lý idempotent không nhân đôi dòng), S4 và S1; chạy đỏ rồi commit riêng.
+- Viết `server/src/lib/schedule.js`, `server/src/lib/vnpay.js` (ký & kiểm tra HMAC-SHA512 constant-time theo chuẩn VNPay sandbox), `server/src/data/payments.repo.js`, `server/src/routes/payments.routes.js`, và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.
+
+## Prompt H18 — 2026-12-17 16:07
+
+Cập nhật phần giao diện front end tương ứng cho PA#4 và hoàn thiện các mục của tôi trong `BACKEND.md`:
+
+- Thêm trang `client/src/pages/customer/PaymentReturnPage.jsx` cho tuyến `/thanh-toan/ket-qua` trong `client/src/App.jsx` để chuyển tiếp tham số `vnp_*` lên `POST /api/payments/vnpay-return` và hiển thị lỗi rõ ràng từ server khi có sự cố chữ ký hoặc trùng lịch.
+- Cập nhật `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, `BookingGalleryPage.jsx` để chuyển hướng ngoài trình duyệt (`window.location.assign`) tới URL VNPay sandbox và hiển thị thông báo khi khách hủy giao dịch (`cancelled`).
+- Thêm `apiFetchBlob` trong `client/src/api/client.js` và `ProtectedPhotoImg` trong `BookingGalleryPage.jsx` để tải ảnh preview qua endpoint có JWT (`Authorization: Bearer <token>`) kèm dọn `URL.revokeObjectURL`.
+- Chạy `oxlint` và build lại `client/dist/`, sau đó điền đầy đủ bảng kiểm tra và hướng dẫn cho phần của tôi trong `BACKEND.md` (mục 5 cho R4–R6, R8, R9, S4 `06`–`09`, S5; mục 6 Uploads; mục 8 Payments & reminders; mục 10 trạng thái hiện tại).
+
+## Prompt H19 — 2026-12-17 16:28
+
+Sau khi tôi tự thêm khóa VNPay sandbox thật vào `server/.env` cục bộ, thêm tạm một nút thanh toán cọc 30% trên `BookingGalleryPage.jsx` để tôi tự bấm thử luồng VNPay trên trình duyệt trong lúc chờ nhánh `05-bookings` của Sang, đồng thời hướng dẫn tôi cách kiểm thử trực tiếp với máy chủ Express (`:3001`), bản preview front end (`:4173`) và PostgreSQL 17. Sau khi tôi tự kiểm thử thành công cả luồng VNPay sandbox thật (thẻ test NCB, quay về `/thanh-toan/ket-qua` xác thực chữ ký HMAC-SHA512) và S5 upload (nhận PNG thật, chặn HTML đổi đuôi `.png`), hãy hoàn nguyên thay đổi tạm ở `client/` và chỉ ghi nhận kết quả kiểm thử vào `AI-LOG.md`.
