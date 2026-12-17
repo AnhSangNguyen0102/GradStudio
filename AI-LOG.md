@@ -1195,9 +1195,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Update `client/` for VNPay external redirect, `/thanh-toan/ket-qua` return verification page, and JWT-authenticated preview photo loading; rebuild `client/dist/`; complete Hiếu's sections in `BACKEND.md` (section 5 rows & runnable checks for R4–R6, R8, R9, S4 `06`–`09`, S5; section 6 Uploads; section 8 Payments & reminders; section 10 status); full text in brief.md Prompt H18.
-Commits: (committed together with this entry by Hiếu)
+Commits: 27d8d44
 Checks run: `npm ci --prefix client --ignore-scripts`: 28 packages, 0 vulnerabilities; first `npm run lint --prefix client` caught 2 new `react(set-state-in-effect)` warnings in `PaymentReturnPage.jsx` and `BookingGalleryPage.jsx` (6 warnings, 0 errors); after refactoring both to derive initial state instead of calling `setState` synchronously in `useEffect`, `npm run lint --prefix client`: 0 errors, 4 pre-existing PA#3 warnings (0 new warnings); `npm run build --prefix client`: built `client/dist/` in 392ms; `npm test --prefix server`: 10 files, 36/36 passed; `git diff 0259ad2 -- server/test docs/api mock`: empty.
 Kept: `apiFetchBlob` in `client/src/api/client.js`; `client/src/pages/customer/PaymentReturnPage.jsx` mounted at `/thanh-toan/ket-qua` in `client/src/App.jsx`; external `window.location.assign` redirect + `cancelled` notice handling in `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, and `BookingGalleryPage.jsx`; `ProtectedPhotoImg` in `BookingGalleryPage.jsx` loading protected preview images with Bearer token + object URL cleanup; rebuilt `client/dist/`; completed Hiếu's sections (5, 6, 8, 10) in `BACKEND.md`.
 Changed: Assistant initially called `setState` synchronously inside `useEffect` in both `PaymentReturnPage.jsx` (missing `vnp_*` params check) and `ProtectedPhotoImg` in `BookingGalleryPage.jsx` (non-API `src` branch); `oxlint` flagged both with `react(set-state-in-effect)`, fixed by deriving `vnpParams` via `useMemo` for initial state and deriving `imgSrc` during render.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H19 — R8, R4, S5 — Live browser verification of VNPay sandbox and S5 preview uploads
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Add a temporary deposit button on `BookingGalleryPage.jsx` so Hiếu could click through VNPay checkout before Sang's `05-bookings` branch merges, and guide local browser testing against Express (`:3001`), client preview (`:4173`), and PostgreSQL 17 using VNPay sandbox credentials Hiếu configured in local `server/.env`; after Hiếu manually verified both the live VNPay sandbox round-trip and S5 uploads, revert the temporary client changes and record the verification in `brief.md` and `AI-LOG.md` only; full text in brief.md Prompt H19.
+Commits: (committed together with this entry by Hiếu)
+Checks run: Live manual browser verification by Hiếu against local PostgreSQL 17, Express (`:3001`), and `vite preview` (`:4173`): (1) VNPay sandbox round-trip (`sandbox.vnpayment.vn` with NCB test card → return to `/thanh-toan/ket-qua` → `POST /api/payments/vnpay-return` verified HMAC-SHA512 signature and confirmed the booking); (2) S5 preview upload verification accepted a real PNG file and refused an HTML file renamed to `.png`.
+Kept: Verification records in `brief.md` and `AI-LOG.md` only.
+Changed: none.
+Rejected: A temporary deposit trigger added on `BookingGalleryPage.jsx` to test before `05-bookings` is merged was reverted cleanly (`git checkout HEAD`) so the client stays aligned with the team's existing screen boundaries.
+By hand: Hiếu configured local `server/.env` with real VNPay sandbox credentials (gitignored), ran the live VNPay sandbox checkout in the browser, and verified both real PNG and spoofed HTML-renamed-to-`.png` preview uploads end-to-end.

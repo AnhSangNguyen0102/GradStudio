@@ -97,3 +97,7 @@ Cập nhật phần giao diện front end tương ứng cho PA#4 và hoàn thi�
 - Cập nhật `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, `BookingGalleryPage.jsx` để chuyển hướng ngoài trình duyệt (`window.location.assign`) tới URL VNPay sandbox và hiển thị thông báo khi khách hủy giao dịch (`cancelled`).
 - Thêm `apiFetchBlob` trong `client/src/api/client.js` và `ProtectedPhotoImg` trong `BookingGalleryPage.jsx` để tải ảnh preview qua endpoint có JWT (`Authorization: Bearer <token>`) kèm dọn `URL.revokeObjectURL`.
 - Chạy `oxlint` và build lại `client/dist/`, sau đó điền đầy đủ bảng kiểm tra và hướng dẫn cho phần của tôi trong `BACKEND.md` (mục 5 cho R4–R6, R8, R9, S4 `06`–`09`, S5; mục 6 Uploads; mục 8 Payments & reminders; mục 10 trạng thái hiện tại).
+
+## Prompt H19 — 2026-12-17 16:28
+
+Sau khi tôi tự thêm khóa VNPay sandbox thật vào `server/.env` cục bộ, thêm tạm một nút thanh toán cọc 30% trên `BookingGalleryPage.jsx` để tôi tự bấm thử luồng VNPay trên trình duyệt trong lúc chờ nhánh `05-bookings` của Sang, đồng thời hướng dẫn tôi cách kiểm thử trực tiếp với máy chủ Express (`:3001`), bản preview front end (`:4173`) và PostgreSQL 17. Sau khi tôi tự kiểm thử thành công cả luồng VNPay sandbox thật (thẻ test NCB, quay về `/thanh-toan/ket-qua` xác thực chữ ký HMAC-SHA512) và S5 upload (nhận PNG thật, chặn HTML đổi đuôi `.png`), hãy hoàn nguyên thay đổi tạm ở `client/` và chỉ ghi nhận kết quả kiểm thử vào `AI-LOG.md`.
