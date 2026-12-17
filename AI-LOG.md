@@ -1091,3 +1091,25 @@ Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt U13 — G2, Criterion 3 — Front-end 401 redirect with message, server error audit, rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update the front end to handle 401 redirects with a visible message, verify server refusal reasons appear on screen, and rebuild `client/dist`; full text in brief.md Prompt U13.
+Commits: 7c78eb5 (client 401 handling + `client/dist`), plus the commit that adds this entry
+Checks run: `grep -rn "catch" client/src/pages/ -A 6`: audited all pages (public, customer, staff, admin, superadmin) — every page already displays `err.message` and `err.fields` from `ApiError`; `npm run lint`: 0 errors (4 pre-existing PA#3 warnings); `npx prettier --check client/src/api/client.js client/src/context/AuthContext.jsx client/src/components/ProtectedRoute.jsx client/src/pages/public/LoginPage.jsx`: pass; `npm run build --prefix client`: built `client/dist/` in 255ms; `git diff 65ff3cf -- docs/api server/test mock`: empty. Not run: live browser walk (to be done after Sang and Hiếu merge their routes).
+Kept: `client/src/api/client.js` forwards the server's 401 `message` to `onUnauthorized(message)`; `client/src/context/AuthContext.jsx` stores `authMessage` both on live 401 responses and when startup `GET /api/auth/me` returns 401 (e.g. after restarting the server with a new `JWT_SECRET`), clears it on intentional `logout()` and successful `login()`; `client/src/components/ProtectedRoute.jsx` passes `authMessage` in `Navigate` state; `client/src/pages/public/LoginPage.jsx` displays the Vietnamese `ErrorState` alert banner (`role="alert"`) when redirected on 401; rebuilt `client/dist/`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt U14 — BACKEND.md — Create BACKEND.md with Huy's sections (1–3, 5 S1–S4, 7, 9, 10)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Create `BACKEND.md` with Huy's assigned sections (1, 2, 3, 7, 9, 10) plus S1–S3 and S4 Superadmin checks in section 5; full text in brief.md Prompt U14.
+Commits: (committed together with this entry)
+Checks run: `npx prettier --check BACKEND.md brief.md AI-LOG.md`: pass; `git diff b79b9b2 -- docs/api server/test mock`: empty.
+Kept: `BACKEND.md` with all 10 rubric sections: team table (from `FRONTEND.md`), PostgreSQL 17 + `npm ci --ignore-scripts` run steps and `.env.example` variable list, 7 demo accounts table, S1/S2/S3/S4-Superadmin rows and runnable checks in section 5, `localStorage` token rationale and trade-offs in section 7, product owner decision on R8 Return URL verification in section 9, honest section 10 status, and clear TODO placeholders for Sang (sections 4, 5) and Hiếu (sections 5, 6, 8).
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

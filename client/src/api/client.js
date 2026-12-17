@@ -19,7 +19,7 @@ let authHandlers = {
 
 /**
  * Connect AuthContext token lookup and 401 logout/redirect handler to the API client.
- * @param {{ getToken?: () => string | null, onUnauthorized?: () => void }} handlers
+ * @param {{ getToken?: () => string | null, onUnauthorized?: (message?: string) => void }} handlers
  */
 export function registerAuthHandlers(handlers) {
   authHandlers = {
@@ -119,7 +119,7 @@ export async function apiFetch(path, options = {}) {
     const fields = response.status === 400 && errObj?.fields ? errObj.fields : null;
 
     if (response.status === 401 && !skipAuthRedirect) {
-      authHandlers.onUnauthorized();
+      authHandlers.onUnauthorized(message);
     }
 
     throw new ApiError(message, {
