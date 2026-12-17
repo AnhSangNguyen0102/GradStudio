@@ -1162,9 +1162,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Implement `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) following test-first workflow for S5 (magic bytes, 5 MB limit, `UPLOAD_DIR` random filenames, `nosniff`), S4 ownership, R5 selection limits, and R6 `/receive` gates; full text in brief.md Prompt H15.
-Commits: 919db52 (red tests), plus implementation commit by Hiếu
+Commits: 919db52 (red tests), cd1bbc8 (implementation)
 Checks run: `npm test --prefix server` after red test commit `919db52`: 1 failed (`test/09-photos.test.js`: 4/4 failed with 404), 7 passed (24/28); first green attempt failed 2/4 upload tests (`500` on `NOT NULL` constraint for `photos.uploaded_by`); after fixing uploader name lookup via `findUserById(req.user.id)`, `npm test --prefix server`: 8 files, 28/28 passed (12.11s); `git diff 919db52 -- server/test docs/api mock`: empty.
 Kept: `server/test/09-photos.test.js` (4 tests for S5, S4, R5, R6 using an isolated temp `UPLOAD_DIR`); `withTransaction` helper in `server/src/db/pool.js`; `server/src/lib/uploads.js` (magic-byte detection for JPEG/PNG/WebP, 5 MB limit, UUID disk filenames strictly inside `UPLOAD_DIR`, rollback cleanup on DB error, and minimal seeded-image fallback); `server/src/data/photos.repo.js`; `server/src/routes/photos.routes.js` mounted on `/api/bookings` in `server/src/app.js`.
 Changed: Two assistant mistakes caught by test runs and fixed — (1) during red test authoring, the R5 fixture initially used `srv-chan-dung-cv` instead of `srv-chan-dung`, hitting `bookings_service_id_fkey` before commit and corrected against `seed-data.js`; (2) during implementation, `POST /api/bookings/:bookingId/photos` assumed `req.user.name` existed on the JWT payload, causing `null value in column "uploaded_by"` (`500`) on upload tests, fixed by looking up the uploader's display name via `findUserById(req.user.id)` in `users.repo.js`.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H16 — 07-reminders, S4, S1, R9 — Reminders API and SMTP email dispatch
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) and the R9 SMTP email reminder dispatcher (`npm run reminders`) following test-first workflow with S4 ownership checks, S1 query validation, `APP_NOW` reference time, idempotency on re-run, and skipping `CANCELLED` bookings; full text in brief.md Prompt H16.
+Commits: ec49f3f (red tests), plus implementation commit by Hiếu
+Checks run: `npm test --prefix server` after red test commit `ec49f3f`: 1 failed (`test/07-reminders.test.js`: 3/3 failed — 404 and missing `src/scripts/send-reminders.js`), 8 passed (28/31); `npm test --prefix server` after implementation: 9 files, 31/31 passed (14.38s); `git diff ec49f3f -- server/test docs/api mock`: empty.
+Kept: `server/test/07-reminders.test.js` (3 tests with an in-process `node:net` SMTP sink testing real `nodemailer` delivery offline); `server/src/data/reminders.repo.js` (parameterised `$1` queries joining `bookings` to always skip `CANCELLED` rows); `server/src/lib/mailer.js` (`nodemailer` transport configured via `config.smtp`); `server/src/routes/reminders.routes.js` mounted at `/api/reminders`; `server/src/scripts/send-reminders.js` and `"reminders"` script in `server/package.json`.
+Changed: none.
 Rejected: none.
 By hand: (person to fill in)

@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node src/index.js",
     "seed": "node src/db/seed.js",
+    "reminders": "node src/scripts/send-reminders.js",
     "test": "vitest run --no-file-parallelism"
   },
   "dependencies": {

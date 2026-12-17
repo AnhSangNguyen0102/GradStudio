@@ -6,6 +6,7 @@ import { authRouter } from './routes/auth.routes.js';
 import { catalogRouter } from './routes/catalog.routes.js';
 import { jobsRouter } from './routes/jobs.routes.js';
 import { photosRouter } from './routes/photos.routes.js';
+import { remindersRouter } from './routes/reminders.routes.js';
 
 // Builds the Express app without listening, so tests can send requests with supertest.
 export function createApp() {
@@ -19,6 +20,7 @@ export function createApp() {
   api.use('/auth', authRouter);
   api.use(catalogRouter);
   api.use('/bookings', photosRouter);
+  api.use('/reminders', remindersRouter);
   api.use('/jobs', jobsRouter);
   api.use('/admin', adminRouter);
   api.use('/settings', settingsRouter);
