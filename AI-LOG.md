@@ -1091,3 +1091,14 @@ Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-17 — Prompt U13 — G2, Criterion 3 — Front-end 401 redirect with message, server error audit, rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update the front end to handle 401 redirects with a visible message, verify server refusal reasons appear on screen, and rebuild `client/dist`; full text in brief.md Prompt U13.
+Commits: 7c78eb5 (client 401 handling + `client/dist`), plus the commit that adds this entry
+Checks run: `grep -rn "catch" client/src/pages/ -A 6`: audited all pages (public, customer, staff, admin, superadmin) — every page already displays `err.message` and `err.fields` from `ApiError`; `npm run lint`: 0 errors (4 pre-existing PA#3 warnings); `npx prettier --check client/src/api/client.js client/src/context/AuthContext.jsx client/src/components/ProtectedRoute.jsx client/src/pages/public/LoginPage.jsx`: pass; `npm run build --prefix client`: built `client/dist/` in 255ms; `git diff 65ff3cf -- docs/api server/test mock`: empty. Not run: live browser walk (to be done after Sang and Hiếu merge their routes).
+Kept: `client/src/api/client.js` forwards the server's 401 `message` to `onUnauthorized(message)`; `client/src/context/AuthContext.jsx` stores `authMessage` both on live 401 responses and when startup `GET /api/auth/me` returns 401 (e.g. after restarting the server with a new `JWT_SECRET`), clears it on intentional `logout()` and successful `login()`; `client/src/components/ProtectedRoute.jsx` passes `authMessage` in `Navigate` state; `client/src/pages/public/LoginPage.jsx` displays the Vietnamese `ErrorState` alert banner (`role="alert"`) when redirected on 401; rebuilt `client/dist/`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

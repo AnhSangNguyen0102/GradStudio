@@ -42,3 +42,7 @@ làm 10-admin (S4 + phân quyền)
 ## Prompt U12 — 2026-12-17 08:55
 
 viet 02-catalog (GET /api/services, /api/packages, /api/packages/:id, /api/extras, /api/samples, /api/reviews + S1 cho ?serviceId=),
+
+## Prompt U13 — 2026-12-17 09:08
+
+làm tiếp phần Front end (401 + hiện lỗi server)
