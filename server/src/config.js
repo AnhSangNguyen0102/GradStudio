@@ -54,8 +54,7 @@ export const config = {
   },
   get vnpay() {
     return {
-      tmnCode:
-        typeof process.env.VNP_TMN_CODE === 'string' ? process.env.VNP_TMN_CODE.trim() : '',
+      tmnCode: typeof process.env.VNP_TMN_CODE === 'string' ? process.env.VNP_TMN_CODE.trim() : '',
       hashSecret:
         typeof process.env.VNP_HASH_SECRET === 'string' ? process.env.VNP_HASH_SECRET.trim() : '',
       url:

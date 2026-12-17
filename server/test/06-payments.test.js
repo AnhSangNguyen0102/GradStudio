@@ -95,9 +95,9 @@ describe('06-payments — Server-computed amounts (R3), deposit clash check (R4)
       (await request(app).post('/api/payments').send({ bookingId: 'GS-1024', phase: 'deposit' }))
         .status,
     ).toBe(401);
-    expect((await request(app).post('/api/payments/vnpay-return').send({ params: {} })).status).toBe(
-      401,
-    );
+    expect(
+      (await request(app).post('/api/payments/vnpay-return').send({ params: {} })).status,
+    ).toBe(401);
 
     // Staff cannot list payments -> 403
     const staffList = await request(app)
@@ -267,8 +267,20 @@ describe('06-payments — Server-computed amounts (R3), deposit clash check (R4)
       "SELECT staff_id, task_type, start_time, end_time, status FROM jobs WHERE booking_id = 'GS-1024' ORDER BY start_time",
     );
     expect(jobs.rows).toEqual([
-      { staff_id: 'u-mai', task_type: 'MAKEUP', start_time: '13:00', end_time: '14:00', status: 'PENDING' },
-      { staff_id: 'u-tuan', task_type: 'SHOOT', start_time: '14:00', end_time: '16:00', status: 'PENDING' },
+      {
+        staff_id: 'u-mai',
+        task_type: 'MAKEUP',
+        start_time: '13:00',
+        end_time: '14:00',
+        status: 'PENDING',
+      },
+      {
+        staff_id: 'u-tuan',
+        task_type: 'SHOOT',
+        start_time: '14:00',
+        end_time: '16:00',
+        status: 'PENDING',
+      },
     ]);
 
     // Reminder created for Linh (24h before earliest segment 2026-10-24 13:00)

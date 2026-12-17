@@ -9,13 +9,7 @@ import {
   listPayments,
   recordUnsuccessfulPayment,
 } from '../data/payments.repo.js';
-import {
-  conflict,
-  forbidden,
-  HttpError,
-  notFound,
-  validationError,
-} from '../lib/http-error.js';
+import { conflict, forbidden, HttpError, notFound, validationError } from '../lib/http-error.js';
 import {
   buildVnpayPaymentUrl,
   describeVnpayResponseCode,
@@ -95,9 +89,7 @@ paymentsRouter.post('/', requireAuth, async (req, res, next) => {
     }
 
     let returnPath =
-      phase === 'remainder' && bookingId
-        ? `/bookings/${bookingId}/gallery`
-        : '/lich-chup-cua-toi';
+      phase === 'remainder' && bookingId ? `/bookings/${bookingId}/gallery` : '/lich-chup-cua-toi';
     if (body.returnPath !== undefined && body.returnPath !== null && body.returnPath !== '') {
       if (!isSafeInternalPath(body.returnPath)) {
         fields.returnPath = 'Đường dẫn quay về phải là đường dẫn nội bộ bắt đầu bằng /';

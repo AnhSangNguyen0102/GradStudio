@@ -47,10 +47,7 @@ function runMulter(req, res) {
       }
       if (err instanceof multer.MulterError) {
         return reject(
-          validationError(
-            { file: 'Tệp ảnh tải lên chưa hợp lệ' },
-            'Tệp ảnh preview chưa hợp lệ',
-          ),
+          validationError({ file: 'Tệp ảnh tải lên chưa hợp lệ' }, 'Tệp ảnh preview chưa hợp lệ'),
         );
       }
       return reject(err);

@@ -64,9 +64,7 @@ export default function MyBookingsPage() {
               setPaymentNotice({
                 variant: 'error',
                 title:
-                  p.status === 'cancelled'
-                    ? 'Đã hủy thanh toán'
-                    : 'Thanh toán cọc chưa thành công',
+                  p.status === 'cancelled' ? 'Đã hủy thanh toán' : 'Thanh toán cọc chưa thành công',
                 message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Booking ${p.bookingId} vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.`,
               });
             }

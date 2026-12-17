@@ -38,17 +38,17 @@ Every error response across the entire API uses one JSON shape:
 
 ## Status codes
 
-| Status | Error code / Meaning                                                                               | When it is returned                                                                                            |
-| ------ | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `200`  | OK                                                                                                 | Request succeeded and returns a JSON body.                                                                     |
-| `201`  | Created                                                                                            | Resource created successfully.                                                                                 |
-| `204`  | No Content                                                                                         | Action succeeded with no response body.                                                                        |
+| Status | Error code / Meaning                                                                               | When it is returned                                                                                                                                                                  |
+| ------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `200`  | OK                                                                                                 | Request succeeded and returns a JSON body.                                                                                                                                           |
+| `201`  | Created                                                                                            | Resource created successfully.                                                                                                                                                       |
+| `204`  | No Content                                                                                         | Action succeeded with no response body.                                                                                                                                              |
 | `400`  | `VALIDATION_ERROR` / `INVALID_SIGNATURE`                                                           | Request body or query parameters fail validation (`fields` included on `VALIDATION_ERROR`), or a payment gateway callback signature/amount fails verification (`INVALID_SIGNATURE`). |
-| `401`  | `UNAUTHENTICATED`                                                                                  | Missing or unknown `Authorization: Bearer <token>` header.                                                     |
-| `403`  | `FORBIDDEN`                                                                                        | Authenticated user has the wrong role or tries to access data that is not theirs.                              |
-| `404`  | `NOT_FOUND`                                                                                        | Requested resource does not exist.                                                                             |
-| `409`  | `CONFLICT` (or a specific code such as `SLOT_CONFLICT`, `PROPOSAL_NOT_ACCEPTED`, `INVALID_STATUS`) | Request conflicts with the current resource state or schedule.                                                 |
-| `500`  | `SERVER_ERROR`                                                                                     | Unexpected server error; also returned by `MOCK_MODE=error`.                                                   |
+| `401`  | `UNAUTHENTICATED`                                                                                  | Missing or unknown `Authorization: Bearer <token>` header.                                                                                                                           |
+| `403`  | `FORBIDDEN`                                                                                        | Authenticated user has the wrong role or tries to access data that is not theirs.                                                                                                    |
+| `404`  | `NOT_FOUND`                                                                                        | Requested resource does not exist.                                                                                                                                                   |
+| `409`  | `CONFLICT` (or a specific code such as `SLOT_CONFLICT`, `PROPOSAL_NOT_ACCEPTED`, `INVALID_STATUS`) | Request conflicts with the current resource state or schedule.                                                                                                                       |
+| `500`  | `SERVER_ERROR`                                                                                     | Unexpected server error; also returned by `MOCK_MODE=error`.                                                                                                                         |
 
 ## Mock modes
 
@@ -84,49 +84,49 @@ The mock server (`mock/server.mjs`) supports four modes via the `MOCK_MODE` envi
 
 ## Endpoints
 
-| Method  | Path                                             | Roles                                                      | File              |
-| ------- | ------------------------------------------------ | ---------------------------------------------------------- | ----------------- |
-| `POST`  | `/api/auth/login`                                | public                                                     | `01-auth.md`      |
-| `GET`   | `/api/auth/me`                                   | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
-| `POST`  | `/api/auth/logout`                               | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
-| `GET`   | `/api/services`                                  | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/packages`                                  | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/packages/{id}`                             | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/extras`                                    | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/samples`                                   | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/reviews`                                   | public                                                     | `02-catalog.md`   |
-| `GET`   | `/api/conversations`                             | `customer`, `admin`                                        | `03-chat.md`      |
-| `POST`  | `/api/conversations`                             | `customer`                                                 | `03-chat.md`      |
-| `GET`   | `/api/conversations/{id}`                        | `customer` (owner), `admin`                                | `03-chat.md`      |
-| `POST`  | `/api/conversations/{id}/messages`               | `customer` (owner), `admin`                                | `03-chat.md`      |
-| `POST`  | `/api/conversations/{id}/proposals`              | `admin`                                                    | `03-chat.md`      |
-| `PATCH` | `/api/conversations/{id}/proposals/{proposalId}` | `customer` (owner)                                         | `03-chat.md`      |
-| `GET`   | `/api/schedule`                                  | `admin`                                                    | `04-schedule.md`  |
-| `POST`  | `/api/schedule/check`                            | `admin`                                                    | `04-schedule.md`  |
-| `GET`   | `/api/bookings`                                  | `customer`, `admin`                                        | `05-bookings.md`  |
-| `GET`   | `/api/bookings/{id}`                             | `customer` (owner), `staff` (assigned), `admin`            | `05-bookings.md`  |
-| `POST`  | `/api/bookings`                                  | `admin`                                                    | `05-bookings.md`  |
-| `PATCH` | `/api/bookings/{id}/reschedule`                  | `admin`                                                    | `05-bookings.md`  |
-| `PATCH` | `/api/bookings/{id}/cancel`                      | `admin`                                                    | `05-bookings.md`  |
-| `PATCH` | `/api/bookings/{id}/delivery-link`               | `admin`                                                    | `05-bookings.md`  |
-| `GET`   | `/api/payments`                                           | `customer`, `admin`                                        | `06-payments.md`  |
-| `POST`  | `/api/payments`                                           | `customer`                                                 | `06-payments.md`  |
-| `GET`   | `/api/payments/{id}`                                      | `customer` (owner), `admin`                                | `06-payments.md`  |
-| `POST`  | `/api/payments/vnpay-return`                              | `customer` (owner)                                         | `06-payments.md`  |
-| `GET`   | `/api/reminders`                                          | `customer` (owner), `admin`                                | `07-reminders.md` |
-| `PATCH` | `/api/reminders/{id}/read`                                | `customer` (owner)                                         | `07-reminders.md` |
-| `GET`   | `/api/jobs`                                               | `staff`, `admin`                                           | `08-jobs.md`      |
-| `GET`   | `/api/jobs/{id}`                                          | `staff` (assigned), `admin`                                | `08-jobs.md`      |
-| `PATCH` | `/api/jobs/{id}`                                          | `staff` (assigned), `admin`                                | `08-jobs.md`      |
-| `GET`   | `/api/bookings/{bookingId}/photos`                        | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
-| `POST`  | `/api/bookings/{bookingId}/photos`                        | `staff` (assigned), `admin`                                | `09-photos.md`    |
-| `GET`   | `/api/bookings/{bookingId}/photos/{photoId}/file`         | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
-| `PUT`   | `/api/bookings/{bookingId}/photos/selection`              | `customer` (owner)                                         | `09-photos.md`    |
-| `POST`  | `/api/bookings/{bookingId}/receive`                       | `customer` (owner)                                         | `09-photos.md`    |
-| `GET`   | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
-| `POST`  | `/api/admin/accounts`                            | `superadmin`                                               | `10-admin.md`     |
-| `GET`   | `/api/settings`                                  | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
-| `PUT`   | `/api/settings`                                  | `superadmin`                                               | `10-admin.md`     |
+| Method  | Path                                              | Roles                                                      | File              |
+| ------- | ------------------------------------------------- | ---------------------------------------------------------- | ----------------- |
+| `POST`  | `/api/auth/login`                                 | public                                                     | `01-auth.md`      |
+| `GET`   | `/api/auth/me`                                    | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `POST`  | `/api/auth/logout`                                | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `01-auth.md`      |
+| `GET`   | `/api/services`                                   | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/packages`                                   | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/packages/{id}`                              | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/extras`                                     | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/samples`                                    | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/reviews`                                    | public                                                     | `02-catalog.md`   |
+| `GET`   | `/api/conversations`                              | `customer`, `admin`                                        | `03-chat.md`      |
+| `POST`  | `/api/conversations`                              | `customer`                                                 | `03-chat.md`      |
+| `GET`   | `/api/conversations/{id}`                         | `customer` (owner), `admin`                                | `03-chat.md`      |
+| `POST`  | `/api/conversations/{id}/messages`                | `customer` (owner), `admin`                                | `03-chat.md`      |
+| `POST`  | `/api/conversations/{id}/proposals`               | `admin`                                                    | `03-chat.md`      |
+| `PATCH` | `/api/conversations/{id}/proposals/{proposalId}`  | `customer` (owner)                                         | `03-chat.md`      |
+| `GET`   | `/api/schedule`                                   | `admin`                                                    | `04-schedule.md`  |
+| `POST`  | `/api/schedule/check`                             | `admin`                                                    | `04-schedule.md`  |
+| `GET`   | `/api/bookings`                                   | `customer`, `admin`                                        | `05-bookings.md`  |
+| `GET`   | `/api/bookings/{id}`                              | `customer` (owner), `staff` (assigned), `admin`            | `05-bookings.md`  |
+| `POST`  | `/api/bookings`                                   | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/reschedule`                   | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/cancel`                       | `admin`                                                    | `05-bookings.md`  |
+| `PATCH` | `/api/bookings/{id}/delivery-link`                | `admin`                                                    | `05-bookings.md`  |
+| `GET`   | `/api/payments`                                   | `customer`, `admin`                                        | `06-payments.md`  |
+| `POST`  | `/api/payments`                                   | `customer`                                                 | `06-payments.md`  |
+| `GET`   | `/api/payments/{id}`                              | `customer` (owner), `admin`                                | `06-payments.md`  |
+| `POST`  | `/api/payments/vnpay-return`                      | `customer` (owner)                                         | `06-payments.md`  |
+| `GET`   | `/api/reminders`                                  | `customer` (owner), `admin`                                | `07-reminders.md` |
+| `PATCH` | `/api/reminders/{id}/read`                        | `customer` (owner)                                         | `07-reminders.md` |
+| `GET`   | `/api/jobs`                                       | `staff`, `admin`                                           | `08-jobs.md`      |
+| `GET`   | `/api/jobs/{id}`                                  | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `PATCH` | `/api/jobs/{id}`                                  | `staff` (assigned), `admin`                                | `08-jobs.md`      |
+| `GET`   | `/api/bookings/{bookingId}/photos`                | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/photos`                | `staff` (assigned), `admin`                                | `09-photos.md`    |
+| `GET`   | `/api/bookings/{bookingId}/photos/{photoId}/file` | `customer` (owner), `staff` (assigned), `admin`            | `09-photos.md`    |
+| `PUT`   | `/api/bookings/{bookingId}/photos/selection`      | `customer` (owner)                                         | `09-photos.md`    |
+| `POST`  | `/api/bookings/{bookingId}/receive`               | `customer` (owner)                                         | `09-photos.md`    |
+| `GET`   | `/api/admin/accounts`                             | `superadmin`                                               | `10-admin.md`     |
+| `POST`  | `/api/admin/accounts`                             | `superadmin`                                               | `10-admin.md`     |
+| `GET`   | `/api/settings`                                   | all signed-in (`customer`, `admin`, `staff`, `superadmin`) | `10-admin.md`     |
+| `PUT`   | `/api/settings`                                   | `superadmin`                                               | `10-admin.md`     |
 
 ## Changes
 

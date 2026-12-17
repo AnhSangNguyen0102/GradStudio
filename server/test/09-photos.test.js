@@ -274,9 +274,7 @@ describe('09-photos — Preview uploads (S5), gallery ownership (S4), selection 
       .set('Authorization', `Bearer ${staff3Token}`);
     expect(s3Gallery.status).toBe(403);
 
-    const s3File = await request(app)
-      .get(photoUrl)
-      .set('Authorization', `Bearer ${staff3Token}`);
+    const s3File = await request(app).get(photoUrl).set('Authorization', `Bearer ${staff3Token}`);
     expect(s3File.status).toBe(403);
 
     const s3Upload = await request(app)
@@ -431,10 +429,12 @@ describe('09-photos — Preview uploads (S5), gallery ownership (S4), selection 
     expect(gallery.body.maxSelectable).toBe(10);
     expect(gallery.body.selectedCount).toBe(2);
     expect(gallery.body.selectionLocked).toBe(false);
-    expect(gallery.body.photos.filter((p) => p.selected).map((p) => p.id).sort()).toEqual([
-      'ph-1023-1',
-      'ph-1023-2',
-    ]);
+    expect(
+      gallery.body.photos
+        .filter((p) => p.selected)
+        .map((p) => p.id)
+        .sort(),
+    ).toEqual(['ph-1023-1', 'ph-1023-2']);
   });
 
   it('R6 /receive refuses unpaid remainder or missing finalFileUrl, completes when both present, and refuses repeat', async () => {

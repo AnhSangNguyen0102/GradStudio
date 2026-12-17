@@ -92,7 +92,8 @@ export function verifyVnpayReturn(params) {
   if (!tmnCode || !hashSecret) return false;
   if (!params || typeof params !== 'object') return false;
 
-  const providedHash = typeof params.vnp_SecureHash === 'string' ? params.vnp_SecureHash.trim() : '';
+  const providedHash =
+    typeof params.vnp_SecureHash === 'string' ? params.vnp_SecureHash.trim() : '';
   if (!providedHash) return false;
   if (params.vnp_TmnCode !== tmnCode) return false;
 
@@ -108,14 +109,14 @@ export function describeVnpayResponseCode(code) {
   const map = {
     '07': 'Giao dịch bị nghi ngờ gian lận bởi ngân hàng',
     '09': 'Thẻ/Tài khoản chưa đăng ký dịch vụ InternetBanking',
-    '10': 'Xác thực thông tin thẻ/tài khoản không đúng quá 3 lần',
-    '11': 'Đã hết hạn chờ thanh toán, vui lòng thực hiện lại giao dịch',
-    '12': 'Thẻ/Tài khoản của khách hàng bị khóa',
-    '13': 'Nhập sai mật khẩu xác thực giao dịch (OTP)',
-    '24': 'Khách hàng đã hủy giao dịch thanh toán trên VNPay',
-    '51': 'Tài khoản không đủ số dư để thực hiện giao dịch',
-    '65': 'Tài khoản đã vượt quá hạn mức giao dịch trong ngày',
-    '75': 'Ngân hàng thanh toán đang bảo trì',
+    10: 'Xác thực thông tin thẻ/tài khoản không đúng quá 3 lần',
+    11: 'Đã hết hạn chờ thanh toán, vui lòng thực hiện lại giao dịch',
+    12: 'Thẻ/Tài khoản của khách hàng bị khóa',
+    13: 'Nhập sai mật khẩu xác thực giao dịch (OTP)',
+    24: 'Khách hàng đã hủy giao dịch thanh toán trên VNPay',
+    51: 'Tài khoản không đủ số dư để thực hiện giao dịch',
+    65: 'Tài khoản đã vượt quá hạn mức giao dịch trong ngày',
+    75: 'Ngân hàng thanh toán đang bảo trì',
   };
   return map[String(code)] || `Giao dịch thanh toán VNPay không thành công (mã ${code})`;
 }

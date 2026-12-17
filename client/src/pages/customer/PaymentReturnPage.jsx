@@ -30,9 +30,7 @@ export default function PaymentReturnPage() {
   const [verifying, setVerifying] = useState(hasVnpParams);
   const [errorTitle, setErrorTitle] = useState(hasVnpParams ? '' : 'Thiếu thông tin giao dịch');
   const [errorMessage, setErrorMessage] = useState(
-    hasVnpParams
-      ? ''
-      : 'Không tìm thấy tham số kết quả thanh toán từ VNPay trong địa chỉ trả về.',
+    hasVnpParams ? '' : 'Không tìm thấy tham số kết quả thanh toán từ VNPay trong địa chỉ trả về.',
   );
 
   useEffect(() => {

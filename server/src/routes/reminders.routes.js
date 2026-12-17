@@ -1,9 +1,5 @@
 import express from 'express';
-import {
-  findReminderById,
-  listReminders,
-  markReminderRead,
-} from '../data/reminders.repo.js';
+import { findReminderById, listReminders, markReminderRead } from '../data/reminders.repo.js';
 import { forbidden, notFound, validationError } from '../lib/http-error.js';
 import { requireAuth } from '../middleware/auth.js';
 

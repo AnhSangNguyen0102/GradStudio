@@ -7,7 +7,8 @@ function toReminder(row) {
     bookingTitle: row.booking_title,
     title: row.title,
     message: row.message,
-    scheduledAt: row.scheduled_at instanceof Date ? row.scheduled_at.toISOString() : row.scheduled_at,
+    scheduledAt:
+      row.scheduled_at instanceof Date ? row.scheduled_at.toISOString() : row.scheduled_at,
     channels: Array.isArray(row.channels) ? row.channels : ['in_app', 'email'],
     emailStatus: row.email_status,
     sentAt: row.sent_at instanceof Date ? row.sent_at.toISOString() : row.sent_at,
@@ -101,7 +102,8 @@ export async function findDueRemindersForDispatch(referenceNowIso) {
     bookingTitle: row.booking_title,
     title: row.title,
     message: row.message,
-    scheduledAt: row.scheduled_at instanceof Date ? row.scheduled_at.toISOString() : row.scheduled_at,
+    scheduledAt:
+      row.scheduled_at instanceof Date ? row.scheduled_at.toISOString() : row.scheduled_at,
     bookingDate: row.booking_date,
     bookingSegments: Array.isArray(row.booking_segments) ? row.booking_segments : [],
     customerName: row.customer_name,

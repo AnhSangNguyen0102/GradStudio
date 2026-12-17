@@ -119,7 +119,9 @@ export async function removeUploadedImage(storedFilename) {
 }
 
 export async function readPhotoBytes(photo) {
-  const safeMime = ALLOWED_MIME_TYPES.has(photo.mimeType) ? photo.mimeType : inferMime(photo.filename);
+  const safeMime = ALLOWED_MIME_TYPES.has(photo.mimeType)
+    ? photo.mimeType
+    : inferMime(photo.filename);
 
   if (photo.storedFilename) {
     const fullPath = resolveUploadPath(photo.storedFilename);

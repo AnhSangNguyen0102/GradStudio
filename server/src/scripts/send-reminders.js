@@ -42,8 +42,7 @@ export async function dispatchDueReminders({ now = config.appNow } = {}) {
   return { now: referenceNowIso, due: due.length, sent, failed };
 }
 
-const isDirectRun =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isDirectRun) {
   dispatchDueReminders()

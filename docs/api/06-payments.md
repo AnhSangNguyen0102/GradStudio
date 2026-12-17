@@ -318,8 +318,8 @@ Verify the VNPay sandbox Return URL parameters and apply the confirmed payment o
 - **Who may call:** `customer` (owner of the payment's booking).
 - **Request body (`application/json`):**
 
-| Field    | Type   | Required | Limits / rules                                                                              |
-| -------- | ------ | -------- | ------------------------------------------------------------------------------------------- |
+| Field    | Type   | Required | Limits / rules                                                                                                                           |
+| -------- | ------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `params` | object | yes      | Map of string `vnp_*` query parameters returned by VNPay (must include `vnp_TxnRef`, `vnp_Amount`, `vnp_ResponseCode`, `vnp_SecureHash`) |
 
 - **Success response (`200 OK`):**

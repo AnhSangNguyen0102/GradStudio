@@ -300,8 +300,7 @@ export async function confirmDepositPaymentTx({ paymentId, gatewayRef }) {
         taskType === 'MAKEUP'
           ? `Makeup ${booking.shoot_type} — ${booking.customer_name}`
           : `Chụp ${booking.shoot_type} — ${booking.customer_name}`;
-      const location =
-        seg.roomName || (taskType === 'MAKEUP' ? 'Khu vực Makeup' : 'GradStudio');
+      const location = seg.roomName || (taskType === 'MAKEUP' ? 'Khu vực Makeup' : 'GradStudio');
 
       await client.query(
         `INSERT INTO jobs (
@@ -429,7 +428,8 @@ export async function confirmRemainderPaymentTx({ paymentId, gatewayRef }) {
     if (!shootDone || Number(selectedCount) < 1) {
       return {
         invalidStatus: true,
-        message: 'Chỉ có thể thanh toán 70% còn lại sau khi hoàn tất buổi chụp và chọn ít nhất 1 ảnh',
+        message:
+          'Chỉ có thể thanh toán 70% còn lại sau khi hoàn tất buổi chụp và chọn ít nhất 1 ảnh',
       };
     }
 

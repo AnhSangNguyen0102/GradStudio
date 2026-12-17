@@ -151,9 +151,7 @@ describe('08-jobs — Staff jobs, S4 ownership checks, and S1 filter validation'
     const maiToken = await loginAs(app, 'mai@gradstudio.test', 'mai-demo');
     const thaoToken = await loginAs(app, 'thao@gradstudio.test', 'thao-demo');
 
-    const maiList = await request(app)
-      .get('/api/jobs')
-      .set('Authorization', `Bearer ${maiToken}`);
+    const maiList = await request(app).get('/api/jobs').set('Authorization', `Bearer ${maiToken}`);
     expect(maiList.status).toBe(200);
     expect(maiList.body.jobs.map((j) => j.id)).toEqual(['job-1024-makeup']);
 
