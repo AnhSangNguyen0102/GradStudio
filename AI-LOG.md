@@ -1129,9 +1129,20 @@ By hand: (person to fill in)
 
 Tool: Antigravity (Gemini 4 Neon)
 Asked for: Update `docs/api/README.md` and `06-payments.md`–`09-photos.md` for PA#4 before writing tests/code: VNPay Return URL HMAC-SHA512 verification (`POST /api/payments/vnpay-return`), R6 shoot+selection gate on remainder payment, authenticated preview image serving (`GET /api/bookings/{bookingId}/photos/{photoId}/file`) with S5 magic-byte/size rules, standalone fresh-seed examples, `## Changes` entries, and coordination notes for Sang; full text in brief.md Prompt H12.
-Commits: (to be committed by Hiếu after review)
-Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoint row in `docs/api/README.md` against `06`–`09` examples and verified JSON syntax of every request/response block. Not run: live contract runner (server endpoints `06`–`09` not implemented yet).
+Commits: 475941b
+Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoint row in `docs/api/README.md` against `06`–`09` examples and verified request/answer pairing across `06`–`09` (35/35 pairs valid). Not run: live contract runner (server endpoints `06`–`09` not implemented yet).
 Kept: Updated `docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` with PA#4 JWT auth, VNPay Return URL contract (signed return tested via refusal examples + automated tests), R6 remainder prerequisites, S5/S4 authenticated photo file route, standalone fresh-seed examples (`GS-1021`, `GS-1023`, `pay-1023-deposit-1`, `rem-1023-1`, `job-1023-shoot`, `ph-1023-1`), `## Changes` log lines, and inline handoff notes for Sang's seed and R6 conventions.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-17 — Prompt H13 — Dependencies — Install multer and nodemailer in server/ and verify local PostgreSQL 17 test suite
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `multer` and `nodemailer` in `server/`, audit all installed packages for install scripts, verify clean `npm ci --ignore-scripts --offline`, start a local `postgres:17` container, and run existing `npm test`; full text in brief.md Prompt H13.
+Commits: (to be committed by Hiếu after review)
+Checks run: `npm install --prefix server multer nodemailer`: added 168 packages, 0 vulnerabilities (`multer@^2.5.0`, `nodemailer@^10.6.7`); install-script audit across `server/node_modules`: 0 packages with `preinstall`/`install`/`postinstall`; `Remove-Item -Recurse -Force server/node_modules; npm ci --prefix server --ignore-scripts --offline`: added 168 packages in 2s, 0 vulnerabilities; `git check-ignore -v server/.env`: ignored by `.gitignore:2`; `npm test --prefix server` against local `postgres:17`: 6 files, 20 passed (6.96s); `git diff 475941b -- docs/api server/test mock`: empty.
+Kept: `multer@^2.5.0` and `nodemailer@^10.6.7` in `server/package.json` and `server/package-lock.json`; local gitignored `server/.env` pointed at Docker `postgres:17` (`gradstudio-pg17`, never committed).
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)

@@ -61,3 +61,7 @@ Cập nhật hợp đồng API PA#4 phần của tôi (`docs/api/README.md`, `06
 - Đổi xác nhận thanh toán từ endpoint mock `/complete` sang `POST /api/payments/vnpay-return` kiểm tra chữ ký HMAC-SHA512 trên Return URL và so số tiền với số server tự tính từ booking (R3, R4, R8), bổ sung điều kiện R6 cho đợt 70% (job `SHOOT` đã `DONE` và đã chọn ≥ 1 ảnh), và giữ ví dụ từ chối chữ ký sai cho chạy hợp đồng tĩnh.
 - Thêm `GET /api/bookings/{bookingId}/photos/{photoId}/file` trả file ảnh có kiểm tra JWT & quyền sở hữu kèm quy định magic bytes, giới hạn 5 MB, `UPLOAD_DIR`, `X-Content-Type-Options: nosniff` (S4, S5).
 - Chỉnh ví dụ trong `06`, `08`, `09` để mỗi file chạy độc lập được trên seed sạch (và vẫn chạy tuần tự được từ `01` đến `10`), ghi đầy đủ `## Changes` và thêm ghi chú phối hợp cho phần seed / R6 của Sang.
+
+## Prompt H13 — 2026-12-17 15:05
+
+Cài `multer` (xử lý upload `multipart/form-data` cho S5) và `nodemailer` (gửi email nhắc lịch SMTP cho R9) trong `server/`, kiểm tra toàn bộ `server/node_modules` không có gói nào dùng install script (`preinstall`/`install`/`postinstall`), kiểm tra cài lại sạch với `npm ci --ignore-scripts --offline`, dựng container PostgreSQL 17 cục bộ (`postgres:17`) để chạy thử bộ test hiện có (`npm test`).
