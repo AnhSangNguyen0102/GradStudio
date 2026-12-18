@@ -2,13 +2,13 @@
 
 PA#3 was handed in on 2026-12-02. These are the PA#3 hand-in documents, moved here on 2026-12-18 (prepared 2026-12-15 on `chore/pa4-layout`) so the repository root holds only what PA#4 asks for. They are frozen: do not edit them; write PA#4 work in the root files instead.
 
-| File                        | What it was in PA#3                                                            | Was at                      |
-| --------------------------- | ------------------------------------------------------------------------------ | --------------------------- |
-| `FRONTEND.md`               | Team, how to run, demo accounts, routes table, decisions, libraries, not done. | `FRONTEND.md`               |
-| `SELF_ASSESSMENT_REPORT.md` | PA#3 self-assessment (92/100 claimed).                                         | `SELF_ASSESSMENT_REPORT.md` |
+| File                        | What it was in PA#3                                                            | Was at                       |
+| --------------------------- | ------------------------------------------------------------------------------ | ---------------------------- |
+| `FRONTEND.md`               | Team, how to run, demo accounts, routes table, decisions, libraries, not done. | `FRONTEND.md`                |
+| `SELF_ASSESSMENT_REPORT.md` | PA#3 self-assessment (92/100 claimed).                                         | `SELF_ASSESSMENT_REPORT.md`  |
 | `brief.md`                  | Prompts S0–S25, H1–H10, U1–U5 given to the assistant, word for word.           | `brief.md` (until `b308b16`) |
-| `PA3-STATUS.md`             | Pre-submission audit of `dev` @ `a90ffa0`.                                     | `checks/PA3-STATUS.md`      |
-| `rubric.md`                 | The PA#3 rubric.                                                               | `docs/pa3-rubric.md`        |
+| `PA3-STATUS.md`             | Pre-submission audit of `dev` @ `a90ffa0`.                                     | `checks/PA3-STATUS.md`       |
+| `rubric.md`                 | The PA#3 rubric.                                                               | `docs/pa3-rubric.md`         |
 
 ## PA#3 work that stays where it is
 
