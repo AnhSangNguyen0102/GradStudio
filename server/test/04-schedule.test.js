@@ -102,6 +102,31 @@ describe('POST /api/schedule/check', () => {
     expect(storySuggestion.label).toEqual(expect.any(String));
   });
 
+  it('R1 suggestions skip the 12:00–13:00 lunch break, so the first one for 09:00 is the story’s 13:00 make-up', async () => {
+    const res = await check(thao, { date: '2026-10-24', segments: NINE_AM_SEGMENTS });
+
+    expect(res.status).toBe(200);
+    expect(res.body.hasClash).toBe(true);
+    expect(res.body.suggestions.length).toBeGreaterThan(0);
+    expect(res.body.suggestions[0].date).toBe('2026-10-24');
+    expect(
+      res.body.suggestions[0].segments.map(({ type, startTime, endTime, staffId, roomId }) => ({
+        type,
+        startTime,
+        endTime,
+        staffId,
+        roomId,
+      })),
+    ).toEqual(STORY_SEGMENTS);
+
+    // No suggested segment overlaps 12:00–13:00 (a.start < b.end && b.start < a.end).
+    for (const suggestion of res.body.suggestions) {
+      for (const seg of suggestion.segments) {
+        expect(seg.startTime < '13:00' && '12:00' < seg.endTime).toBe(false);
+      }
+    }
+  });
+
   it('R1 every suggested slot is itself free when checked again', async () => {
     const res = await check(thao, { date: '2026-10-24', segments: NINE_AM_SEGMENTS });
     expect(res.status).toBe(200);
