@@ -1267,3 +1267,14 @@ Kept: report in the reply; `.claude/launch.json` (gitignored) gained a `server` 
 Changed: none
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S29 — R1, R2 (+ S4 cases) — Red tests for the clash check and booking-after-agreement
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the R1 and R2 tests; see brief.md Prompt S29.
+Commits: 53ff4f9 (R1 tests + `test/helpers/chat-flow.js`), 6c7e815 (R2 tests), plus the commit that adds this entry
+Checks run: contract read first (`docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`): every endpoint the tests call is in it, so no contract change; `npx vitest run test/04-schedule.test.js test/05-bookings.test.js` on PostgreSQL 17 (temporary Docker container): "Tests 23 failed (23)", each first failing line "expected 404 to be 200/201/400/401" because the routes do not exist yet; `npm test`: "Test Files 2 failed | 10 passed (12), Tests 23 failed | 36 passed (59)" (Huy's and Hiếu's 36 still pass); `npx prettier --check server/test brief.md`: clean; `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1eedef2 --stat -- docs/api server/db server/src mock`: empty.
+Kept: R1 (13 tests): 09:00 make-up with Mai clashes with her 08:00–12:00 block and the answer offers 13:00–14:00 Mai + 14:00–16:00 Tuấn in Phòng B; each suggestion is free when checked again; touching ranges do not clash; another day is free; a Đã đặt lịch booking blocks its photographer (person) and Phòng B (room) separately; `excludeBookingId`; a Chờ cọc 30% booking created through the API holds nothing; GET day view shows BUSY and BOOKED blocks but not pending ones; 400 for end ≤ start, bad date, empty segments; 401/403 with an Admin 200 in the same test. R2 (10 tests): 409 PROPOSAL_NOT_ACCEPTED with no proposal, with a pending one, after a decline, after another person tried to accept; after Linh accepts → 201, PENDING_DEPOSIT/UNPAID, `conversationId` set, conversation `bookingId` set, Linh can open it; second booking 409 CONFLICT; re-answering 409 INVALID_STATUS; a new proposal after a decline can be booked; 401/403 for creating a booking; 404 missing conversation plus a 400 that must succeed. State is created through the API (G3 conversation, G5 proposal, G6 answer); only Mai's busy block and a deposit-paid booking use fixtures (no API creates them; the BOOKED blocks come from `buildBookedBlocksForBooking`, the same helper R4 uses).
+Changed: the first draft of the GET /api/schedule test made a pending booking by inserting its BOOKED blocks and deleting them again (with a dynamic import and a swallowed error); replaced with the plain `upsertBookingFixture`, which writes no blocks, before the run.
+Rejected: none
+By hand: (person to fill in)
