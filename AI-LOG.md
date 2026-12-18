@@ -1300,3 +1300,14 @@ Kept: team decision row in `docs/DECISIONS.md`; `docs/api/04-schedule.md` descri
 Changed: none
 Rejected: making the lunch break a Superadmin setting: it would change `10-admin.md` and the settings screen (Huy's area) for one example; a constant is enough until the team asks for it.
 By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S30 Follow-up 2 — none — Push test/pa4-r1-r2
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the branch; see brief.md Prompt S30 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: d34cda0)
+Checks run: `git status --short` before push: clean; `git push -u origin test/pa4-r1-r2` (result in the reply).
+Kept: branch pushed; it is built on `chore/pa4-archive-pa3`, so that branch's PR should be merged into `dev` first.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
