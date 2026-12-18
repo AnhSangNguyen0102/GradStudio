@@ -9,6 +9,14 @@ import { addDays, displayDate, fromMinutes, isoWeekday, toMinutes } from '../lib
 const MAX_SUGGESTIONS = 3;
 const SEARCH_DAYS = 7;
 const STEP_MINUTES = 60;
+// Studio lunch break: suggestions never fall in it (docs/DECISIONS.md, 2026-12-18).
+// It only shapes suggestions; a time the Admin sends over lunch is checked like any other.
+const LUNCH_BREAK = { startTime: '12:00', endTime: '13:00' };
+
+const overlapsLunch = (segments) =>
+  segments.some((seg) =>
+    intervalsOverlap(seg.startTime, seg.endTime, LUNCH_BREAK.startTime, LUNCH_BREAK.endTime),
+  );
 
 const ROLE_LABELS = {
   MAKEUP: 'Chuyên viên trang điểm',
@@ -110,6 +118,7 @@ async function findSuggestions({ date, segments, excludeBookingId }) {
         startTime: fromMinutes(toMinutes(seg.startTime) + shift),
         endTime: fromMinutes(toMinutes(seg.endTime) + shift),
       }));
+      if (overlapsLunch(moved)) continue;
       if (!isFreeInMemory(moved, blocks, excludeBookingId)) continue;
       const label = segmentLabel(moved);
       suggestions.push({
