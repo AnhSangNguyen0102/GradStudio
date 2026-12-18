@@ -1256,3 +1256,14 @@ Kept: branch pushed; the PR into `dev` is to be opened on GitHub by hand (no `gh
 Changed: none
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S28 — G1–G11 (opened only), S2 — Run the current dev state for real and report what is broken
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check whether the project as it is now actually runs or is broken; see brief.md Prompt S28.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: on `chore/pa4-archive-pa3` @ `e738647` (= `origin/dev` + docs only): PostgreSQL 17 in a temporary Docker container (`postgres:17-alpine`, already on this machine); `server/.env` from `.env.example` with that DATABASE_URL and a random 96-char JWT_SECRET (gitignored); `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; `npm test` on an empty database: "Test Files 10 passed (10), Tests 36 passed (36)", 27.8 s; `npm run seed` twice: "Seeded GradStudio database successfully." both times; `npm start` without JWT_SECRET: "Missing required environment variable: JWT_SECRET" and stops; smoke script (scratchpad, 7 logins + 27 requests): all 7 demo logins 200, auth/catalog/admin/settings/reminders/jobs/payments list 200, broken JSON 400 VALIDATION_ERROR; every `/api/conversations*`, `/api/schedule*`, `/api/bookings*` (incl. photos under a booking) 404 NOT_FOUND, also without a token (no 401); `GET /api/payments/pay-1023-deposit-1` and `/api/jobs/job-1023-shoot` 404 because the seed has no bookings, jobs or payments; `client/dist` through `vite preview` on :4173 with the real server: home page shows packages from the API, sign-in as linh works, `/chat`, `/lich-chup-cua-toi`, `/admin/tu-van`, `/admin/bookings` show "Không tìm thấy địa chỉ API này" with Thử lại, `/staff/jobs` (tuan) shows the empty state, `/superadmin/accounts` and `/superadmin/settings` load; server log: no errors. Container, server and preview stopped afterwards.
+Kept: report in the reply; `.claude/launch.json` (gitignored) gained a `server` entry for `npm start --prefix server`.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
