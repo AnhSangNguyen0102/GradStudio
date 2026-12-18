@@ -1289,3 +1289,14 @@ Kept: `routes/chat.routes.js` (POST /conversations, GET /conversations/:id, POST
 Changed: `schema.sql` used `SCHEDULED` for the conversation status and had no `PROPOSAL_RESPONSE` message type, against `docs/api/03-chat.md`; found while reading the schema before coding (Prompt S29 report); changed to the contract names, with DROP/ADD CONSTRAINT so an existing database is updated by the next seed.
 Rejected: `isClosed` in the GET /api/schedule answer, removed before the run because it is not in the contract. Not written (no test yet): GET /api/conversations list, POST messages, reschedule, cancel, delivery link (R7, S4 next). `notes` on POST /api/bookings is validated but not stored: the bookings table has no column for it.
 By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S30 Follow-up — G5, R1 — Suggestions skip a 12:00–13:00 lunch break
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Add a lunch break so the 09:00 example offers the story's 13:00 make-up first; see brief.md Prompt S30 Follow-up.
+Commits: 4e9d88d (decision + contract), e29a2a7 (red test), 239cc1b (code), plus the commit that adds this entry
+Checks run: new test "R1 suggestions skip the 12:00–13:00 lunch break, so the first one for 09:00 is the story's 13:00 make-up" before the code: "Tests 1 failed | 13 passed (14)", AssertionError on the first suggestion's segments (12:00 came first); after the code `npm test`: "Test Files 12 passed (12), Tests 60 passed (60)"; real answer to the 09:00 request: suggestions 13:00–14:00 Mai + 14:00–16:00 Tuấn/Phòng B, then 14:00 and 15:00; `npx prettier --check server docs brief.md`: clean; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0.
+Kept: team decision row in `docs/DECISIONS.md`; `docs/api/04-schedule.md` describes `suggestions` (up to 3, same people/rooms/lengths, within opening hours, never over 12:00–13:00) with a `## Changes` line, committed before the test and the code; `LUNCH_BREAK` constant in `services/clash.js` used only for suggestions, so the existing test "R1 ranges that only touch do not clash (Mai 12:00–13:00 …)" still passes and an Admin can still pick a time over lunch.
+Changed: none
+Rejected: making the lunch break a Superadmin setting: it would change `10-admin.md` and the settings screen (Huy's area) for one example; a constant is enough until the team asks for it.
+By hand: (person to fill in)
