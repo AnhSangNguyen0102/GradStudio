@@ -132,3 +132,7 @@ Kiểm tra tiến độ dự án, kiểm tra độ hoàn thành công việc c�
 Follow-up:
 
 Tạo nhánh mới
+
+Follow-up:
+
+Push nhánh

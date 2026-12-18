@@ -1245,3 +1245,14 @@ Kept: branch `chore/pa4-archive-pa3` from `origin/dev` @ `9bf86c7` (upstream uns
 Changed: `docs/pa3/README.md` "Was at" for `brief.md` now says `brief.md (until b308b16)`, since `dev` had already reset the root `brief.md`; the header of `brief.md` now points to `docs/pa3/brief.md`.
 Rejected: `CLAUDE.md`, `README.md`, `BACKEND.md` and `server/.env.example` from `chore/pa4-layout` not brought over: `dev` has Huy's newer versions that match the server code. `docs/api/README.md` line 65 still points to `FRONTEND.md` (now `docs/pa3/FRONTEND.md`); not edited because the task did not ask to change the contract.
 By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 Follow-up 2 — none — Push chore/pa4-archive-pa3
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the new branch; see brief.md Prompt S27 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: 7227262)
+Checks run: `git status --short` before push: clean; `git push -u origin chore/pa4-archive-pa3`: "[new branch] chore/pa4-archive-pa3 -> chore/pa4-archive-pa3", upstream now `origin/chore/pa4-archive-pa3`.
+Kept: branch pushed; the PR into `dev` is to be opened on GitHub by hand (no `gh` on this machine).
+Changed: none
+Rejected: none
+By hand: (person to fill in)
