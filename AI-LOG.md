@@ -1212,3 +1212,36 @@ Kept: Verification records in `brief.md` and `AI-LOG.md` only.
 Changed: none.
 Rejected: A temporary deposit trigger added on `BookingGalleryPage.jsx` to test before `05-bookings` is merged was reverted cleanly (`git checkout HEAD`) so the client stays aligned with the team's existing screen boundaries.
 By hand: Hiếu configured local `server/.env` with real VNPay sandbox credentials (gitignored), ran the live VNPay sandbox checkout in the browser, and verified both real PNG and spoofed HTML-renamed-to-`.png` preview uploads end-to-end.
+
+### 2026-12-15 — Prompt S26 — layout — Archive PA#3 and lay out the repository for the PA#4 back end
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Gather the finished PA#3 work into one area, then lay out the repository for the PA#4 back end; see brief.md Prompt S26.
+Commits: 6b019ac, 1435cc6, 4d4520f, 6838a5c, 5614f88, 98e5729, plus the commit that adds this entry
+Checks run: PA#4 rubric PDF read (13 pages); `git status` at start: only the untracked `PA4-phan-cong.md`, so the task stopped and asked (answer: move it to `docs/pa4/`); `npx eslint mock server` with no JS in `server/`: exit 2 "all of the files matching the glob pattern "server" are ignored"; `npm run lint` after reverting that: exit 0 (4 existing oxlint warnings in client pages); `npx prettier --check .`: only `.claude/launch.json` (gitignored, not in CI) warns; `npm run build --prefix client`: built, `client/dist/` unchanged; `git check-ignore`: `server/.env`, `marking.env`, `server/uploads/` ignored, `server/.env.example` not; `git diff 8c0bdb7 -- docs/api mock`: empty.
+Kept: PA#3 hand-in documents moved with `git mv` into `docs/pa3/` with an index (`docs/pa3/README.md`); `PA4-phan-cong.md` committed as written to `docs/pa4/PHAN-CONG.md`, then prettier formatting in its own commit `4d4520f`; `server/` folders (`src/{config,routes,middleware,db,services}`, `db/`, `test/`), `server/README.md`, `server/.env.example` with every variable as a placeholder; `BACKEND.md` and PA#4 `SELF_ASSESSMENT_REPORT.md` skeletons with owners; `CLAUDE.md` rewritten for the server (stack, test-first order, R1–R9, S1–S5, never list, AI-LOG under `## PA#4`); `README.md` folder map; new `brief.md` for PA#4.
+Changed: adding `server` to the root `lint` script broke lint (the `npx eslint mock server` check above), so the script change was reverted and only the `server/**` block in `eslint.config.js` kept; add `server` to the script once the first JS file exists. The person asked to rename `server/`→`backend/` and `client/`→`frontend/`; the assistant pointed out that the rubric fixes `server/`, `server/.env.example` and `client/dist/` and the markers run commands there, and the person chose to keep the names (README explains why).
+Rejected: no `server/package.json` (Huy's "Khung server" task and new dependencies need the team); `docs/api/README.md` line 66 still points to the demo accounts table in `FRONTEND.md`, now `docs/pa3/FRONTEND.md`; not edited because the task did not ask to change the contract; it should point to `BACKEND.md` section 3 with a `## Changes` line.
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 — none — PA#4 progress check against docs/pa4/PHAN-CONG.md
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check project progress and how complete each member's PA#4 tasks are; see brief.md Prompt S27.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: `git fetch --all --prune`; `git log --all --since=2026-12-11`: Huy 24 commits (U6–U14, PR #32, #33), Hiếu 15 commits (H11–H19, PR #34), Sang 7 commits only on `chore/pa4-layout`; `git merge-base --is-ancestor HEAD origin/dev`: false (Sang's PA#4 layout commits are not in `origin/dev`); `git ls-tree origin/dev -- server`: routes for auth, catalog, admin, payments, reminders, jobs, photos, no routes or tests for 03-chat, 04-schedule, 05-bookings; seed inserts users, rooms, services, packages, extras, samples, reviews, settings only (no conversations, busy blocks or bookings); BACKEND.md on `origin/dev` has TODO (Sang) in section 4 and rows R1, R2, R3, R7, S4; `npm test` not run: no PostgreSQL on this machine (port 5432 closed, Docker daemon not running).
+Kept: progress report given in the reply; no code, test, contract or seed changed.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 Follow-up — none — New branch from dev with the PA#3 archive and the PA#4 task split
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create the new branch proposed after the progress check; see brief.md Prompt S27 Follow-up.
+Commits: 779d27a, 9d11c95, 9da08fd, 253720a, plus the commit that adds this entry
+Checks run: blob ids of `FRONTEND.md`, `SELF_ASSESSMENT_REPORT.md`, `checks/PA3-STATUS.md`, `docs/pa3-rubric.md` on `origin/dev` equal to the archived copies on `chore/pa4-layout`: same (moved with `git mv`, `git diff -M` shows 0 changed lines); `cmp docs/pa3/brief.md` against `b308b16:brief.md`: identical; `git diff origin/dev -- docs/api server mock pa2`: empty; `npx prettier --check docs/pa3 docs/pa4 SELF_ASSESSMENT_REPORT.md brief.md AI-LOG.md`: first `docs/pa3/README.md` warned (table width after editing one row), fixed in `253720a`, then "All matched files use Prettier code style!"; `npm run lint`: exit 0 (existing oxlint warnings in client pages); `git grep` for `checks/PA3-STATUS` and `docs/pa3-rubric` outside the archive: no hits.
+Kept: branch `chore/pa4-archive-pa3` from `origin/dev` @ `9bf86c7` (upstream unset so a push cannot go to `dev`); PA#3 documents in `docs/pa3/` with `README.md`; `docs/pa4/PHAN-CONG.md`; root `SELF_ASSESSMENT_REPORT.md` is now the PA#4 skeleton (the PA#3 one is in `docs/pa3/`); the S26 and S27 entries copied as written from `chore/pa4-layout` to the end of `brief.md` and `AI-LOG.md` (the S26 commit hashes in its entry are on `chore/pa4-layout`, which is not merged; this branch replaces it).
+Changed: `docs/pa3/README.md` "Was at" for `brief.md` now says `brief.md (until b308b16)`, since `dev` had already reset the root `brief.md`; the header of `brief.md` now points to `docs/pa3/brief.md`.
+Rejected: `CLAUDE.md`, `README.md`, `BACKEND.md` and `server/.env.example` from `chore/pa4-layout` not brought over: `dev` has Huy's newer versions that match the server code. `docs/api/README.md` line 65 still points to `FRONTEND.md` (now `docs/pa3/FRONTEND.md`); not edited because the task did not ask to change the contract.
+By hand: (person to fill in)
