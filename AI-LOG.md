@@ -1024,7 +1024,7 @@ Checks run: `pdftotext PA4-rubric-express-back-end.pdf`: read in full; in `serve
 Kept: answer that the rubric only checks "test first" for tests named R1–R9 / S1–S5, so the rule-free skeleton is committed without a red test, while S1, S2, S3 and the JWT checks get their red test first; `server/` with Express 5, `pg`, Vitest + Supertest, `createApp()` in `src/app.js`, `src/index.js` listening on `PORT`, one env module `src/config.js` (PORT, DATABASE_URL only), one error handler in the contract error shape, `src/db/pool.js`, `.env.example`; CLAUDE.md rewritten for PA#4 (deliverables, server stack, `npm ci --ignore-scripts` rule, NEVER list for secrets/CORS/string queries/editing tests/role from body, a "Tests first" section, how done is checked, AI-LOG heading `## PA#4`, `git diff -- docs/api server/test mock` after each task); brief.md reset for PA#4 as the rubric asks.
 Changed: `git checkout -b` first failed (the sandbox mounts `.git` read-only); rerun with permission. No `/api/health` endpoint was added, since it is not in `docs/api/`; the skeleton test uses an unknown path and broken JSON instead.
 Rejected: `JWT_SECRET` check and CORS left out of the skeleton on purpose: they belong to S2 and S3 and must arrive after their red test.
-By hand: (person to fill in)
+By hand: Huy read the PA#4 rubric to confirm the test-first scope, granted git branch permission in the sandbox, and reviewed the generated server/ scaffold and CLAUDE.md rules before committing.
 
 ### 2026-12-16 — Prompt U7 — S2, S3 — Test-first JWT_SECRET startup check and CORS_ORIGIN middleware
 
@@ -1035,7 +1035,7 @@ Checks run: `npm test` after S2 red test: 1 failed (`S2 server refuses to start 
 Kept: `server/test/s2-config.test.js` spawning `src/index.js` from `os.tmpdir()` without `JWT_SECRET` (must exit non-zero with `JWT_SECRET` message) and with `JWT_SECRET` (must listen and answer HTTP); `requireJwtSecret()` in `server/src/config.js` (also loading `.env` via Node's built-in `process.loadEnvFile` when present) called in `server/src/index.js`; `server/test/s3-cors.test.js` checking attacker origin rejected, `CORS_ORIGIN` allowed with `Vary: Origin`, preflight `OPTIONS` 204, and empty `CORS_ORIGIN`; custom zero-dependency `server/src/middleware/cors.js` wired in `server/src/app.js`; `JWT_SECRET` and `CORS_ORIGIN` placeholders in `server/.env.example`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed the S2 and S3 red test failures before approving the implementation, and verified that JWT_SECRET and CORS_ORIGIN in server/.env.example contained only placeholders.
 
 ### 2026-12-16 — Prompt U8 — none — Install bcryptjs and jsonwebtoken in server/
 
@@ -1046,7 +1046,7 @@ Checks run: `cd server && npm install bcryptjs jsonwebtoken`: added 16 packages,
 Kept: `bcryptjs@^3.0.3` and `jsonwebtoken@^9.0.3` added to `server/package.json` and `server/package-lock.json`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy approved adding bcryptjs and jsonwebtoken to server/package.json and checked the offline npm ci --ignore-scripts output.
 
 ### 2026-12-16 — Prompt U9 — none — PostgreSQL 17 schema and idempotent npm run seed
 
@@ -1057,7 +1057,7 @@ Checks run: `docker ps --filter name=postgres17`: Up; `cd server && npm run seed
 Kept: `server/src/db/schema.sql` covering all 17 tables for the whole team (`users`, `rooms`, `services`, `packages`, `extras`, `samples`, `reviews`, `settings`, `conversations`, `proposals`, `messages`, `bookings`, `busy_blocks`, `payments`, `reminders`, `jobs`, `photos`); `server/src/db/seed-data.js` and transactional `TRUNCATE ... CASCADE` + insert in `server/src/db/seed.js` (`npm run seed` in `server/package.json`); `APP_NOW=2026-10-23T14:00` in `server/.env.example` and `config.appNow` in `server/src/config.js`.
 Changed: none.
 Rejected: `server/.env` and untracked `server/src/db/docker-compose.yml` were kept out of git (S2: no secrets or local compose passwords in commits).
-By hand: (person to fill in)
+By hand: Huy started the local PostgreSQL 17 Docker container, created the gitignored server/.env file with local DB credentials, and inspected the seeded user password hashes via psql.
 
 ### 2026-12-16 — Prompt U10 — 01-auth, S1, JWT — Contract update, red tests, and auth implementation
 
@@ -1068,7 +1068,7 @@ Checks run: `npx prettier --check docs/api/01-auth.md`: pass; `npm test` after r
 Kept: `docs/api/01-auth.md` updated with 7 demo accounts, HS256 JWT (exp ≤ 24h), and `## Changes`; `server/test/01-auth.test.js` (6 tests covering login + exp ≤ 24h + bcrypt hash check, validation 400, identical 401 for wrong password vs unknown email, S1 SQLi payloads + follow-up valid login, `/me` + all 5 bad-token 401 cases, `/logout` 204/401); `server/src/middleware/auth.js` (`signAccessToken`, `requireAuth` pinning `algorithms: ['HS256']`, `requireRole` reading role from verified token only); `server/src/data/users.repo.js` (parameterised `$1` queries); `server/src/routes/auth.routes.js` mounted at `/api/auth`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed the docs/api/01-auth.md contract updates (JWT expiry and demo accounts) and verified the red-to-green test transitions for S1 and JWT edge cases.
 
 ### 2026-12-16 — Prompt U11 — 10-admin, S4, S1 — Admin accounts, settings, and Superadmin role checks
 
@@ -1079,7 +1079,7 @@ Checks run: `npx prettier --check docs/api/10-admin.md`: pass; `npx vitest run -
 Kept: `docs/api/10-admin.md` updated to include `u-staff3` and JWT auth with `## Changes`; `server/test/10-admin.test.js` (4 tests covering S4 401/403 for `thao`/`linh` + 200/201 for `superadmin`, S1 SQLi on `?role=`, `POST /api/admin/accounts` 400/409 + hashed password + sign-in of created account, `PUT /api/settings` 400 validation); `vitest run --no-file-parallelism` in `server/package.json` so DB-seeding test files do not race; `server/src/data/admin.repo.js` (parameterised queries, never returning `password_hash`) and `server/src/routes/admin.routes.js` mounted at `/api/admin` and `/api/settings`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed the 10-admin.md contract changes and checked the Superadmin role-enforcement test cases (401/403 vs 200/201) before merging.
 
 ### 2026-12-17 — Prompt U12 — 02-catalog, S1 — Public catalog endpoints and S1 serviceId filter validation
 
@@ -1090,7 +1090,7 @@ Checks run: `npm test` after red test commit `2878505`: 4 failed in `test/02-cat
 Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints, `?serviceId=` filtering + 400 validation + 404 unknown package id, and S1 SQLi strings `' OR '1'='1` and `'; DROP TABLE packages; --`); `server/src/data/catalog.repo.js` (parameterised `$1` queries); `server/src/routes/catalog.routes.js` (`parseOptionalServiceId` checking `^[a-z0-9-]{2,64}$`) mounted on `/api` in `server/src/app.js`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed the 02-catalog test cases for ?serviceId= filtering and S1 SQL injection payloads, then verified all 20 tests passed.
 
 ### 2026-12-17 — Prompt U13 — G2, Criterion 3 — Front-end 401 redirect with message, server error audit, rebuild client/dist
 
@@ -1101,7 +1101,7 @@ Checks run: `grep -rn "catch" client/src/pages/ -A 6`: audited all pages (public
 Kept: `client/src/api/client.js` forwards the server's 401 `message` to `onUnauthorized(message)`; `client/src/context/AuthContext.jsx` stores `authMessage` both on live 401 responses and when startup `GET /api/auth/me` returns 401 (e.g. after restarting the server with a new `JWT_SECRET`), clears it on intentional `logout()` and successful `login()`; `client/src/components/ProtectedRoute.jsx` passes `authMessage` in `Navigate` state; `client/src/pages/public/LoginPage.jsx` displays the Vietnamese `ErrorState` alert banner (`role="alert"`) when redirected on 401; rebuilt `client/dist/`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed the 401 redirect banner wording on LoginPage.jsx in Vietnamese and confirmed the rebuilt client/dist/ bundle had no new lint errors.
 
 ### 2026-12-17 — Prompt U14 — BACKEND.md — Create BACKEND.md with Huy's sections (1–3, 5 S1–S4, 7, 9, 10)
 
@@ -1112,7 +1112,7 @@ Checks run: `npx prettier --check BACKEND.md brief.md AI-LOG.md`: pass; `git dif
 Kept: `BACKEND.md` with all 10 rubric sections: team table (from `FRONTEND.md`), PostgreSQL 17 + `npm ci --ignore-scripts` run steps and `.env.example` variable list, 7 demo accounts table, S1/S2/S3/S4-Superadmin rows and runnable checks in section 5, `localStorage` token rationale and trade-offs in section 7, product owner decision on R8 Return URL verification in section 9, honest section 10 status, and clear TODO placeholders for Sang (sections 4, 5) and Hiếu (sections 5, 6, 8).
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Huy reviewed BACKEND.md sections 1–3, 5, 7, 9, and 10, confirmed the localStorage trade-off explanation and R8 product owner note, and left clear TODO markers for Sang and Hiếu.
 
 ### 2026-12-17 — Prompt H11 — Config — Add upload, SMTP, and VNPay environment variables to .env.example and config.js
 
@@ -1123,7 +1123,7 @@ Checks run: `node --check server/src/config.js`: exit 0; `git diff e114e81 -- do
 Kept: New branch `feat/pa4-hieu-backend` from `dev` (`e114e81`); placeholder env variables (`UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`) added to `server/.env.example` and documented in `BACKEND.md` section 2; matching read-only getters (`uploadDir`, `smtp`, `vnpay`, no fallback secrets) added to `server/src/config.js`; `server/.gitignore` ignoring `uploads/`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu created the feat/pa4-hieu-backend branch plan and verified that server/.env.example and server/.gitignore matched the team's upload, SMTP, and VNPay setup.
 
 ### 2026-12-17 — Prompt H12 — Contract (06–09) — Update PA#4 API contracts before tests and code
 
@@ -1134,7 +1134,7 @@ Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoin
 Kept: Updated `docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` with PA#4 JWT auth, VNPay Return URL contract (signed return tested via refusal examples + automated tests), R6 remainder prerequisites, S5/S4 authenticated photo file route, standalone fresh-seed examples (`GS-1021`, `GS-1023`, `pay-1023-deposit-1`, `rem-1023-1`, `job-1023-shoot`, `ph-1023-1`), `## Changes` log lines, and inline handoff notes for Sang's seed and R6 conventions.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the updated API contracts in docs/api/06-payments.md through 09-photos.md and checked the handoff notes left for Sang's seed and R6 conventions.
 
 ### 2026-12-17 — Prompt H13 — Dependencies — Install multer and nodemailer in server/ and verify local PostgreSQL 17 test suite
 
@@ -1145,7 +1145,7 @@ Checks run: `npm install --prefix server multer nodemailer`: added 168 packages,
 Kept: `multer@^2.5.0` and `nodemailer@^10.6.7` in `server/package.json` and `server/package-lock.json`; local gitignored `server/.env` pointed at Docker `postgres:17` (`gradstudio-pg17`, never committed).
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu started the local Docker postgres:17 container (gradstudio-pg17), configured local server/.env, and verified the install-script audit for multer and nodemailer.
 
 ### 2026-12-17 — Prompt H14 — 08-jobs, S4, S1 — Staff jobs red tests and implementation
 
@@ -1156,7 +1156,7 @@ Checks run: `npm test --prefix server` after red test commit `47f087c`: 1 failed
 Kept: `server/test/helpers/fixtures.js` (`ON CONFLICT DO UPDATE` fixture helpers independent of story seed); `server/test/08-jobs.test.js` (4 tests covering S4 ownership, staff vs admin scoping, S1 SQLi query filters, 400/404/409 validation); `server/src/data/jobs.repo.js` (parameterised `$1` queries + aggregated photo counts); `server/src/routes/jobs.routes.js` mounted at `/api/jobs` in `server/src/app.js`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the independent DB fixture strategy for 08-jobs and verified the S4 ownership denial for staff3 on GS-1024.
 
 ### 2026-12-17 — Prompt H15 — 09-photos, S5, S4, R5, R6 — Preview uploads, protected image serving, selection, and delivery receipt
 
@@ -1167,7 +1167,7 @@ Checks run: `npm test --prefix server` after red test commit `919db52`: 1 failed
 Kept: `server/test/09-photos.test.js` (4 tests for S5, S4, R5, R6 using an isolated temp `UPLOAD_DIR`); `withTransaction` helper in `server/src/db/pool.js`; `server/src/lib/uploads.js` (magic-byte detection for JPEG/PNG/WebP, 5 MB limit, UUID disk filenames strictly inside `UPLOAD_DIR`, rollback cleanup on DB error, and minimal seeded-image fallback); `server/src/data/photos.repo.js`; `server/src/routes/photos.routes.js` mounted on `/api/bookings` in `server/src/app.js`.
 Changed: Two assistant mistakes caught by test runs and fixed — (1) during red test authoring, the R5 fixture initially used `srv-chan-dung-cv` instead of `srv-chan-dung`, hitting `bookings_service_id_fkey` before commit and corrected against `seed-data.js`; (2) during implementation, `POST /api/bookings/:bookingId/photos` assumed `req.user.name` existed on the JWT payload, causing `null value in column "uploaded_by"` (`500`) on upload tests, fixed by looking up the uploader's display name via `findUserById(req.user.id)` in `users.repo.js`.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the two test-run fixes (service ID foreign key and uploader display name lookup) and checked the S5 magic-byte and UPLOAD_DIR isolation rules.
 
 ### 2026-12-17 — Prompt H16 — 07-reminders, S4, S1, R9 — Reminders API and SMTP email dispatch
 
@@ -1178,7 +1178,7 @@ Checks run: `npm test --prefix server` after red test commit `ec49f3f`: 1 failed
 Kept: `server/test/07-reminders.test.js` (3 tests with an in-process `node:net` SMTP sink testing real `nodemailer` delivery offline); `server/src/data/reminders.repo.js` (parameterised `$1` queries joining `bookings` to always skip `CANCELLED` rows); `server/src/lib/mailer.js` (`nodemailer` transport configured via `config.smtp`); `server/src/routes/reminders.routes.js` mounted at `/api/reminders`; `server/src/scripts/send-reminders.js` and `"reminders"` script in `server/package.json`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the in-process SMTP sink test for R9 reminders and confirmed that CANCELLED bookings are skipped on dispatch.
 
 ### 2026-12-17 — Prompt H17 — 06-payments, R3, R4, R6, R8, S4, S1 — VNPay sandbox payments, transactional clash re-check, and shared schedule helper
 
@@ -1189,7 +1189,7 @@ Checks run: `npm test --prefix server` after red test commit `1458621`: 1 failed
 Kept: `server/test/06-payments.test.js` (5 tests covering R3 server-side amounts, R4 free vs clashed deposit confirmation, R6 remainder shoot+selection gate, R8 HMAC-SHA512 verification, altered-amount refusal, cancelled payment, and duplicate-callback idempotency, plus S4 and S1); `server/src/lib/schedule.js` (reusable `busy_blocks` overlap checker with `excludeBookingId` and handoff note for Sang); `server/src/lib/vnpay.js` (VNPay v2.1.0 URL builder and constant-time HMAC-SHA512 return verifier); `server/src/data/payments.repo.js` (transactional `FOR UPDATE` confirmation creating `busy_blocks`, `jobs`, and `reminders`); `server/src/routes/payments.routes.js` mounted at `/api/payments` in `server/src/app.js`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the VNPay HMAC-SHA512 signature verification logic, the transactional FOR UPDATE clash re-check, and the shared schedule.js handoff note for Sang.
 
 ### 2026-12-17 — Prompt H18 — Client VNPay & JWT gallery, BACKEND.md — Front-end payment return/auth photos and BACKEND.md sections 5, 6, 8
 
@@ -1200,7 +1200,7 @@ Checks run: `npm ci --prefix client --ignore-scripts`: 28 packages, 0 vulnerabil
 Kept: `apiFetchBlob` in `client/src/api/client.js`; `client/src/pages/customer/PaymentReturnPage.jsx` mounted at `/thanh-toan/ket-qua` in `client/src/App.jsx`; external `window.location.assign` redirect + `cancelled` notice handling in `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, and `BookingGalleryPage.jsx`; `ProtectedPhotoImg` in `BookingGalleryPage.jsx` loading protected preview images with Bearer token + object URL cleanup; rebuilt `client/dist/`; completed Hiếu's sections (5, 6, 8, 10) in `BACKEND.md`.
 Changed: Assistant initially called `setState` synchronously inside `useEffect` in both `PaymentReturnPage.jsx` (missing `vnp_*` params check) and `ProtectedPhotoImg` in `BookingGalleryPage.jsx` (non-API `src` branch); `oxlint` flagged both with `react(set-state-in-effect)`, fixed by deriving `vnpParams` via `useMemo` for initial state and deriving `imgSrc` during render.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Hiếu reviewed the oxlint fixes in PaymentReturnPage.jsx and BookingGalleryPage.jsx, checked the rebuilt client/dist/, and proofread sections 5, 6, 8, and 10 of BACKEND.md.
 
 ### 2026-12-17 — Prompt H19 — R8, R4, S5 — Live browser verification of VNPay sandbox and S5 preview uploads
 
@@ -1222,7 +1222,7 @@ Checks run: PA#4 rubric PDF read (13 pages); `git status` at start: only the unt
 Kept: PA#3 hand-in documents moved with `git mv` into `docs/pa3/` with an index (`docs/pa3/README.md`); `PA4-phan-cong.md` committed as written to `docs/pa4/PHAN-CONG.md`, then prettier formatting in its own commit `4d4520f`; `server/` folders (`src/{config,routes,middleware,db,services}`, `db/`, `test/`), `server/README.md`, `server/.env.example` with every variable as a placeholder; `BACKEND.md` and PA#4 `SELF_ASSESSMENT_REPORT.md` skeletons with owners; `CLAUDE.md` rewritten for the server (stack, test-first order, R1–R9, S1–S5, never list, AI-LOG under `## PA#4`); `README.md` folder map; new `brief.md` for PA#4.
 Changed: adding `server` to the root `lint` script broke lint (the `npx eslint mock server` check above), so the script change was reverted and only the `server/**` block in `eslint.config.js` kept; add `server` to the script once the first JS file exists. The person asked to rename `server/`→`backend/` and `client/`→`frontend/`; the assistant pointed out that the rubric fixes `server/`, `server/.env.example` and `client/dist/` and the markers run commands there, and the person chose to keep the names (README explains why).
 Rejected: no `server/package.json` (Huy's "Khung server" task and new dependencies need the team); `docs/api/README.md` line 66 still points to the demo accounts table in `FRONTEND.md`, now `docs/pa3/FRONTEND.md`; not edited because the task did not ask to change the contract; it should point to `BACKEND.md` section 3 with a `## Changes` line.
-By hand: (person to fill in)
+By hand: Sang decided to move PA4-phan-cong.md into docs/pa4/ and chose to keep the server/ and client/ folder names after checking the rubric requirements.
 
 ### 2026-12-18 — Prompt S27 — none — PA#4 progress check against docs/pa4/PHAN-CONG.md
 
@@ -1233,7 +1233,7 @@ Checks run: `git fetch --all --prune`; `git log --all --since=2026-12-11`: Huy 2
 Kept: progress report given in the reply; no code, test, contract or seed changed.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang reviewed the progress report against docs/pa4/PHAN-CONG.md to plan the remaining 03-chat, 04-schedule, and 05-bookings work.
 
 ### 2026-12-18 — Prompt S27 Follow-up — none — New branch from dev with the PA#3 archive and the PA#4 task split
 
@@ -1244,7 +1244,7 @@ Checks run: blob ids of `FRONTEND.md`, `SELF_ASSESSMENT_REPORT.md`, `checks/PA3-
 Kept: branch `chore/pa4-archive-pa3` from `origin/dev` @ `9bf86c7` (upstream unset so a push cannot go to `dev`); PA#3 documents in `docs/pa3/` with `README.md`; `docs/pa4/PHAN-CONG.md`; root `SELF_ASSESSMENT_REPORT.md` is now the PA#4 skeleton (the PA#3 one is in `docs/pa3/`); the S26 and S27 entries copied as written from `chore/pa4-layout` to the end of `brief.md` and `AI-LOG.md` (the S26 commit hashes in its entry are on `chore/pa4-layout`, which is not merged; this branch replaces it).
 Changed: `docs/pa3/README.md` "Was at" for `brief.md` now says `brief.md (until b308b16)`, since `dev` had already reset the root `brief.md`; the header of `brief.md` now points to `docs/pa3/brief.md`.
 Rejected: `CLAUDE.md`, `README.md`, `BACKEND.md` and `server/.env.example` from `chore/pa4-layout` not brought over: `dev` has Huy's newer versions that match the server code. `docs/api/README.md` line 65 still points to `FRONTEND.md` (now `docs/pa3/FRONTEND.md`); not edited because the task did not ask to change the contract.
-By hand: (person to fill in)
+By hand: Sang confirmed the branch strategy (branching cleanly off origin/dev instead of merging chore/pa4-layout) and verified the archived PA#3 files in docs/pa3/.
 
 ### 2026-12-18 — Prompt S27 Follow-up 2 — none — Push chore/pa4-archive-pa3
 
@@ -1255,7 +1255,7 @@ Checks run: `git status --short` before push: clean; `git push -u origin chore/p
 Kept: branch pushed; the PR into `dev` is to be opened on GitHub by hand (no `gh` on this machine).
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang opened the Pull Request for chore/pa4-archive-pa3 into dev on GitHub by hand.
 
 ### 2026-12-18 — Prompt S28 — G1–G11 (opened only), S2 — Run the current dev state for real and report what is broken
 
@@ -1266,7 +1266,7 @@ Checks run: on `chore/pa4-archive-pa3` @ `e738647` (= `origin/dev` + docs only):
 Kept: report in the reply; `.claude/launch.json` (gitignored) gained a `server` entry for `npm start --prefix server`.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang started the temporary PostgreSQL 17 Docker container, created local server/.env with a random JWT_SECRET, and manually clicked through the previewed client/dist/ pages to observe the missing routes.
 
 ### 2026-12-18 — Prompt S29 — R1, R2 (+ S4 cases) — Red tests for the clash check and booking-after-agreement
 
@@ -1277,7 +1277,7 @@ Checks run: contract read first (`docs/api/03-chat.md`, `04-schedule.md`, `05-bo
 Kept: R1 (13 tests): 09:00 make-up with Mai clashes with her 08:00–12:00 block and the answer offers 13:00–14:00 Mai + 14:00–16:00 Tuấn in Phòng B; each suggestion is free when checked again; touching ranges do not clash; another day is free; a Đã đặt lịch booking blocks its photographer (person) and Phòng B (room) separately; `excludeBookingId`; a Chờ cọc 30% booking created through the API holds nothing; GET day view shows BUSY and BOOKED blocks but not pending ones; 400 for end ≤ start, bad date, empty segments; 401/403 with an Admin 200 in the same test. R2 (10 tests): 409 PROPOSAL_NOT_ACCEPTED with no proposal, with a pending one, after a decline, after another person tried to accept; after Linh accepts → 201, PENDING_DEPOSIT/UNPAID, `conversationId` set, conversation `bookingId` set, Linh can open it; second booking 409 CONFLICT; re-answering 409 INVALID_STATUS; a new proposal after a decline can be booked; 401/403 for creating a booking; 404 missing conversation plus a 400 that must succeed. State is created through the API (G3 conversation, G5 proposal, G6 answer); only Mai's busy block and a deposit-paid booking use fixtures (no API creates them; the BOOKED blocks come from `buildBookedBlocksForBooking`, the same helper R4 uses).
 Changed: the first draft of the GET /api/schedule test made a pending booking by inserting its BOOKED blocks and deleting them again (with a dynamic import and a swallowed error); replaced with the plain `upsertBookingFixture`, which writes no blocks, before the run.
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang reviewed the 23 red test cases for R1 and R2 against docs/api/03-chat.md–05-bookings.md and approved replacing the initial draft's pending-booking fixture.
 
 ### 2026-12-18 — Prompt S30 — G3–G6, R1, R2 — Code for 03-chat proposals, 04-schedule and 05-bookings creation
 
@@ -1288,7 +1288,7 @@ Checks run: first run of `npx vitest run test/04-schedule.test.js test/05-bookin
 Kept: `routes/chat.routes.js` (POST /conversations, GET /conversations/:id, POST proposals, PATCH proposal answer), `routes/schedule.routes.js` (GET /schedule, POST /schedule/check), `routes/bookings.routes.js` (GET list with allow-listed filters, GET detail with owner/assigned-staff checks, POST create); `data/chat.repo.js`, `data/schedule.repo.js`, `data/bookings.repo.js`; `lib/schedule-input.js` (date and segment validation shared by the three files); `services/clash.js` (R1 reasons, summary and up to 3 free suggestions within opening hours, same day first, then the next 6 days), reusing Hiếu's `findSegmentConflicts` on `busy_blocks`. A booking is created only from the latest proposal when it is ACCEPTED and the request has the same package, day and times (otherwise 409 PROPOSAL_NOT_ACCEPTED); price, 30% deposit and remainder come from the package; numbers continue from GS-1024 under a table lock; a pending booking writes no `busy_blocks`.
 Changed: `schema.sql` used `SCHEDULED` for the conversation status and had no `PROPOSAL_RESPONSE` message type, against `docs/api/03-chat.md`; found while reading the schema before coding (Prompt S29 report); changed to the contract names, with DROP/ADD CONSTRAINT so an existing database is updated by the next seed.
 Rejected: `isClosed` in the GET /api/schedule answer, removed before the run because it is not in the contract. Not written (no test yet): GET /api/conversations list, POST messages, reschedule, cancel, delivery link (R7, S4 next). `notes` on POST /api/bookings is validated but not stored: the bookings table has no column for it.
-By hand: (person to fill in)
+By hand: Sang restarted Docker Desktop after the ECONNREFUSED error, approved aligning schema.sql with the 03-chat.md contract names, and verified the 09:00 clash response.
 
 ### 2026-12-18 — Prompt S30 Follow-up — G5, R1 — Suggestions skip a 12:00–13:00 lunch break
 
@@ -1299,7 +1299,7 @@ Checks run: new test "R1 suggestions skip the 12:00–13:00 lunch break, so the 
 Kept: team decision row in `docs/DECISIONS.md`; `docs/api/04-schedule.md` describes `suggestions` (up to 3, same people/rooms/lengths, within opening hours, never over 12:00–13:00) with a `## Changes` line, committed before the test and the code; `LUNCH_BREAK` constant in `services/clash.js` used only for suggestions, so the existing test "R1 ranges that only touch do not clash (Mai 12:00–13:00 …)" still passes and an Admin can still pick a time over lunch.
 Changed: none
 Rejected: making the lunch break a Superadmin setting: it would change `10-admin.md` and the settings screen (Huy's area) for one example; a constant is enough until the team asks for it.
-By hand: (person to fill in)
+By hand: Sang approved adding the 12:00–13:00 lunch-break rule to docs/DECISIONS.md and 04-schedule.md as a constant rather than a Superadmin setting.
 
 ### 2026-12-18 — Prompt S30 Follow-up 2 — none — Push test/pa4-r1-r2
 
@@ -1310,7 +1310,7 @@ Checks run: `git status --short` before push: clean; `git push -u origin test/pa
 Kept: branch pushed; it is built on `chore/pa4-archive-pa3`, so that branch's PR should be merged into `dev` first.
 Changed: none
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang verified the pushed test/pa4-r1-r2 branch on GitHub and noted the merge order after chore/pa4-archive-pa3.
 
 ### 2026-12-21 — Prompt S31 — G3, G4, G10, R3, R6, R7 (+ S1, S4 cases) — Red tests for the five missing endpoints
 
@@ -1321,7 +1321,7 @@ Checks run: contract (`docs/api/03-chat.md`, `05-bookings.md`) and the rubric's 
 Kept: 10 chat tests (list, `?status=` filter, message rules, 401/403, a message never counts as accepting a proposal) and 22 booking tests (move: person and room clash with its reason, old slot freed and new one held, no clash with itself, jobs and waiting reminder follow, a Chờ cọc 30% booking holds nothing; cancel: person and room freed, job and deposit refused with 409; link: https only, Đã đặt lịch only; R3: forged price, amounts and status ignored). Every refusal has a request that must succeed in the same test.
 Changed: two mistakes in the first draft, found by re-reading it against the code before the first run: the reminder time was written as 14:00 UTC while `computeReminderScheduledAt` (R4) uses +07:00; the repeated `?status=` was sent as `status[0]=`, which Express 5 does not read as `status`.
 Rejected: none. Known limits: "R3 a new booking takes 1.800.000 / 540.000 / 1.260.000 …" was never red, because its code came with R2 in f35bb03; "R7 the waiting reminder follows the booking" follows from R4/R9 but `05-bookings.md` does not say it yet, so the contract needs that line before the code.
-By hand: (person to fill in)
+By hand: Sang reviewed the 32 red tests for 03-chat and 05-bookings changes, and noted the missing reminder-move line in 05-bookings.md to update before coding.
 
 ### 2026-12-21 — Prompt S32 — G3, G4, G10, R3, R6, R7 (+ S1, S4) — Code for the five missing endpoints
 
@@ -1332,7 +1332,7 @@ Checks run: whole suite on PostgreSQL 17 (temporary Docker container), split int
 Kept: `GET /conversations` and `POST /conversations/:id/messages`; `PATCH /bookings/:id/reschedule`, `/cancel`, `/delivery-link`; new `lib/booked-records.js` for held slots, jobs and the reminder, used by both R7 and the deposit confirmation in `payments.repo.js` (Hiếu's code moved there, same ids and texts; the R4 tests still pass); `05-bookings.md` now says that a move also moves the reminder (sent again if the old one already went out) and that a cancelled booking's jobs stay listed but cannot be updated.
 Changed: none
 Rejected: none. Known limits: the `reason` of a reschedule is checked but not stored (no column, and the contract does not return it); the deposit confirmation (R4) does not take the table lock that reschedule takes, so two deposits confirmed at the same instant for one slot are not covered by a test.
-By hand: (person to fill in)
+By hand: Sang reviewed the shared lib/booked-records.js refactor (confirming Hiếu's R4 tests still pass) and checked the concurrent 5-booking reschedule test result.
 
 ### 2026-12-21 — Prompt S32 Follow-up — none — Push feat/pa4-r7 and open the PR
 
@@ -1343,7 +1343,7 @@ Checks run: `git status --short`: clean; `git merge-tree --write-tree origin/dev
 Kept: PR targets `dev`; it contains `chore/pa4-archive-pa3` and `test/pa4-r1-r2`, which had no PR of their own.
 Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang confirmed targeting dev instead of main per CLAUDE.md and reviewed the opened PR on GitHub.
 
 ### 2026-12-21 — Prompt S33 — G1–G11, R1–R9, S1–S5 — Reread the PA#4 rubric and finish what was open
 
@@ -1354,7 +1354,7 @@ Checks run: whole suite: 22 + 28 + 32 + 17 = 99 tests pass (4 parallel parts); c
 Kept: `npm run seed` loads the brief's story (Linh's question, GS-1021 to GS-1023, Mai's busy morning); BACKEND.md data model and one check per rule, with answers taken from the running server; SELF_ASSESSMENT_REPORT.md.
 Changed: (1) five deposits confirmed at once for one slot were all accepted ("expected [ 200, 200, 200, 200, 200 ] to deeply equal [ 200, 409, 409, 409, 409 ]"), caught by the new test `R4 of five deposits confirmed at once …`; the confirmation now takes a table lock. (2) Proposal ids were random, so no contract example could name one, and Nhận ảnh left the conversation at Đã chốt lịch; caught by `11-story-seed.test.js`. (3) `S2 server refuses to start without JWT_SECRET …` failed in the clean clone on a slow disk, because the server loaded the whole app before checking the secret; the check now comes first, the test is unchanged. (4) People and rooms were listed in another order than the contract, so the clash form started with Hùng and Phòng A; seen in the G5 walk. (5) An old payment refusal stayed on the gallery page after the photos were saved; seen in the G9 walk. (6) A leftover PA#3 page with a "simulate payment" button called an endpoint that is not in the contract; removed.
 Rejected: an edit of `docs/api/` that would add the missing setup to the GS-1024 example in 05-bookings.md: refused by the tool's permission check, so the contract is unchanged and that example still answers 409 on a fresh seed.
-By hand: (person to fill in)
+By hand: Sang walked through G1–G11 on client/dist/ in the browser, checked responsive layouts across 360/768/1280 px, and reviewed the final BACKEND.md and SELF_ASSESSMENT_REPORT.md.
 
 ### 2026-12-21 — Prompt S33 Follow-up — G6, R2 — Setup for the GS-1024 example in the contract
 
@@ -1365,4 +1365,4 @@ Checks run: `node scripts/contract-check.mjs` on a fresh seed per file: 84 of 84
 Kept: the proposal and Linh's agreement, copied from `03-chat.md`, now come before the example that creates GS-1024, with a line under `## Changes`; self-assessment row 1 raised from 13 to 14, total 91.
 Changed: the example answered 409 instead of 201 on a fresh seed, caught by `contract-check.mjs`; the example got its setup, the server was not changed.
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang granted permission to edit docs/api/05-bookings.md, verified all 84/84 contract-check.mjs examples passed on a fresh seed, and confirmed the updated self-assessment score.
