@@ -142,6 +142,20 @@ describe('npm run seed — the example story', () => {
     expect(afternoon.body.hasClash).toBe(false);
   });
 
+  it('Seed lists people and rooms in the order of the contract: Mai, Tuấn and Phòng B first', async () => {
+    const thao = await loginAs(app, 'thao@gradstudio.test', 'thao-demo');
+    const superadmin = await loginAs(app, 'superadmin@gradstudio.test', 'superadmin-demo');
+
+    const day = await get('/api/schedule?date=2026-10-24', thao);
+    expect(day.status).toBe(200);
+    expect(day.body.staff.map((s) => s.id)).toEqual(['u-mai', 'u-tuan', 'u-staff3']);
+    expect(day.body.rooms.map((r) => r.id)).toEqual(['room-b', 'room-a']);
+
+    const accounts = await get('/api/admin/accounts?role=staff', superadmin);
+    expect(accounts.status).toBe(200);
+    expect(accounts.body.accounts.map((a) => a.id)).toEqual(['u-mai', 'u-tuan', 'u-staff3']);
+  });
+
   it('R2 a proposal id follows its conversation, so the story reaches GS-1024 by API alone', async () => {
     const thao = await loginAs(app, 'thao@gradstudio.test', 'thao-demo');
     const linh = await loginAs(app, 'linh@gradstudio.test', 'linh-demo');
