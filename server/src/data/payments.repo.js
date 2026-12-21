@@ -209,7 +209,9 @@ export async function confirmDepositPaymentTx({ paymentId, gatewayRef }) {
 
     const segments = Array.isArray(booking.segments) ? booking.segments : [];
 
-    // R4: Re-check staff & room availability on busy_blocks inside the transaction.
+    // R4: Re-check staff & room availability on busy_blocks inside the transaction. One at a
+    // time, so that two deposits confirmed together cannot both find the slot free.
+    await client.query('LOCK TABLE busy_blocks IN SHARE ROW EXCLUSIVE MODE');
     const conflicts = await findSegmentConflicts(client, {
       date: booking.date,
       segments,
