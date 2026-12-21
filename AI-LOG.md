@@ -1366,3 +1366,14 @@ Kept: the proposal and Linh's agreement, copied from `03-chat.md`, now come befo
 Changed: the example answered 409 instead of 201 on a fresh seed, caught by `contract-check.mjs`; the example got its setup, the server was not changed.
 Rejected: none
 By hand: Sang granted permission to edit docs/api/05-bookings.md, verified all 84/84 contract-check.mjs examples passed on a fresh seed, and confirmed the updated self-assessment score.
+
+### 2026-12-21 — Prompt S34 — R8 — The lecturer's R8 answer in BACKEND.md and the self-assessment
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Update the self-assessment and what else is needed, from the Classroom answer about R8; see brief.md Prompt S34.
+Commits: 7912da9 (the team's own By hand lines, committed as they were), plus the commit that adds this entry
+Checks run: the three cases of the answer compared by reading `payments.routes.js`, `payments.repo.js` and the R8 test: refused, applied once, unchanged; `VNP_RETURN_URL` in `server/.env.example`: `http://localhost:4173/thanh-toan/ket-qua`; `marking.env` is not in git; `npm run format:check`: exit 0; `git diff b650382 --stat -- docs/api server mock`: empty. The tests were not run again, because no code changed.
+Kept: BACKEND.md section 9 names the author and date of the answer and how each case is met; the self-assessment points to it; claimed total stays 91.
+Changed: `.gitignore` did not cover `marking.env` (only `.env` and `.env.*`), found while checking the "never in git" part of the answer; added.
+Rejected: none. Still open: the link to the Classroom post (the screenshot does not show it) and `marking.env` itself.
+By hand: (person to fill in)
