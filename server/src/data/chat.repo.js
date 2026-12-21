@@ -65,6 +65,17 @@ export function bookingGate(status, bookingId) {
   return { canCreateBooking: true, createBookingBlockedReason: null };
 }
 
+// docs/api/03-chat.md: conv-linh-01 → prop-linh-01, then prop-linh-01-2… Not a secret: every
+// request that uses the id checks the owner. The caller holds the conversation's row lock.
+async function nextProposalId(client, conversationId) {
+  const { rows } = await client.query(
+    'SELECT COUNT(*)::int AS made FROM proposals WHERE conversation_id = $1',
+    [conversationId],
+  );
+  const first = `prop-${conversationId.replace(/^conv-/, '')}`;
+  return rows[0].made === 0 ? first : `${first}-${rows[0].made + 1}`;
+}
+
 const PROPOSAL_SELECT = `
   SELECT p.*, pkg.name AS package_name
   FROM proposals p
@@ -246,7 +257,6 @@ export async function createProposal({
 }) {
   const total = pkg.price;
   const deposit = Math.round(total * 0.3);
-  const proposalId = newId('prop');
   const messageId = newId('msg');
 
   const result = await withTransaction(async (client) => {
@@ -255,6 +265,7 @@ export async function createProposal({
       [conversationId],
     );
     if (conv.rows[0].booking_id) return { conflict: true };
+    const proposalId = await nextProposalId(client, conversationId);
 
     await client.query(
       `INSERT INTO proposals (id, conversation_id, package_id, shoot_type, extra_ids, date, segments,
@@ -284,13 +295,13 @@ export async function createProposal({
       `UPDATE conversations SET status = 'CONSULTING', updated_at = NOW() WHERE id = $1`,
       [conversationId],
     );
-    return { ok: true };
+    return { proposalId };
   });
   if (result.conflict) return result;
 
   const names = await extraNames();
   const [p, m] = await Promise.all([
-    query(`${PROPOSAL_SELECT} WHERE p.id = $1`, [proposalId]),
+    query(`${PROPOSAL_SELECT} WHERE p.id = $1`, [result.proposalId]),
     query(`${MESSAGE_SELECT} WHERE m.id = $1`, [messageId]),
   ]);
   return {
