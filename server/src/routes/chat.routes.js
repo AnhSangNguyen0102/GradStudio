@@ -1,12 +1,14 @@
-// docs/api/03-chat.md — booking requests, proposals and the customer's answer (G3–G6).
+// docs/api/03-chat.md — conversations, messages, booking requests, proposals and the customer's answer (G3–G6).
 import express from 'express';
 import { findPackageById } from '../data/catalog.repo.js';
 import {
+  addTextMessage,
   answerProposal,
   createConversation,
   createProposal,
   findConversationOwner,
   getConversationDetail,
+  listConversations,
 } from '../data/chat.repo.js';
 import { loadResources } from '../data/schedule.repo.js';
 import { query } from '../db/pool.js';
@@ -72,6 +74,31 @@ async function loadConversationFor(req, conversationId) {
   return conv;
 }
 
+const CONVERSATION_STATUSES = new Set(['UNANSWERED', 'CONSULTING', 'AGREED', 'DONE']);
+
+chatRouter.get('/', requireAuth, async (req, res, next) => {
+  try {
+    if (req.user.role !== 'customer' && req.user.role !== 'admin') {
+      throw forbidden('Bạn không có quyền xem danh sách hội thoại');
+    }
+    const { status } = req.query;
+    if (status !== undefined && !CONVERSATION_STATUSES.has(status)) {
+      throw validationError(
+        { status: 'Trạng thái chỉ nhận UNANSWERED, CONSULTING, AGREED hoặc DONE' },
+        'Bộ lọc hội thoại chưa hợp lệ',
+      );
+    }
+    const conversations = await listConversations({
+      // S4: a customer only ever sees their own conversations.
+      customerId: req.user.role === 'customer' ? req.user.id : undefined,
+      status,
+    });
+    return res.status(200).json({ conversations });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 chatRouter.post('/', requireAuth, async (req, res, next) => {
   try {
     if (req.user.role !== 'customer') {
@@ -129,6 +156,37 @@ chatRouter.get('/:id', requireAuth, async (req, res, next) => {
     await loadConversationFor(req, req.params.id);
     const conversation = await getConversationDetail(req.params.id);
     return res.status(200).json({ conversation });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+chatRouter.post('/:id/messages', requireAuth, async (req, res, next) => {
+  try {
+    if (req.user.role !== 'customer' && req.user.role !== 'admin') {
+      throw forbidden('Bạn không có quyền nhắn tin trong hội thoại này');
+    }
+    const { content: raw } = bodyOf(req);
+    const content = readText(raw, { min: 1, max: 1000 });
+    if (!content) {
+      const tooLong = typeof raw === 'string' && raw.trim().length > 1000;
+      throw validationError(
+        {
+          content: tooLong
+            ? 'Nội dung tin nhắn tối đa 1000 ký tự'
+            : 'Nội dung tin nhắn không được để trống',
+        },
+        'Nội dung tin nhắn chưa hợp lệ',
+      );
+    }
+    const conv = await loadConversationFor(req, req.params.id);
+    const result = await addTextMessage({
+      conversationId: conv.id,
+      senderId: req.user.id,
+      senderRole: req.user.role,
+      content,
+    });
+    return res.status(201).json(result);
   } catch (err) {
     return next(err);
   }

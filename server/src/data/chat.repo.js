@@ -84,6 +84,77 @@ export async function findConversationOwner(id) {
   return rows[0] || null;
 }
 
+/**
+ * Conversations with their latest message, most recently active first.
+ * The route checks `status` against an allow-list (S1); customerId limits the list to one
+ * customer (S4).
+ */
+export async function listConversations({ customerId, status } = {}) {
+  const where = [];
+  const params = [];
+  if (customerId) {
+    params.push(customerId);
+    where.push(`c.customer_id = $${params.length}`);
+  }
+  if (status) {
+    params.push(status);
+    where.push(`c.status = $${params.length}`);
+  }
+  const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
+  const { rows } = await query(
+    `SELECT c.*, u.name AS customer_name, last.content AS last_message
+     FROM conversations c
+     JOIN users u ON u.id = c.customer_id
+     LEFT JOIN LATERAL (
+       SELECT m.content FROM messages m
+       WHERE m.conversation_id = c.id
+       ORDER BY m.created_at DESC, m.id DESC
+       LIMIT 1
+     ) last ON TRUE
+     ${whereSql}
+     ORDER BY c.updated_at DESC, c.id DESC`,
+    params,
+  );
+  const names = await extraNames();
+  return rows.map((c) => ({
+    id: c.id,
+    customerId: c.customer_id,
+    customerName: c.customer_name,
+    serviceId: c.service_id,
+    shootType: c.shoot_type,
+    preferredDate: c.preferred_date,
+    preferredTime: c.preferred_time,
+    ...withExtras(c.extra_ids, names),
+    status: c.status,
+    lastMessagePreview: c.last_message || '',
+    bookingId: c.booking_id,
+    updatedAt: iso(c.updated_at),
+  }));
+}
+
+/** A text message. The Admin's first reply moves Chưa trả lời to Đang tư vấn (G4). */
+export async function addTextMessage({ conversationId, senderId, senderRole, content }) {
+  const messageId = newId('msg');
+  const status = await withTransaction(async (client) => {
+    const { rows } = await client.query(
+      `UPDATE conversations
+       SET status = CASE WHEN status = 'UNANSWERED' AND $2 = 'admin' THEN 'CONSULTING' ELSE status END,
+           updated_at = NOW()
+       WHERE id = $1
+       RETURNING status`,
+      [conversationId, senderRole],
+    );
+    await client.query(
+      `INSERT INTO messages (id, conversation_id, sender_id, sender_role, type, content)
+       VALUES ($1, $2, $3, $4, 'TEXT', $5)`,
+      [messageId, conversationId, senderId, senderRole, content],
+    );
+    return rows[0].status;
+  });
+  const { rows } = await query(`${MESSAGE_SELECT} WHERE m.id = $1`, [messageId]);
+  return { message: toMessage(rows[0]), conversationStatus: status };
+}
+
 export async function getConversationDetail(id) {
   const { rows } = await query(
     `SELECT c.*, u.name AS customer_name
