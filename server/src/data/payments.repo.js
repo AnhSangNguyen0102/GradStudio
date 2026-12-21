@@ -1,5 +1,6 @@
 import { query, withTransaction } from '../db/pool.js';
-import { buildBookedBlocksForBooking, findSegmentConflicts } from '../lib/schedule.js';
+import { buildReminder, insertBookedBlocks, insertJob } from '../lib/booked-records.js';
+import { findSegmentConflicts } from '../lib/schedule.js';
 
 function toPaymentSummary(row) {
   return {
@@ -163,24 +164,6 @@ export async function createPaymentSession({
   return toPaymentSummary(rows[0]);
 }
 
-function formatDateVi(yyyyMmDd) {
-  const parts = String(yyyyMmDd || '').split('-');
-  if (parts.length !== 3) return yyyyMmDd;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
-}
-
-function computeReminderScheduledAt(dateStr, segments, hoursBefore) {
-  const sorted = [...segments]
-    .filter((s) => s && s.startTime)
-    .sort((a, b) => String(a.startTime).localeCompare(String(b.startTime)));
-  const earliestStart = sorted[0]?.startTime || '09:00';
-  const startUtc = new Date(`${dateStr}T${earliestStart}:00+07:00`);
-  if (Number.isNaN(startUtc.getTime())) {
-    return new Date().toISOString();
-  }
-  return new Date(startUtc.getTime() - hoursBefore * 60 * 60 * 1000).toISOString();
-}
-
 export async function confirmDepositPaymentTx({ paymentId, gatewayRef }) {
   return withTransaction(async (client) => {
     const payRes = await client.query('SELECT * FROM payments WHERE id = $1 FOR UPDATE', [
@@ -264,78 +247,26 @@ export async function confirmDepositPaymentTx({ paymentId, gatewayRef }) {
     );
     const updatedPay = updatedPayRes.rows[0];
 
-    // Insert BOOKED busy_blocks
-    const blocks = buildBookedBlocksForBooking({
+    const booked = {
       id: booking.id,
       date: booking.date,
       segments,
-    });
-    for (const blk of blocks) {
-      await client.query(
-        `INSERT INTO busy_blocks (
-           id, resource_type, resource_id, date, start_time, end_time, kind, booking_id, label
-         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-         ON CONFLICT (id) DO NOTHING`,
-        [
-          blk.id,
-          blk.resourceType,
-          blk.resourceId,
-          blk.date,
-          blk.startTime,
-          blk.endTime,
-          blk.kind,
-          blk.bookingId,
-          blk.label,
-        ],
-      );
-    }
+      shootType: booking.shoot_type,
+      customerName: booking.customer_name,
+    };
+    await insertBookedBlocks(client, booked);
 
     // Create staff jobs for each assigned segment
     for (let idx = 0; idx < segments.length; idx += 1) {
       const seg = segments[idx];
       if (!seg || !seg.staffId) continue;
-      const taskType = seg.type === 'MAKEUP' ? 'MAKEUP' : 'SHOOT';
-      const jobId = `job-${booking.id.toLowerCase()}-${taskType.toLowerCase()}-${idx + 1}`;
-      const title =
-        taskType === 'MAKEUP'
-          ? `Makeup ${booking.shoot_type} — ${booking.customer_name}`
-          : `Chụp ${booking.shoot_type} — ${booking.customer_name}`;
-      const location = seg.roomName || (taskType === 'MAKEUP' ? 'Khu vực Makeup' : 'GradStudio');
-
-      await client.query(
-        `INSERT INTO jobs (
-           id, booking_id, task_type, title, staff_id, date,
-           start_time, end_time, location, notes, status
-         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, '', 'PENDING')
-         ON CONFLICT (id) DO NOTHING`,
-        [
-          jobId,
-          booking.id,
-          taskType,
-          title,
-          seg.staffId,
-          booking.date,
-          seg.startTime,
-          seg.endTime,
-          location,
-        ],
-      );
+      const taskType = seg.type === 'MAKEUP' ? 'makeup' : 'shoot';
+      const jobId = `job-${booking.id.toLowerCase()}-${taskType}-${idx + 1}`;
+      await insertJob(client, { jobId, booking: booked, seg });
     }
 
     // Create reminder scheduled settings.reminder_hours_before hours before earliest segment
-    const settingsRes = await client.query(
-      'SELECT reminder_hours_before FROM settings WHERE id = 1',
-    );
-    const hoursBefore = Number(settingsRes.rows[0]?.reminder_hours_before) || 24;
-    const scheduledAt = computeReminderScheduledAt(booking.date, segments, hoursBefore);
-
-    const sortedSegs = [...segments]
-      .filter((s) => s && s.startTime)
-      .sort((a, b) => String(a.startTime).localeCompare(String(b.startTime)));
-    const firstStart = sortedSegs[0]?.startTime || '';
-    const staffNames = [...new Set(sortedSegs.map((s) => s.staffName).filter(Boolean))].join(', ');
-    const roomNames = [...new Set(sortedSegs.map((s) => s.roomName).filter(Boolean))].join(', ');
-    const locationText = roomNames || 'GradStudio';
+    const reminder = await buildReminder(client, { booking: booked, segments });
     const remId = `rem-${booking.id.toLowerCase()}-1`;
 
     await client.query(
@@ -349,9 +280,9 @@ export async function confirmDepositPaymentTx({ paymentId, gatewayRef }) {
         booking.id,
         booking.customer_id,
         booking.package_name,
-        `Nhắc lịch chụp ngày ${formatDateVi(booking.date)}`,
-        `Lịch chụp ${booking.shoot_type} (${booking.id})${staffNames ? ` với ${staffNames}` : ''} tại ${locationText} bắt đầu lúc ${firstStart}.`,
-        scheduledAt,
+        reminder.title,
+        reminder.message,
+        reminder.scheduledAt,
       ],
     );
 

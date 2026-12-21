@@ -1,6 +1,6 @@
 # brief.md – PA#4 prompts
 
-The PA#3 prompts are in the history (last version at commit b308b16). Every prompt below was given to an assistant that also reads `CLAUDE.md` (the project rules: server stack, tests first, the NEVER list, how done is checked).
+The PA#3 prompts (S0–S25, H1–H10, U1–U5) are kept in `docs/pa3/brief.md` (last version at commit b308b16); prompt numbers continue from there. Every prompt below was given to an assistant that also reads `CLAUDE.md` (the project rules: server stack, tests first, the NEVER list, how done is checked).
 
 ## Prompt U6 — 2026-12-16 09:26
 
@@ -107,3 +107,64 @@ Cập nhật phần giao diện front end tương ứng cho PA#4 và hoàn thi�
 ## Prompt H19 — 2026-12-17 16:28
 
 Sau khi tôi tự thêm khóa VNPay sandbox thật vào `server/.env` cục bộ, thêm tạm một nút thanh toán cọc 30% trên `BookingGalleryPage.jsx` để tôi tự bấm thử luồng VNPay trên trình duyệt trong lúc chờ nhánh `05-bookings` của Sang, đồng thời hướng dẫn tôi cách kiểm thử trực tiếp với máy chủ Express (`:3001`), bản preview front end (`:4173`) và PostgreSQL 17. Sau khi tôi tự kiểm thử thành công cả luồng VNPay sandbox thật (thẻ test NCB, quay về `/thanh-toan/ket-qua` xác thực chữ ký HMAC-SHA512) và S5 upload (nhận PNG thật, chặn HTML đổi đuôi `.png`), hãy hoàn nguyên thay đổi tạm ở `client/` và chỉ ghi nhận kết quả kiểm thử vào `AI-LOG.md`.
+
+## Prompt S26 — 2026-12-15 20:47
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Tuần vừa rồi chúng tôi đã làm xong PA3, bạn tổng hợp nó lại thành một khu vực cho đúng. Sau đó Bố cục lại dự án để chúng tôi thực hiện PA4 với các phần liên quan đến backend
+
+Follow-up (answers to the assistant's questions):
+
+- PA4-phan-cong.md: Chuyển vào docs/pa4/ (Recommended)
+- Nơi lưu PA3: docs/pa3/ (Recommended)
+- Nhánh gốc: Từ HEAD hiện tại (Recommended)
+- Mức server/: đặt tên là backend, frontend luôn thay vì server hay cái gì khác khó đọc
+
+Follow-up (after the assistant said the rubric requires `server/` and `client/`):
+
+- Tên thư mục: Giữ server/ và client/ (Recommended)
+- Mức server/: Chỉ khung thư mục (Recommended)
+
+## Prompt S27 — 2026-12-18 12:36
+
+Kiểm tra tiến độ dự án, kiểm tra độ hoàn thành công việc của các thành viên được giao nhiệm vụ trong file phân công của PA4
+
+Follow-up:
+
+Tạo nhánh mới
+
+Follow-up:
+
+Push nhánh
+
+## Prompt S28 — 2026-12-18 12:43
+
+Tôi muốn kiểm tra tình trạng dự án hiện tại chạy thực tế có bị hỏng không
+
+## Prompt S29 — 2026-12-18 12:48
+
+Viết test R1, R2
+
+## Prompt S30 — 2026-12-18 13:19
+
+Viết code
+
+Follow-up:
+
+Thêm giờ nghỉ trưa
+
+Follow-up:
+
+Push nhánh
+
+## Prompt S31 — 2026-12-21 20:19
+
+Bắt đầu viết test
+
+## Prompt S32 — 2026-12-21 20:24
+
+Viết code luôn
+
+Follow-up:
+
+(Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).

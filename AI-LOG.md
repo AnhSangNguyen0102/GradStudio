@@ -1212,3 +1212,135 @@ Kept: Verification records in `brief.md` and `AI-LOG.md` only.
 Changed: none.
 Rejected: A temporary deposit trigger added on `BookingGalleryPage.jsx` to test before `05-bookings` is merged was reverted cleanly (`git checkout HEAD`) so the client stays aligned with the team's existing screen boundaries.
 By hand: Hiếu configured local `server/.env` with real VNPay sandbox credentials (gitignored), ran the live VNPay sandbox checkout in the browser, and verified both real PNG and spoofed HTML-renamed-to-`.png` preview uploads end-to-end.
+
+### 2026-12-15 — Prompt S26 — layout — Archive PA#3 and lay out the repository for the PA#4 back end
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Gather the finished PA#3 work into one area, then lay out the repository for the PA#4 back end; see brief.md Prompt S26.
+Commits: 6b019ac, 1435cc6, 4d4520f, 6838a5c, 5614f88, 98e5729, plus the commit that adds this entry
+Checks run: PA#4 rubric PDF read (13 pages); `git status` at start: only the untracked `PA4-phan-cong.md`, so the task stopped and asked (answer: move it to `docs/pa4/`); `npx eslint mock server` with no JS in `server/`: exit 2 "all of the files matching the glob pattern "server" are ignored"; `npm run lint` after reverting that: exit 0 (4 existing oxlint warnings in client pages); `npx prettier --check .`: only `.claude/launch.json` (gitignored, not in CI) warns; `npm run build --prefix client`: built, `client/dist/` unchanged; `git check-ignore`: `server/.env`, `marking.env`, `server/uploads/` ignored, `server/.env.example` not; `git diff 8c0bdb7 -- docs/api mock`: empty.
+Kept: PA#3 hand-in documents moved with `git mv` into `docs/pa3/` with an index (`docs/pa3/README.md`); `PA4-phan-cong.md` committed as written to `docs/pa4/PHAN-CONG.md`, then prettier formatting in its own commit `4d4520f`; `server/` folders (`src/{config,routes,middleware,db,services}`, `db/`, `test/`), `server/README.md`, `server/.env.example` with every variable as a placeholder; `BACKEND.md` and PA#4 `SELF_ASSESSMENT_REPORT.md` skeletons with owners; `CLAUDE.md` rewritten for the server (stack, test-first order, R1–R9, S1–S5, never list, AI-LOG under `## PA#4`); `README.md` folder map; new `brief.md` for PA#4.
+Changed: adding `server` to the root `lint` script broke lint (the `npx eslint mock server` check above), so the script change was reverted and only the `server/**` block in `eslint.config.js` kept; add `server` to the script once the first JS file exists. The person asked to rename `server/`→`backend/` and `client/`→`frontend/`; the assistant pointed out that the rubric fixes `server/`, `server/.env.example` and `client/dist/` and the markers run commands there, and the person chose to keep the names (README explains why).
+Rejected: no `server/package.json` (Huy's "Khung server" task and new dependencies need the team); `docs/api/README.md` line 66 still points to the demo accounts table in `FRONTEND.md`, now `docs/pa3/FRONTEND.md`; not edited because the task did not ask to change the contract; it should point to `BACKEND.md` section 3 with a `## Changes` line.
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 — none — PA#4 progress check against docs/pa4/PHAN-CONG.md
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check project progress and how complete each member's PA#4 tasks are; see brief.md Prompt S27.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: `git fetch --all --prune`; `git log --all --since=2026-12-11`: Huy 24 commits (U6–U14, PR #32, #33), Hiếu 15 commits (H11–H19, PR #34), Sang 7 commits only on `chore/pa4-layout`; `git merge-base --is-ancestor HEAD origin/dev`: false (Sang's PA#4 layout commits are not in `origin/dev`); `git ls-tree origin/dev -- server`: routes for auth, catalog, admin, payments, reminders, jobs, photos, no routes or tests for 03-chat, 04-schedule, 05-bookings; seed inserts users, rooms, services, packages, extras, samples, reviews, settings only (no conversations, busy blocks or bookings); BACKEND.md on `origin/dev` has TODO (Sang) in section 4 and rows R1, R2, R3, R7, S4; `npm test` not run: no PostgreSQL on this machine (port 5432 closed, Docker daemon not running).
+Kept: progress report given in the reply; no code, test, contract or seed changed.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 Follow-up — none — New branch from dev with the PA#3 archive and the PA#4 task split
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create the new branch proposed after the progress check; see brief.md Prompt S27 Follow-up.
+Commits: 779d27a, 9d11c95, 9da08fd, 253720a, plus the commit that adds this entry
+Checks run: blob ids of `FRONTEND.md`, `SELF_ASSESSMENT_REPORT.md`, `checks/PA3-STATUS.md`, `docs/pa3-rubric.md` on `origin/dev` equal to the archived copies on `chore/pa4-layout`: same (moved with `git mv`, `git diff -M` shows 0 changed lines); `cmp docs/pa3/brief.md` against `b308b16:brief.md`: identical; `git diff origin/dev -- docs/api server mock pa2`: empty; `npx prettier --check docs/pa3 docs/pa4 SELF_ASSESSMENT_REPORT.md brief.md AI-LOG.md`: first `docs/pa3/README.md` warned (table width after editing one row), fixed in `253720a`, then "All matched files use Prettier code style!"; `npm run lint`: exit 0 (existing oxlint warnings in client pages); `git grep` for `checks/PA3-STATUS` and `docs/pa3-rubric` outside the archive: no hits.
+Kept: branch `chore/pa4-archive-pa3` from `origin/dev` @ `9bf86c7` (upstream unset so a push cannot go to `dev`); PA#3 documents in `docs/pa3/` with `README.md`; `docs/pa4/PHAN-CONG.md`; root `SELF_ASSESSMENT_REPORT.md` is now the PA#4 skeleton (the PA#3 one is in `docs/pa3/`); the S26 and S27 entries copied as written from `chore/pa4-layout` to the end of `brief.md` and `AI-LOG.md` (the S26 commit hashes in its entry are on `chore/pa4-layout`, which is not merged; this branch replaces it).
+Changed: `docs/pa3/README.md` "Was at" for `brief.md` now says `brief.md (until b308b16)`, since `dev` had already reset the root `brief.md`; the header of `brief.md` now points to `docs/pa3/brief.md`.
+Rejected: `CLAUDE.md`, `README.md`, `BACKEND.md` and `server/.env.example` from `chore/pa4-layout` not brought over: `dev` has Huy's newer versions that match the server code. `docs/api/README.md` line 65 still points to `FRONTEND.md` (now `docs/pa3/FRONTEND.md`); not edited because the task did not ask to change the contract.
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S27 Follow-up 2 — none — Push chore/pa4-archive-pa3
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the new branch; see brief.md Prompt S27 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: 7227262)
+Checks run: `git status --short` before push: clean; `git push -u origin chore/pa4-archive-pa3`: "[new branch] chore/pa4-archive-pa3 -> chore/pa4-archive-pa3", upstream now `origin/chore/pa4-archive-pa3`.
+Kept: branch pushed; the PR into `dev` is to be opened on GitHub by hand (no `gh` on this machine).
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S28 — G1–G11 (opened only), S2 — Run the current dev state for real and report what is broken
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check whether the project as it is now actually runs or is broken; see brief.md Prompt S28.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: on `chore/pa4-archive-pa3` @ `e738647` (= `origin/dev` + docs only): PostgreSQL 17 in a temporary Docker container (`postgres:17-alpine`, already on this machine); `server/.env` from `.env.example` with that DATABASE_URL and a random 96-char JWT_SECRET (gitignored); `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; `npm test` on an empty database: "Test Files 10 passed (10), Tests 36 passed (36)", 27.8 s; `npm run seed` twice: "Seeded GradStudio database successfully." both times; `npm start` without JWT_SECRET: "Missing required environment variable: JWT_SECRET" and stops; smoke script (scratchpad, 7 logins + 27 requests): all 7 demo logins 200, auth/catalog/admin/settings/reminders/jobs/payments list 200, broken JSON 400 VALIDATION_ERROR; every `/api/conversations*`, `/api/schedule*`, `/api/bookings*` (incl. photos under a booking) 404 NOT_FOUND, also without a token (no 401); `GET /api/payments/pay-1023-deposit-1` and `/api/jobs/job-1023-shoot` 404 because the seed has no bookings, jobs or payments; `client/dist` through `vite preview` on :4173 with the real server: home page shows packages from the API, sign-in as linh works, `/chat`, `/lich-chup-cua-toi`, `/admin/tu-van`, `/admin/bookings` show "Không tìm thấy địa chỉ API này" with Thử lại, `/staff/jobs` (tuan) shows the empty state, `/superadmin/accounts` and `/superadmin/settings` load; server log: no errors. Container, server and preview stopped afterwards.
+Kept: report in the reply; `.claude/launch.json` (gitignored) gained a `server` entry for `npm start --prefix server`.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S29 — R1, R2 (+ S4 cases) — Red tests for the clash check and booking-after-agreement
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the R1 and R2 tests; see brief.md Prompt S29.
+Commits: 53ff4f9 (R1 tests + `test/helpers/chat-flow.js`), 6c7e815 (R2 tests), plus the commit that adds this entry
+Checks run: contract read first (`docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`): every endpoint the tests call is in it, so no contract change; `npx vitest run test/04-schedule.test.js test/05-bookings.test.js` on PostgreSQL 17 (temporary Docker container): "Tests 23 failed (23)", each first failing line "expected 404 to be 200/201/400/401" because the routes do not exist yet; `npm test`: "Test Files 2 failed | 10 passed (12), Tests 23 failed | 36 passed (59)" (Huy's and Hiếu's 36 still pass); `npx prettier --check server/test brief.md`: clean; `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1eedef2 --stat -- docs/api server/db server/src mock`: empty.
+Kept: R1 (13 tests): 09:00 make-up with Mai clashes with her 08:00–12:00 block and the answer offers 13:00–14:00 Mai + 14:00–16:00 Tuấn in Phòng B; each suggestion is free when checked again; touching ranges do not clash; another day is free; a Đã đặt lịch booking blocks its photographer (person) and Phòng B (room) separately; `excludeBookingId`; a Chờ cọc 30% booking created through the API holds nothing; GET day view shows BUSY and BOOKED blocks but not pending ones; 400 for end ≤ start, bad date, empty segments; 401/403 with an Admin 200 in the same test. R2 (10 tests): 409 PROPOSAL_NOT_ACCEPTED with no proposal, with a pending one, after a decline, after another person tried to accept; after Linh accepts → 201, PENDING_DEPOSIT/UNPAID, `conversationId` set, conversation `bookingId` set, Linh can open it; second booking 409 CONFLICT; re-answering 409 INVALID_STATUS; a new proposal after a decline can be booked; 401/403 for creating a booking; 404 missing conversation plus a 400 that must succeed. State is created through the API (G3 conversation, G5 proposal, G6 answer); only Mai's busy block and a deposit-paid booking use fixtures (no API creates them; the BOOKED blocks come from `buildBookedBlocksForBooking`, the same helper R4 uses).
+Changed: the first draft of the GET /api/schedule test made a pending booking by inserting its BOOKED blocks and deleting them again (with a dynamic import and a swallowed error); replaced with the plain `upsertBookingFixture`, which writes no blocks, before the run.
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S30 — G3–G6, R1, R2 — Code for 03-chat proposals, 04-schedule and 05-bookings creation
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the code that makes the R1 and R2 tests from Prompt S29 pass; see brief.md Prompt S30.
+Commits: 095a935 (schema), f35bb03 (code), plus the commit that adds this entry
+Checks run: first run of `npx vitest run test/04-schedule.test.js test/05-bookings.test.js` failed with "connect ECONNREFUSED ::1:5432" (Docker Desktop had stopped, not a code fault); after restarting the temporary PostgreSQL 17 container: "Test Files 2 passed (2), Tests 23 passed (23)"; `npm test`: "Test Files 12 passed (12), Tests 59 passed (59)"; `npx prettier --check server brief.md`: clean; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js` (not touched); `npm run lint`: exit 0; `git diff 6c7e815 --stat -- docs/api server/test mock`: empty; real answer to the 09:00 request: "Trùng lịch lúc 09:00 ngày 24/10/2026: chuyên viên trang điểm Mai bận 08:00–12:00." with suggestions 12:00–13:00/13:00–15:00, 13:00–14:00/14:00–16:00 (the story's), 14:00–15:00/15:00–17:00.
+Kept: `routes/chat.routes.js` (POST /conversations, GET /conversations/:id, POST proposals, PATCH proposal answer), `routes/schedule.routes.js` (GET /schedule, POST /schedule/check), `routes/bookings.routes.js` (GET list with allow-listed filters, GET detail with owner/assigned-staff checks, POST create); `data/chat.repo.js`, `data/schedule.repo.js`, `data/bookings.repo.js`; `lib/schedule-input.js` (date and segment validation shared by the three files); `services/clash.js` (R1 reasons, summary and up to 3 free suggestions within opening hours, same day first, then the next 6 days), reusing Hiếu's `findSegmentConflicts` on `busy_blocks`. A booking is created only from the latest proposal when it is ACCEPTED and the request has the same package, day and times (otherwise 409 PROPOSAL_NOT_ACCEPTED); price, 30% deposit and remainder come from the package; numbers continue from GS-1024 under a table lock; a pending booking writes no `busy_blocks`.
+Changed: `schema.sql` used `SCHEDULED` for the conversation status and had no `PROPOSAL_RESPONSE` message type, against `docs/api/03-chat.md`; found while reading the schema before coding (Prompt S29 report); changed to the contract names, with DROP/ADD CONSTRAINT so an existing database is updated by the next seed.
+Rejected: `isClosed` in the GET /api/schedule answer, removed before the run because it is not in the contract. Not written (no test yet): GET /api/conversations list, POST messages, reschedule, cancel, delivery link (R7, S4 next). `notes` on POST /api/bookings is validated but not stored: the bookings table has no column for it.
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S30 Follow-up — G5, R1 — Suggestions skip a 12:00–13:00 lunch break
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Add a lunch break so the 09:00 example offers the story's 13:00 make-up first; see brief.md Prompt S30 Follow-up.
+Commits: 4e9d88d (decision + contract), e29a2a7 (red test), 239cc1b (code), plus the commit that adds this entry
+Checks run: new test "R1 suggestions skip the 12:00–13:00 lunch break, so the first one for 09:00 is the story's 13:00 make-up" before the code: "Tests 1 failed | 13 passed (14)", AssertionError on the first suggestion's segments (12:00 came first); after the code `npm test`: "Test Files 12 passed (12), Tests 60 passed (60)"; real answer to the 09:00 request: suggestions 13:00–14:00 Mai + 14:00–16:00 Tuấn/Phòng B, then 14:00 and 15:00; `npx prettier --check server docs brief.md`: clean; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0.
+Kept: team decision row in `docs/DECISIONS.md`; `docs/api/04-schedule.md` describes `suggestions` (up to 3, same people/rooms/lengths, within opening hours, never over 12:00–13:00) with a `## Changes` line, committed before the test and the code; `LUNCH_BREAK` constant in `services/clash.js` used only for suggestions, so the existing test "R1 ranges that only touch do not clash (Mai 12:00–13:00 …)" still passes and an Admin can still pick a time over lunch.
+Changed: none
+Rejected: making the lunch break a Superadmin setting: it would change `10-admin.md` and the settings screen (Huy's area) for one example; a constant is enough until the team asks for it.
+By hand: (person to fill in)
+
+### 2026-12-18 — Prompt S30 Follow-up 2 — none — Push test/pa4-r1-r2
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the branch; see brief.md Prompt S30 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: d34cda0)
+Checks run: `git status --short` before push: clean; `git push -u origin test/pa4-r1-r2` (result in the reply).
+Kept: branch pushed; it is built on `chore/pa4-archive-pa3`, so that branch's PR should be merged into `dev` first.
+Changed: none
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S31 — G3, G4, G10, R3, R6, R7 (+ S1, S4 cases) — Red tests for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Start writing the tests for R7 and the five endpoints still missing; see brief.md Prompt S31.
+Commits: 45b7923 (03-chat), 4ff766e (05-bookings changes), plus the commit that adds this entry; branch `feat/pa4-r7` from `test/pa4-r1-r2` @ 1cf6bc2
+Checks run: contract (`docs/api/03-chat.md`, `05-bookings.md`) and the rubric's R3, R6, R7, S1, S4 rows read first: all five endpoints are in the contract; whole suite on PostgreSQL 17 (temporary Docker container), split into 6 parallel runs with one empty database each: the 60 existing tests pass, `03-chat.test.js` "10 failed (10)", `05-bookings-changes.test.js` "21 failed | 1 passed (22)"; each of the 31 failures stops at "expected 404 to be 200/201/400/401/409" on a route that does not exist yet; `npx prettier --write` on both files, `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1cf6bc2 --stat -- docs/api server/src mock`: empty.
+Kept: 10 chat tests (list, `?status=` filter, message rules, 401/403, a message never counts as accepting a proposal) and 22 booking tests (move: person and room clash with its reason, old slot freed and new one held, no clash with itself, jobs and waiting reminder follow, a Chờ cọc 30% booking holds nothing; cancel: person and room freed, job and deposit refused with 409; link: https only, Đã đặt lịch only; R3: forged price, amounts and status ignored). Every refusal has a request that must succeed in the same test.
+Changed: two mistakes in the first draft, found by re-reading it against the code before the first run: the reminder time was written as 14:00 UTC while `computeReminderScheduledAt` (R4) uses +07:00; the repeated `?status=` was sent as `status[0]=`, which Express 5 does not read as `status`.
+Rejected: none. Known limits: "R3 a new booking takes 1.800.000 / 540.000 / 1.260.000 …" was never red, because its code came with R2 in f35bb03; "R7 the waiting reminder follows the booking" follows from R4/R9 but `05-bookings.md` does not say it yet, so the contract needs that line before the code.
+By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S32 — G3, G4, G10, R3, R6, R7 (+ S1, S4) — Code for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the code that makes the Prompt S31 tests pass, with the missing contract line first; see brief.md Prompt S32.
+Commits: fda493d (contract), a9e512c (03-chat), 0de0573 (05-bookings), plus the commit that adds this entry
+Checks run: whole suite on PostgreSQL 17 (temporary Docker container), split into 8 parallel runs with one empty database each: 16 + 14 + 10 + 9 + 11 + 10 + 10 + 12 = 92 tests pass, 0 fail (the 31 red ones included); a scratch script moving 5 bookings to the same slot at once: "moved 1 refused 4"; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0; `git diff aba8a79 --stat -- server/test mock`: empty; `docs/api` changed only in fda493d.
+Kept: `GET /conversations` and `POST /conversations/:id/messages`; `PATCH /bookings/:id/reschedule`, `/cancel`, `/delivery-link`; new `lib/booked-records.js` for held slots, jobs and the reminder, used by both R7 and the deposit confirmation in `payments.repo.js` (Hiếu's code moved there, same ids and texts; the R4 tests still pass); `05-bookings.md` now says that a move also moves the reminder (sent again if the old one already went out) and that a cancelled booking's jobs stay listed but cannot be updated.
+Changed: none
+Rejected: none. Known limits: the `reason` of a reschedule is checked but not stored (no column, and the contract does not return it); the deposit confirmation (R4) does not take the table lock that reschedule takes, so two deposits confirmed at the same instant for one slot are not covered by a test.
+By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S32 Follow-up — none — Push feat/pa4-r7 and open the PR
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create a pull request for this session's changes; see brief.md Prompt S32 Follow-up.
+Commits: the commit that adds this entry (branch head before it: c0f9d06)
+Checks run: `git status --short`: clean; `git merge-tree --write-tree origin/dev HEAD`: merges without conflict; `npm run format:check`: "All matched files use Prettier code style!"; push and PR result in the reply.
+Kept: PR targets `dev`; it contains `chore/pa4-archive-pa3` and `test/pa4-r1-r2`, which had no PR of their own.
+Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
+Rejected: none
+By hand: (person to fill in)

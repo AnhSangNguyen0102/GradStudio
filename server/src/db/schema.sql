@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS conversations (
   preferred_date TEXT,
   preferred_time TEXT,
   extra_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
-  status TEXT NOT NULL CHECK (status IN ('UNANSWERED', 'CONSULTING', 'SCHEDULED', 'DONE')),
+  status TEXT NOT NULL CHECK (status IN ('UNANSWERED', 'CONSULTING', 'AGREED', 'DONE')),
   booking_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS messages (
   conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
   sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   sender_role TEXT NOT NULL,
-  type TEXT NOT NULL CHECK (type IN ('TEXT', 'PROPOSAL')),
+  type TEXT NOT NULL CHECK (type IN ('TEXT', 'PROPOSAL', 'PROPOSAL_RESPONSE')),
   content TEXT NOT NULL,
   proposal_id TEXT REFERENCES proposals(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -224,3 +224,13 @@ CREATE INDEX IF NOT EXISTS idx_payments_booking_id ON payments(booking_id);
 CREATE INDEX IF NOT EXISTS idx_reminders_customer_id ON reminders(customer_id);
 CREATE INDEX IF NOT EXISTS idx_jobs_staff_id ON jobs(staff_id);
 CREATE INDEX IF NOT EXISTS idx_photos_booking_id ON photos(booking_id);
+
+-- Contract names (docs/api/03-chat.md): conversation status AGREED (Đã chốt lịch) and the
+-- PROPOSAL_RESPONSE chat message. Re-create both checks so a database made by an earlier
+-- version of this file gets them too (CREATE TABLE IF NOT EXISTS does not change a table).
+ALTER TABLE conversations DROP CONSTRAINT IF EXISTS conversations_status_check;
+ALTER TABLE conversations ADD CONSTRAINT conversations_status_check
+  CHECK (status IN ('UNANSWERED', 'CONSULTING', 'AGREED', 'DONE'));
+ALTER TABLE messages DROP CONSTRAINT IF EXISTS messages_type_check;
+ALTER TABLE messages ADD CONSTRAINT messages_type_check
+  CHECK (type IN ('TEXT', 'PROPOSAL', 'PROPOSAL_RESPONSE'));
