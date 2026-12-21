@@ -62,16 +62,30 @@ export async function seedDatabase(pool = getPool()) {
       RESTART IDENTITY CASCADE
     `);
 
-    for (const u of hashedUsers) {
+    for (const [i, u] of hashedUsers.entries()) {
       await client.query(
-        `INSERT INTO users (id, name, email, password_hash, role, specialty, specialty_label, is_active)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-        [u.id, u.name, u.email, u.passwordHash, u.role, u.specialty, u.specialtyLabel, u.isActive],
+        `INSERT INTO users (id, name, email, password_hash, role, specialty, specialty_label, is_active, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [
+          u.id,
+          u.name,
+          u.email,
+          u.passwordHash,
+          u.role,
+          u.specialty,
+          u.specialtyLabel,
+          u.isActive,
+          i + 1,
+        ],
       );
     }
 
-    for (const r of ROOMS) {
-      await client.query('INSERT INTO rooms (id, name) VALUES ($1, $2)', [r.id, r.name]);
+    for (const [i, r] of ROOMS.entries()) {
+      await client.query('INSERT INTO rooms (id, name, sort_order) VALUES ($1, $2, $3)', [
+        r.id,
+        r.name,
+        i + 1,
+      ]);
     }
 
     for (const s of SERVICES) {

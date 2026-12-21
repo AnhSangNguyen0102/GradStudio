@@ -18,7 +18,7 @@ export async function listStudioAccounts(role) {
       `SELECT id, name, email, role, is_active
        FROM users
        WHERE role = $1
-       ORDER BY created_at ASC, id ASC`,
+       ORDER BY sort_order ASC, created_at ASC, id ASC`,
       [role],
     );
     return rows.map(toAccount);
@@ -28,7 +28,7 @@ export async function listStudioAccounts(role) {
     `SELECT id, name, email, role, is_active
      FROM users
      WHERE role IN ('admin', 'staff')
-     ORDER BY created_at ASC, id ASC`,
+     ORDER BY sort_order ASC, created_at ASC, id ASC`,
   );
   return rows.map(toAccount);
 }

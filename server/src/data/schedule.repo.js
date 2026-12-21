@@ -7,9 +7,9 @@ export async function loadResources() {
       `SELECT id, name, specialty, specialty_label
        FROM users
        WHERE role = 'staff' AND is_active = TRUE
-       ORDER BY name ASC, id ASC`,
+       ORDER BY sort_order ASC, name ASC, id ASC`,
     ),
-    query('SELECT id, name FROM rooms ORDER BY name ASC, id ASC'),
+    query('SELECT id, name FROM rooms ORDER BY sort_order ASC, name ASC, id ASC'),
   ]);
 
   const staff = new Map(
