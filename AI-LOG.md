@@ -1333,3 +1333,14 @@ Kept: `GET /conversations` and `POST /conversations/:id/messages`; `PATCH /booki
 Changed: none
 Rejected: none. Known limits: the `reason` of a reschedule is checked but not stored (no column, and the contract does not return it); the deposit confirmation (R4) does not take the table lock that reschedule takes, so two deposits confirmed at the same instant for one slot are not covered by a test.
 By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S32 Follow-up — none — Push feat/pa4-r7 and open the PR
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create a pull request for this session's changes; see brief.md Prompt S32 Follow-up.
+Commits: the commit that adds this entry (branch head before it: c0f9d06)
+Checks run: `git status --short`: clean; `git merge-tree --write-tree origin/dev HEAD`: merges without conflict; `npm run format:check`: "All matched files use Prettier code style!"; push and PR result in the reply.
+Kept: PR targets `dev`; it contains `chore/pa4-archive-pa3` and `test/pa4-r1-r2`, which had no PR of their own.
+Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
+Rejected: none
+By hand: (person to fill in)

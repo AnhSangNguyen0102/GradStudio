@@ -164,3 +164,7 @@ Bắt đầu viết test
 ## Prompt S32 — 2026-12-21 20:24
 
 Viết code luôn
+
+Follow-up:
+
+(Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
