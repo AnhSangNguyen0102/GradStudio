@@ -168,3 +168,8 @@ Viết code luôn
 Follow-up:
 
 (Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
+
+## Prompt S33 — 2026-12-21 20:32
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Đọc lại nội dung PA4, làm các việc còn dang dở
