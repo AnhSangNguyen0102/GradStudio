@@ -1322,3 +1322,14 @@ Kept: 10 chat tests (list, `?status=` filter, message rules, 401/403, a message 
 Changed: two mistakes in the first draft, found by re-reading it against the code before the first run: the reminder time was written as 14:00 UTC while `computeReminderScheduledAt` (R4) uses +07:00; the repeated `?status=` was sent as `status[0]=`, which Express 5 does not read as `status`.
 Rejected: none. Known limits: "R3 a new booking takes 1.800.000 / 540.000 / 1.260.000 …" was never red, because its code came with R2 in f35bb03; "R7 the waiting reminder follows the booking" follows from R4/R9 but `05-bookings.md` does not say it yet, so the contract needs that line before the code.
 By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S32 — G3, G4, G10, R3, R6, R7 (+ S1, S4) — Code for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the code that makes the Prompt S31 tests pass, with the missing contract line first; see brief.md Prompt S32.
+Commits: fda493d (contract), a9e512c (03-chat), 0de0573 (05-bookings), plus the commit that adds this entry
+Checks run: whole suite on PostgreSQL 17 (temporary Docker container), split into 8 parallel runs with one empty database each: 16 + 14 + 10 + 9 + 11 + 10 + 10 + 12 = 92 tests pass, 0 fail (the 31 red ones included); a scratch script moving 5 bookings to the same slot at once: "moved 1 refused 4"; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0; `git diff aba8a79 --stat -- server/test mock`: empty; `docs/api` changed only in fda493d.
+Kept: `GET /conversations` and `POST /conversations/:id/messages`; `PATCH /bookings/:id/reschedule`, `/cancel`, `/delivery-link`; new `lib/booked-records.js` for held slots, jobs and the reminder, used by both R7 and the deposit confirmation in `payments.repo.js` (Hiếu's code moved there, same ids and texts; the R4 tests still pass); `05-bookings.md` now says that a move also moves the reminder (sent again if the old one already went out) and that a cancelled booking's jobs stay listed but cannot be updated.
+Changed: none
+Rejected: none. Known limits: the `reason` of a reschedule is checked but not stored (no column, and the contract does not return it); the deposit confirmation (R4) does not take the table lock that reschedule takes, so two deposits confirmed at the same instant for one slot are not covered by a test.
+By hand: (person to fill in)
