@@ -1311,3 +1311,14 @@ Kept: branch pushed; it is built on `chore/pa4-archive-pa3`, so that branch's PR
 Changed: none
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S31 — G3, G4, G10, R3, R6, R7 (+ S1, S4 cases) — Red tests for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Start writing the tests for R7 and the five endpoints still missing; see brief.md Prompt S31.
+Commits: 45b7923 (03-chat), 4ff766e (05-bookings changes), plus the commit that adds this entry; branch `feat/pa4-r7` from `test/pa4-r1-r2` @ 1cf6bc2
+Checks run: contract (`docs/api/03-chat.md`, `05-bookings.md`) and the rubric's R3, R6, R7, S1, S4 rows read first: all five endpoints are in the contract; whole suite on PostgreSQL 17 (temporary Docker container), split into 6 parallel runs with one empty database each: the 60 existing tests pass, `03-chat.test.js` "10 failed (10)", `05-bookings-changes.test.js` "21 failed | 1 passed (22)"; each of the 31 failures stops at "expected 404 to be 200/201/400/401/409" on a route that does not exist yet; `npx prettier --write` on both files, `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1cf6bc2 --stat -- docs/api server/src mock`: empty.
+Kept: 10 chat tests (list, `?status=` filter, message rules, 401/403, a message never counts as accepting a proposal) and 22 booking tests (move: person and room clash with its reason, old slot freed and new one held, no clash with itself, jobs and waiting reminder follow, a Chờ cọc 30% booking holds nothing; cancel: person and room freed, job and deposit refused with 409; link: https only, Đã đặt lịch only; R3: forged price, amounts and status ignored). Every refusal has a request that must succeed in the same test.
+Changed: two mistakes in the first draft, found by re-reading it against the code before the first run: the reminder time was written as 14:00 UTC while `computeReminderScheduledAt` (R4) uses +07:00; the repeated `?status=` was sent as `status[0]=`, which Express 5 does not read as `status`.
+Rejected: none. Known limits: "R3 a new booking takes 1.800.000 / 540.000 / 1.260.000 …" was never red, because its code came with R2 in f35bb03; "R7 the waiting reminder follows the booking" follows from R4/R9 but `05-bookings.md` does not say it yet, so the contract needs that line before the code.
+By hand: (person to fill in)
