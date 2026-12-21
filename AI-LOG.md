@@ -1355,3 +1355,14 @@ Kept: `npm run seed` loads the brief's story (Linh's question, GS-1021 to GS-102
 Changed: (1) five deposits confirmed at once for one slot were all accepted ("expected [ 200, 200, 200, 200, 200 ] to deeply equal [ 200, 409, 409, 409, 409 ]"), caught by the new test `R4 of five deposits confirmed at once …`; the confirmation now takes a table lock. (2) Proposal ids were random, so no contract example could name one, and Nhận ảnh left the conversation at Đã chốt lịch; caught by `11-story-seed.test.js`. (3) `S2 server refuses to start without JWT_SECRET …` failed in the clean clone on a slow disk, because the server loaded the whole app before checking the secret; the check now comes first, the test is unchanged. (4) People and rooms were listed in another order than the contract, so the clash form started with Hùng and Phòng A; seen in the G5 walk. (5) An old payment refusal stayed on the gallery page after the photos were saved; seen in the G9 walk. (6) A leftover PA#3 page with a "simulate payment" button called an endpoint that is not in the contract; removed.
 Rejected: an edit of `docs/api/` that would add the missing setup to the GS-1024 example in 05-bookings.md: refused by the tool's permission check, so the contract is unchanged and that example still answers 409 on a fresh seed.
 By hand: (person to fill in)
+
+### 2026-12-21 — Prompt S33 Follow-up — G6, R2 — Setup for the GS-1024 example in the contract
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Run the edit of `docs/api/05-bookings.md` that was refused before; see brief.md Prompt S33 Follow-up.
+Commits: 62e7ed0 (contract), plus the commit that adds this entry
+Checks run: `node scripts/contract-check.mjs` on a fresh seed per file: 84 of 84 contract examples get their status and fields (05-bookings 15/15, before 12/13), and all BACKEND.md checks that show an answer; `git diff 59e4ee4 --stat -- server mock`: empty; `docs/api`: only 05-bookings.md.
+Kept: the proposal and Linh's agreement, copied from `03-chat.md`, now come before the example that creates GS-1024, with a line under `## Changes`; self-assessment row 1 raised from 13 to 14, total 91.
+Changed: the example answered 409 instead of 201 on a fresh seed, caught by `contract-check.mjs`; the example got its setup, the server was not changed.
+Rejected: none
+By hand: (person to fill in)
