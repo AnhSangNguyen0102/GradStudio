@@ -56,6 +56,11 @@ function describeConflict(raw, resources) {
   };
 }
 
+// One line for a 409: "chuyên viên trang điểm Mai bận 08:00–12:00; Phòng B đã có lịch …".
+export function conflictSummary(raw, resources) {
+  return [...new Set(raw.map((c) => describeConflict(c, resources).short))].join('; ');
+}
+
 export function segmentLabel(segments) {
   return segments
     .map((seg) => {

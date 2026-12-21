@@ -1,18 +1,22 @@
-// docs/api/05-bookings.md — list, detail and creation (R2). Reschedule, cancel and the
-// final file link (R7) come with their own tests.
+// docs/api/05-bookings.md — list, detail, creation (R2), reschedule and cancel (R7), and the
+// final file link (R6).
 import express from 'express';
 import {
+  cancelBooking,
   createBookingFromConversation,
   findBookingById,
   isStaffOnBooking,
   listBookings,
+  rescheduleBooking,
+  setDeliveryLink,
 } from '../data/bookings.repo.js';
 import { findPackageById } from '../data/catalog.repo.js';
 import { loadResources } from '../data/schedule.repo.js';
 import { query } from '../db/pool.js';
 import { conflict, forbidden, notFound, validationError } from '../lib/http-error.js';
-import { ID_RE, readDateAndSegments } from '../lib/schedule-input.js';
+import { ID_RE, displayDate, readDateAndSegments } from '../lib/schedule-input.js';
 import { requireAuth } from '../middleware/auth.js';
+import { conflictSummary } from '../services/clash.js';
 
 export const bookingsRouter = express.Router();
 
@@ -139,3 +143,127 @@ bookingsRouter.post('/', requireAuth, async (req, res, next) => {
     return next(err);
   }
 });
+
+const STATUS_LABELS = {
+  PENDING_DEPOSIT: 'Chờ cọc 30%',
+  BOOKED: 'Đã đặt lịch',
+  COMPLETED: 'Hoàn thành',
+  CANCELLED: 'Đã hủy',
+};
+
+const bodyOf = (req) =>
+  req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+
+function readReason(value, min) {
+  const reason = typeof value === 'string' ? value.trim() : '';
+  return reason.length >= min && reason.length <= 500 ? reason : null;
+}
+
+function requireAdmin(message) {
+  return (req, res, next) => next(req.user.role === 'admin' ? undefined : forbidden(message));
+}
+
+// Runs an Admin's change on the booking in the path; `action` completes "Không thể … booking".
+async function changeBooking(req, res, action, change) {
+  const { id } = req.params;
+  const result = ID_RE.test(id) ? await change(id) : { notFound: true };
+  if (result.notFound) throw notFound(`Không tìm thấy lịch chụp ${id}`);
+  if (result.invalidStatus) {
+    const label = STATUS_LABELS[result.status] || result.status;
+    throw conflict(
+      `Không thể ${action} vì booking ${id} đang ở trạng thái "${label}"`,
+      'INVALID_STATUS',
+    );
+  }
+  return res.status(200).json({ booking: result.booking });
+}
+
+bookingsRouter.patch(
+  '/:id/reschedule',
+  requireAuth,
+  requireAdmin('Chỉ quản lý studio mới có quyền đổi lịch'),
+  async (req, res, next) => {
+    try {
+      const body = bodyOf(req);
+      const fields = {};
+      const resources = await loadResources();
+      const segments = readDateAndSegments(body, fields, resources);
+      if (!readReason(body.reason, 3)) fields.reason = 'Lý do đổi lịch phải từ 3 đến 500 ký tự';
+      if (Object.keys(fields).length > 0) {
+        throw validationError(fields, 'Thông tin đổi lịch chưa hợp lệ');
+      }
+
+      return await changeBooking(req, res, 'đổi lịch', async (id) => {
+        const result = await rescheduleBooking({ id, date: body.date, segments });
+        if (result.conflicts) {
+          throw conflict(
+            `Không thể đổi lịch: ${conflictSummary(result.conflicts, resources)} ngày ${displayDate(body.date)}`,
+            'SLOT_CONFLICT',
+          );
+        }
+        return result;
+      });
+    } catch (err) {
+      return next(err);
+    }
+  },
+);
+
+bookingsRouter.patch(
+  '/:id/cancel',
+  requireAuth,
+  requireAdmin('Chỉ quản lý studio mới có quyền hủy lịch'),
+  async (req, res, next) => {
+    try {
+      const reason = readReason(bodyOf(req).reason, 5);
+      if (!reason) {
+        throw validationError(
+          { reason: 'Lý do hủy phải từ 5 đến 500 ký tự' },
+          'Lý do hủy lịch chưa hợp lệ',
+        );
+      }
+      return await changeBooking(req, res, 'hủy lịch', (id) => cancelBooking({ id, reason }));
+    } catch (err) {
+      return next(err);
+    }
+  },
+);
+
+function linkProblem(value) {
+  const url = typeof value === 'string' ? value.trim() : '';
+  if (!url.startsWith('https://') || !URL.canParse(url)) {
+    return 'Link file ảnh phải bắt đầu bằng https://';
+  }
+  return url.length > 500 ? 'Link file ảnh tối đa 500 ký tự' : null;
+}
+
+bookingsRouter.patch(
+  '/:id/delivery-link',
+  requireAuth,
+  requireAdmin('Chỉ quản lý studio mới có quyền thêm link nhận ảnh'),
+  async (req, res, next) => {
+    try {
+      const { finalFileUrl, finalFileNote } = bodyOf(req);
+      const fields = {};
+      const problem = linkProblem(finalFileUrl);
+      if (problem) fields.finalFileUrl = problem;
+      const hasNote = finalFileNote !== undefined && finalFileNote !== null;
+      if (hasNote && (typeof finalFileNote !== 'string' || finalFileNote.trim().length > 500)) {
+        fields.finalFileNote = 'Ghi chú tối đa 500 ký tự';
+      }
+      if (Object.keys(fields).length > 0) {
+        throw validationError(fields, 'Đường dẫn nhận ảnh chưa hợp lệ');
+      }
+
+      return await changeBooking(req, res, 'thêm link nhận ảnh', (id) =>
+        setDeliveryLink({
+          id,
+          finalFileUrl: finalFileUrl.trim(),
+          finalFileNote: hasNote ? finalFileNote.trim() || null : null,
+        }),
+      );
+    } catch (err) {
+      return next(err);
+    }
+  },
+);

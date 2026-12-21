@@ -1,4 +1,11 @@
 import { query, withTransaction } from '../db/pool.js';
+import {
+  insertBookedBlocks,
+  moveJobs,
+  moveReminder,
+  releaseBookedBlocks,
+} from '../lib/booked-records.js';
+import { findSegmentConflicts } from '../lib/schedule.js';
 import { sameSegments } from '../lib/schedule-input.js';
 
 // The brief's first new booking is GS-1024; later ones count up from the highest number in use.
@@ -184,4 +191,96 @@ export async function createBookingFromConversation({
 
   if (!result.id) return result;
   return { booking: await findBookingById(result.id) };
+}
+
+async function lockBooking(client, id) {
+  const { rows } = await client.query(
+    `SELECT b.id, b.status, b.shoot_type, u.name AS customer_name
+     FROM bookings b
+     JOIN users u ON u.id = b.customer_id
+     WHERE b.id = $1
+     FOR UPDATE OF b`,
+    [id],
+  );
+  return rows[0] || null;
+}
+
+const isClosed = (status) => status === 'COMPLETED' || status === 'CANCELLED';
+
+/**
+ * R7: move a booking after the R1 check at the new time, ignoring its own slots.
+ * Slots, jobs and the reminder follow only when the booking holds its slot (deposit paid);
+ * one in Chờ cọc 30% still holds nothing.
+ * Returns { notFound } | { invalidStatus, status } | { conflicts } | { booking }.
+ */
+export async function rescheduleBooking({ id, date, segments }) {
+  const result = await withTransaction(async (client) => {
+    const row = await lockBooking(client, id);
+    if (!row) return { notFound: true };
+    if (isClosed(row.status)) return { invalidStatus: true, status: row.status };
+
+    // Two moves into the same slot at once: the second waits here and then sees the first.
+    await client.query('LOCK TABLE busy_blocks IN SHARE ROW EXCLUSIVE MODE');
+    const conflicts = await findSegmentConflicts(client, { date, segments, excludeBookingId: id });
+    if (conflicts.length > 0) return { conflicts };
+
+    await client.query(
+      `UPDATE bookings SET date = $2, segments = $3::jsonb, updated_at = NOW() WHERE id = $1`,
+      [id, date, JSON.stringify(segments)],
+    );
+    if (row.status !== 'PENDING_DEPOSIT') {
+      const booking = {
+        id,
+        date,
+        segments,
+        shootType: row.shoot_type,
+        customerName: row.customer_name,
+      };
+      await releaseBookedBlocks(client, id);
+      await insertBookedBlocks(client, booking);
+      await moveJobs(client, { booking, segments });
+      await moveReminder(client, { booking, segments });
+    }
+    return { ok: true };
+  });
+  return result.ok ? { booking: await findBookingById(id) } : result;
+}
+
+/**
+ * R7: cancelling frees the people and the room. Jobs and reminders stay as history: the job
+ * endpoint and the reminder run both refuse a CANCELLED booking.
+ * Returns { notFound } | { invalidStatus, status } | { booking }.
+ */
+export async function cancelBooking({ id, reason }) {
+  const result = await withTransaction(async (client) => {
+    const row = await lockBooking(client, id);
+    if (!row) return { notFound: true };
+    if (isClosed(row.status)) return { invalidStatus: true, status: row.status };
+
+    await client.query(
+      `UPDATE bookings SET status = 'CANCELLED', cancel_reason = $2, updated_at = NOW()
+       WHERE id = $1`,
+      [id, reason],
+    );
+    await releaseBookedBlocks(client, id);
+    return { ok: true };
+  });
+  return result.ok ? { booking: await findBookingById(id) } : result;
+}
+
+/** The final file link, only on a booking in Đã đặt lịch (R6). Never changes its status. */
+export async function setDeliveryLink({ id, finalFileUrl, finalFileNote }) {
+  const result = await withTransaction(async (client) => {
+    const row = await lockBooking(client, id);
+    if (!row) return { notFound: true };
+    if (row.status !== 'BOOKED') return { invalidStatus: true, status: row.status };
+
+    await client.query(
+      `UPDATE bookings SET final_file_url = $2, final_file_note = $3, updated_at = NOW()
+       WHERE id = $1`,
+      [id, finalFileUrl, finalFileNote],
+    );
+    return { ok: true };
+  });
+  return result.ok ? { booking: await findBookingById(id) } : result;
 }
