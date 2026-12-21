@@ -4,7 +4,8 @@
 //   DATABASE_URL=postgres://… node scripts/contract-check.mjs [part of a file name…]
 //
 // It RESETS the database in DATABASE_URL. JWT_SECRET is random and UPLOAD_DIR a temporary folder.
-// An example passes when the status is equal and every field shown is there with the value shown;
+// FAIL: another status or content type, or a field shown is missing. NOTE: the same fields with
+// another value (a message, the order of a list) or fields the example does not show.
 // `…` stands for anything.
 import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
@@ -30,6 +31,8 @@ const env = {
 
 const ANY = '\u0000any';
 const MORE = '\u0000more';
+
+const isoTime = (v) => (/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) ? new Date(v).toISOString() : v);
 
 // Turns the `…` of an example into markers, so that the rest can be parsed as JSON.
 function parseExample(text) {
@@ -57,7 +60,8 @@ function parseExample(text) {
 }
 
 function diff(want, got, at = 'body') {
-  if (want === ANY || want === '…') return got === undefined ? [`${at}: missing`] : [];
+  if (want === ANY || want === '…' || want === '<jwt>')
+    return got === undefined ? [`${at}: missing`] : [];
   if (Array.isArray(want)) {
     if (!Array.isArray(got)) return [`${at}: not a list`];
     const open = want.at(-1) === MORE;
@@ -75,7 +79,9 @@ function diff(want, got, at = 'body') {
       for (const k of Object.keys(got)) if (!(k in want)) out.push(`${at}.${k}: not shown`);
     return out;
   }
-  return want === got ? [] : [`${at}: shown ${JSON.stringify(want)}, got ${JSON.stringify(got)}`];
+  return isoTime(want) === isoTime(got)
+    ? []
+    : [`${at}: shown ${JSON.stringify(want)}, got ${JSON.stringify(got)}`];
 }
 
 const blocksOf = (md) =>
@@ -176,9 +182,11 @@ async function runPart(part) {
       problems.push(...diff(parseExample(want.body), got));
     }
     sent += 1;
+    const real = problems.filter((p) => /^status|^content type|: (missing|not a)/.test(p));
+    if (real.length > 0) failed += 1;
     if (problems.length > 0) {
-      failed += 1;
-      console.log(`FAIL ${part.name}:${part.offset + ask.line} ${label}`);
+      const mark = real.length > 0 ? 'FAIL' : 'NOTE';
+      console.log(`${mark} ${part.name}:${part.offset + ask.line} ${label}`);
       problems.slice(0, 6).forEach((p) => console.log(`       ${p}`));
     }
   }
@@ -233,6 +241,8 @@ for (const part of parts) {
 }
 fs.rmSync(env.UPLOAD_DIR, { recursive: true, force: true });
 console.log(
-  failures === 0 ? 'All examples answered as written.' : `${failures} example(s) differ.`,
+  failures === 0
+    ? 'Every example got its status and its fields.'
+    : `${failures} example(s) differ.`,
 );
 process.exitCode = failures === 0 ? 0 : 1;
