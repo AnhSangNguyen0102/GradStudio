@@ -1377,3 +1377,14 @@ Kept: BACKEND.md section 9 names the author and date of the answer and how each 
 Changed: `.gitignore` did not cover `marking.env` (only `.env` and `.env.*`), found while checking the "never in git" part of the answer; added.
 Rejected: none. Still open: the link to the Classroom post (the screenshot does not show it) and `marking.env` itself.
 By hand: (person to fill in)
+
+### 2026-12-22 — Prompt S35 — G1–G11, R1–R9, S1–S5 — Check the current work against the PA#4 rubric
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the team's current work against the rubric; see brief.md Prompt S35.
+Commits: the commit that adds this entry (no code, test or contract change)
+Checks run: on a clean copy of b8aef7f in `node:22-slim` with PostgreSQL 17 and no outside network: `npm ci --ignore-scripts` ok; 99 of 99 tests pass (run in 4 groups, one empty database each); `contract-check.mjs`: every example of `docs/api/` and every answered check of BACKEND.md section 5 ok; the first committed version of the 5 test files changed since passes on the final code; 16 of 17 red commits fail when checked out, fb57776 passed this time (a race, R4 also has a red test in 1458621); 170 requests with no, forged, `alg: none`, expired or edited token: all 401; S3, S4, S5 requests of the rubric ok; two seeds differ only in the time stamps of `users` and `settings`; `client/dist` equals a fresh build; G1–G11 walked on `client/dist` with a local stand-in for the VNPay page signing with a test key, data kept after a restart, another `JWT_SECRET` leads to sign-in with a message; no sideways scroll at 360 and 768 px. Not checked: the live VNPay sandbox. `git diff b8aef7f -- docs/api server/test mock`: empty
+Kept: nothing was built; the findings below are open.
+Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
+Rejected: none
+By hand: (person to fill in)
