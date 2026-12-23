@@ -44,7 +44,7 @@ npx vite preview
 - `DATABASE_URL` — PostgreSQL 17 connection string (`postgres://user:password@host:5432/dbname`).
 - `JWT_SECRET` — Secret used to sign and verify HS256 JWTs; the server refuses to start if unset or empty (S2).
 - `CORS_ORIGIN` — Comma-separated allowed origins (e.g. `http://localhost:4173`); leave empty to send no `Access-Control-Allow-Origin` header (S3).
-- `APP_NOW` — Reference "today" timestamp for the brief's October 2026 example story (`2026-10-23T14:00`).
+- `APP_NOW` — Reference "today" timestamp for the brief's October 2026 example story (`2026-10-23T14:00`); without a time zone it is studio time (UTC+7).
 - `UPLOAD_DIR` — Directory outside `server/src/` where uploaded preview photo binaries are stored (default `./uploads`; S5).
 - `SMTP_HOST` — SMTP server hostname used to send booking reminder e-mails (R9; e.g. Mailpit host).
 - `SMTP_PORT` — SMTP server port (default `1025`).
@@ -1225,8 +1225,9 @@ Content-Type: application/json
 # Search git history across all branches for committed .env files or real secrets
 git log --all --full-history -- "**/.env" "marking.env"
 
-# Start server without JWT_SECRET (exits non-zero with a message naming JWT_SECRET)
-cd server && env -u JWT_SECRET node src/index.js
+# Start server without JWT_SECRET (exits non-zero with a message naming JWT_SECRET).
+# Set to empty, not unset: an unset variable would be read from server/.env.
+cd server && JWT_SECRET= node src/index.js
 ```
 
 ### S3 check
