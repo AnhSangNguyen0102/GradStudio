@@ -1412,3 +1412,14 @@ Kept: StrictMode, the server's verification and redirect logic, and the check th
 Changed: The original effect ignored its result after cleanup, and the submitted flag blocked the next effect. PaymentReturnPage now shares the verification promise so the active effect can handle success or failure. Rebuilt client/dist.
 Rejected: None.
 By hand: None.
+
+### 2026-12-23 — Prompt H22 — G3 — Open for Sang (03-chat) — Misleading date error on /chat
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Trace the date error on the customer booking form and record it for Sang. See Prompt H22 in brief.md.
+Commits: Hiếu will manually review the documentation before committing.
+Checks run: On `08ac007`, sent the `201 Created` example for `POST /api/conversations` in `docs/api/03-chat.md` as Linh with only `preferredDate` changed to `0004-03-21`. Supertest received `400 VALIDATION_ERROR` with a single field error, “Ngày chụp phải theo định dạng YYYY-MM-DD”. PostgreSQL was read-only.
+Kept: The finding remains open for Sang. No changes to code, tests, seed or contract.
+Changed: Documentation only. The date matches the form's pattern. In `server/src/lib/schedule-input.js`, `isValidDate()` calls `Date.UTC()`, which maps year 4 to 1904. The year comparison fails and `server/src/routes/chat.routes.js` reports a format error. The same check rejects `0099-03-21` and accepts `0100-03-21`. The contract specifies the format but gives no minimum year.
+Rejected: None.
+By hand: None.

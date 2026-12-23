@@ -207,3 +207,7 @@ Tôi thử cọc 30% cho GS-1021 bằng tài khoản Minh. VNPay trả về Grad
 Sửa phần xử lý kết quả ở `PaymentReturnPage.jsx`. Giữ StrictMode và kiểm tra cả luồng cọc 30% lẫn thanh toán 70% để chắc mỗi lần quay về chỉ gửi một yêu cầu xác nhận. Nếu server từ chối thì hiện lý do cho khách.
 
 Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng file test để tôi review và tự commit.
+
+## Prompt H22 — 2026-12-23 14:37
+
+Ở `/chat`, tôi nhập ngày chụp `03/21/0004` thì form báo sai định dạng `YYYY-MM-DD`. Kiểm tra xem lỗi nằm ở form hay API. Nếu thuộc phần `03-chat` của Sang thì ghi lại cách tái hiện trong AI-LOG như ở S35 để Sang xem, chưa sửa code.
