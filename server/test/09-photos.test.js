@@ -80,6 +80,37 @@ afterAll(async () => {
 });
 
 describe('09-photos — Preview uploads (S5), gallery ownership (S4), selection (R5), receive (R6)', () => {
+  it.each([
+    ['missing boundary', 'multipart/form-data', 'incomplete'],
+    [
+      'invalid header',
+      'multipart/form-data; boundary=gs',
+      '--gs\r\nbroken\r\n\r\nabc\r\n--gs--\r\n',
+    ],
+    [
+      'truncated file',
+      'multipart/form-data; boundary=gs',
+      '--gs\r\nContent-Disposition: form-data; name="file"; filename="photo.jpg"\r\n\r\nabc',
+    ],
+  ])('S5 rejects malformed multipart (%s) without saving a photo', async (_, contentType, body) => {
+    const token = await loginAs(app, 'tuan@gradstudio.test', 'tuan-demo');
+    const res = await request(app)
+      .post('/api/bookings/GS-1024/photos')
+      .set('Authorization', `Bearer ${token}`)
+      .set('Content-Type', contentType)
+      .send(Buffer.from(body));
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    expect(res.body.error.fields.file).toBeTruthy();
+    expect(listUploadFiles()).toEqual([]);
+    const gallery = await request(app)
+      .get('/api/bookings/GS-1024/photos')
+      .set('Authorization', `Bearer ${token}`);
+    expect(gallery.status).toBe(200);
+    expect(gallery.body.photos).toEqual([]);
+  });
+
   it('S5 rejects >5 MB and spoofed HTML/PDF without storing, accepts JPEG/PNG/WebP and sanitizes ../../index.js', async () => {
     const tuanToken = await loginAs(app, 'tuan@gradstudio.test', 'tuan-demo');
     const linhToken = await loginAs(app, 'linh@gradstudio.test', 'linh-demo');

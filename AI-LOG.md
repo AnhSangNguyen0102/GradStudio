@@ -1410,3 +1410,38 @@ Kept: the PR targets `dev`.
 Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-23 — Prompt H20 — R9, S5 — Reminder time and malformed photo uploads
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the reminder timing and multipart errors reported in S35 and verify both in Docker. See Prompt H20 in brief.md.
+Commits: `d442401` (regression tests) on `fix/pa4-hieu-reminders-uploads`, based on `d491722`. Hiếu will manually review the staged fixes and documentation before committing.
+Checks run: Before the fixes, the R9 test received one email at 14:00 instead of zero. All three malformed multipart cases returned 500 instead of 400. After the fixes, `npm test` passed 103/103 on Windows with Node 26.15.1 (65.11 s) and in `node:22-slim` with `postgres:17` (61.71 s, 1 CPU, 1 GB RAM, no outside network after `npm ci --ignore-scripts`). All 15 APP_NOW checks passed across three time zones. The contract checker matched status and fields for 94/94 API examples and 60/60 request-response pairs in BACKEND.md. No changes to docs/api or mock.
+Docker verification: Ran `npm run seed` twice and `npm start`. Set reminders to 20 hours, created GS-1024 through the API and confirmed its deposit with a test signature. Mailpit received no email at 14:00 or 16:59, one at 17:00 and no duplicate on a second run. A truncated upload, an oversized file and HTML disguised as JPEG returned 400 without storing files. A real WebP named `../../index.js` returned 201 and was served as `image/webp` under a generated filename.
+Kept: The R9 test checks SMTP delivery at 17:00 and the timestamp returned by the reminders API. The S5 tests check that a missing boundary, a malformed part header and a truncated file leave both the upload directory and gallery empty.
+Changed: Offset-free date-times now use UTC+07:00. Explicit offsets and Z still work. The upload route maps known Busboy parsing errors to the existing file validation response.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H21 — G7, G9 — VNPay return page in React StrictMode
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the loading screen after VNPay returns to GradStudio. See Prompt H21 in brief.md.
+Commits: `e57ac19` (VNPay return regression test). Hiếu will manually review the staged fix, build and documentation before committing.
+Checks run: A read-only query showed GS-1021 had a successful deposit of 207,000 VND. Before the fix, a Chrome test on Vite dev reproduced the loading screen after one successful POST. After the fix, nine cases passed on both dev and preview with simulated API responses. They covered deposit redirects to the list and detail pages, the remainder redirect to the gallery, cancellation, invalid signature, slot conflict, server error, missing parameters and leaving the page before the response. Each case sent one verification POST except missing parameters, which sent none. No new sandbox payment was made. The client build passed. Client lint reported three existing warnings in other pages and no errors.
+Regression test: The initial Chrome check ran as a temporary script. After the fix, Hiếu asked to keep it in the repo. Adapted it into `client/test/payment-return.test.mjs` and staged it separately. With the original component from the Git index, seven of nine cases failed in StrictMode. With the fix, all nine passed in both dev and preview. Run `node --test client/test/payment-return.test.mjs` from the repo root.
+Kept: StrictMode, the server's verification and redirect logic, and the check that ignores results after leaving the page.
+Changed: The original effect ignored its result after cleanup, and the submitted flag blocked the next effect. PaymentReturnPage now shares the verification promise so the active effect can handle success or failure. Rebuilt client/dist.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H22 — G3 — Open for Sang (03-chat) — Misleading date error on /chat
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Trace the date error on the customer booking form and record it for Sang. See Prompt H22 in brief.md.
+Commits: Hiếu will manually review the documentation before committing.
+Checks run: On `08ac007`, sent the `201 Created` example for `POST /api/conversations` in `docs/api/03-chat.md` as Linh with only `preferredDate` changed to `0004-03-21`. Supertest received `400 VALIDATION_ERROR` with a single field error, “Ngày chụp phải theo định dạng YYYY-MM-DD”. PostgreSQL was read-only.
+Kept: The finding remains open for Sang. No changes to code, tests, seed or contract.
+Changed: Documentation only. The date matches the form's pattern. In `server/src/lib/schedule-input.js`, `isValidDate()` calls `Date.UTC()`, which maps year 4 to 1904. The year comparison fails and `server/src/routes/chat.routes.js` reports a format error. The same check rejects `0099-03-21` and accepts `0100-03-21`. The contract specifies the format but gives no minimum year.
+Rejected: None.
+By hand: None.
