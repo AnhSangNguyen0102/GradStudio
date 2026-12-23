@@ -1388,3 +1388,14 @@ Kept: nothing was built; the findings below are open.
 Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-23 — Prompt S36 — R9, S1, S2, S5 — Check and push the branch, then fix the three findings of S35
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the current code and push it if it is fine, then fix the three open findings; see brief.md Prompt S36 (and the follow-up of S35).
+Commits: 63db162 (red tests, written in the S35 follow-up session), eebf693 (APP_NOW), fd2ddbd (bad input), 4f04fa2 (BACKEND.md), plus the commit that adds this entry
+Checks run: clean clone of d491722: 99 of 99 tests pass, and the 5 new tests fail there ("expected 500 to be 400", "expected 500 to be 404", "expected 'Đã gửi' to be 'Chờ gửi'"); clean clone of 4f04fa2 with PostgreSQL 17: 37 + 13 + 22 + 27 + 5 = 104 of 104 tests pass (5 parallel parts, one empty database each); `contract-check.mjs` with test gateway keys: every contract example and every answered check of BACKEND.md gets its status and fields; `JWT_SECRET= node src/index.js` with `server/.env` present: "Missing required environment variable: JWT_SECRET", exit 1; `npm run lint` and `npm run format:check`: exit 0; `git diff d491722 --stat -- docs/api server/test mock`: only the two new test files. Not checked: G1–G11 in the browser, the live VNPay sandbox.
+Kept: `middleware/input.js` refuses the NUL character in a path (404) or a JSON field (400) before any query; the error handler maps an undecodable path to 404 and an unreadable body to 400; every upload form the parser cannot read gets 400; `APP_NOW` without a time zone is read as UTC+7.
+Changed: the first contract check failed on `POST /api/payments` (500 instead of 201, in 06-payments.md and the R3 check of BACKEND.md), because that run had no `VNP_TMN_CODE` and `VNP_HASH_SECRET`; run again with test keys, no code changed.
+Rejected: none
+By hand: (person to fill in)

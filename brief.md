@@ -194,3 +194,15 @@ Kiểm tra bài làm hiện tại của nhóm
 Follow-up:
 
 Sửa ba lỗi đầu
+
+## Prompt S36 — 2026-12-23 12:00
+
+Kiểm tra tình trạng code hiện tại với dự án, được thì push lên(nếu chưa push)
+
+Follow-up:
+
+Để sau
+
+Follow-up:
+
+Sửa luôn
