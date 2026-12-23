@@ -14,15 +14,34 @@ Website studio ảnh tốt nghiệp & chân dung: tư vấn qua chat, kiểm tra
 ## Cấu trúc thư mục
 
 ```
-/            index.html (trang đầu), các trang tĩnh PA#2
-/assets      css, hình minh hoạ, font
-/docs        PLAN.md, ghi chú, câu trả lời của product owner (có trích dẫn)
-PROTOTYPE.md Nguồn hình ảnh, cách chạy, danh sách trang
+/server      API Express (PA#4), test trong server/test
+/client      React + Vite (PA#3), bản build trong client/dist
+/docs/api    Hợp đồng API
+/docs        PLAN.md, DECISIONS.md, hồ sơ PA#3 (docs/pa3) và phân công PA#4 (docs/pa4)
+/mock        Server giả của PA#3, chỉ dùng khi làm front end
+/pa2         Các trang tĩnh PA#2 (giữ nguyên)
+BACKEND.md   Tài liệu PA#4: cách chạy, tài khoản demo, luật và cách kiểm tra
 ```
 
-## Cách chạy (PA#2: trang tĩnh)
+## Cách chạy
 
-Mở `index.html` trực tiếp, hoặc chạy `python -m http.server 8000` rồi vào http://localhost:8000.
+Cần Node.js 22 và PostgreSQL 17. Chi tiết và tài khoản demo: `BACKEND.md` mục 2 và 3.
+
+```sh
+cd server
+npm ci --ignore-scripts
+cp .env.example .env   # sửa DATABASE_URL và JWT_SECRET
+npm run seed
+npm start
+```
+
+Mở giao diện tại http://localhost:4173 (cửa sổ dòng lệnh thứ hai):
+
+```sh
+cd client
+npm ci
+npx vite preview
+```
 
 ## Quy ước làm việc
 

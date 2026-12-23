@@ -1445,3 +1445,14 @@ Kept: The finding remains open for Sang. No changes to code, tests, seed or cont
 Changed: Documentation only. The date matches the form's pattern. In `server/src/lib/schedule-input.js`, `isValidDate()` calls `Date.UTC()`, which maps year 4 to 1904. The year comparison fails and `server/src/routes/chat.routes.js` reports a format error. The same check rejects `0099-03-21` and accepts `0100-03-21`. The contract specifies the format but gives no minimum year.
 Rejected: None.
 By hand: None.
+
+### 2026-12-23 — Prompt S37 — none — Check the PA#4 work and put the submission together
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the PA#4 work against the rubric and gather what has to be handed in; see brief.md Prompt S37.
+Commits: ce8d7af (merge of Hiếu's `fix/pa4-hieu-reminders-uploads`), plus the commit that adds this entry
+Checks run: on a clean clone of ce8d7af in `node:22-slim` (1 CPU, 1 GB, 256 processes, no outside network after `npm ci --ignore-scripts`) with PostgreSQL 17: `npm test` 108 of 108 in 149 s; `npm run seed` twice and `npm start` answer 200; `contract-check.mjs` with test gateway keys: 94 of 94 contract examples and 60 of 60 answered requests of BACKEND.md; `client/test/payment-return.test.mjs`: preview 10 of 10, dev 10 of 10 twice; a fresh client build equals the committed `client/dist`; `npm run lint` and `npm run format:check`: exit 0; all commits of all branches: no `.env` file and no real secret, only placeholders and test values; no `.skip`, `.only` or `todo`; the VNPay sandbox accepts the local credentials (payment method page), a wrong secret gets "Sai chữ ký". Not checked: G1–G11 in the browser on this version, a complete sandbox payment.
+Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_NOW; README, BACKEND.md section 5 and the self-assessment brought up to date; claimed total stays 91.
+Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
+Rejected: none
+By hand: (person to fill in)

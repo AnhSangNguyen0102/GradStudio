@@ -231,3 +231,8 @@ Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng fil
 ## Prompt H22 — 2026-12-23 14:37
 
 Ở `/chat`, tôi nhập ngày chụp `03/21/0004` thì form báo sai định dạng `YYYY-MM-DD`. Kiểm tra xem lỗi nằm ở form hay API. Nếu thuộc phần `03-chat` của Sang thì ghi lại cách tái hiện trong AI-LOG như ở S35 để Sang xem, chưa sửa code.
+
+## Prompt S37 — 2026-12-23 16:30
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Kiểm tra các công việc của PA4, tổng hợp tài liệu cần thiết để cho tôi nộp
