@@ -1399,3 +1399,14 @@ Kept: `middleware/input.js` refuses the NUL character in a path (404) or a JSON 
 Changed: the first contract check failed on `POST /api/payments` (500 instead of 201, in 06-payments.md and the R3 check of BACKEND.md), because that run had no `VNP_TMN_CODE` and `VNP_HASH_SECRET`; run again with test keys, no code changed.
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-23 — Prompt S36 Follow-up — none — Open the PR of feat/pa4-story-seed
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Create a pull request for this session's changes; see brief.md Prompt S36 Follow-up.
+Commits: the commit that adds this entry (branch head before it: 98d19de)
+Checks run: `git status -sb`: clean and level with origin; `git merge-tree --write-tree origin/dev HEAD`: merges without conflict; the PR result is in the reply.
+Kept: the PR targets `dev`.
+Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
+Rejected: none
+By hand: (person to fill in)
