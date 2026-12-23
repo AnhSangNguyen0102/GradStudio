@@ -280,6 +280,41 @@ describe('07-reminders — Ownership (S4), S1 filtering, and R9 SMTP reminder di
     expect(ok.body.reminders).toHaveLength(1);
   });
 
+  it('R9 treats APP_NOW without an offset as Vietnam time on a UTC server', async () => {
+    const token = await loginAs(app, 'linh@gradstudio.test', 'linh-demo');
+    // 20 hours before 24 Oct at 13:00 in Vietnam.
+    await upsertReminderFixture({ scheduledAt: '2026-10-23T17:00:00+07:00' });
+    const smtp = await startLocalSmtpSink();
+    const dispatch = (now) =>
+      execFileAsync(process.execPath, ['src/scripts/send-reminders.js'], {
+        cwd: SERVER_DIR,
+        env: {
+          ...process.env,
+          TZ: 'UTC',
+          APP_NOW: now,
+          SMTP_HOST: '127.0.0.1',
+          SMTP_PORT: String(smtp.port),
+          SMTP_USER: '',
+          SMTP_PASS: '',
+          MAIL_FROM: 'no-reply@gradstudio.test',
+        },
+      });
+    try {
+      await dispatch('2026-10-23T14:00');
+      expect(smtp.messages).toHaveLength(0);
+      await dispatch('2026-10-23T17:00:00');
+      expect(smtp.messages).toHaveLength(1);
+
+      const res = await request(app)
+        .get('/api/reminders?bookingId=GS-1024')
+        .set('Authorization', `Bearer ${token}`);
+      expect(res.status).toBe(200);
+      expect(res.body.reminders[0].sentAt).toBe('2026-10-23T10:00:00.000Z');
+    } finally {
+      await smtp.close();
+    }
+  });
+
   it('R9 sends due reminder e-mails via SMTP using APP_NOW, prevents duplicates on re-run, and skips CANCELLED bookings', async () => {
     const linhToken = await loginAs(app, 'linh@gradstudio.test', 'linh-demo');
 
