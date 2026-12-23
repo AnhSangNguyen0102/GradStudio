@@ -190,3 +190,12 @@ Permission granted for this exact command only, as one whole string: "cd /d/Web/
 
 @"C:\Users\Admin\Downloads\PA4-rubric-express-back-end (1).pdf"
 Kiểm tra bài làm hiện tại của nhóm
+
+## Prompt H20 — 2026-12-23 13:36
+
+Từ nhánh `feat/pa4-story-seed` của Sang, sửa hai lỗi trong phần nhắc lịch và upload ảnh mà Sang ghi nhận ở S35.
+
+- R9 — Kiểm tra lại trường hợp đặt nhắc trước 20 giờ. Với lịch chụp lúc 13:00 ngày 24/10, email phải gửi lúc 17:00 ngày 23/10 theo giờ Việt Nam, kể cả khi server chạy trên UTC.
+- S5 — Khi nhân viên gửi ảnh với dữ liệu multipart không hợp lệ, trả `400` theo mẫu lỗi của API và kiểm tra không có ảnh nào được lưu.
+
+Viết test tái hiện từng lỗi trước khi sửa. Stage các thay đổi và đưa sẵn lệnh để tôi xem diff rồi tự quyết định việc commit. Chưa push hay mở PR.

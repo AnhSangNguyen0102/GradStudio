@@ -1388,3 +1388,15 @@ Kept: nothing was built; the findings below are open.
 Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-23 — Prompt H20 — R9, S5 — Reminder time and malformed photo uploads
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the reminder timing and multipart errors reported in S35 and verify both in Docker. See Prompt H20 in brief.md.
+Commits: `d442401` (regression tests) on `fix/pa4-hieu-reminders-uploads`, based on `d491722`. Hiếu will manually review the staged fixes and documentation before committing.
+Checks run: Before the fixes, the R9 test received one email at 14:00 instead of zero. All three malformed multipart cases returned 500 instead of 400. After the fixes, `npm test` passed 103/103 on Windows with Node 26.15.1 (65.11 s) and in `node:22-slim` with `postgres:17` (61.71 s, 1 CPU, 1 GB RAM, no outside network after `npm ci --ignore-scripts`). All 15 APP_NOW checks passed across three time zones. The contract checker matched status and fields for 94/94 API examples and 60/60 request-response pairs in BACKEND.md. No changes to docs/api or mock.
+Docker verification: Ran `npm run seed` twice and `npm start`. Set reminders to 20 hours, created GS-1024 through the API and confirmed its deposit with a test signature. Mailpit received no email at 14:00 or 16:59, one at 17:00 and no duplicate on a second run. A truncated upload, an oversized file and HTML disguised as JPEG returned 400 without storing files. A real WebP named `../../index.js` returned 201 and was served as `image/webp` under a generated filename.
+Kept: The R9 test checks SMTP delivery at 17:00 and the timestamp returned by the reminders API. The S5 tests check that a missing boundary, a malformed part header and a truncated file leave both the upload directory and gallery empty.
+Changed: Offset-free date-times now use UTC+07:00. Explicit offsets and Z still work. The upload route maps known Busboy parsing errors to the existing file validation response.
+Rejected: None.
+By hand: None.

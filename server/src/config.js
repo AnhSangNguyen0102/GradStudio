@@ -34,7 +34,11 @@ export const config = {
       .filter((s) => s.length > 0 && s !== '*');
   },
   get appNow() {
-    return process.env.APP_NOW ? new Date(process.env.APP_NOW) : new Date();
+    const value = process.env.APP_NOW?.trim();
+    if (!value) return new Date();
+    // The brief uses studio time. Preserve explicit offsets and UTC timestamps.
+    const localTime = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/i;
+    return new Date(localTime.test(value) ? `${value}+07:00` : value);
   },
   get uploadDir() {
     const raw = typeof process.env.UPLOAD_DIR === 'string' ? process.env.UPLOAD_DIR.trim() : '';

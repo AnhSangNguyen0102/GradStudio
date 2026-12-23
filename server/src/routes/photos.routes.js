@@ -33,6 +33,15 @@ const uploadSingle = multer({
   },
 }).single('file');
 
+// Busboy reports malformed input as plain Errors without a Multer error code.
+const MULTIPART_PARSE_ERRORS = new Set([
+  'Malformed content type',
+  'Multipart: Boundary not found',
+  'Malformed part header',
+  'Unexpected end of form',
+  'Unexpected end of file',
+]);
+
 function runMulter(req, res) {
   return new Promise((resolve, reject) => {
     uploadSingle(req, res, (err) => {
@@ -45,7 +54,7 @@ function runMulter(req, res) {
           ),
         );
       }
-      if (err instanceof multer.MulterError) {
+      if (err instanceof multer.MulterError || MULTIPART_PARSE_ERRORS.has(err.message)) {
         return reject(
           validationError({ file: 'Tệp ảnh tải lên chưa hợp lệ' }, 'Tệp ảnh preview chưa hợp lệ'),
         );
