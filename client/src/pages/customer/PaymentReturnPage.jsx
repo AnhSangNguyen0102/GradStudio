@@ -14,7 +14,7 @@ import { apiRequest, isSafeInternalPath } from '../../lib/api';
 export default function PaymentReturnPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const submittedRef = useRef(false);
+  const verificationRef = useRef(null);
 
   const vnpParams = useMemo(() => {
     const collected = {};
@@ -38,14 +38,22 @@ export default function PaymentReturnPage() {
   }, []);
 
   useEffect(() => {
-    if (!hasVnpParams || submittedRef.current) return undefined;
-    submittedRef.current = true;
+    if (!hasVnpParams) return undefined;
+
+    // StrictMode replays the effect. Share the POST, but let each effect
+    // subscribe to its result until that effect is cleaned up.
+    if (verificationRef.current?.params !== vnpParams) {
+      verificationRef.current = {
+        params: vnpParams,
+        request: apiRequest('/api/payments/vnpay-return', {
+          method: 'POST',
+          body: { params: vnpParams },
+        }),
+      };
+    }
 
     let active = true;
-    apiRequest('/api/payments/vnpay-return', {
-      method: 'POST',
-      body: { params: vnpParams },
-    })
+    verificationRef.current.request
       .then((res) => {
         if (!active) return;
         const target = isSafeInternalPath(res?.redirectUrl)

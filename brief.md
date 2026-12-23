@@ -199,3 +199,11 @@ Từ nhánh `feat/pa4-story-seed` của Sang, sửa hai lỗi trong phần nhắ
 - S5 — Khi nhân viên gửi ảnh với dữ liệu multipart không hợp lệ, trả `400` theo mẫu lỗi của API và kiểm tra không có ảnh nào được lưu.
 
 Viết test tái hiện từng lỗi trước khi sửa. Stage các thay đổi và đưa sẵn lệnh để tôi xem diff rồi tự quyết định việc commit. Chưa push hay mở PR.
+
+## Prompt H21 — 2026-12-23 14:13
+
+Tôi thử cọc 30% cho GS-1021 bằng tài khoản Minh. VNPay trả về GradStudio, booking đã chuyển sang Đã đặt lịch nhưng trang kết quả vẫn đứng ở “Đang xác thực kết quả thanh toán với máy chủ…”. Lần trước tôi chạy bản preview, lần này chạy `npm run dev`.
+
+Sửa phần xử lý kết quả ở `PaymentReturnPage.jsx`. Giữ StrictMode và kiểm tra cả luồng cọc 30% lẫn thanh toán 70% để chắc mỗi lần quay về chỉ gửi một yêu cầu xác nhận. Nếu server từ chối thì hiện lý do cho khách.
+
+Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng file test để tôi review và tự commit.

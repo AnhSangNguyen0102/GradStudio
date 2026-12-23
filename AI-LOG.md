@@ -1400,3 +1400,15 @@ Kept: The R9 test checks SMTP delivery at 17:00 and the timestamp returned by th
 Changed: Offset-free date-times now use UTC+07:00. Explicit offsets and Z still work. The upload route maps known Busboy parsing errors to the existing file validation response.
 Rejected: None.
 By hand: None.
+
+### 2026-12-23 — Prompt H21 — G7, G9 — VNPay return page in React StrictMode
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the loading screen after VNPay returns to GradStudio. See Prompt H21 in brief.md.
+Commits: `e57ac19` (VNPay return regression test). Hiếu will manually review the staged fix, build and documentation before committing.
+Checks run: A read-only query showed GS-1021 had a successful deposit of 207,000 VND. Before the fix, a Chrome test on Vite dev reproduced the loading screen after one successful POST. After the fix, nine cases passed on both dev and preview with simulated API responses. They covered deposit redirects to the list and detail pages, the remainder redirect to the gallery, cancellation, invalid signature, slot conflict, server error, missing parameters and leaving the page before the response. Each case sent one verification POST except missing parameters, which sent none. No new sandbox payment was made. The client build passed. Client lint reported three existing warnings in other pages and no errors.
+Regression test: The initial Chrome check ran as a temporary script. After the fix, Hiếu asked to keep it in the repo. Adapted it into `client/test/payment-return.test.mjs` and staged it separately. With the original component from the Git index, seven of nine cases failed in StrictMode. With the fix, all nine passed in both dev and preview. Run `node --test client/test/payment-return.test.mjs` from the repo root.
+Kept: StrictMode, the server's verification and redirect logic, and the check that ignores results after leaving the page.
+Changed: The original effect ignored its result after cleanup, and the submitted flag blocked the next effect. PaymentReturnPage now shares the verification promise so the active effect can handle success or failure. Rebuilt client/dist.
+Rejected: None.
+By hand: None.
