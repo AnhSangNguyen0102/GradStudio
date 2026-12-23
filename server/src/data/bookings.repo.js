@@ -80,7 +80,7 @@ export async function listBookings({ customerId, status, paymentStatus } = {}) {
   }
   const whereSql = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
   const { rows } = await query(
-    `${BOOKING_SELECT} ${whereSql} ORDER BY b.date DESC, b.created_at DESC, b.id DESC`,
+    `${BOOKING_SELECT} ${whereSql} ORDER BY b.created_at DESC, b.id DESC`,
     params,
   );
   const names = await extraNames();

@@ -11,7 +11,6 @@ import CustomerBookingDetailPage from './pages/customer/CustomerBookingDetailPag
 import CustomerChatPage from './pages/customer/CustomerChatPage';
 import MyBookingsPage from './pages/customer/MyBookingsPage';
 import PaymentReturnPage from './pages/customer/PaymentReturnPage';
-import TestPaymentPage from './pages/customer/TestPaymentPage';
 import HomePage from './pages/public/HomePage';
 import LoginPage from './pages/public/LoginPage';
 import PackageDetailPage from './pages/public/PackageDetailPage';
@@ -70,14 +69,6 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={['customer']}>
                 <PaymentReturnPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/test-payment/:id"
-            element={
-              <ProtectedRoute allowedRoles={['customer']}>
-                <TestPaymentPage />
               </ProtectedRoute>
             }
           />

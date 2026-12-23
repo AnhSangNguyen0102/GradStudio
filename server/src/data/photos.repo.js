@@ -126,15 +126,22 @@ export async function savePhotoSelection(bookingId, photoIds) {
   });
 }
 
+/** R6: Hoàn thành for the booking and for the conversation it came from. */
 export async function markBookingReceived(bookingId) {
-  const { rows } = await query(
-    `UPDATE bookings
-     SET status = 'COMPLETED', updated_at = NOW()
-     WHERE id = $1
-     RETURNING id, status, payment_status, final_file_url, updated_at`,
-    [bookingId],
-  );
-  const row = rows[0];
+  const row = await withTransaction(async (client) => {
+    const { rows } = await client.query(
+      `UPDATE bookings
+       SET status = 'COMPLETED', updated_at = NOW()
+       WHERE id = $1
+       RETURNING id, status, payment_status, final_file_url, updated_at`,
+      [bookingId],
+    );
+    await client.query(
+      `UPDATE conversations SET status = 'DONE', updated_at = NOW() WHERE booking_id = $1`,
+      [bookingId],
+    );
+    return rows[0];
+  });
   return {
     id: row.id,
     status: row.status,

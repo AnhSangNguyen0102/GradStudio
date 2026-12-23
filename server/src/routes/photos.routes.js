@@ -45,12 +45,11 @@ function runMulter(req, res) {
           ),
         );
       }
-      if (err instanceof multer.MulterError) {
-        return reject(
-          validationError({ file: 'Tệp ảnh tải lên chưa hợp lệ' }, 'Tệp ảnh preview chưa hợp lệ'),
-        );
-      }
-      return reject(err);
+      // Files stay in memory here, so every other error is a form the parser could not read:
+      // cut off half-way, no boundary, more than one file.
+      return reject(
+        validationError({ file: 'Tệp ảnh tải lên chưa hợp lệ' }, 'Tệp ảnh preview chưa hợp lệ'),
+      );
     });
   });
 }
@@ -122,6 +121,8 @@ photosRouter.post('/:bookingId/photos', requireAuth, async (req, res, next) => {
     if (captionRaw !== undefined && captionRaw !== null) {
       if (typeof captionRaw !== 'string' || captionRaw.length > 120) {
         fields.caption = 'Chú thích ảnh tối đa 120 ký tự';
+      } else if (captionRaw.includes('\u0000')) {
+        fields.caption = 'Chú thích ảnh chứa ký tự không hợp lệ';
       } else {
         caption = captionRaw.trim();
       }

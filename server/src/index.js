@@ -1,4 +1,3 @@
-import { createApp } from './app.js';
 import { config, requireJwtSecret } from './config.js';
 
 try {
@@ -8,6 +7,8 @@ try {
   process.exit(1);
 }
 
+// Loaded only now, so a missing secret stops the server at once, before the app and its packages.
+const { createApp } = await import('./app.js');
 const app = createApp();
 
 // No host argument: listens on every interface, as the PA#4 rubric requires.

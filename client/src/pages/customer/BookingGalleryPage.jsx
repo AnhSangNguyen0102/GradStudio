@@ -145,6 +145,7 @@ export default function BookingGalleryPage() {
     if (savingSelection || !gallery) return;
     setSelectionError('');
     setSelectionSuccess('');
+    setReceiveError('');
 
     if (selectedIds.length === 0) {
       setSelectionError('Vui lòng chọn ít nhất 1 ảnh để chỉnh sửa.');

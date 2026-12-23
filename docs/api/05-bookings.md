@@ -307,6 +307,133 @@ Content-Type: application/json
 {"error": {"code": "FORBIDDEN", "message": "Chỉ quản lý studio mới có quyền tạo booking"}}
 ```
 
+#### Setup for the next example (Admin Thảo proposes a time, Linh agrees; see `03-chat.md`)
+
+```http
+POST /api/conversations/conv-linh-01/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{
+  "packageId": "pkg-tot-nghiep-premium",
+  "shootType": "Tốt nghiệp cá nhân",
+  "extraIds": ["ext-makeup"],
+  "date": "2026-10-24",
+  "segments": [
+    {
+      "type": "MAKEUP",
+      "startTime": "13:00",
+      "endTime": "14:00",
+      "staffId": "u-mai",
+      "roomId": null
+    },
+    {
+      "type": "SHOOT",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "staffId": "u-tuan",
+      "roomId": "room-b"
+    }
+  ],
+  "note": "09:00 bị trùng vì Mai bận 08:00–12:00. Studio đề xuất trang điểm 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn tại Phòng B."
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "proposal": {
+    "id": "prop-linh-01",
+    "conversationId": "conv-linh-01",
+    "packageId": "pkg-tot-nghiep-premium",
+    "packageName": "Gói Tốt nghiệp Premium",
+    "shootType": "Tốt nghiệp cá nhân",
+    "extraIds": ["ext-makeup"],
+    "extras": [{"id": "ext-makeup", "name": "Makeup & làm tóc"}],
+    "date": "2026-10-24",
+    "segments": [
+      {
+        "type": "MAKEUP",
+        "startTime": "13:00",
+        "endTime": "14:00",
+        "staffId": "u-mai",
+        "staffName": "Mai",
+        "roomId": null,
+        "roomName": null
+      },
+      {
+        "type": "SHOOT",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "staffId": "u-tuan",
+        "staffName": "Tuấn",
+        "roomId": "room-b",
+        "roomName": "Phòng B"
+      }
+    ],
+    "totalPrice": 1800000,
+    "depositAmount": 540000,
+    "remainingAmount": 1260000,
+    "note": "09:00 bị trùng vì Mai bận 08:00–12:00. Studio đề xuất trang điểm 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn tại Phòng B.",
+    "status": "PENDING",
+    "respondedAt": null,
+    "createdAt": "…"
+  },
+  "message": {
+    "id": "…",
+    "senderId": "u-thao",
+    "senderName": "Thảo",
+    "senderRole": "admin",
+    "type": "PROPOSAL",
+    "content": "09:00 bị trùng vì Mai bận 08:00–12:00. Studio đề xuất trang điểm 13:00–14:00 với Mai và chụp 14:00–16:00 với Tuấn tại Phòng B.",
+    "proposalId": "prop-linh-01",
+    "createdAt": "…"
+  },
+  "conversationStatus": "CONSULTING"
+}
+```
+
+```http
+PATCH /api/conversations/conv-linh-01/proposals/prop-linh-01
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "decision": "ACCEPTED",
+  "note": "Mình đồng ý khung giờ 13:00 trang điểm và 14:00 chụp nhé!"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "proposal": {
+    "id": "prop-linh-01",
+    "conversationId": "conv-linh-01",
+    "status": "ACCEPTED",
+    "respondedAt": "…",
+    …
+  },
+  "message": {
+    "id": "…",
+    "senderId": "u-linh",
+    "senderName": "Nguyễn Thùy Linh",
+    "senderRole": "customer",
+    "type": "PROPOSAL_RESPONSE",
+    "content": "Mình đồng ý khung giờ 13:00 trang điểm và 14:00 chụp nhé!",
+    "proposalId": "prop-linh-01",
+    "createdAt": "…"
+  },
+  "conversationStatus": "AGREED",
+  "canCreateBooking": true,
+  "createBookingBlockedReason": null
+}
+```
+
 #### 201 Created (Admin Thảo creates booking GS-1024 after Linh agreed)
 
 ```http
@@ -659,3 +786,4 @@ Content-Type: application/json
 
 - 2026-12-01: Initial bookings contract — create, list, detail, reschedule, cancel, delivery link (9ed650c). Why: G6, G7, G10.
 - 2026-12-21: Reschedule also moves the booking's reminder and reassigns jobs; cancel says what happens to slots and jobs. No request or response field changed. Why: R7 with R4/R9, the reminder must name the right time.
+- 2026-12-21: The GS-1024 example first sends the proposal and Linh's agreement. No endpoint, field or rule changed. Why: examples are sent file by file on a fresh seed, where GS-1024 can only be created after the customer agrees (R2).

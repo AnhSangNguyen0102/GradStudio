@@ -168,3 +168,45 @@ Viết code luôn
 Follow-up:
 
 (Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
+
+## Prompt S33 — 2026-12-21 20:32
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Đọc lại nội dung PA4, làm các việc còn dang dở
+
+Follow-up:
+
+````text
+Permission granted for this exact command only, as one whole string: "cd /d/Web/GradStudio; python - <<'EOF'\ndef rd(f): return open(f,encoding='utf8',newline='').read()\nchat=rd('docs/api/03-chat.md'); f='docs/api/05-bookings.md'; s=rd(f)\ndef pair(req, tok):\n    i=chat.index('```http\\n'+req+'\\nAuthorization: Bearer {{token:'+tok+'}}')\n    while 'HTTP/1.1 20' not in chat[i:i+3000].split('```http\\n')[2][:20]:\n        i=chat.index('```http\\n'+req+'\\nAuthorization: Bearer {{token:'+tok+'}}', i+5)\n    end=chat.index('\\n```', chat.index('```http\\nHTTP/1.1', i))+4\n    return chat[i:end]\nprop=pair('POST /api/conversations/conv-linh-01/proposals','thao')\nagree=pair('PATCH /api/conversations/conv-linh-01/proposals/prop-linh-01','linh')\nh='#### 201 Created (Admin Thảo creates booking GS-1024 after Linh agreed)\\n'\nassert s.count(h)==1\ns=s.replace(h,'#### Setup for the next example (Admin Thảo proposes a time, Linh agrees; see `03-chat.md`)\\n\\n'+prop+'\\n\\n'+agree+'\\n\\n'+h)\ns=s.rstrip('\\n')+'\\n- 2026-12-21: The GS-1024 example first sends the proposal and Linh\\'s agreement. No endpoint, field or rule changed. Why: examples are sent file by file on a fresh seed, where GS-1024 can only be created after the customer agrees (R2).\\n'\nopen(f,'w',encoding='utf8',newline='').write(s)\nEOF\nnpx prettier --check docs/api/05-bookings.md; git diff --stat -- docs/api | cat; git diff -- docs/api | grep -E '^[+-]' | cut -c1-140". This does not approve any other command, any part of this one, or running it with added options such as turning off the sandbox, extra network access, or running in the background. You may now retry this exact command if you would like. This covers one run.
+````
+
+## Prompt S34 — 2026-12-21 21:19
+
+(Screenshot attached: a question about R8 in the PA#4 Classroom comments and the lecturer's answer, both dated Dec 14.)
+
+đây là các bình luận, tôi vừa cập nhật lại AI-LOG, tiến hành cập nhật lại self report, và các việc cần thiết.
+
+## Prompt S35 — 2026-12-22 11:20
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end (1).pdf"
+Kiểm tra bài làm hiện tại của nhóm
+
+Follow-up:
+
+Sửa ba lỗi đầu
+
+## Prompt S36 — 2026-12-23 12:00
+
+Kiểm tra tình trạng code hiện tại với dự án, được thì push lên(nếu chưa push)
+
+Follow-up:
+
+Để sau
+
+Follow-up:
+
+Sửa luôn
+
+Follow-up:
+
+(Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).

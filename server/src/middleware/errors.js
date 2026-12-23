@@ -15,6 +15,12 @@ export function errorHandler(err, req, res, next) {
     error = validationError({ body: 'Dữ liệu gửi lên không phải JSON hợp lệ' });
   } else if (err?.type === 'entity.too.large') {
     error = new HttpError(413, 'PAYLOAD_TOO_LARGE', 'Dữ liệu gửi lên quá lớn');
+  } else if (err instanceof URIError) {
+    // A path express cannot decode, such as /api/bookings/%zz.
+    error = notFound('Không tìm thấy địa chỉ API này');
+  } else if (!(err instanceof HttpError) && err?.status >= 400 && err.status < 500) {
+    // Any other body express.json refuses: unknown charset, unknown or broken content encoding.
+    error = validationError({ body: 'Không đọc được dữ liệu gửi lên' });
   }
 
   if (!(error instanceof HttpError)) {

@@ -2,6 +2,7 @@
 // Plaintext demo passwords are ONLY used here to compute bcryptjs hashes during seeding;
 // the database stores only password_hash.
 
+// Listed in this order on screen.
 export const DEMO_USERS = [
   {
     id: 'u-linh',
@@ -75,9 +76,10 @@ export const DEMO_USERS = [
   },
 ];
 
+// Listed in this order on screen.
 export const ROOMS = [
-  { id: 'room-a', name: 'Phòng A' },
   { id: 'room-b', name: 'Phòng B' },
+  { id: 'room-a', name: 'Phòng A' },
 ];
 
 export const SERVICES = [

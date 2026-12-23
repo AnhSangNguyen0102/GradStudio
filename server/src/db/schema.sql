@@ -225,6 +225,10 @@ CREATE INDEX IF NOT EXISTS idx_reminders_customer_id ON reminders(customer_id);
 CREATE INDEX IF NOT EXISTS idx_jobs_staff_id ON jobs(staff_id);
 CREATE INDEX IF NOT EXISTS idx_photos_booking_id ON photos(booking_id);
 
+-- Display order of people and rooms; seeded ones come first, later ones after them.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 100;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 100;
+
 -- Contract names (docs/api/03-chat.md): conversation status AGREED (Đã chốt lịch) and the
 -- PROPOSAL_RESPONSE chat message. Re-create both checks so a database made by an earlier
 -- version of this file gets them too (CREATE TABLE IF NOT EXISTS does not change a table).

@@ -16,6 +16,13 @@ export function requireJwtSecret(env = process.env) {
   return secret;
 }
 
+// APP_NOW without a time zone is studio time (Vietnam), not the time zone of the machine.
+function parseStudioTime(value) {
+  const hasZone = /(Z|[+-]\d{2}:?\d{2})$/i.test(value.slice(10));
+  const withTime = value.length === 10 ? `${value}T00:00` : value;
+  return new Date(hasZone ? value : `${withTime}+07:00`);
+}
+
 export const config = {
   get port() {
     return Number(process.env.PORT) || 3001;
@@ -34,7 +41,7 @@ export const config = {
       .filter((s) => s.length > 0 && s !== '*');
   },
   get appNow() {
-    return process.env.APP_NOW ? new Date(process.env.APP_NOW) : new Date();
+    return process.env.APP_NOW ? parseStudioTime(process.env.APP_NOW.trim()) : new Date();
   },
   get uploadDir() {
     const raw = typeof process.env.UPLOAD_DIR === 'string' ? process.env.UPLOAD_DIR.trim() : '';
