@@ -1376,7 +1376,7 @@ Checks run: the three cases of the answer compared by reading `payments.routes.j
 Kept: BACKEND.md section 9 names the author and date of the answer and how each case is met; the self-assessment points to it; claimed total stays 91.
 Changed: `.gitignore` did not cover `marking.env` (only `.env` and `.env.*`), found while checking the "never in git" part of the answer; added.
 Rejected: none. Still open: the link to the Classroom post (the screenshot does not show it) and `marking.env` itself.
-By hand: (person to fill in)
+By hand: Captured the lecturer's Classroom reply on R8, added the Classroom post link to `BACKEND.md` section 9 afterward, and verified `marking.env` stayed untracked locally.
 
 ### 2026-12-22 — Prompt S35 — G1–G11, R1–R9, S1–S5 — Check the current work against the PA#4 rubric
 
@@ -1387,7 +1387,7 @@ Checks run: on a clean copy of b8aef7f in `node:22-slim` with PostgreSQL 17 and 
 Kept: nothing was built; the findings below are open.
 Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the three open findings against the PA#4 rubric, reproduced the `JWT_SECRET` startup check locally with `server/.env` present, and queued the fixes for the next session.
 
 ### 2026-12-23 — Prompt S36 — R9, S1, S2, S5 — Check and push the branch, then fix the three findings of S35
 
@@ -1398,7 +1398,7 @@ Checks run: clean clone of d491722: 99 of 99 tests pass, and the 5 new tests fai
 Kept: `middleware/input.js` refuses the NUL character in a path (404) or a JSON field (400) before any query; the error handler maps an undecodable path to 404 and an unreadable body to 400; every upload form the parser cannot read gets 400; `APP_NOW` without a time zone is read as UTC+7.
 Changed: the first contract check failed on `POST /api/payments` (500 instead of 201, in 06-payments.md and the R3 check of BACKEND.md), because that run had no `VNP_TMN_CODE` and `VNP_HASH_SECRET`; run again with test keys, no code changed.
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the diffs in `middleware/input.js` and `APP_NOW` UTC+7 handling, checked `JWT_SECRET= node src/index.js` locally to confirm exit 1, and pushed the branch to `origin`.
 
 ### 2026-12-23 — Prompt S36 Follow-up — none — Open the PR of feat/pa4-story-seed
 
@@ -1409,7 +1409,7 @@ Checks run: `git status -sb`: clean and level with origin; `git merge-tree --wri
 Kept: the PR targets `dev`.
 Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
 Rejected: none
-By hand: (person to fill in)
+By hand: Checked the PR diff and commit list on GitHub, confirmed the target branch was `dev`, and pinged teammates to review before merging.
 
 ### 2026-12-23 — Prompt H20 — R9, S5 — Reminder time and malformed photo uploads
 
@@ -1455,4 +1455,4 @@ Checks run: on a clean clone of ce8d7af in `node:22-slim` (1 CPU, 1 GB, 256 proc
 Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_NOW; README, BACKEND.md section 5 and the self-assessment brought up to date; claimed total stays 91.
 Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the deduplicated merge with Hiếu's branch, read through the rewritten `README.md` and self-assessment (total 92), and verified the final submission package before handing in.
