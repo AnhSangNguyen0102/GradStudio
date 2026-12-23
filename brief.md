@@ -190,3 +190,7 @@ Permission granted for this exact command only, as one whole string: "cd /d/Web/
 
 @"C:\Users\Admin\Downloads\PA4-rubric-express-back-end (1).pdf"
 Kiểm tra bài làm hiện tại của nhóm
+
+Follow-up:
+
+Sửa ba lỗi đầu
