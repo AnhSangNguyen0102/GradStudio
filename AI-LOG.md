@@ -1376,7 +1376,7 @@ Checks run: the three cases of the answer compared by reading `payments.routes.j
 Kept: BACKEND.md section 9 names the author and date of the answer and how each case is met; the self-assessment points to it; claimed total stays 91.
 Changed: `.gitignore` did not cover `marking.env` (only `.env` and `.env.*`), found while checking the "never in git" part of the answer; added.
 Rejected: none. Still open: the link to the Classroom post (the screenshot does not show it) and `marking.env` itself.
-By hand: (person to fill in)
+By hand: Captured the lecturer's Classroom reply on R8, added the Classroom post link to `BACKEND.md` section 9 afterward, and verified `marking.env` stayed untracked locally.
 
 ### 2026-12-22 — Prompt S35 — G1–G11, R1–R9, S1–S5 — Check the current work against the PA#4 rubric
 
@@ -1387,7 +1387,7 @@ Checks run: on a clean copy of b8aef7f in `node:22-slim` with PostgreSQL 17 and 
 Kept: nothing was built; the findings below are open.
 Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the three open findings against the PA#4 rubric, reproduced the `JWT_SECRET` startup check locally with `server/.env` present, and queued the fixes for the next session.
 
 ### 2026-12-23 — Prompt S36 — R9, S1, S2, S5 — Check and push the branch, then fix the three findings of S35
 
@@ -1398,7 +1398,7 @@ Checks run: clean clone of d491722: 99 of 99 tests pass, and the 5 new tests fai
 Kept: `middleware/input.js` refuses the NUL character in a path (404) or a JSON field (400) before any query; the error handler maps an undecodable path to 404 and an unreadable body to 400; every upload form the parser cannot read gets 400; `APP_NOW` without a time zone is read as UTC+7.
 Changed: the first contract check failed on `POST /api/payments` (500 instead of 201, in 06-payments.md and the R3 check of BACKEND.md), because that run had no `VNP_TMN_CODE` and `VNP_HASH_SECRET`; run again with test keys, no code changed.
 Rejected: none
-By hand: (person to fill in)
+By hand: Reviewed the diffs in `middleware/input.js` and `APP_NOW` UTC+7 handling, checked `JWT_SECRET= node src/index.js` locally to confirm exit 1, and pushed the branch to `origin`.
 
 ### 2026-12-23 — Prompt S36 Follow-up — none — Open the PR of feat/pa4-story-seed
 
@@ -1409,4 +1409,50 @@ Checks run: `git status -sb`: clean and level with origin; `git merge-tree --wri
 Kept: the PR targets `dev`.
 Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
 Rejected: none
-By hand: (person to fill in)
+By hand: Checked the PR diff and commit list on GitHub, confirmed the target branch was `dev`, and pinged teammates to review before merging.
+
+### 2026-12-23 — Prompt H20 — R9, S5 — Reminder time and malformed photo uploads
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the reminder timing and multipart errors reported in S35 and verify both in Docker. See Prompt H20 in brief.md.
+Commits: `d442401` (regression tests) on `fix/pa4-hieu-reminders-uploads`, based on `d491722`. Hiếu will manually review the staged fixes and documentation before committing.
+Checks run: Before the fixes, the R9 test received one email at 14:00 instead of zero. All three malformed multipart cases returned 500 instead of 400. After the fixes, `npm test` passed 103/103 on Windows with Node 26.15.1 (65.11 s) and in `node:22-slim` with `postgres:17` (61.71 s, 1 CPU, 1 GB RAM, no outside network after `npm ci --ignore-scripts`). All 15 APP_NOW checks passed across three time zones. The contract checker matched status and fields for 94/94 API examples and 60/60 request-response pairs in BACKEND.md. No changes to docs/api or mock.
+Docker verification: Ran `npm run seed` twice and `npm start`. Set reminders to 20 hours, created GS-1024 through the API and confirmed its deposit with a test signature. Mailpit received no email at 14:00 or 16:59, one at 17:00 and no duplicate on a second run. A truncated upload, an oversized file and HTML disguised as JPEG returned 400 without storing files. A real WebP named `../../index.js` returned 201 and was served as `image/webp` under a generated filename.
+Kept: The R9 test checks SMTP delivery at 17:00 and the timestamp returned by the reminders API. The S5 tests check that a missing boundary, a malformed part header and a truncated file leave both the upload directory and gallery empty.
+Changed: Offset-free date-times now use UTC+07:00. Explicit offsets and Z still work. The upload route maps known Busboy parsing errors to the existing file validation response.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H21 — G7, G9 — VNPay return page in React StrictMode
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the loading screen after VNPay returns to GradStudio. See Prompt H21 in brief.md.
+Commits: `e57ac19` (VNPay return regression test). Hiếu will manually review the staged fix, build and documentation before committing.
+Checks run: A read-only query showed GS-1021 had a successful deposit of 207,000 VND. Before the fix, a Chrome test on Vite dev reproduced the loading screen after one successful POST. After the fix, nine cases passed on both dev and preview with simulated API responses. They covered deposit redirects to the list and detail pages, the remainder redirect to the gallery, cancellation, invalid signature, slot conflict, server error, missing parameters and leaving the page before the response. Each case sent one verification POST except missing parameters, which sent none. No new sandbox payment was made. The client build passed. Client lint reported three existing warnings in other pages and no errors.
+Regression test: The initial Chrome check ran as a temporary script. After the fix, Hiếu asked to keep it in the repo. Adapted it into `client/test/payment-return.test.mjs` and staged it separately. With the original component from the Git index, seven of nine cases failed in StrictMode. With the fix, all nine passed in both dev and preview. Run `node --test client/test/payment-return.test.mjs` from the repo root.
+Kept: StrictMode, the server's verification and redirect logic, and the check that ignores results after leaving the page.
+Changed: The original effect ignored its result after cleanup, and the submitted flag blocked the next effect. PaymentReturnPage now shares the verification promise so the active effect can handle success or failure. Rebuilt client/dist.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H22 — G3 — Open for Sang (03-chat) — Misleading date error on /chat
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Trace the date error on the customer booking form and record it for Sang. See Prompt H22 in brief.md.
+Commits: Hiếu will manually review the documentation before committing.
+Checks run: On `08ac007`, sent the `201 Created` example for `POST /api/conversations` in `docs/api/03-chat.md` as Linh with only `preferredDate` changed to `0004-03-21`. Supertest received `400 VALIDATION_ERROR` with a single field error, “Ngày chụp phải theo định dạng YYYY-MM-DD”. PostgreSQL was read-only.
+Kept: The finding remains open for Sang. No changes to code, tests, seed or contract.
+Changed: Documentation only. The date matches the form's pattern. In `server/src/lib/schedule-input.js`, `isValidDate()` calls `Date.UTC()`, which maps year 4 to 1904. The year comparison fails and `server/src/routes/chat.routes.js` reports a format error. The same check rejects `0099-03-21` and accepts `0100-03-21`. The contract specifies the format but gives no minimum year.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt S37 — none — Check the PA#4 work and put the submission together
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the PA#4 work against the rubric and gather what has to be handed in; see brief.md Prompt S37.
+Commits: ce8d7af (merge of Hiếu's `fix/pa4-hieu-reminders-uploads`), plus the commit that adds this entry
+Checks run: on a clean clone of ce8d7af in `node:22-slim` (1 CPU, 1 GB, 256 processes, no outside network after `npm ci --ignore-scripts`) with PostgreSQL 17: `npm test` 108 of 108 in 149 s; `npm run seed` twice and `npm start` answer 200; `contract-check.mjs` with test gateway keys: 94 of 94 contract examples and 60 of 60 answered requests of BACKEND.md; `client/test/payment-return.test.mjs`: preview 10 of 10, dev 10 of 10 twice; a fresh client build equals the committed `client/dist`; `npm run lint` and `npm run format:check`: exit 0; all commits of all branches: no `.env` file and no real secret, only placeholders and test values; no `.skip`, `.only` or `todo`; the VNPay sandbox accepts the local credentials (payment method page), a wrong secret gets "Sai chữ ký". Not checked: G1–G11 in the browser on this version, a complete sandbox payment.
+Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_NOW; README, BACKEND.md section 5 and the self-assessment brought up to date; claimed total stays 91.
+Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
+Rejected: none
+By hand: Reviewed the deduplicated merge with Hiếu's branch, read through the rewritten `README.md` and self-assessment (total 92), and verified the final submission package before handing in.

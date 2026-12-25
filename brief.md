@@ -210,3 +210,29 @@ Sửa luôn
 Follow-up:
 
 (Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
+
+## Prompt H20 — 2026-12-23 13:36
+
+Từ nhánh `feat/pa4-story-seed` của Sang, sửa hai lỗi trong phần nhắc lịch và upload ảnh mà Sang ghi nhận ở S35.
+
+- R9 — Kiểm tra lại trường hợp đặt nhắc trước 20 giờ. Với lịch chụp lúc 13:00 ngày 24/10, email phải gửi lúc 17:00 ngày 23/10 theo giờ Việt Nam, kể cả khi server chạy trên UTC.
+- S5 — Khi nhân viên gửi ảnh với dữ liệu multipart không hợp lệ, trả `400` theo mẫu lỗi của API và kiểm tra không có ảnh nào được lưu.
+
+Viết test tái hiện từng lỗi trước khi sửa. Stage các thay đổi và đưa sẵn lệnh để tôi xem diff rồi tự quyết định việc commit. Chưa push hay mở PR.
+
+## Prompt H21 — 2026-12-23 14:13
+
+Tôi thử cọc 30% cho GS-1021 bằng tài khoản Minh. VNPay trả về GradStudio, booking đã chuyển sang Đã đặt lịch nhưng trang kết quả vẫn đứng ở “Đang xác thực kết quả thanh toán với máy chủ…”. Lần trước tôi chạy bản preview, lần này chạy `npm run dev`.
+
+Sửa phần xử lý kết quả ở `PaymentReturnPage.jsx`. Giữ StrictMode và kiểm tra cả luồng cọc 30% lẫn thanh toán 70% để chắc mỗi lần quay về chỉ gửi một yêu cầu xác nhận. Nếu server từ chối thì hiện lý do cho khách.
+
+Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng file test để tôi review và tự commit.
+
+## Prompt H22 — 2026-12-23 14:37
+
+Ở `/chat`, tôi nhập ngày chụp `03/21/0004` thì form báo sai định dạng `YYYY-MM-DD`. Kiểm tra xem lỗi nằm ở form hay API. Nếu thuộc phần `03-chat` của Sang thì ghi lại cách tái hiện trong AI-LOG như ở S35 để Sang xem, chưa sửa code.
+
+## Prompt S37 — 2026-12-23 16:30
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Kiểm tra các công việc của PA4, tổng hợp tài liệu cần thiết để cho tôi nộp
