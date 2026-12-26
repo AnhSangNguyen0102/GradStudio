@@ -1456,3 +1456,16 @@ Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_N
 Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
 Rejected: none
 By hand: Reviewed the deduplicated merge with Hiếu's branch, read through the rewritten `README.md` and self-assessment (total 92), and verified the final submission package before handing in.
+
+## PA#5
+
+### 2026-12-26 — Prompt U15 — PA#5 H-1, H-2, H-3 — CI on every push, server tests in CI, ESLint on server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Explain PA#5 rubric and Huy's assigned tasks in `PHAN-CONG.md`, then fetch `origin/dev`, branch off it, and implement H-1, H-2, and H-3 as separate commits; full text in brief.md Prompt U15.
+Commits: 8f4b041 (H-1: CI on every push), 10c9a2f (H-2: postgres:17 service and `npm test --prefix server` in CI), a5d2c33 (H-3: ESLint on `server/` and remove `eslint-disable` in `errors.js`), plus the commit that adds this entry; branch `chore/pa5-ci-gates` from `dev` at c914068
+Checks run: `npm ci --ignore-scripts --prefix server`: 0 vulnerabilities; `npm run lint`: client oxlint 0 errors (3 pre-existing `set-state-in-effect` warnings to be caught in H-4/fixed in H-5) and `eslint mock server` 0 errors, 0 warnings; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npm test --prefix server` against PostgreSQL 17: 18 files, 108 of 108 passed in 72.47s; `npm run build --prefix client`: pass; `npx prettier --check .github/workflows/ci.yml eslint.config.js package.json server/src/middleware/errors.js brief.md AI-LOG.md`: pass; `git diff c914068 -- docs/api server/test mock`: empty.
+Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`) with `postgres:17` service, `npm ci --ignore-scripts --prefix server`, and `npm test --prefix server`; `server/**/*.{js,mjs}` block in `eslint.config.js` and `eslint mock server` in root `package.json`; removed `// eslint-disable-next-line no-unused-vars` in `server/src/middleware/errors.js` by renaming `next` to `_next` while keeping Express's 4-parameter error handler signature.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
