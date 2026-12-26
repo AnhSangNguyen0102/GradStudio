@@ -236,3 +236,18 @@ Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng fil
 
 @"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
 Kiểm tra các công việc của PA4, tổng hợp tài liệu cần thiết để cho tôi nộp
+
+## Prompt U15 — 2026-12-26 10:42
+
+@[/home/lehuy9742/Downloads/PHAN-CONG.md]
+PA5 keu lam gi
+
+Follow-up: ok
+
+## Prompt U16 — 2026-12-26 11:12
+
+làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
+
+## Prompt U17 — 2026-12-26 11:20
+
+àm tiếp H-5 (sửa 3 cảnh báo set-state-in-effect không tắt luật + build lại client/dist)
