@@ -243,3 +243,7 @@ Kiểm tra các công việc của PA4, tổng hợp tài liệu cần thiết �
 PA5 keu lam gi
 
 Follow-up: ok
+
+## Prompt U16 — 2026-12-26 11:12
+
+làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ

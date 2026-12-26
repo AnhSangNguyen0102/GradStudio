@@ -1469,3 +1469,14 @@ Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`)
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-26 — Prompt U16 — PA#5 H-4 — Enforce oxlint --deny-warnings (red lint gate)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Enable `oxlint --deny-warnings` in `client/package.json` so existing warnings fail the lint gate and produce a real red CI run; full text in brief.md Prompt U16.
+Commits: 71ae58b (H-4: `oxlint --deny-warnings`), plus the commit that adds this entry
+Checks run: `npm run lint`: exited with code 1 (`Found 3 warnings and 0 errors`, failing on `react(set-state-in-effect)` in `StaffJobsPage.jsx:48`, `MyBookingsPage.jsx:92`, `BookingGalleryPage.jsx:119`); `npx prettier --check client/package.json brief.md AI-LOG.md`: pass; `git diff bb420d9 -- docs/api server/test mock`: empty.
+Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --deny-warnings` so warnings cannot slip past the gate. Left the 3 warnings unfixed on purpose until Huy pushes and CI records the red run (H-5 will fix them next).
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
