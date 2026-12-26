@@ -251,3 +251,7 @@ làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
 ## Prompt U17 — 2026-12-26 11:20
 
 àm tiếp H-5 (sửa 3 cảnh báo set-state-in-effect không tắt luật + build lại client/dist)
+
+## Prompt S38 — 2026-12-26 20:29
+
+làm S-3 (rút gọn CLAUDE.md)

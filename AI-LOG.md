@@ -1491,3 +1491,14 @@ Kept: Moved the async data-fetching function inside `useEffect` with an `active`
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-26 — Prompt S38 — PA#5 S-3 — Shorten CLAUDE.md
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-3 of `docs/pa5/PHAN-CONG.md`: cut CLAUDE.md down to a short rules file; full text in brief.md Prompt S38.
+Commits: 17063d5 (`docs/rules/`), e88cb63 (CLAUDE.md), plus the commit that adds this entry; branch `chore/pa5-rules` from `chore/pa5-ci-gates` at 05b2e17, because PR 38 is not merged yet
+Checks run: `wc -w CLAUDE.md`: 600 (was 2466); every line of the old file searched in the new files: the only ones not carried over word for word are the intro, the PA#4 deliverables, the NEVER list (reworded, all kept) and the `## PA#4` heading named in the log protocol; the four links open existing files; `npm run format:check`, `npm run lint`, `npm run build --prefix client`: exit 0, `client/dist` unchanged; `npm test --prefix server` on a temporary PostgreSQL 17, run as three parallel shards with one database each: 33 + 31 + 44 = 108 of 108; `npm run seed --prefix server` twice: exit 0; `npm start --prefix server`: GET /api/packages 200; `git diff 05b2e17 -- docs/api server/test mock`: empty. Not run: the install commands from a fresh clone.
+Kept: stack, commands, conventions and the NEVER list in CLAUDE.md; the long sections moved word for word to `docs/rules/{workflow,engineering,ui,product}.md`; the log protocol now names `## PA#5`.
+Changed: (1) The first version lost three facts with the PA#4 deliverables (only `config.js` reads the environment, the 7 demo accounts, `client/dist` is rebuilt), found by the line comparison; added to `docs/rules/engineering.md`. (2) The first version of the `docs/api/` rule could be read as allowing edits to match front-end code, found on re-reading; reworded. (3) The first test run failed 87 tests with ECONNREFUSED because Windows blocks port 55432 and the temporary database never started; passed on another port, no code changed.
+Rejected: none
+By hand: (person to fill in)
