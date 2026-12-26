@@ -11,6 +11,21 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: gradstudio
+          POSTGRES_PASSWORD: ci-test-password
+          POSTGRES_DB: gradstudio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gradstudio -d gradstudio_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
 
@@ -21,17 +36,27 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             client/package-lock.json
+            server/package-lock.json
 
-      - name: Install (root, client)
+      - name: Install (root, client, server)
         run: |
           npm ci
           npm ci --prefix client
+          npm ci --ignore-scripts --prefix server
 
       - name: Lint
         run: npm run lint
 
       - name: Formatting
         run: npm run format:check
+
+      - name: Test server
+        env:
+          DATABASE_URL: postgres://gradstudio:ci-test-password@localhost:5432/gradstudio_test
+          JWT_SECRET: ci-only-test-jwt-secret-not-a-real-secret
+          CORS_ORIGIN: http://localhost:4173
+          APP_NOW: '2026-10-23T14:00'
+        run: npm test --prefix server
 
       - name: Build client
         run: npm run build --prefix client
