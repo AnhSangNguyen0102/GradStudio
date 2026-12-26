@@ -1501,4 +1501,5 @@ Checks run: `wc -w CLAUDE.md`: 600 (was 2466); every line of the old file search
 Kept: stack, commands, conventions and the NEVER list in CLAUDE.md; the long sections moved word for word to `docs/rules/{workflow,engineering,ui,product}.md`; the log protocol now names `## PA#5`.
 Changed: (1) The first version lost three facts with the PA#4 deliverables (only `config.js` reads the environment, the 7 demo accounts, `client/dist` is rebuilt), found by the line comparison; added to `docs/rules/engineering.md`. (2) The first version of the `docs/api/` rule could be read as allowing edits to match front-end code, found on re-reading; reworded. (3) The first test run failed 87 tests with ECONNREFUSED because Windows blocks port 55432 and the temporary database never started; passed on another port, no code changed.
 Rejected: none
+Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
 By hand: (person to fill in)

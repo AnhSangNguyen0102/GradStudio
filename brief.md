@@ -255,3 +255,5 @@ làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
 ## Prompt S38 — 2026-12-26 20:29
 
 làm S-3 (rút gọn CLAUDE.md)
+
+Follow-up: Push nhánh
