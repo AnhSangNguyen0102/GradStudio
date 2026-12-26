@@ -1456,3 +1456,50 @@ Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_N
 Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
 Rejected: none
 By hand: Reviewed the deduplicated merge with Hiếu's branch, read through the rewritten `README.md` and self-assessment (total 92), and verified the final submission package before handing in.
+
+## PA#5
+
+### 2026-12-26 — Prompt U15 — PA#5 H-1, H-2, H-3 — CI on every push, server tests in CI, ESLint on server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Explain PA#5 rubric and Huy's assigned tasks in `PHAN-CONG.md`, then fetch `origin/dev`, branch off it, and implement H-1, H-2, and H-3 as separate commits; full text in brief.md Prompt U15.
+Commits: 8f4b041 (H-1: CI on every push), 10c9a2f (H-2: postgres:17 service and `npm test --prefix server` in CI), a5d2c33 (H-3: ESLint on `server/` and remove `eslint-disable` in `errors.js`), plus the commit that adds this entry; branch `chore/pa5-ci-gates` from `dev` at c914068
+Checks run: `npm ci --ignore-scripts --prefix server`: 0 vulnerabilities; `npm run lint`: client oxlint 0 errors (3 pre-existing `set-state-in-effect` warnings to be caught in H-4/fixed in H-5) and `eslint mock server` 0 errors, 0 warnings; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npm test --prefix server` against PostgreSQL 17: 18 files, 108 of 108 passed in 72.47s; `npm run build --prefix client`: pass; `npx prettier --check .github/workflows/ci.yml eslint.config.js package.json server/src/middleware/errors.js brief.md AI-LOG.md`: pass; `git diff c914068 -- docs/api server/test mock`: empty.
+Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`) with `postgres:17` service, `npm ci --ignore-scripts --prefix server`, and `npm test --prefix server`; `server/**/*.{js,mjs}` block in `eslint.config.js` and `eslint mock server` in root `package.json`; removed `// eslint-disable-next-line no-unused-vars` in `server/src/middleware/errors.js` by renaming `next` to `_next` while keeping Express's 4-parameter error handler signature.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-26 — Prompt U16 — PA#5 H-4 — Enforce oxlint --deny-warnings (red lint gate)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Enable `oxlint --deny-warnings` in `client/package.json` so existing warnings fail the lint gate and produce a real red CI run; full text in brief.md Prompt U16.
+Commits: 71ae58b (H-4: `oxlint --deny-warnings`), plus the commit that adds this entry
+Checks run: `npm run lint`: exited with code 1 (`Found 3 warnings and 0 errors`, failing on `react(set-state-in-effect)` in `StaffJobsPage.jsx:48`, `MyBookingsPage.jsx:92`, `BookingGalleryPage.jsx:119`); `npx prettier --check client/package.json brief.md AI-LOG.md`: pass; `git diff bb420d9 -- docs/api server/test mock`: empty.
+Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --deny-warnings` so warnings cannot slip past the gate. Left the 3 warnings unfixed on purpose until Huy pushes and CI records the red run (H-5 will fix them next).
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-26 — Prompt U17 — PA#5 H-5 — Fix 3 set-state-in-effect warnings and rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Fix the 3 `react(set-state-in-effect)` warnings in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx` without disabling any lint rule, and rebuild `client/dist`; full text in brief.md Prompt U17.
+Commits: 38e8674 (H-5: fix 3 pages + rebuild `client/dist`), plus the commit that adds this entry
+Checks run: `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npx prettier --check client/src/pages/staff/StaffJobsPage.jsx client/src/pages/customer/MyBookingsPage.jsx client/src/pages/customer/BookingGalleryPage.jsx brief.md AI-LOG.md`: pass; `npm run build --prefix client`: built `client/dist` in 212ms; `git diff 00de1e7 -- docs/api server/test mock`: empty. Not run: live browser check of the 3 pages (Huy to open `/staff/jobs`, `/lich-chup-cua-toi`, and `/bookings/GS-1023/gallery` in the browser).
+Kept: Moved the async data-fetching function inside `useEffect` with an `active` cleanup flag so `setState` is only called asynchronously after `await`, and added a `reloadCount` state + `handleRetry` click handler (which resets `loading`/`error` synchronously in the event handler) in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx`; rebuilt `client/dist`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-26 — Prompt S38 — PA#5 S-3 — Shorten CLAUDE.md
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-3 of `docs/pa5/PHAN-CONG.md`: cut CLAUDE.md down to a short rules file; full text in brief.md Prompt S38.
+Commits: 17063d5 (`docs/rules/`), e88cb63 (CLAUDE.md), plus the commit that adds this entry; branch `chore/pa5-rules` from `chore/pa5-ci-gates` at 05b2e17, because PR 38 is not merged yet
+Checks run: `wc -w CLAUDE.md`: 600 (was 2466); every line of the old file searched in the new files: the only ones not carried over word for word are the intro, the PA#4 deliverables, the NEVER list (reworded, all kept) and the `## PA#4` heading named in the log protocol; the four links open existing files; `npm run format:check`, `npm run lint`, `npm run build --prefix client`: exit 0, `client/dist` unchanged; `npm test --prefix server` on a temporary PostgreSQL 17, run as three parallel shards with one database each: 33 + 31 + 44 = 108 of 108; `npm run seed --prefix server` twice: exit 0; `npm start --prefix server`: GET /api/packages 200; `git diff 05b2e17 -- docs/api server/test mock`: empty. Not run: the install commands from a fresh clone.
+Kept: stack, commands, conventions and the NEVER list in CLAUDE.md; the long sections moved word for word to `docs/rules/{workflow,engineering,ui,product}.md`; the log protocol now names `## PA#5`.
+Changed: (1) The first version lost three facts with the PA#4 deliverables (only `config.js` reads the environment, the 7 demo accounts, `client/dist` is rebuilt), found by the line comparison; added to `docs/rules/engineering.md`. (2) The first version of the `docs/api/` rule could be read as allowing edits to match front-end code, found on re-reading; reworded. (3) The first test run failed 87 tests with ECONNREFUSED because Windows blocks port 55432 and the temporary database never started; passed on another port, no code changed.
+Rejected: none
+Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
+By hand: (person to fill in)

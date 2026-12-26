@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AppShell } from '../../components/AppShell';
 import { BannerNotice, EmptyState, ErrorState, LoadingState } from '../../components/StatePanel';
@@ -52,6 +52,7 @@ export default function BookingGalleryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
+  const [reloadCount, setReloadCount] = useState(0);
 
   const [paymentNotice, setPaymentNotice] = useState(null);
   const [selectionError, setSelectionError] = useState('');
@@ -65,59 +66,73 @@ export default function BookingGalleryPage() {
     document.title = `Gallery ${bookingId || ''} – GradStudio`;
   }, [bookingId]);
 
-  const loadGallery = useCallback(async () => {
+  useEffect(() => {
+    let active = true;
+
+    async function fetchGallery() {
+      try {
+        const data = await apiRequest(`/api/bookings/${encodeURIComponent(bookingId)}/photos`);
+        if (!active) return;
+        setGallery(data);
+        const initialSelected = (data?.photos || []).filter((p) => p.selected).map((p) => p.id);
+        setSelectedIds(initialSelected);
+
+        if (paymentIdParam) {
+          try {
+            const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
+            if (!active) return;
+            const p = pRes?.payment;
+            if (p?.status === 'succeeded') {
+              setPaymentNotice({
+                variant: 'success',
+                title: 'Thanh toán 70% còn lại thành công',
+                message: `Đã thanh toán ${formatVnd(p.amount)} cho ${p.bookingId}.`,
+              });
+            } else if (p?.status === 'failed' || p?.status === 'cancelled') {
+              setPaymentNotice({
+                variant: 'error',
+                title:
+                  p.status === 'cancelled'
+                    ? 'Đã hủy thanh toán 70% còn lại'
+                    : 'Thanh toán 70% chưa thành công',
+                message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Bạn có thể thử thanh toán lại.`,
+              });
+            }
+          } catch {
+            if (!active) return;
+            if (paymentFlag === 'failed') {
+              setPaymentNotice({
+                variant: 'error',
+                title: 'Thanh toán chưa thành công',
+                message: 'Giao dịch thất bại. Vui lòng thử lại.',
+              });
+            }
+          }
+        } else {
+          setPaymentNotice(null);
+        }
+      } catch (err) {
+        if (!active) return;
+        if (err?.status === 404) setNotFound(true);
+        setError(err?.message || 'Không thể tải gallery ảnh.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    fetchGallery();
+
+    return () => {
+      active = false;
+    };
+  }, [bookingId, paymentFlag, paymentIdParam, reloadCount]);
+
+  function handleRetry() {
     setLoading(true);
     setError(null);
     setNotFound(false);
-    try {
-      const data = await apiRequest(`/api/bookings/${encodeURIComponent(bookingId)}/photos`);
-      setGallery(data);
-      const initialSelected = (data?.photos || []).filter((p) => p.selected).map((p) => p.id);
-      setSelectedIds(initialSelected);
-
-      if (paymentIdParam) {
-        try {
-          const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
-          const p = pRes?.payment;
-          if (p?.status === 'succeeded') {
-            setPaymentNotice({
-              variant: 'success',
-              title: 'Thanh toán 70% còn lại thành công',
-              message: `Đã thanh toán ${formatVnd(p.amount)} cho ${p.bookingId}.`,
-            });
-          } else if (p?.status === 'failed' || p?.status === 'cancelled') {
-            setPaymentNotice({
-              variant: 'error',
-              title:
-                p.status === 'cancelled'
-                  ? 'Đã hủy thanh toán 70% còn lại'
-                  : 'Thanh toán 70% chưa thành công',
-              message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Bạn có thể thử thanh toán lại.`,
-            });
-          }
-        } catch {
-          if (paymentFlag === 'failed') {
-            setPaymentNotice({
-              variant: 'error',
-              title: 'Thanh toán chưa thành công',
-              message: 'Giao dịch thất bại. Vui lòng thử lại.',
-            });
-          }
-        }
-      } else {
-        setPaymentNotice(null);
-      }
-    } catch (err) {
-      if (err?.status === 404) setNotFound(true);
-      setError(err?.message || 'Không thể tải gallery ảnh.');
-    } finally {
-      setLoading(false);
-    }
-  }, [bookingId, paymentFlag, paymentIdParam]);
-
-  useEffect(() => {
-    loadGallery();
-  }, [loadGallery]);
+    setReloadCount((c) => c + 1);
+  }
 
   const isCustomer = user?.role === 'customer';
   const canEditSelection = Boolean(
@@ -279,7 +294,7 @@ export default function BookingGalleryPage() {
             </Link>
           </Card>
         ) : error ? (
-          <ErrorState message={error} onRetry={loadGallery} />
+          <ErrorState message={error} onRetry={handleRetry} />
         ) : gallery ? (
           <>
             <Card variant="paper" as="section" aria-labelledby="gallery-summary-heading">

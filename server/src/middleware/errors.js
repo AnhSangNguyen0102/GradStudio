@@ -6,8 +6,8 @@ export function notFoundHandler(req, res, next) {
 }
 
 // The one error handler of the app. Never sends a stack trace or an internal message.
-// eslint-disable-next-line no-unused-vars
-export function errorHandler(err, req, res, next) {
+// Express identifies error middleware by its 4-parameter signature, so _next stays.
+export function errorHandler(err, req, res, _next) {
   let error = err;
 
   // Body that is not valid JSON (express.json) -> 400, not 500.

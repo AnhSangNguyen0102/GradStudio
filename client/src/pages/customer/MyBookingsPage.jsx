@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AppShell } from '../../components/AppShell';
 import { BannerNotice, EmptyState, ErrorState, LoadingState } from '../../components/StatePanel';
@@ -27,6 +27,7 @@ export default function MyBookingsPage() {
   const [paymentNotice, setPaymentNotice] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [reloadCount, setReloadCount] = useState(0);
   const [payingBookingId, setPayingBookingId] = useState(null);
   const [actionError, setActionError] = useState('');
   const [markingReminderId, setMarkingReminderId] = useState(null);
@@ -35,62 +36,78 @@ export default function MyBookingsPage() {
     document.title = 'Lịch chụp của tôi – GradStudio';
   }, []);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [bookingsRes, remindersRes] = await Promise.all([
-        apiRequest('/api/bookings'),
-        apiRequest('/api/reminders'),
-      ]);
-      setBookings(bookingsRes?.bookings || []);
-      setReminders(remindersRes?.reminders || []);
+  useEffect(() => {
+    let active = true;
 
-      if (paymentIdParam) {
-        try {
-          const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
-          const p = pRes?.payment;
-          if (p) {
-            if (p.status === 'succeeded') {
-              setPaymentNotice({
-                variant: 'success',
-                title: 'Thanh toán thành công',
-                message:
-                  p.phase === 'deposit'
-                    ? `Đã ghi nhận cọc ${formatVnd(p.amount)} cho ${p.bookingId}. Lịch chụp đã được giữ cho bạn.`
-                    : `Đã thanh toán phần còn lại ${formatVnd(p.amount)} cho ${p.bookingId}.`,
-              });
-            } else if (p.status === 'failed' || p.status === 'cancelled') {
+    async function fetchBookingsData() {
+      try {
+        const [bookingsRes, remindersRes] = await Promise.all([
+          apiRequest('/api/bookings'),
+          apiRequest('/api/reminders'),
+        ]);
+        if (!active) return;
+        setBookings(bookingsRes?.bookings || []);
+        setReminders(remindersRes?.reminders || []);
+
+        if (paymentIdParam) {
+          try {
+            const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
+            if (!active) return;
+            const p = pRes?.payment;
+            if (p) {
+              if (p.status === 'succeeded') {
+                setPaymentNotice({
+                  variant: 'success',
+                  title: 'Thanh toán thành công',
+                  message:
+                    p.phase === 'deposit'
+                      ? `Đã ghi nhận cọc ${formatVnd(p.amount)} cho ${p.bookingId}. Lịch chụp đã được giữ cho bạn.`
+                      : `Đã thanh toán phần còn lại ${formatVnd(p.amount)} cho ${p.bookingId}.`,
+                });
+              } else if (p.status === 'failed' || p.status === 'cancelled') {
+                setPaymentNotice({
+                  variant: 'error',
+                  title:
+                    p.status === 'cancelled'
+                      ? 'Đã hủy thanh toán'
+                      : 'Thanh toán cọc chưa thành công',
+                  message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Booking ${p.bookingId} vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.`,
+                });
+              }
+            }
+          } catch {
+            if (!active) return;
+            if (paymentFlag === 'failed') {
               setPaymentNotice({
                 variant: 'error',
-                title:
-                  p.status === 'cancelled' ? 'Đã hủy thanh toán' : 'Thanh toán cọc chưa thành công',
-                message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Booking ${p.bookingId} vẫn ở trạng thái Chờ cọc 30% và chưa giữ lịch.`,
+                title: 'Thanh toán chưa thành công',
+                message: 'Giao dịch thất bại. Booking vẫn ở trạng thái Chờ cọc 30%.',
               });
             }
           }
-        } catch {
-          if (paymentFlag === 'failed') {
-            setPaymentNotice({
-              variant: 'error',
-              title: 'Thanh toán chưa thành công',
-              message: 'Giao dịch thất bại. Booking vẫn ở trạng thái Chờ cọc 30%.',
-            });
-          }
+        } else {
+          setPaymentNotice(null);
         }
-      } else {
-        setPaymentNotice(null);
+      } catch (err) {
+        if (!active) return;
+        setError(err?.message || 'Không thể tải lịch chụp của bạn.');
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (err) {
-      setError(err?.message || 'Không thể tải lịch chụp của bạn.');
-    } finally {
-      setLoading(false);
     }
-  }, [paymentFlag, paymentIdParam]);
 
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+    fetchBookingsData();
+
+    return () => {
+      active = false;
+    };
+  }, [paymentFlag, paymentIdParam, reloadCount]);
+
+  function handleRetry() {
+    setLoading(true);
+    setError(null);
+    setReloadCount((c) => c + 1);
+  }
 
   function handleFilterChange(nextStatus) {
     const next = new URLSearchParams(searchParams);
@@ -193,7 +210,7 @@ export default function MyBookingsPage() {
         {loading ? (
           <LoadingState message="Đang tải danh sách lịch chụp và nhắc lịch…" />
         ) : error ? (
-          <ErrorState message={error} onRetry={loadData} />
+          <ErrorState message={error} onRetry={handleRetry} />
         ) : (
           <>
             <section aria-labelledby="bookings-section-heading">
