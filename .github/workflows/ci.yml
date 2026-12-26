@@ -1,5 +1,5 @@
 # .github/workflows/ci.yml
-# Runs on every pull request into dev or main, and on every push to them.
+# Runs on every push and on every pull request into dev or main.
 # A red check means the PR must not be merged.
 name: CI
 
@@ -7,7 +7,6 @@ on:
   pull_request:
     branches: [dev, main]
   push:
-    branches: [dev, main]
 
 jobs:
   check:
