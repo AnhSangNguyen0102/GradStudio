@@ -1480,3 +1480,14 @@ Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --den
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-26 — Prompt U17 — PA#5 H-5 — Fix 3 set-state-in-effect warnings and rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Fix the 3 `react(set-state-in-effect)` warnings in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx` without disabling any lint rule, and rebuild `client/dist`; full text in brief.md Prompt U17.
+Commits: 38e8674 (H-5: fix 3 pages + rebuild `client/dist`), plus the commit that adds this entry
+Checks run: `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npx prettier --check client/src/pages/staff/StaffJobsPage.jsx client/src/pages/customer/MyBookingsPage.jsx client/src/pages/customer/BookingGalleryPage.jsx brief.md AI-LOG.md`: pass; `npm run build --prefix client`: built `client/dist` in 212ms; `git diff 00de1e7 -- docs/api server/test mock`: empty. Not run: live browser check of the 3 pages (Huy to open `/staff/jobs`, `/lich-chup-cua-toi`, and `/bookings/GS-1023/gallery` in the browser).
+Kept: Moved the async data-fetching function inside `useEffect` with an `active` cleanup flag so `setState` is only called asynchronously after `await`, and added a `reloadCount` state + `handleRetry` click handler (which resets `loading`/`error` synchronously in the event handler) in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx`; rebuilt `client/dist`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
