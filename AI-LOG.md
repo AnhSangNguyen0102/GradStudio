@@ -1516,3 +1516,14 @@ Kept: Appended the correction after S38, preserving the order of the existing PA
 Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
 Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
 By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Complete I-1 in `docs/pa5/PHAN-CONG.md`. See Prompt H24 in `brief.md`.
+Commits: Section 5 of `HARNESS.md` and a separate prompt and log update on `chore/pa5-i1-self-review`, starting from `bc7fa93`.
+Checks run: Inspected the changes and merge notes with `git show`. All 18 cited commits are ancestors of the starting revision, all six local links resolve and all eight prompt IDs appear in this log. `git diff 9745359 HEAD -- server/src/config.js` and `git diff bc7fa93 -- docs/api server/test mock` were empty. Historical test results come from the cited entries. No application tests were rerun for this documentation change.
+Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
+Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
+Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
+By hand: (person to fill in)
