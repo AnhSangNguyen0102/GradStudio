@@ -1503,3 +1503,16 @@ Changed: (1) The first version lost three facts with the PA#4 deliverables (only
 Rejected: none
 Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
 By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H23 — PA#5 I-2 — Correction to earlier log entries
+
+**2026-12-27 — Correction.** On 2026-12-17, `4630d24` edited eight lines in earlier entries. Seven changes added backticks so Markdown would display HTML tags and a command containing `<file>` literally. The eighth replaced `(to be committed by Hiếu after review)` in Prompt H13 with `0ed018f`, the commit that installed `multer` and `nodemailer`.
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain Hiếu’s PA#5 tasks and add the I-2 correction. See Prompt H23 in `brief.md`.
+Commits: This entry and its prompt. The earlier commits reviewed were `4630d24` and `0ed018f`.
+Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showed the formatting edits and the H13 reference change. `git show --stat 0ed018f` confirmed the server dependency commit.
+Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
+Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
+Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
+By hand: (person to fill in)
