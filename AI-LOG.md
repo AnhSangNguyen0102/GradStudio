@@ -1552,3 +1552,14 @@ Kept: All ten entries. Nine have a corresponding change in the repository. The l
 Changed: No factual discrepancy requiring a correction surfaced in this sample. The team filled in the S8 and S13 manual notes in `d13c22c` and the U12 and H18 notes in `7912da9`.
 Rejected: Counting the S24 documentation fix as proof that the local processes stopped. Only the original session could establish that.
 By hand: Hiếu confirmed that for H18 he reviewed the two oxlint fixes, checked the rebuilt `client/dist/` and proofread sections 5, 6, 8 and 10 of `BACKEND.md`.
+
+### 2026-12-27 — Prompt H26 — PA#5 I-4 — Document who controls release, data and external actions
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Draft section 6 of `HARNESS.md` for Hiếu to review. See Prompt H26 in `brief.md`.
+Commits: Section 6 and a separate prompt and log update on `chore/pa5-i4-human-gates`, starting from `c4e770d`.
+Checks run: Verified Sang’s PA#4 package review in `23f7daf` and the `/nop-bai/` ignore rule in `ae29c41`. Checked the seed, CI database, SMTP transport and VNPay URL against the cited records. `git check-ignore -v` matched `server/.env` and `marking.env`. A full-history filename search across local refs found neither file. `git diff c4e770d -- docs/api server/test mock` was empty.
+Kept: Documented submission checks, database resets, reminder delivery, sandbox payments and credential handling.
+Changed: Comparing S37 with the PA#5 checklist clarified which review had already taken place. Section 6.1 records the PA#4 review and describes the PA#5 ZIP check as planned.
+Rejected: Treating the default VNPay host as an enforced restriction. `server/src/config.js` accepts a `VNP_URL` override.
+By hand: Hiếu confirmed that he registered the sandbox account, kept the credential email and personally tested checkout. His deposit test exposed the return-page issue in H21.

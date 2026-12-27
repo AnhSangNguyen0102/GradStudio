@@ -275,3 +275,9 @@ Please complete task I-1 as described in `docs/pa5/PHAN-CONG.md`.
 Please complete the I-3 audit and flag any questions or findings that would benefit from my own review.
 
 Follow-up: I confirm that I personally completed the three review steps recorded in the H18 “By hand” entry.
+
+## Prompt H26 — 2026-12-27 10:48
+
+Please draft the Human gates section for task I-4. I will review it afterwards.
+
+Follow-up: I registered the VNPay sandbox account myself and kept the email containing the credentials. I also tested the payment flow personally. That is how I found the problem that led to the payment return fix.
