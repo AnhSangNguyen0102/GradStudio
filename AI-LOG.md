@@ -1574,3 +1574,14 @@ Kept: Section 6.6 covers the routing decision, visual inspection and the decisio
 Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
 Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
 By hand: (person to fill in)
+
+### 2026-12-27 — Prompt S39 — PA#5 S-5 — G3 — A preferred date in the past gets its own message
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-5 of `docs/pa5/PHAN-CONG.md`, refusing past dates with their own message as proposed there; full text in brief.md Prompt S39.
+Commits: dfc01a9 (contract), 0a63b60 (`server/vitest.config.js`), 36d9c11 (tests, red), 6bd08df (fix), plus the commit that adds this entry; branch `fix/pa5-preferred-date` from `chore/pa5-i1-i5` at a3383f5, because PR 40 is not merged yet
+Checks run: before the fix, 2 of 111 server tests failed, locally and in CI run 82 (Lint and Formatting green, Test server red): `0004-03-21` got the format message and a day already past got 201; after the fix, `npm test --prefix server` on a temporary PostgreSQL 17 as five parallel shards with one database each and `APP_NOW` empty: 18 + 25 + 21 + 19 + 28 = 111 of 111; `node scripts/contract-check.mjs` over all files of `docs/api/` and BACKEND.md: every example got its status and its fields; `npm run lint`, `npm run format:check`: exit 0; on `/chat` as Linh, 21/03/0004 shows "Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi" under the date and 28/10/2026 is sent; `git diff a3383f5 -- mock client`: empty.
+Kept: only `preferredDate` of `POST /api/conversations` is compared with today, in studio time from `APP_NOW`; today itself is accepted. No client change: the form already shows the server's message.
+Changed: The new rule would have made the suite depend on the real date (its bookings are in October 2026) whenever `APP_NOW` is not set, found on reading the test dates before writing the rule; `server/vitest.config.js` now fixes `APP_NOW` for the tests.
+Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
+By hand: (person to fill in)
