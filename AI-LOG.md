@@ -1527,3 +1527,28 @@ Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the f
 Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
 Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
 By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Audit ten randomly selected entries and flag anything Hiếu should verify personally. See Prompt H25 in `brief.md`.
+Commits: This entry and its prompt on `chore/pa5-i3-log-audit`, based on `aafeada`.
+Checks run: Numbered the 147 dated entries at `aafeada` from 1 in file order and took the ten lowest SHA-256 hashes of `aafeada:<number>`. All ten headings and dates matched their original log commits. Checked the diffs, file contents and later edits listed below.
+
+| No. | Entry             | Evidence in Git                                                                                                                                                                                                        |
+| --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 41  | DevTools captures | `1ebb5fb` replaced nine PNGs. Their widths were 720, 1536 and 2560 px for each page. `ea3b799` updated the report and log.                                                                                             |
+| 46  | Screen 3 title    | `4c16782` added `flex-wrap: wrap` to the booking header. `86a93d4` added three accessibility screenshots and recorded 66 passing checks.                                                                               |
+| 49  | First CI workflow | `e72f08b` added the workflow and the entry together. Git cannot verify the source copy in Downloads.                                                                                                                   |
+| 71  | S8                | `d0a176c` through `d1b07f6` cover the proxy, ignores, mock, status decision, LF settings, demo accounts and log. `0dc00e0` excluded build output from checks. `0b3277c` updated S8 in place to include that follow-up. |
+| 80  | S13               | `a54d764` removed the home page extras request and replaced the absolute frame with `.sample-polaroid`. `b7edf1e` rebuilt the client and logged the change.                                                            |
+| 87  | H7                | `44ee8db` changed the chat link to `/lich-chup-cua-toi`. The detail route was a placeholder at `290e997`. Log in `57fe2cf`.                                                                                            |
+| 97  | S24 follow-up 2   | `0e68fd8` records the local port and file lock errors in the prompt and log. Git cannot verify the process restart. The Windows instructions in `7eb8efe` belong to follow-up 3.                                       |
+| 108 | U12               | `2878505` added four catalog tests. `9885cac` added six routes, filter validation and parameterized queries. Log in `65ff3cf`.                                                                                         |
+| 118 | H18               | `27d8d44` added the VNPay return page, protected image loading, build and backend notes. `ab132a8` filled in the commit reference.                                                                                     |
+| 143 | U16               | `71ae58b` enabled `--deny-warnings`. Running `npm run lint --prefix client` on its sources in Docker reproduced the three warnings and exit 1 recorded in `00de1e7`.                                                   |
+
+Kept: All ten entries. Nine have a corresponding change in the repository. The local repair in S24 follow-up 2 was explicitly logged as having no code change.
+Changed: No factual discrepancy requiring a correction surfaced in this sample. The team filled in the S8 and S13 manual notes in `d13c22c` and the U12 and H18 notes in `7912da9`.
+Rejected: Counting the S24 documentation fix as proof that the local processes stopped. Only the original session could establish that.
+By hand: Hiếu confirmed that for H18 he reviewed the two oxlint fixes, checked the rebuilt `client/dist/` and proofread sections 5, 6, 8 and 10 of `BACKEND.md`.

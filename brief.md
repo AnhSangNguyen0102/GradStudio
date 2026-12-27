@@ -269,3 +269,9 @@ Follow-up: Please append a dated correction to `AI-LOG.md` in accordance with th
 ## Prompt H24 — 2026-12-27 10:29
 
 Please complete task I-1 as described in `docs/pa5/PHAN-CONG.md`.
+
+## Prompt H25 — 2026-12-27 10:37
+
+Please complete the I-3 audit and flag any questions or findings that would benefit from my own review.
+
+Follow-up: I confirm that I personally completed the three review steps recorded in the H18 “By hand” entry.
