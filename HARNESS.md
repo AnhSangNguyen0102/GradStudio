@@ -41,3 +41,35 @@ The assistant passed `APP_NOW` directly to `new Date()` (`f462459`, Prompt U9). 
 Two branches reproduced R9. Sang checked [reminder status](server/test/07-reminders-timezone.test.js) under UTC and New York time (`63db162`) and fixed parsing in `eebf693`. Hiếu’s [SMTP test](server/test/07-reminders.test.js) in `d442401` received one message at 14:00 instead of zero (H20). Merge `ce8d7af` kept both tests and Hiếu’s fix from `9745359`. It applies `+07:00` to date-times without a zone and preserves explicit offsets.
 
 **Proposed rule.** Read offset-free `APP_NOW` date-times as studio time (UTC+7). Preserve explicit offsets and `Z`. Test reminder delivery with the server in UTC.
+
+## 6. Human gates
+
+### 6.1 Checking the ZIP before submission
+
+Sang checked the PA#4 package before handing it in ([Prompt S37](AI-LOG.md), `23f7daf`). He also added `/nop-bai/` to [.gitignore](.gitignore) in `ae29c41`. Zipping a folder directly can still include ignored files. Removing a credential from our local copy after submission would leave it in the copy we sent.
+
+For PA#5, Sang will prepare and submit the ZIP. Before submission, Hiếu will open the archive and use the [submission checklist](docs/pa5/PHAN-CONG.md#5-nộp-bài) to verify that it contains `.git` with the `final` tag, `client/dist` and the required evidence. He will also check that `server/.env`, `marking.env`, `nop-bai/`, uploaded photos and `node_modules` are absent.
+
+### 6.2 Changing the schema or clearing the database
+
+Huy configured the local PostgreSQL 17 database for the two seed runs in [Prompt U9](AI-LOG.md) (`f462459`). Sang approved the changes to the conversation and message constraints in S30 (`095a935`). The assistant ran tests and seeds against temporary databases, including Sang’s Docker instance in S28.
+
+Check that `DATABASE_URL` points to a disposable database before running either `npm run seed --prefix server` or `npm test --prefix server`. [The seed](server/src/db/seed.js) applies the schema and truncates tables including bookings, payments and users. [Tests also call it](server/test/02-catalog.test.js). Reseeding cannot recover the previous rows. In CI, Huy isolated the tests in a fresh PostgreSQL service with a `gradstudio_test` database (`10c9a2f`).
+
+### 6.3 Sending reminder emails
+
+Hiếu reviewed the local SMTP test (H16, `50bd33a`). In H20, Mailpit received one reminder at 17:00 and no duplicate on the second run. We have no record of sending reminders to real recipients.
+
+Before `npm run reminders --prefix server`, check the SMTP destination and the recipients of [due reminders](server/src/data/reminders.repo.js). [The example configuration](server/.env.example) points to `localhost:1025`. [The mailer](server/src/lib/mailer.js) sends to the customer address. Changing `SMTP_HOST` can route messages outside the test environment, and resetting the database cannot recall them.
+
+### 6.4 Confirming a VNPay payment
+
+Hiếu completed a sandbox checkout with an NCB test card and verified the return to GradStudio (H19, `ab132a8`). When he later tried the 30% deposit for GS-1021, he found the stalled return page described in section 5.4 (H21, fix `08ac007`).
+
+The [product rules](docs/rules/product.md) limit payments to the sandbox. Before entering test card details, verify that the checkout host is `sandbox.vnpayment.vn`. [The server configuration](server/src/config.js) defaults to that host, but [the payment URL builder](server/src/lib/vnpay.js) accepts a `VNP_URL` override.
+
+### 6.5 Registering the sandbox account and keeping keys out of Git
+
+Hiếu registered the VNPay sandbox account himself and kept the email containing the credentials (H26). He configured `VNP_TMN_CODE` and `VNP_HASH_SECRET` in his local `server/.env` (H19). Sang checked that `marking.env` stayed untracked (S34, `b8aef7f`).
+
+[CLAUDE.md](CLAUDE.md) forbids committing either file or any real secret. The repository includes [server/.env.example](server/.env.example) with placeholders for the merchant code and signing key.
