@@ -114,7 +114,7 @@ Start a new chat or send a booking request with shoot type, preferred date and t
 | --------------- | -------- | -------- | --------------------------------------------------------------------------------------- |
 | `serviceId`     | string   | yes      | Valid service ID from `02-catalog.md` (`srv-ky-yeu`, `srv-tot-nghiep`, `srv-chan-dung`) |
 | `shootType`     | string   | yes      | 2–100 characters (e.g. `"Tốt nghiệp cá nhân"`, `"Kỷ yếu lớp"`, `"Chân dung/CV"`)        |
-| `preferredDate` | string   | yes      | `"YYYY-MM-DD"`                                                                          |
+| `preferredDate` | string   | yes      | `"YYYY-MM-DD"`, a real date, today or later in studio time (UTC+7)                      |
 | `preferredTime` | string   | yes      | `"HH:MM"` 24-hour (`00:00`–`23:59`)                                                     |
 | `extraIds`      | string[] | no       | Default `[]`; max 10 IDs from `GET /api/extras` (e.g. `["ext-makeup"]`)                 |
 | `message`       | string   | yes      | Trimmed 1–1000 characters                                                               |
@@ -221,6 +221,39 @@ Content-Type: application/json
 ```
 
 ---
+
+#### 400 VALIDATION_ERROR (The preferred date has passed)
+
+A date in the right format that is before today in studio time gets its own message, not the format one.
+
+```http
+POST /api/conversations
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{
+  "serviceId": "srv-chan-dung",
+  "shootType": "Chân dung/CV",
+  "preferredDate": "2026-10-01",
+  "preferredTime": "10:00",
+  "message": "Mình muốn hỏi lịch chụp chân dung CV."
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Thông tin yêu cầu đặt lịch chưa hợp lệ",
+    "fields": {
+      "preferredDate": "Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi"
+    }
+  }
+}
+```
 
 ## `GET /api/conversations/{id}`
 
@@ -658,3 +691,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-12-01: Initial chat and booking-request contract — conversations, messages, proposals (740a8b9). Why: G3–G6.
+- 2026-12-27: `POST /api/conversations` refuses a `preferredDate` before today (studio time) with its own message. Why: `0004-03-21` was refused with a message about the format although the format is right (Prompt H22), and a customer cannot book a day that has passed.
