@@ -1,21 +1,22 @@
 // Validation shared by 03-chat (proposals), 04-schedule (clash check) and 05-bookings:
 // a date and 1–5 time segments, each with a staff member and (for a shoot) a room.
 
-const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 export const ID_RE = /^[A-Za-z0-9-]{2,64}$/;
 const SEGMENT_TYPES = new Set(['MAKEUP', 'SHOOT']);
 
 export function isValidDate(value) {
   if (typeof value !== 'string') return false;
-  const m = DATE_RE.exec(value);
-  if (!m) return false;
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return (
-    d.getUTCFullYear() === Number(m[1]) &&
-    d.getUTCMonth() === Number(m[2]) - 1 &&
-    d.getUTCDate() === Number(m[3])
-  );
+  if (!DATE_RE.test(value)) return false;
+  // Parsed as text: Date.UTC() would read the years 0-99 as 1900-1999.
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+// The day in the studio (UTC+7) at an instant, as YYYY-MM-DD.
+export function studioDate(instant) {
+  return new Date(instant.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 export function isValidTime(value) {
