@@ -73,3 +73,11 @@ The [product rules](docs/rules/product.md) limit payments to the sandbox. Before
 Hiếu registered the VNPay sandbox account himself and kept the email containing the credentials (H26). He configured `VNP_TMN_CODE` and `VNP_HASH_SECRET` in his local `server/.env` (H19). Sang checked that `marking.env` stayed untracked (S34, `b8aef7f`).
 
 [CLAUDE.md](CLAUDE.md) forbids committing either file or any real secret. The repository includes [server/.env.example](server/.env.example) with placeholders for the merchant code and signing key.
+
+### 6.6 Decisions we kept for human review
+
+**Sang reviewed the routing plan before coding.** In [PA#3 S9](docs/pa3/brief.md#prompt-s9--2026-12-02-1033), Sang asked the assistant to wait for approval. He rejected a shared `/bookings/:id` page because three teammates would have to edit the same file. He chose separate customer, staff and admin pages so each person could work independently. The S9 **Rejected** entry records the decision (`8c13e7d`), and `c0ed032` shows the routes.
+
+**Huy checked whether staff could distinguish the filters.** On the staff jobs screen, “Tất cả” and “Chờ thực hiện” ran together like one label. Huy spotted this in the browser, shared a screenshot and checked the result after the assistant restored the shared styles in `base.css` (`4668b11`). The **By hand** entry for [U3, follow-up 3](AI-LOG.md#2026-12-02--prompt-u3-follow-up-3--g8g9--restore-shared-filter-tab-and-status-styles-in-basecss) records his review.
+
+**Hiếu decided when a change was ready to push.** His practice was to finish the change, run the app and test it locally before sharing it. He avoided pushing directly to a teammate’s working branch so he would not interrupt their work. In H8 he tried the chat and booking screens himself (`0003603`). When the chat changes conflicted, he asked the assistant to resolve them locally, reviewed its summary and kept `git push` for himself. The **Rejected** line in [H9](AI-LOG.md#2026-12-02--prompt-h9--g3-g6--merge-origindev-pr-20-and-resolve-conflicts) records that limit (`11258c1`).
