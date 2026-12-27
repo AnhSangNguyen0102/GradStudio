@@ -281,3 +281,9 @@ Follow-up: I confirm that I personally completed the three review steps recorded
 Please draft the Human gates section for task I-4. I will review it afterwards.
 
 Follow-up: I registered the VNPay sandbox account myself and kept the email containing the credentials. I also tested the payment flow personally. That is how I found the problem that led to the payment return fix.
+
+## Prompt H27 — 2026-12-27 14:21
+
+Please complete task I-5 by documenting a decision we kept for human review, the reason for that decision and the corresponding AI log entry.
+
+Follow-up: Assess whether the example captures why I kept the push decision. I wanted to finish and test the work before sharing it, without disrupting teammates. Include concrete examples of Huy’s and Sang’s reviews as well.

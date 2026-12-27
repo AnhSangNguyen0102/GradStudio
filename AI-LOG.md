@@ -1563,3 +1563,14 @@ Kept: Documented submission checks, database resets, reminder delivery, sandbox 
 Changed: Comparing S37 with the PA#5 checklist clarified which review had already taken place. Section 6.1 records the PA#4 review and describes the PA#5 ZIP check as planned.
 Rejected: Treating the default VNPay host as an enforced restriction. `server/src/config.js` accepts a `VNP_URL` override.
 By hand: Hiếu confirmed that he registered the sandbox account, kept the credential email and personally tested checkout. His deposit test exposed the return-page issue in H21.
+
+### 2026-12-27 — Prompt H27 — PA#5 I-5 — Document the team’s manual reviews
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain the decisions Sang, Huy and Hiếu kept for human review. See Prompt H27 in `brief.md`.
+Commits: Section 6.6 and a separate prompt and log update on `chore/pa5-i5-manual-review`, starting from `75a04ed`.
+Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the router in `c0ed032`. Checked Huy’s U3 follow-up 3 against the CSS in `4668b11` and his manual review note in `d13c22c`. Verified Hiếu’s browser review in H8 (`0003603`) and his instruction to leave the push to him in H9 (`11258c1`). `git diff 75a04ed -- docs/api server/test mock` was empty.
+Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
+Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
+Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
+By hand: (person to fill in)
