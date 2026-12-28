@@ -1525,3 +1525,14 @@ Kept: All four factual corrections in `HARNESS.md` section 2; honest note that `
 Changed: Huy's review caught that `oxlint@1.90.0` and `vite@8.3.6` came from `^` ranges in `client/package.json` instead of `client/package-lock.json` (`1.93.0`, `8.3.8`), `client/.oxlintrc.json` was omitted from the `0dc00e0` note, `endOfLine: "lf"` was added in `4e970ed` (2026-12-02) rather than `feac88b`, and `Client build` needed to be distinguished as an extra check alongside the three rubric-required gates that all failed on CI. Fixed in `39960dd`.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-28 — Prompt U20 — PA#5 H-7, H-8 — Write HARNESS.md sections 3 and 7
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 3 (_How to run them_) and draft section 7 (_What we would change_) as separate commits; full text in brief.md Prompt U20.
+Commits: 45ca699 (H-7: section 3), 91ba70d (H-8: section 7 draft), plus the commit that adds this entry
+Checks run: `git remote get-url origin`: `https://github.com/AnhSangNguyen0102/GradStudio`; `git cat-file -t` on all 9 commits cited in section 7 (`e72f08b`, `fe892d0`, `8f4b041`, `10c9a2f`, `a5d2c33`, `71ae58b`, `38e8674`, `530e97f`, `eebf693`): all exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 042d876 -- docs/api server/test mock`: empty.
+Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `server/.env.example` variable notes, the exact 4 gate commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, and the GitHub Actions link; Section 7 (_What we would change_) single-paragraph draft grounded in verified GradStudio history, ready for Sang and Hiếu to review.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)

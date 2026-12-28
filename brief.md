@@ -273,3 +273,7 @@ Gate Client build chưa từng đỏ trên CI:
 Rubric ghi "For every gate, The gates names a run or commit where it went red". Ghi thẳng "Has not gone red on CI yet" là trung thực (rất tốt, tuyệt đối không bịa), nhưng nên thêm 1 câu ngắn phân biệt: 3 gate bắt buộc của rubric (Formatter, Linter, Tests) đều đã đỏ thật trên CI, còn Client build là bước kiểm tra đóng gói bổ sung (các lỗi cú pháp đã bị linter/build cục bộ chặn trước khi push).
 Rủi ro nhánh chưa merge với S-5 (36d9c11, 6bd08df, c820331):
 3 commit đỏ → xanh của gate Server tests hiện nằm trên nhánh origin/fix/pa5-preferred-date của Sang, chưa merge vào dev. Nhớ nhắc Sang merge nhánh đó vào dev → main trước khi gắn tag final.
+
+## Prompt U20 — 2026-12-28 12:20
+
+làm tiếp H-7 (## 3. How to run them) và H-8 (## 7. What we would change) luôn
