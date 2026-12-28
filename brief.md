@@ -292,15 +292,23 @@ Follow-up: Assess whether the example captures why I kept the push decision. I w
 
 Làm S-5
 
+_Context (added later, not part of the prompt): S-5 in `docs/pa5/PHAN-CONG.md`, the `0004-03-21` date error Hiếu found in H22. The assistant had proposed refusing past dates with their own message._
+
 ## Prompt S40 — 2026-12-28 15:19
 
 Tôi vừa merged xong PR40, 41 tiến hành các công việc còn thiếu ("Không ghi log câu này)
 
+_Context (added later, not part of the prompt): the work left for Sang was S-4 (rules from the incidents) and S-6 (HARNESS.md sections 1 and 4)._
+
 Follow-up: Làm đi
+
+_Context (added later, not part of the prompt): yes to removing `overflow-x: clip` from the home page, rebuilding `client/dist` and logging S-4 and S-6._
 
 ## Prompt S41 — 2026-12-28 16:01
 
 Sửa README đi
+
+_Context (added later, not part of the prompt): the assistant had listed what README.md lacked: new folders, gate commands, current roles._
 
 Follow-up: Tôi tưởng readme bên ngoài là tổng quan toàn bộ project chứ(không ghi log)
 
@@ -311,3 +319,5 @@ Follow-up: Tôi tưởng readme bên ngoài là tổng quan toàn bộ project c
 Follow-up: Ghi bổ sung
 
 Follow-up: sửa lại cho hợp lý thay vì điền bổ sung bằng promt mới
+
+Follow-up: Khôi phục và push
