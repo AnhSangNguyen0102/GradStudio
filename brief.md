@@ -257,3 +257,7 @@ làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
 làm S-3 (rút gọn CLAUDE.md)
 
 Follow-up: Push nhánh
+
+## Prompt U18 — 2026-12-28 12:03
+
+Viết HARNESS.md mục 2 (The gates) — bảng từng gate, commit thêm, lần đỏ (run #62 ab132a8 → 07507e3, run #12 636c778 → 500693f, cùng lần đỏ H-4 → H-5) và khai rõ 2 chỗ nới lint trong fe892d0.

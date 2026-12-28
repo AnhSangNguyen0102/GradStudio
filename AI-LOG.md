@@ -1503,3 +1503,14 @@ Changed: (1) The first version lost three facts with the PA#4 deliverables (only
 Rejected: none
 Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
 By hand: (person to fill in)
+
+### 2026-12-28 — Prompt U18 — PA#5 H-6 — Write HARNESS.md section 2 (The gates)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 2 (_The gates_) with the per-gate table, adding commits, red runs (`#12` `636c778` → `500693f`, `#62` `ab132a8` → `07507e3`, H-4 → H-5, and S-5), and full disclosure of both lint/CI relaxations in `fe892d0`; full text in brief.md Prompt U18.
+Commits: f954390 (`HARNESS.md` section 2), plus the commit that adds this entry; branch `docs/pa5-harness-huy` from `dev` at e0363c7
+Checks run: `git log` on `.github/workflows/ci.yml`, `eslint.config.js`, `.prettierrc`, `package.json`, `client/package.json`, `server/package.json`, and `git show fe892d0`: verified exact dates and diffs; GitHub Actions API query: verified run numbers `#12` (`636c778`), `#62` (`ab132a8`), `#73`/`#74` (`00de1e7` red lint) → `#75`/`#76` (`05b2e17` green), and `#82` (`36d9c11` red server test) → `#83`/`#84` (`c820331` green); `git cat-file -t` on all 27 commit hashes cited in `HARNESS.md`: all 27 exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff e0363c7 -- docs/api server/test mock`: empty.
+Kept: `HARNESS.md` section 2 (_The gates_) with the 4-gate table (Formatter, Linter, Server tests, Client build), exact commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, honest note that Client build has not yet failed in CI, and explicit disclosure of `8f4b041`, both changes in `fe892d0` (`ignoreRestSiblings: true` / `^_` patterns and temporarily dropping `server/` during PA#3 before restoring it in `10c9a2f` and `a5d2c33`), and `0dc00e0`.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
