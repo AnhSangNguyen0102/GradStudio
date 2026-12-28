@@ -108,7 +108,6 @@
 /* Hero */
 .page-home .hp-hero {
   padding: var(--space-48) 0;
-  overflow-x: clip;
 }
 
 .page-home .hp-hero__grid {
