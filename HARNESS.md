@@ -81,3 +81,7 @@ npm run build --prefix client
 ### CI Actions page
 
 [GitHub Actions — GradStudio](https://github.com/AnhSangNguyen0102/GradStudio/actions)
+
+## 7. What we would change
+
+On our next project, the first gate we would set up is CI running the full test suite and strict linting (`--deny-warnings`) on every branch push from day one. In GradStudio, CI initially triggered on `push` only for `dev` and `main` (`e72f08b`), dropped `server/` from ESLint and CI during PA#3 (`fe892d0`), and let `oxlint` warnings pass silently until PA#5 (`8f4b041`, `10c9a2f`, `a5d2c33`, `71ae58b`). Because of that, feature branches only received automatic formatting checks on CI while three `react(set-state-in-effect)` warnings sat unnoticed across PA#3–PA#4 (`38e8674`), and backend bugs such as the R4 concurrency race (`530e97f`) and the UTC `APP_NOW` reminder bug (`eebf693`) surfaced only when someone ran tests manually or during a container audit. Running both tests and zero-warning linting automatically on every push from the very first commit catches assistant mistakes on the exact commit that introduces them instead of letting them compound across milestones.
