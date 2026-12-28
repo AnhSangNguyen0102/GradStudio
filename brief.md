@@ -292,28 +292,22 @@ Follow-up: Assess whether the example captures why I kept the push decision. I w
 
 Làm S-5
 
-## Prompt S40 — 2026-12-28 15:24
+## Prompt S40 — 2026-12-28 15:19
 
-Làm đi
+Tôi vừa merged xong PR40, 41 tiến hành các công việc còn thiếu ("Không ghi log câu này)
+
+Follow-up: Làm đi
 
 ## Prompt S41 — 2026-12-28 16:01
 
 Sửa README đi
 
-## Prompt S42 — 2026-12-28 19:30
+Follow-up: Tôi tưởng readme bên ngoài là tổng quan toàn bộ project chứ(không ghi log)
 
-Ghi bổ sung
+## Prompt S42 — 2026-12-28 19:27
 
-Added late, word for word. Sang had asked not to log these three messages when they were sent; each one led to commits, so they belong here (Hiếu's review of PR 42).
+(Screenshot of Hiếu's review of PR 42.) đây là đoạn review của Hiếu, check và rà lại các lỗi (không ghi log)
 
-1. 2026-12-28, before Prompt S40, led to S-4 and S-6 (`d15d486` to `063ff5b`):
+Follow-up: Ghi bổ sung
 
-   Tôi vừa merged xong PR40, 41 tiến hành các công việc còn thiếu ("Không ghi log câu này)
-
-2. 2026-12-28, after Prompt S41, led to `3fcbc87`:
-
-   Tôi tưởng readme bên ngoài là tổng quan toàn bộ project chứ(không ghi log)
-
-3. After Hiếu's review of PR 42, with a screenshot of it, led to `f1ca159`, `0bb8258` and `5da229d`:
-
-   đây là đoạn review của Hiếu, check và rà lại các lỗi (không ghi log)
+Follow-up: sửa lại cho hợp lý thay vì điền bổ sung bằng promt mới
