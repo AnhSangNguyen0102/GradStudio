@@ -291,3 +291,7 @@ Follow-up: Assess whether the example captures why I kept the push decision. I w
 ## Prompt S39 — 2026-12-27 16:03
 
 Làm S-5
+
+## Prompt S40 — 2026-12-28 15:24
+
+Làm đi

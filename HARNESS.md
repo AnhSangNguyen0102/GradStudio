@@ -1,5 +1,34 @@
 # GradStudio harness
 
+## 1. Team
+
+| Full name         | Student ID | Parts of GradStudio                                                                                                                                                                                                                                                                       |
+| ----------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lê Hoàng Hiếu     | 24120048   | PA#2: Screen 2, chat advice and clash handling. PA#3: contracts 03–05 and their mock data, screens G3–G6 and G10. PA#4: payments, reminders, jobs and photos (06–09), rules R4–R6, R8 and R9, uploads (S5), the VNPay sandbox account. PA#5: sections 5 and 6 of this file, the log audit |
+| Lê Nguyễn Gia Huy | 24120061   | PA#2: Screen 3, my bookings. PA#3: contracts 06–09, the mock server, screens G7–G9. PA#4: server foundation, database schema and seed, sign-in and JWT, catalogue and accounts (01, 02, 10), S1–S3. PA#5: the gates and CI                                                                |
+| Nguyễn Anh Sang   | 24120131   | PA#2: repository, Screen 1, shared CSS. PA#3: contracts 01, 02 and 10, design system, screens G1, G2 and G11. PA#4: chat, clash check and bookings (03–05), rules R1–R3 and R7, the story seed, packaging. PA#5: the rules file, sections 1 and 4 of this file, the preferred-date fix    |
+
+## 4. Rules file timeline
+
+The rules file is [CLAUDE.md](CLAUDE.md). `git log --follow -p -- CLAUDE.md` shows every change below.
+
+| Date       | Commit    | Change                                                                                                                                                                | What made us change it                                                                                                                      |
+| ---------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-10 | `b026d21` | First version in the repository, 76 lines for PA#2: static HTML and CSS only, sample story, status names, “Forbidden” list, log protocol                              | Team decision: write the rules before the first page (`AI-LOG.md`, 2026-11-07 “Static setup: rules, checks, templates”)                     |
+| 2026-11-11 | `965ecfd` | Added four lines: breakpoints and no fixed widths, spacing scale, never hide overflow, 44 px buttons and 16 px text                                                   | Incident 5.1: the final responsive pass found the page 370 px wide on a 360 px screen                                                       |
+| 2026-11-11 | `2fc3da2` | Changed the “Check” line: `run_checks.py` takes screenshots only with `--screenshots`                                                                                 | The script had been overwriting the screenshots taken for hand-in (`AI-LOG.md`, 2026-11-11 “Check script no longer overwrites screenshots”) |
+| 2026-11-11 | `4a86f31` | Added: keep the long sample name “Tôn Nữ Hoàng Bảo Ngọc…” and let it wrap at every width                                                                              | Review of the self-assessment (`AI-LOG.md`, 2026-11-11 “Re-score the self-assessment after the last fixes”)                                 |
+| 2026-11-14 | `3e993c7` | Replaced the file for a React client and an API: Express, Prisma, Supabase, contract first, security and business rules. The overflow rule of `965ecfd` was lost here | Team decision: PA#2 was handed in and the stack changed (`AI-LOG.md`, 2026-11-14 “Replace CLAUDE.md for React + API phase”)                 |
+| 2026-11-14 | `feac88b` | Blank lines only, added in the commit that created the client and server folders                                                                                      | No rule changed                                                                                                                             |
+| 2026-11-30 | `0dc672f` | Rewrote the file for PA#3: React, contract and mock; removed Prisma and Supabase; added the NEVER list, “How done is checked” and the `brief.md` protocol             | Audit against the PA#3 rubric (Prompts S0 and S1)                                                                                           |
+| 2026-11-30 | `bfed233` | Changed three lines: `fields` instead of `details` in the error shape, numbered contract files, a preview command that works                                          | Incident 5.2 (Prompt S2)                                                                                                                    |
+| 2026-12-16 | `7cbb00c` | Changed for PA#4: Express and PostgreSQL, tests first, and eight NEVER lines on secrets, CORS, SQL, tests, roles, error messages, amounts and uploads                 | Huy read the PA#4 rubric while setting up the server (Prompt U6)                                                                            |
+| 2026-12-26 | `e88cb63` | Cut from 2466 to 600 words; the long sections moved to `docs/rules/` in `17063d5`; the PA#4 deliverables removed                                                      | Team decision, S-3 in `docs/pa5/PHAN-CONG.md`: too long to read in two minutes (Prompt S38)                                                 |
+| 2026-12-28 | `d15d486` | Added: never hide sideways overflow, fix the element that sticks out                                                                                                  | Incident 5.1; the rule had been lost in `3e993c7`                                                                                           |
+| 2026-12-28 | `a5881f5` | Added: lock staff and rooms, check and write in one transaction, test concurrent requests                                                                             | Incident 5.3                                                                                                                                |
+| 2026-12-28 | `55aff01` | Added: test every effect that sends a POST under React StrictMode                                                                                                     | Incident 5.4                                                                                                                                |
+| 2026-12-28 | `af4baff` | Added: a time without an offset is studio time (UTC+7)                                                                                                                | Incident 5.5                                                                                                                                |
+
 ## 5. Self-review
 
 ### 5.1 PA#2 — A 360 px screen needed 370 px
@@ -8,7 +37,7 @@ We asked for a sticky header. The assistant changed the body to `overflow-x: cli
 
 `run_checks.py` measured a `scrollWidth` of 370 px at 360 px and flagged the sticky header on all three pages. The 11 November “Final responsive pass” in [AI-LOG.md](AI-LOG.md) records both failures. In `1996755` we removed the clipping, let the header scroll, gave the input `min-width: 0` and moved the stickers inside the card on phones.
 
-**Rule to restore.** Fix the element that overflows. Never mask it with `overflow-x: hidden` or `clip` on the page or a wrapper. We added this rule in `965ecfd` and lost it when we replaced `CLAUDE.md` in `3e993c7`.
+**Rule restored in `d15d486`.** Fix the element that overflows. Never mask it with `overflow-x: hidden` or `clip` on the page or a wrapper. We added this rule in `965ecfd` and lost it when we replaced `CLAUDE.md` in `3e993c7`.
 
 ### 5.2 PA#3 — The rules gave the assistant the wrong API contract
 
@@ -24,7 +53,7 @@ The [R4 concurrency test](server/test/06-payments-concurrent.test.js) in `fb5777
 
 **Fix.** In `530e97f` we locked `busy_blocks` in `SHARE ROW EXCLUSIVE` mode before checking availability inside the transaction.
 
-**Proposed rule.** Lock shared resources before checking and reserving them in one transaction. Test concurrent requests for the same staff and room.
+**Rule added in `a5881f5`.** Lock shared resources before checking and reserving them in one transaction. Test concurrent requests for the same staff and room.
 
 ### 5.4 PA#4 — VNPay verification succeeded but the page kept loading
 
@@ -32,7 +61,7 @@ Hiếu paid the 30% deposit for GS-1021. The booking showed “Đã đặt lịc
 
 We kept the browser check as a [regression test](client/test/payment-return.test.mjs) in `e57ac19`. Seven of nine cases failed against the original component in StrictMode. In `08ac007` we shared the verification promise so the active effect could handle the result. H21 records all nine cases passing in both dev and preview with simulated responses.
 
-**Proposed rule.** Test payment effects under StrictMode. For each valid return, verify one POST and a redirect or visible error after replay.
+**Rule added in `55aff01`.** Test payment effects under StrictMode. For each valid return, verify one POST and a redirect or visible error after replay.
 
 ### 5.5 PA#4 — A 17:00 reminder went out at 14:00
 
@@ -40,7 +69,7 @@ The assistant passed `APP_NOW` directly to `new Date()` (`f462459`, Prompt U9). 
 
 Two branches reproduced R9. Sang checked [reminder status](server/test/07-reminders-timezone.test.js) under UTC and New York time (`63db162`) and fixed parsing in `eebf693`. Hiếu’s [SMTP test](server/test/07-reminders.test.js) in `d442401` received one message at 14:00 instead of zero (H20). Merge `ce8d7af` kept both tests and Hiếu’s fix from `9745359`. It applies `+07:00` to date-times without a zone and preserves explicit offsets.
 
-**Proposed rule.** Read offset-free `APP_NOW` date-times as studio time (UTC+7). Preserve explicit offsets and `Z`. Test reminder delivery with the server in UTC.
+**Rule added in `af4baff`.** Read offset-free `APP_NOW` date-times as studio time (UTC+7). Preserve explicit offsets and `Z`. Test reminder delivery with the server in UTC.
 
 ## 6. Human gates
 

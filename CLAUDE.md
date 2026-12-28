@@ -52,5 +52,9 @@ Install with `npm ci`, `npm ci --prefix client` and `npm ci --ignore-scripts --p
 - Never write packages, prices, bookings, staff or names into components: they come from the API.
 - Never ship a data screen without loading, error with Retry, and empty states.
 - Never use an absolute API URL in client code: only `/api/...`.
+- Never hide sideways overflow with `overflow-x: hidden` or `clip` on the page or a wrapper: fix the element that sticks out.
+- Never reserve staff or a room without a lock: lock, check and write in one transaction, and test concurrent requests for the same slot.
+- Never ship an effect that sends a POST without testing it under React StrictMode: one POST, then a result or an error on screen.
+- Never read a time without an offset in the machine's time zone: it is studio time (UTC+7). Test time rules with the server in UTC.
 - Never add demo controls such as role switchers or "simulate" buttons.
 - Never add an npm dependency without asking the team.

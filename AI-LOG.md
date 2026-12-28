@@ -1585,3 +1585,25 @@ Kept: only `preferredDate` of `POST /api/conversations` is compared with today, 
 Changed: The new rule would have made the suite depend on the real date (its bookings are in October 2026) whenever `APP_NOW` is not set, found on reading the test dates before writing the rule; `server/vitest.config.js` now fixes `APP_NOW` for the tests.
 Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
 By hand: (person to fill in)
+
+### 2026-12-28 — Prompt S40 — PA#5 S-4, S-6 — G1 — Rules from four incidents, HARNESS.md sections 1 and 4, home page clip
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Go ahead with removing the `overflow-x: clip` of the home page, rebuilding `client/dist` and logging it together with S-4 and S-6 of `docs/pa5/PHAN-CONG.md`, done just before in the same session; see brief.md Prompt S40. Sang asked not to log the message that started S-4 and S-6, so it is not in brief.md.
+Commits: d15d486, a5881f5, 55aff01, af4baff (S-4, one rule each), a7ceb02 (HARNESS.md section 5 points at them), 063ff5b (S-6, sections 1 and 4), 381038d (home page and build), plus the commit that adds this entry; branch `docs/pa5-rules-timeline` from `dev` at cd0da00
+Checks run: the 14 commits of the section 4 table equal `git log --follow -- CLAUDE.md`, and each date equals the commit's; `wc -w CLAUDE.md`: 698; home page of the new build with the mock API: `scrollWidth` equals `clientWidth` at 360, 768, 1024 and 1280 px with the hero's `overflow-x` at `visible`; the new build differs from the old one only in that CSS rule and the file names; `npm run lint`, `npm run format:check`: exit 0; CI run 88 on 063ff5b: green; `git diff cd0da00 -- docs/api server mock`: empty.
+Kept: the four rules proposed by Hiếu in section 5, shortened for CLAUDE.md; section 1 follows the team tables of PA#2–PA#4 and the PA#5 task split.
+Changed: (1) `grep overflow` over `client/src`, run for the restored rule, found `overflow-x: clip` on `.page-home .hp-hero`, added in 2172e2b; removed. (2) The first draft of section 4 said Huy read the PA#4 rubric before the first line of server code, which the history does not show; reworded on re-reading.
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-28 — PA#5 S-2 — none — Branch protection on main and dev
+
+Tool: none for the settings. Claude Code (Claude Opus 5.6) explained the steps, read the result back and wrote this entry.
+Asked for: S-2 of `docs/pa5/PHAN-CONG.md`: nobody, the assistant included, changes `main` or `dev` without a pull request and a green CI.
+Commits: the commit that adds this entry; the settings are on GitHub, not in the repository
+Checks run: public GitHub API, before: `protected: false` on both branches; after: `protected: true` on both, required status check `check` enforced for everyone, administrators included. On `dev`, two rulesets also require a pull request with one approval and block deletion and force pushes. The API does not show the approval setting of `main`: Sang read it on the settings page. Not tested: a direct push, or merging a pull request without an approval.
+Kept: merge commits stay allowed, so the history of each branch is kept.
+Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
+Rejected: "Require linear history", because it forbids merge commits.
+By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
