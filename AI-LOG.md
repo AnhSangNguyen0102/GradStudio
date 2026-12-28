@@ -1503,3 +1503,74 @@ Changed: (1) The first version lost three facts with the PA#4 deliverables (only
 Rejected: none
 Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
 By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H23 — PA#5 I-2 — Correction to earlier log entries
+
+**2026-12-27 — Correction.** On 2026-12-17, `4630d24` edited eight lines in earlier entries. Seven changes added backticks so Markdown would display HTML tags and a command containing `<file>` literally. The eighth replaced `(to be committed by Hiếu after review)` in Prompt H13 with `0ed018f`, the commit that installed `multer` and `nodemailer`.
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain Hiếu’s PA#5 tasks and add the I-2 correction. See Prompt H23 in `brief.md`.
+Commits: This entry and its prompt. The earlier commits reviewed were `4630d24` and `0ed018f`.
+Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showed the formatting edits and the H13 reference change. `git show --stat 0ed018f` confirmed the server dependency commit.
+Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
+Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
+Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
+By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Complete I-1 in `docs/pa5/PHAN-CONG.md`. See Prompt H24 in `brief.md`.
+Commits: Section 5 of `HARNESS.md` and a separate prompt and log update on `chore/pa5-i1-self-review`, starting from `bc7fa93`.
+Checks run: Inspected the changes and merge notes with `git show`. All 18 cited commits are ancestors of the starting revision, all six local links resolve and all eight prompt IDs appear in this log. `git diff 9745359 HEAD -- server/src/config.js` and `git diff bc7fa93 -- docs/api server/test mock` were empty. Historical test results come from the cited entries. No application tests were rerun for this documentation change.
+Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
+Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
+Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
+By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Audit ten randomly selected entries and flag anything Hiếu should verify personally. See Prompt H25 in `brief.md`.
+Commits: This entry and its prompt on `chore/pa5-i3-log-audit`, based on `aafeada`.
+Checks run: Numbered the 147 dated entries at `aafeada` from 1 in file order and took the ten lowest SHA-256 hashes of `aafeada:<number>`. All ten headings and dates matched their original log commits. Checked the diffs, file contents and later edits listed below.
+
+| No. | Entry             | Evidence in Git                                                                                                                                                                                                        |
+| --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 41  | DevTools captures | `1ebb5fb` replaced nine PNGs. Their widths were 720, 1536 and 2560 px for each page. `ea3b799` updated the report and log.                                                                                             |
+| 46  | Screen 3 title    | `4c16782` added `flex-wrap: wrap` to the booking header. `86a93d4` added three accessibility screenshots and recorded 66 passing checks.                                                                               |
+| 49  | First CI workflow | `e72f08b` added the workflow and the entry together. Git cannot verify the source copy in Downloads.                                                                                                                   |
+| 71  | S8                | `d0a176c` through `d1b07f6` cover the proxy, ignores, mock, status decision, LF settings, demo accounts and log. `0dc00e0` excluded build output from checks. `0b3277c` updated S8 in place to include that follow-up. |
+| 80  | S13               | `a54d764` removed the home page extras request and replaced the absolute frame with `.sample-polaroid`. `b7edf1e` rebuilt the client and logged the change.                                                            |
+| 87  | H7                | `44ee8db` changed the chat link to `/lich-chup-cua-toi`. The detail route was a placeholder at `290e997`. Log in `57fe2cf`.                                                                                            |
+| 97  | S24 follow-up 2   | `0e68fd8` records the local port and file lock errors in the prompt and log. Git cannot verify the process restart. The Windows instructions in `7eb8efe` belong to follow-up 3.                                       |
+| 108 | U12               | `2878505` added four catalog tests. `9885cac` added six routes, filter validation and parameterized queries. Log in `65ff3cf`.                                                                                         |
+| 118 | H18               | `27d8d44` added the VNPay return page, protected image loading, build and backend notes. `ab132a8` filled in the commit reference.                                                                                     |
+| 143 | U16               | `71ae58b` enabled `--deny-warnings`. Running `npm run lint --prefix client` on its sources in Docker reproduced the three warnings and exit 1 recorded in `00de1e7`.                                                   |
+
+Kept: All ten entries. Nine have a corresponding change in the repository. The local repair in S24 follow-up 2 was explicitly logged as having no code change.
+Changed: No factual discrepancy requiring a correction surfaced in this sample. The team filled in the S8 and S13 manual notes in `d13c22c` and the U12 and H18 notes in `7912da9`.
+Rejected: Counting the S24 documentation fix as proof that the local processes stopped. Only the original session could establish that.
+By hand: Hiếu confirmed that for H18 he reviewed the two oxlint fixes, checked the rebuilt `client/dist/` and proofread sections 5, 6, 8 and 10 of `BACKEND.md`.
+
+### 2026-12-27 — Prompt H26 — PA#5 I-4 — Document who controls release, data and external actions
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Draft section 6 of `HARNESS.md` for Hiếu to review. See Prompt H26 in `brief.md`.
+Commits: Section 6 and a separate prompt and log update on `chore/pa5-i4-human-gates`, starting from `c4e770d`.
+Checks run: Verified Sang’s PA#4 package review in `23f7daf` and the `/nop-bai/` ignore rule in `ae29c41`. Checked the seed, CI database, SMTP transport and VNPay URL against the cited records. `git check-ignore -v` matched `server/.env` and `marking.env`. A full-history filename search across local refs found neither file. `git diff c4e770d -- docs/api server/test mock` was empty.
+Kept: Documented submission checks, database resets, reminder delivery, sandbox payments and credential handling.
+Changed: Comparing S37 with the PA#5 checklist clarified which review had already taken place. Section 6.1 records the PA#4 review and describes the PA#5 ZIP check as planned.
+Rejected: Treating the default VNPay host as an enforced restriction. `server/src/config.js` accepts a `VNP_URL` override.
+By hand: Hiếu confirmed that he registered the sandbox account, kept the credential email and personally tested checkout. His deposit test exposed the return-page issue in H21.
+
+### 2026-12-27 — Prompt H27 — PA#5 I-5 — Document the team’s manual reviews
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain the decisions Sang, Huy and Hiếu kept for human review. See Prompt H27 in `brief.md`.
+Commits: Section 6.6 and a separate prompt and log update on `chore/pa5-i5-manual-review`, starting from `75a04ed`.
+Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the router in `c0ed032`. Checked Huy’s U3 follow-up 3 against the CSS in `4668b11` and his manual review note in `d13c22c`. Verified Hiếu’s browser review in H8 (`0003603`) and his instruction to leave the push to him in H9 (`11258c1`). `git diff 75a04ed -- docs/api server/test mock` was empty.
+Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
+Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
+Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
+By hand: (person to fill in)

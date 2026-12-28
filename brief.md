@@ -257,3 +257,33 @@ làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
 làm S-3 (rút gọn CLAUDE.md)
 
 Follow-up: Push nhánh
+
+## Prompt H23 — 2026-12-27 10:22
+
+Please review `docs/pa5/PHAN-CONG.md` and summarize my responsibilities for PA#5.
+
+Follow-up: Please explain what task I-2 requires and why the earlier changes to `AI-LOG.md` warrant a correction.
+
+Follow-up: Please append a dated correction to `AI-LOG.md` in accordance with the PA#5 rubric, preserving all existing entries.
+
+## Prompt H24 — 2026-12-27 10:29
+
+Please complete task I-1 as described in `docs/pa5/PHAN-CONG.md`.
+
+## Prompt H25 — 2026-12-27 10:37
+
+Please complete the I-3 audit and flag any questions or findings that would benefit from my own review.
+
+Follow-up: I confirm that I personally completed the three review steps recorded in the H18 “By hand” entry.
+
+## Prompt H26 — 2026-12-27 10:48
+
+Please draft the Human gates section for task I-4. I will review it afterwards.
+
+Follow-up: I registered the VNPay sandbox account myself and kept the email containing the credentials. I also tested the payment flow personally. That is how I found the problem that led to the payment return fix.
+
+## Prompt H27 — 2026-12-27 14:21
+
+Please complete task I-5 by documenting a decision we kept for human review, the reason for that decision and the corresponding AI log entry.
+
+Follow-up: Assess whether the example captures why I kept the push decision. I wanted to finish and test the work before sharing it, without disrupting teammates. Include concrete examples of Huy’s and Sang’s reviews as well.
