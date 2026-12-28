@@ -54,5 +54,6 @@ Install with `npm ci`, `npm ci --prefix client` and `npm ci --ignore-scripts --p
 - Never use an absolute API URL in client code: only `/api/...`.
 - Never hide sideways overflow with `overflow-x: hidden` or `clip` on the page or a wrapper: fix the element that sticks out.
 - Never reserve staff or a room without a lock: lock, check and write in one transaction, and test concurrent requests for the same slot.
+- Never ship an effect that sends a POST without testing it under React StrictMode: one POST, then a result or an error on screen.
 - Never add demo controls such as role switchers or "simulate" buttons.
 - Never add an npm dependency without asking the team.
