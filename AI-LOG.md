@@ -1618,3 +1618,16 @@ Kept: introduction and example story.
 Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
 Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
 By hand: (person to fill in)
+
+### 2026-12-28 — Prompt S42 — PA#5 S-3, S-4, S-6 — Correction: three requests that were not logged
+
+**2026-12-28 — Correction.** The S40 entry says that the message that started S-4 and S-6 is not in brief.md. That broke `docs/rules/workflow.md`, which asks for every task word for word. The message is now in brief.md under Prompt S42, with two later ones that also changed the repository. The S40 and S41 entries stay as they were written.
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Add the missing log of three requests; full text in brief.md Prompt S42.
+Commits: 3fcbc87 (README.md as an overview of the project), f1ca159 and 0bb8258 (CLAUDE.md under 600 words, details in `docs/rules/engineering.md`), 5da229d (timeline row in HARNESS.md), plus the commit that adds this entry; branch `docs/pa5-review-fixes` from `docs/readme-pa5`
+Checks run: `wc -w CLAUDE.md`: 598 (was 698); lines starting with "- Never": 20 before and after; the commits in section 4 of HARNESS.md equal `git log --follow -- CLAUDE.md`; every local link of README.md opens an existing file; `npm run lint`, `npm run format:check`: exit 0; `git diff 953623a -- docs/api server client mock`: empty.
+Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41, moved below the overview.
+Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first.
+Rejected: Editing the S40 entry: a correction is a new dated entry.
+By hand: (person to fill in)
