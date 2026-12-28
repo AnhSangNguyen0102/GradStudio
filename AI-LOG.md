@@ -1596,3 +1596,14 @@ Kept: the four rules proposed by Hiếu in section 5, shortened for CLAUDE.md; s
 Changed: (1) `grep overflow` over `client/src`, run for the restored rule, found `overflow-x: clip` on `.page-home .hp-hero`, added in 2172e2b; removed. (2) The first draft of section 4 said Huy read the PA#4 rubric before the first line of server code, which the history does not show; reworded on re-reading.
 Rejected: none
 By hand: (person to fill in)
+
+### 2026-12-28 — PA#5 S-2 — none — Branch protection on main and dev
+
+Tool: none for the settings. Claude Code (Claude Opus 5.6) explained the steps, read the result back and wrote this entry.
+Asked for: S-2 of `docs/pa5/PHAN-CONG.md`: nobody, the assistant included, changes `main` or `dev` without a pull request and a green CI.
+Commits: the commit that adds this entry; the settings are on GitHub, not in the repository
+Checks run: public GitHub API, before: `protected: false` on both branches; after: `protected: true` on both, required status check `check` enforced for everyone, administrators included. On `dev`, two rulesets also require a pull request with one approval and block deletion and force pushes. The API does not show the approval setting of `main`: Sang read it on the settings page. Not tested: a direct push, or merging a pull request without an approval.
+Kept: merge commits stay allowed, so the history of each branch is kept.
+Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
+Rejected: "Require linear history", because it forbids merge commits.
+By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
