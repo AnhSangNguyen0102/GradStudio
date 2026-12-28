@@ -1607,3 +1607,14 @@ Kept: merge commits stay allowed, so the history of each branch is kept.
 Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
 Rejected: "Require linear history", because it forbids merge commits.
 By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
+
+### 2026-12-28 — Prompt S41 — none — README.md for PA#5
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Update README.md with the points listed just before in the chat; full text in brief.md Prompt S41.
+Commits: 0104df2 (README.md), plus the commit that adds this entry; branch `docs/readme-pa5` from `docs/pa5-rules-timeline` at 953623a, because PR 42 is not merged yet
+Checks run: every local link opens an existing file; the commands equal those of CLAUDE.md and the CI workflow; on a clean clone with this README: the three install commands, `npm run format:check`, `npm run lint` and `npm run build --prefix client`: exit 0, no tracked file changed by the build, `npx vite preview` serves the page on port 4173. Not run: seed, server start and server tests on that clone, because Docker was off and there was no database.
+Kept: introduction and example story.
+Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
+Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
+By hand: (person to fill in)
