@@ -1514,3 +1514,14 @@ Kept: `HARNESS.md` section 2 (_The gates_) with the 4-gate table (Formatter, Lin
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-28 — Prompt U19 — PA#5 H-6 follow-up — Fix lockfile versions and config history in HARNESS.md
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Apply Huy's review corrections to `HARNESS.md` section 2 (lockfile versions for `oxlint` and `vite`, `0dc00e0` ignoring `dist` in `client/.oxlintrc.json`, `endOfLine: "lf"` added in `4e970ed`, clarifying `Client build` as an extra check, and noting the unmerged S-5 branch risk); full text in brief.md Prompt U19.
+Commits: 39960dd (`HARNESS.md` section 2 fixes), plus the commit that adds this entry
+Checks run: `node` lockfile version check: `prettier 3.10.1`, `eslint 10.15.0`, `oxlint 1.93.0`, `vite 8.3.8`, `vitest 4.1.12`, `supertest 7.3.2`; `git show --stat 0dc00e0`: 3 files (`.prettierignore`, `client/.oxlintrc.json`, `eslint.config.js`); `git show --stat 4e970ed`: `.gitattributes`, `.prettierrc`; `git cat-file -t 4e970ed`: `commit`; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 31c6c0c -- docs/api server/test mock`: empty.
+Kept: All four factual corrections in `HARNESS.md` section 2; honest note that `Client build` has not failed on CI yet while the three rubric-required gates have.
+Changed: Huy's review caught that `oxlint@1.90.0` and `vite@8.3.6` came from `^` ranges in `client/package.json` instead of `client/package-lock.json` (`1.93.0`, `8.3.8`), `client/.oxlintrc.json` was omitted from the `0dc00e0` note, `endOfLine: "lf"` was added in `4e970ed` (2026-12-02) rather than `feac88b`, and `Client build` needed to be distinguished as an extra check alongside the three rubric-required gates that all failed on CI. Fixed in `39960dd`.
+Rejected: none.
+By hand: (person to fill in)

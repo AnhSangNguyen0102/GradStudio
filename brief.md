@@ -261,3 +261,15 @@ Follow-up: Push nhánh
 ## Prompt U18 — 2026-12-28 12:03
 
 Viết HARNESS.md mục 2 (The gates) — bảng từng gate, commit thêm, lần đỏ (run #62 ab132a8 → 07507e3, run #12 636c778 → 500693f, cùng lần đỏ H-4 → H-5) và khai rõ 2 chỗ nới lint trong fe892d0.
+
+## Prompt U19 — 2026-12-28 12:13
+
+Lệch phiên bản oxlint và vite:
+Bảng đang ghi oxlint@1.90.0 và vite@8.3.6 (lấy từ ^ trong client/package.json), nhưng bản cài thật trong client/package-lock.json là oxlint@1.93.0 và vite@8.3.8. Nên sửa lại cho khớp lockfile (hoặc bỏ số patch).
+Sót nhỏ về lịch sử file config:
+Commit 0dc00e0 ngoài eslint.config.js và .prettierignore còn thêm ignore dist vào client/.oxlintrc.json — nên nhắc đủ cả 3 file.
+Quy tắc LF endings (endOfLine: "lf") được thêm ở 4e970ed (2026-12-02), không phải có sẵn từ feac88b (2026-11-14).
+Gate Client build chưa từng đỏ trên CI:
+Rubric ghi "For every gate, The gates names a run or commit where it went red". Ghi thẳng "Has not gone red on CI yet" là trung thực (rất tốt, tuyệt đối không bịa), nhưng nên thêm 1 câu ngắn phân biệt: 3 gate bắt buộc của rubric (Formatter, Linter, Tests) đều đã đỏ thật trên CI, còn Client build là bước kiểm tra đóng gói bổ sung (các lỗi cú pháp đã bị linter/build cục bộ chặn trước khi push).
+Rủi ro nhánh chưa merge với S-5 (36d9c11, 6bd08df, c820331):
+3 commit đỏ → xanh của gate Server tests hiện nằm trên nhánh origin/fix/pa5-preferred-date của Sang, chưa merge vào dev. Nhớ nhắc Sang merge nhánh đó vào dev → main trước khi gắn tag final.
