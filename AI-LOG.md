@@ -1468,7 +1468,7 @@ Checks run: `npm ci --ignore-scripts --prefix server`: 0 vulnerabilities; `npm r
 Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`) with `postgres:17` service, `npm ci --ignore-scripts --prefix server`, and `npm test --prefix server`; `server/**/*.{js,mjs}` block in `eslint.config.js` and `eslint mock server` in root `package.json`; removed `// eslint-disable-next-line no-unused-vars` in `server/src/middleware/errors.js` by renaming `next` to `_next` while keeping Express's 4-parameter error handler signature.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Reviewed the CI and ESLint diffs, pushed chore/pa5-ci-gates to GitHub, and confirmed Actions run #71/#72 passed.
 
 ### 2026-12-26 — Prompt U16 — PA#5 H-4 — Enforce oxlint --deny-warnings (red lint gate)
 
@@ -1479,7 +1479,7 @@ Checks run: `npm run lint`: exited with code 1 (`Found 3 warnings and 0 errors`,
 Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --deny-warnings` so warnings cannot slip past the gate. Left the 3 warnings unfixed on purpose until Huy pushes and CI records the red run (H-5 will fix them next).
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Pushed the --deny-warnings commit separately and verified GitHub Actions runs #73 and #74 failed at the Lint step.
 
 ### 2026-12-26 — Prompt U17 — PA#5 H-5 — Fix 3 set-state-in-effect warnings and rebuild client/dist
 
@@ -1490,7 +1490,7 @@ Checks run: `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 err
 Kept: Moved the async data-fetching function inside `useEffect` with an `active` cleanup flag so `setState` is only called asynchronously after `await`, and added a `reloadCount` state + `handleRetry` click handler (which resets `loading`/`error` synchronously in the event handler) in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx`; rebuilt `client/dist`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Reviewed the three page fixes, pushed to turn Actions runs #75 and #76 green, and opened PR #38 into dev.
 
 ### 2026-12-26 — Prompt S38 — PA#5 S-3 — Shorten CLAUDE.md
 
@@ -1595,7 +1595,7 @@ Checks run: `git log` on `.github/workflows/ci.yml`, `eslint.config.js`, `.prett
 Kept: `HARNESS.md` section 2 (_The gates_) with the 4-gate table (Formatter, Linter, Server tests, Client build), exact commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, honest note that Client build has not yet failed in CI, and explicit disclosure of `8f4b041`, both changes in `fe892d0` (`ignoreRestSiblings: true` / `^_` patterns and temporarily dropping `server/` during PA#3 before restoring it in `10c9a2f` and `a5d2c33`), and `0dc00e0`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Audited the generated table against client/package-lock.json and git history, catching the oxlint/vite version mismatch, 0dc00e0, 4e970ed, and the unmerged S-5 branch (logged in U19)
 
 ### 2026-12-28 — Prompt U19 — PA#5 H-6 follow-up — Fix lockfile versions and config history in HARNESS.md
 
@@ -1606,7 +1606,7 @@ Checks run: `node` lockfile version check: `prettier 3.10.1`, `eslint 10.15.0`, 
 Kept: All four factual corrections in `HARNESS.md` section 2; honest note that `Client build` has not failed on CI yet while the three rubric-required gates have.
 Changed: Huy's review caught that `oxlint@1.90.0` and `vite@8.3.6` came from `^` ranges in `client/package.json` instead of `client/package-lock.json` (`1.93.0`, `8.3.8`), `client/.oxlintrc.json` was omitted from the `0dc00e0` note, `endOfLine: "lf"` was added in `4e970ed` (2026-12-02) rather than `feac88b`, and `Client build` needed to be distinguished as an extra check alongside the three rubric-required gates that all failed on CI. Fixed in `39960dd`.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Verified the four corrections in HARNESS.md section 2 against the lockfiles and commit diffs.
 
 ### 2026-12-28 — Prompt U20 — PA#5 H-7, H-8 — Write HARNESS.md sections 3 and 7
 
@@ -1617,7 +1617,7 @@ Checks run: `git remote get-url origin`: `https://github.com/AnhSangNguyen0102/G
 Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `server/.env.example` variable notes, the exact 4 gate commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, and the GitHub Actions link; Section 7 (_What we would change_) single-paragraph draft grounded in verified GradStudio history, ready for Sang and Hiếu to review.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Read through sections 3 and 7 of HARNESS.md and verified the setup commands and Actions link.
 
 ### 2026-12-28 — Prompt S40 — PA#5 S-4, S-6 — G1 — Rules from four incidents, HARNESS.md sections 1 and 4, home page clip
 
@@ -1674,7 +1674,7 @@ Checks run: GitHub Actions API `?per_page=25&page=2` verified runs `#76`..`#52` 
 Kept: `checks/ci-runs.png` captured from `https://github.com/AnhSangNguyen0102/GradStudio/actions?page=2` in one viewport (`1280×2300` expanded, saved by the host at `570×1024`).
 Changed: none.
 Rejected: The three individual cropped red-only snippets (`#62`, `#73/#74`, `#82`) uploaded in the prompt were not used as `checks/ci-runs.png`, because the PA#5 rubric requires the repository's Actions page showing multiple milestones and at least one red run followed by the commit that turned it green; captured the full Actions page 2 instead.
-By hand: (person to fill in)
+By hand: Opened checks/ci-runs.png to confirm the Actions header, PA#3–PA#5 runs, and both red-to-green pairs (#62→#63, #73/#74→#75/#76) are readable.
 
 ### 2026-12-29 — Prompt U22 — PA#5 — Merge origin/dev into docs/pa5-harness-huy
 
@@ -1685,4 +1685,4 @@ Checks run: `git fetch origin --prune`: `origin/dev` updated to `2e9cbba` (PRs #
 Kept: Complete 7-section `HARNESS.md` combining Sang's sections (1, 4), Huy's sections (2, 3, 7), and Hiếu's sections (5, 6); all `AI-LOG.md` and `brief.md` entries preserved verbatim in chronological order; `checks/ci-runs.png` intact.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Checked the merged 7-section HARNESS.md, pushed docs/pa5-harness-huy, and opened the PR into dev.
