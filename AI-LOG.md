@@ -1675,3 +1675,14 @@ Kept: `checks/ci-runs.png` captured from `https://github.com/AnhSangNguyen0102/G
 Changed: none.
 Rejected: The three individual cropped red-only snippets (`#62`, `#73/#74`, `#82`) uploaded in the prompt were not used as `checks/ci-runs.png`, because the PA#5 rubric requires the repository's Actions page showing multiple milestones and at least one red run followed by the commit that turned it green; captured the full Actions page 2 instead.
 By hand: (person to fill in)
+
+### 2026-12-29 — Prompt U22 — PA#5 — Merge origin/dev into docs/pa5-harness-huy
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Merge `origin/dev` into `docs/pa5-harness-huy` so all 7 sections of `HARNESS.md`, `AI-LOG.md`, and `brief.md` are combined cleanly; full text in brief.md Prompt U22.
+Commits: ff7b0dd (merge commit), plus the commit that adds this entry
+Checks run: `git fetch origin --prune`: `origin/dev` updated to `2e9cbba` (PRs #40–#43, sections 1, 4, 5, 6 of `HARNESS.md` and no `checks/ci-runs.png`); `HARNESS.md` heading check: all 7 sections (`## 1. Team` through `## 7. What we would change`) present in order; conflict-marker grep on `HARNESS.md`, `brief.md`, `AI-LOG.md`: none; `brief.md` added 13/13 prompts and `AI-LOG.md` added 14/14 entries verbatim in chronological order; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; `npm run build --prefix client`: built `client/dist` in 260ms matching `origin/dev`; `ls -lh checks/ci-runs.png`: 193 KB intact.
+Kept: Complete 7-section `HARNESS.md` combining Sang's sections (1, 4), Huy's sections (2, 3, 7), and Hiếu's sections (5, 6); all `AI-LOG.md` and `brief.md` entries preserved verbatim in chronological order; `checks/ci-runs.png` intact.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
