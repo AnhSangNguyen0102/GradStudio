@@ -277,3 +277,9 @@ Rủi ro nhánh chưa merge với S-5 (36d9c11, 6bd08df, c820331):
 ## Prompt U20 — 2026-12-28 12:20
 
 làm tiếp H-7 (## 3. How to run them) và H-8 (## 7. What we would change) luôn
+
+## Prompt U21 — 2026-12-29 12:05
+
+(Three cropped GitHub Actions snippets attached: red runs #62, #73/#74, and #82.)
+
+lam H9

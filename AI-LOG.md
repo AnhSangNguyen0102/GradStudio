@@ -1536,3 +1536,14 @@ Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `serv
 Changed: none.
 Rejected: none.
 By hand: (person to fill in)
+
+### 2026-12-29 — Prompt U21 — PA#5 H-9 — Capture full-page checks/ci-runs.png from GitHub Actions
+
+Tool: Antigravity (Gemini 4 Neon) with built-in browser subagent
+Asked for: Complete H-9 (`checks/ci-runs.png`); three cropped red-only snippets (`#62`, `#73/#74`, `#82`) were attached; full text in brief.md Prompt U21.
+Commits: 3759e66 (`checks/ci-runs.png`), plus the commit that adds this entry
+Checks run: GitHub Actions API `?per_page=25&page=2` verified runs `#76`..`#52` span PA#5 (`#76..#71`), PA#4 (`#70..#58`), and PA#3 (`#57..#52`); inspected `checks/ci-runs.png` (`570×1024`, 193 KB) visually to confirm the Actions header (`101 workflow runs`), pagination page 2, and both red-to-green pairs (`#73/#74` → `#75/#76` and `#62` → `#63`) are present and legible; `npx prettier --check brief.md AI-LOG.md`: pass; `git diff 6d3cfb6 -- docs/api server/test mock`: empty.
+Kept: `checks/ci-runs.png` captured from `https://github.com/AnhSangNguyen0102/GradStudio/actions?page=2` in one viewport (`1280×2300` expanded, saved by the host at `570×1024`).
+Changed: none.
+Rejected: The three individual cropped red-only snippets (`#62`, `#73/#74`, `#82`) uploaded in the prompt were not used as `checks/ci-runs.png`, because the PA#5 rubric requires the repository's Actions page showing multiple milestones and at least one red run followed by the commit that turned it green; captured the full Actions page 2 instead.
+By hand: (person to fill in)
