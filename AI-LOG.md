@@ -1515,7 +1515,7 @@ Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showe
 Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
 Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
 Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
-By hand: (person to fill in)
+By hand: Hiếu reread the correction describing the changes to earlier log entries in `4630d24`.
 
 ### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
 
@@ -1526,7 +1526,7 @@ Checks run: Inspected the changes and merge notes with `git show`. All 18 cited 
 Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
 Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
 Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
-By hand: (person to fill in)
+By hand: Hiếu reread the self-review in section 5 of `HARNESS.md`.
 
 ### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
 
@@ -1573,7 +1573,7 @@ Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the 
 Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
 Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
 Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
-By hand: (person to fill in)
+By hand: Hiếu explained that he reserved the decision to push so he could finish and test his changes without disrupting his teammates.
 
 ### 2026-12-27 — Prompt S39 — PA#5 S-5 — G3 — A preferred date in the past gets its own message
 
