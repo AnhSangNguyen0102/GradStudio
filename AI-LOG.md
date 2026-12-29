@@ -1735,3 +1735,14 @@ Kept: Hiếu’s browser results and the supporting local records. The database 
 Changed: Hiếu clarified the issue after the first draft. The G5 screenshot and his typing example explain the mismatch. The G3, G5 and G10 forms use native date and time inputs. We recorded the behavior he saw in his browser.
 Rejected: Treating the input difficulty as evidence that the wrong date was saved. GS-1024 retained the intended date of 24 October 2026. This run predates the submission tag.
 By hand: Hiếu followed the G1–G11 steps, including the sandbox checkout, and reported the outcome. The assistant did not enter payment details or repeat the transactions.
+
+### 2026-12-29 — Prompt H31 — PA#5 I-4 — Merging dev into main
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Document who merges `dev` into `main` and which checks apply. See Prompt H31 in `brief.md`.
+Commits: Local changes based on `b08bda0`.
+Checks run: GitHub lists PR #28 as merged from `dev` into `main` at `d6cd6e4`. Git names Sang as the author. Checked S-7 in `docs/pa5/PHAN-CONG.md`, S-2 in `953623a` and the `check` job in `.github/workflows/ci.yml`. Both section links matched their headings. `git diff b08bda0 -- docs/api server/test mock` was empty.
+Kept: Section 6.7 names Sang as responsible for the PA#5 merge and cites his record of the branch protection settings.
+Changed: The I-4 checklist included the merge into `main`, which section 6 had omitted. Added the pull request, approval and CI requirements.
+Rejected: None. No push or merge was attempted.
+By hand: Hiếu pointed out that section 6 still needed to cover the merge into `main`.

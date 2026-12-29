@@ -383,3 +383,7 @@ Follow-up: Give me the same step-by-step instructions for G6 through G11, includ
 I finished the walkthrough. Everything went well overall, though I noticed one thing that could be better. Do we need to write a report? Go ahead and draft it for now, but don't commit it.
 
 Follow-up: Is the date and time input worth mentioning? I'm used to DD/MM/YYYY, but the field showed MM/DD/YYYY. When I tried to type 24 for the day, the 2 became 02 and the 4 went into the next field. I'd like to be able to clear the date and type it again easily. I liked that typing 15 set the hour to 3 PM, but new users might not know they can do that.
+
+## Prompt H31 — 2026-12-29 23:32
+
+Please finish the last item in section 6 of HARNESS.md. Explain who merges dev into main and what branch protection requires. Refer to S-2 in AI-LOG.md.
