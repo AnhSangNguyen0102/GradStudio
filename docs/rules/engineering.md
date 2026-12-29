@@ -47,3 +47,16 @@ Mandatory, like `CLAUDE.md`, which links here. Moved out of it in PA#5 to keep t
 - Send every example in `docs/api/` (contract-check against the real server) and every check in `BACKEND.md` section 5.
 - Walk G1–G11 from `client/dist/` (`npx vite preview`) on the real server with the network off; restart the server without seeding and the data is still there; restart with another `JWT_SECRET` and pages send the user to sign-in with a message.
 - Front end: open every route directly after sign-in and after a reload; check 360, 768 and 1280 px (no sideways scroll, tap targets ≥ 44 px).
+
+## Details of the NEVER list
+
+`CLAUDE.md` has the short form of each rule; these details belong to it.
+
+- Secrets: no `process.env.JWT_SECRET || 'secret'`. Without `JWT_SECRET` the server stops with a message.
+- CORS: never `cors()` with no options and never `Access-Control-Allow-Origin: *`.
+- Queries: no template strings and no `+`; sort and filter field names are checked against an allow-list.
+- Roles: never from the request body or query, and never through `jwt.decode`.
+- Money and status: the server computes amounts (R3) and status changes (R6).
+- Uploads: `UPLOAD_DIR` stays outside `server/src/`; the client's file name is never used.
+- Locks: test concurrent requests for the same staff and room.
+- Client calls: relative paths only, `/api/...`.

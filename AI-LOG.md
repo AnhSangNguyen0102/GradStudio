@@ -1607,3 +1607,27 @@ Kept: merge commits stay allowed, so the history of each branch is kept.
 Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
 Rejected: "Require linear history", because it forbids merge commits.
 By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
+
+### 2026-12-28 — Prompt S41 — none — README.md for PA#5
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Update README.md with the points listed just before in the chat; full text in brief.md Prompt S41.
+Commits: 0104df2 (README.md), plus the commit that adds this entry; branch `docs/readme-pa5` from `docs/pa5-rules-timeline` at 953623a, because PR 42 is not merged yet
+Checks run: every local link opens an existing file; the commands equal those of CLAUDE.md and the CI workflow; on a clean clone with this README: the three install commands, `npm run format:check`, `npm run lint` and `npm run build --prefix client`: exit 0, no tracked file changed by the build, `npx vite preview` serves the page on port 4173. Not run: seed, server start and server tests on that clone, because Docker was off and there was no database.
+Kept: introduction and example story.
+Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
+Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
+By hand: (person to fill in)
+
+### 2026-12-28 — Prompt S42 — PA#5 S-3 — Fixes after Hiếu's review of PR 42
+
+**2026-12-28 — Correction.** The S40 entry says that the message that started S-4 and S-6 is not in brief.md. That broke `docs/rules/workflow.md`, which asks for every task word for word. The message now opens Prompt S40 in brief.md, and the request behind 3fcbc87 is a follow-up of Prompt S41. The S40 and S41 entries here stay as they were written.
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check and fix the points of Hiếu's review of PR 42, then add the missing prompts; full text in brief.md Prompt S42.
+Commits: 3fcbc87 (README.md as an overview of the project), f1ca159 and 0bb8258 (CLAUDE.md under 600 words, details in `docs/rules/engineering.md`), 5da229d (timeline row in HARNESS.md), b7714ff (first version of this entry), plus the commit that completes it; branch `docs/pa5-review-fixes` from `docs/readme-pa5`
+Checks run: `wc -w CLAUDE.md`: 598 (was 698); lines starting with "- Never": 20 before and after; the commits in section 4 of HARNESS.md equal `git log --follow -- CLAUDE.md`; every local link of README.md opens an existing file; `npm run lint`, `npm run format:check`: exit 0; `git diff 953623a -- docs/api server client mock`: empty.
+Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41, moved below the overview.
+Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first. (4) The first version put the missing prompts in one list under S42; Sang asked for each one in its own place, so brief.md now has them under S40 and S41, at the time they were sent. (5) Sang added context lines to S39–S41 in brief.md, marked as added later; the same edit had removed Prompt S42 and two pieces of the original text, seen in `git diff` before the commit and restored.
+Rejected: Editing the S40 entry: a correction is a new dated entry.
+By hand: (person to fill in)

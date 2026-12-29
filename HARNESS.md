@@ -28,6 +28,7 @@ The rules file is [CLAUDE.md](CLAUDE.md). `git log --follow -p -- CLAUDE.md` sho
 | 2026-12-28 | `a5881f5` | Added: lock staff and rooms, check and write in one transaction, test concurrent requests                                                                             | Incident 5.3                                                                                                                                |
 | 2026-12-28 | `55aff01` | Added: test every effect that sends a POST under React StrictMode                                                                                                     | Incident 5.4                                                                                                                                |
 | 2026-12-28 | `af4baff` | Added: a time without an offset is studio time (UTC+7)                                                                                                                | Incident 5.5                                                                                                                                |
+| 2026-12-28 | `0bb8258` | Shortened from 698 to 598 words, no rule removed; details moved to `docs/rules/engineering.md`                                                                        | Hiếu’s review of PR 42: the rules added the same day had taken the file over the limit of S-3                                               |
 
 ## 5. Self-review
 
