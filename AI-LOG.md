@@ -1468,7 +1468,7 @@ Checks run: `npm ci --ignore-scripts --prefix server`: 0 vulnerabilities; `npm r
 Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`) with `postgres:17` service, `npm ci --ignore-scripts --prefix server`, and `npm test --prefix server`; `server/**/*.{js,mjs}` block in `eslint.config.js` and `eslint mock server` in root `package.json`; removed `// eslint-disable-next-line no-unused-vars` in `server/src/middleware/errors.js` by renaming `next` to `_next` while keeping Express's 4-parameter error handler signature.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Reviewed the CI and ESLint diffs, pushed chore/pa5-ci-gates to GitHub, and confirmed Actions run #71/#72 passed.
 
 ### 2026-12-26 — Prompt U16 — PA#5 H-4 — Enforce oxlint --deny-warnings (red lint gate)
 
@@ -1479,7 +1479,7 @@ Checks run: `npm run lint`: exited with code 1 (`Found 3 warnings and 0 errors`,
 Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --deny-warnings` so warnings cannot slip past the gate. Left the 3 warnings unfixed on purpose until Huy pushes and CI records the red run (H-5 will fix them next).
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Pushed the --deny-warnings commit separately and verified GitHub Actions runs #73 and #74 failed at the Lint step.
 
 ### 2026-12-26 — Prompt U17 — PA#5 H-5 — Fix 3 set-state-in-effect warnings and rebuild client/dist
 
@@ -1490,7 +1490,7 @@ Checks run: `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 err
 Kept: Moved the async data-fetching function inside `useEffect` with an `active` cleanup flag so `setState` is only called asynchronously after `await`, and added a `reloadCount` state + `handleRetry` click handler (which resets `loading`/`error` synchronously in the event handler) in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx`; rebuilt `client/dist`.
 Changed: none.
 Rejected: none.
-By hand: (person to fill in)
+By hand: Reviewed the three page fixes, pushed to turn Actions runs #75 and #76 green, and opened PR #38 into dev.
 
 ### 2026-12-26 — Prompt S38 — PA#5 S-3 — Shorten CLAUDE.md
 
@@ -1586,6 +1586,39 @@ Changed: The new rule would have made the suite depend on the real date (its boo
 Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
 By hand: (person to fill in)
 
+### 2026-12-28 — Prompt U18 — PA#5 H-6 — Write HARNESS.md section 2 (The gates)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 2 (_The gates_) with the per-gate table, adding commits, red runs (`#12` `636c778` → `500693f`, `#62` `ab132a8` → `07507e3`, H-4 → H-5, and S-5), and full disclosure of both lint/CI relaxations in `fe892d0`; full text in brief.md Prompt U18.
+Commits: f954390 (`HARNESS.md` section 2), plus the commit that adds this entry; branch `docs/pa5-harness-huy` from `dev` at e0363c7
+Checks run: `git log` on `.github/workflows/ci.yml`, `eslint.config.js`, `.prettierrc`, `package.json`, `client/package.json`, `server/package.json`, and `git show fe892d0`: verified exact dates and diffs; GitHub Actions API query: verified run numbers `#12` (`636c778`), `#62` (`ab132a8`), `#73`/`#74` (`00de1e7` red lint) → `#75`/`#76` (`05b2e17` green), and `#82` (`36d9c11` red server test) → `#83`/`#84` (`c820331` green); `git cat-file -t` on all 27 commit hashes cited in `HARNESS.md`: all 27 exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff e0363c7 -- docs/api server/test mock`: empty.
+Kept: `HARNESS.md` section 2 (_The gates_) with the 4-gate table (Formatter, Linter, Server tests, Client build), exact commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, honest note that Client build has not yet failed in CI, and explicit disclosure of `8f4b041`, both changes in `fe892d0` (`ignoreRestSiblings: true` / `^_` patterns and temporarily dropping `server/` during PA#3 before restoring it in `10c9a2f` and `a5d2c33`), and `0dc00e0`.
+Changed: none.
+Rejected: none.
+By hand: Audited the generated table against client/package-lock.json and git history, catching the oxlint/vite version mismatch, 0dc00e0, 4e970ed, and the unmerged S-5 branch (logged in U19)
+
+### 2026-12-28 — Prompt U19 — PA#5 H-6 follow-up — Fix lockfile versions and config history in HARNESS.md
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Apply Huy's review corrections to `HARNESS.md` section 2 (lockfile versions for `oxlint` and `vite`, `0dc00e0` ignoring `dist` in `client/.oxlintrc.json`, `endOfLine: "lf"` added in `4e970ed`, clarifying `Client build` as an extra check, and noting the unmerged S-5 branch risk); full text in brief.md Prompt U19.
+Commits: 39960dd (`HARNESS.md` section 2 fixes), plus the commit that adds this entry
+Checks run: `node` lockfile version check: `prettier 3.10.1`, `eslint 10.15.0`, `oxlint 1.93.0`, `vite 8.3.8`, `vitest 4.1.12`, `supertest 7.3.2`; `git show --stat 0dc00e0`: 3 files (`.prettierignore`, `client/.oxlintrc.json`, `eslint.config.js`); `git show --stat 4e970ed`: `.gitattributes`, `.prettierrc`; `git cat-file -t 4e970ed`: `commit`; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 31c6c0c -- docs/api server/test mock`: empty.
+Kept: All four factual corrections in `HARNESS.md` section 2; honest note that `Client build` has not failed on CI yet while the three rubric-required gates have.
+Changed: Huy's review caught that `oxlint@1.90.0` and `vite@8.3.6` came from `^` ranges in `client/package.json` instead of `client/package-lock.json` (`1.93.0`, `8.3.8`), `client/.oxlintrc.json` was omitted from the `0dc00e0` note, `endOfLine: "lf"` was added in `4e970ed` (2026-12-02) rather than `feac88b`, and `Client build` needed to be distinguished as an extra check alongside the three rubric-required gates that all failed on CI. Fixed in `39960dd`.
+Rejected: none.
+By hand: Verified the four corrections in HARNESS.md section 2 against the lockfiles and commit diffs.
+
+### 2026-12-28 — Prompt U20 — PA#5 H-7, H-8 — Write HARNESS.md sections 3 and 7
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 3 (_How to run them_) and draft section 7 (_What we would change_) as separate commits; full text in brief.md Prompt U20.
+Commits: 45ca699 (H-7: section 3), 91ba70d (H-8: section 7 draft), plus the commit that adds this entry
+Checks run: `git remote get-url origin`: `https://github.com/AnhSangNguyen0102/GradStudio`; `git cat-file -t` on all 9 commits cited in section 7 (`e72f08b`, `fe892d0`, `8f4b041`, `10c9a2f`, `a5d2c33`, `71ae58b`, `38e8674`, `530e97f`, `eebf693`): all exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 042d876 -- docs/api server/test mock`: empty.
+Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `server/.env.example` variable notes, the exact 4 gate commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, and the GitHub Actions link; Section 7 (_What we would change_) single-paragraph draft grounded in verified GradStudio history, ready for Sang and Hiếu to review.
+Changed: none.
+Rejected: none.
+By hand: Read through sections 3 and 7 of HARNESS.md and verified the setup commands and Actions link.
+
 ### 2026-12-28 — Prompt S40 — PA#5 S-4, S-6 — G1 — Rules from four incidents, HARNESS.md sections 1 and 4, home page clip
 
 Tool: Claude Code (Claude Opus 5.6), desktop app
@@ -1631,3 +1664,25 @@ Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41
 Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first. (4) The first version put the missing prompts in one list under S42; Sang asked for each one in its own place, so brief.md now has them under S40 and S41, at the time they were sent. (5) Sang added context lines to S39–S41 in brief.md, marked as added later; the same edit had removed Prompt S42 and two pieces of the original text, seen in `git diff` before the commit and restored.
 Rejected: Editing the S40 entry: a correction is a new dated entry.
 By hand: (person to fill in)
+
+### 2026-12-29 — Prompt U21 — PA#5 H-9 — Capture full-page checks/ci-runs.png from GitHub Actions
+
+Tool: Antigravity (Gemini 4 Neon) with built-in browser subagent
+Asked for: Complete H-9 (`checks/ci-runs.png`); three cropped red-only snippets (`#62`, `#73/#74`, `#82`) were attached; full text in brief.md Prompt U21.
+Commits: 3759e66 (`checks/ci-runs.png`), plus the commit that adds this entry
+Checks run: GitHub Actions API `?per_page=25&page=2` verified runs `#76`..`#52` span PA#5 (`#76..#71`), PA#4 (`#70..#58`), and PA#3 (`#57..#52`); inspected `checks/ci-runs.png` (`570×1024`, 193 KB) visually to confirm the Actions header (`101 workflow runs`), pagination page 2, and both red-to-green pairs (`#73/#74` → `#75/#76` and `#62` → `#63`) are present and legible; `npx prettier --check brief.md AI-LOG.md`: pass; `git diff 6d3cfb6 -- docs/api server/test mock`: empty.
+Kept: `checks/ci-runs.png` captured from `https://github.com/AnhSangNguyen0102/GradStudio/actions?page=2` in one viewport (`1280×2300` expanded, saved by the host at `570×1024`).
+Changed: none.
+Rejected: The three individual cropped red-only snippets (`#62`, `#73/#74`, `#82`) uploaded in the prompt were not used as `checks/ci-runs.png`, because the PA#5 rubric requires the repository's Actions page showing multiple milestones and at least one red run followed by the commit that turned it green; captured the full Actions page 2 instead.
+By hand: Opened checks/ci-runs.png to confirm the Actions header, PA#3–PA#5 runs, and both red-to-green pairs (#62→#63, #73/#74→#75/#76) are readable.
+
+### 2026-12-29 — Prompt U22 — PA#5 — Merge origin/dev into docs/pa5-harness-huy
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Merge `origin/dev` into `docs/pa5-harness-huy` so all 7 sections of `HARNESS.md`, `AI-LOG.md`, and `brief.md` are combined cleanly; full text in brief.md Prompt U22.
+Commits: ff7b0dd (merge commit), plus the commit that adds this entry
+Checks run: `git fetch origin --prune`: `origin/dev` updated to `2e9cbba` (PRs #40–#43, sections 1, 4, 5, 6 of `HARNESS.md` and no `checks/ci-runs.png`); `HARNESS.md` heading check: all 7 sections (`## 1. Team` through `## 7. What we would change`) present in order; conflict-marker grep on `HARNESS.md`, `brief.md`, `AI-LOG.md`: none; `brief.md` added 13/13 prompts and `AI-LOG.md` added 14/14 entries verbatim in chronological order; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; `npm run build --prefix client`: built `client/dist` in 260ms matching `origin/dev`; `ls -lh checks/ci-runs.png`: 193 KB intact.
+Kept: Complete 7-section `HARNESS.md` combining Sang's sections (1, 4), Huy's sections (2, 3, 7), and Hiếu's sections (5, 6); all `AI-LOG.md` and `brief.md` entries preserved verbatim in chronological order; `checks/ci-runs.png` intact.
+Changed: none.
+Rejected: none.
+By hand: Checked the merged 7-section HARNESS.md, pushed docs/pa5-harness-huy, and opened the PR into dev.
