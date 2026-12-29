@@ -1504,6 +1504,88 @@ Rejected: none
 Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
 By hand: (person to fill in)
 
+### 2026-12-27 — Prompt H23 — PA#5 I-2 — Correction to earlier log entries
+
+**2026-12-27 — Correction.** On 2026-12-17, `4630d24` edited eight lines in earlier entries. Seven changes added backticks so Markdown would display HTML tags and a command containing `<file>` literally. The eighth replaced `(to be committed by Hiếu after review)` in Prompt H13 with `0ed018f`, the commit that installed `multer` and `nodemailer`.
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain Hiếu’s PA#5 tasks and add the I-2 correction. See Prompt H23 in `brief.md`.
+Commits: This entry and its prompt. The earlier commits reviewed were `4630d24` and `0ed018f`.
+Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showed the formatting edits and the H13 reference change. `git show --stat 0ed018f` confirmed the server dependency commit.
+Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
+Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
+Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
+By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Complete I-1 in `docs/pa5/PHAN-CONG.md`. See Prompt H24 in `brief.md`.
+Commits: Section 5 of `HARNESS.md` and a separate prompt and log update on `chore/pa5-i1-self-review`, starting from `bc7fa93`.
+Checks run: Inspected the changes and merge notes with `git show`. All 18 cited commits are ancestors of the starting revision, all six local links resolve and all eight prompt IDs appear in this log. `git diff 9745359 HEAD -- server/src/config.js` and `git diff bc7fa93 -- docs/api server/test mock` were empty. Historical test results come from the cited entries. No application tests were rerun for this documentation change.
+Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
+Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
+Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
+By hand: (person to fill in)
+
+### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Audit ten randomly selected entries and flag anything Hiếu should verify personally. See Prompt H25 in `brief.md`.
+Commits: This entry and its prompt on `chore/pa5-i3-log-audit`, based on `aafeada`.
+Checks run: Numbered the 147 dated entries at `aafeada` from 1 in file order and took the ten lowest SHA-256 hashes of `aafeada:<number>`. All ten headings and dates matched their original log commits. Checked the diffs, file contents and later edits listed below.
+
+| No. | Entry             | Evidence in Git                                                                                                                                                                                                        |
+| --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 41  | DevTools captures | `1ebb5fb` replaced nine PNGs. Their widths were 720, 1536 and 2560 px for each page. `ea3b799` updated the report and log.                                                                                             |
+| 46  | Screen 3 title    | `4c16782` added `flex-wrap: wrap` to the booking header. `86a93d4` added three accessibility screenshots and recorded 66 passing checks.                                                                               |
+| 49  | First CI workflow | `e72f08b` added the workflow and the entry together. Git cannot verify the source copy in Downloads.                                                                                                                   |
+| 71  | S8                | `d0a176c` through `d1b07f6` cover the proxy, ignores, mock, status decision, LF settings, demo accounts and log. `0dc00e0` excluded build output from checks. `0b3277c` updated S8 in place to include that follow-up. |
+| 80  | S13               | `a54d764` removed the home page extras request and replaced the absolute frame with `.sample-polaroid`. `b7edf1e` rebuilt the client and logged the change.                                                            |
+| 87  | H7                | `44ee8db` changed the chat link to `/lich-chup-cua-toi`. The detail route was a placeholder at `290e997`. Log in `57fe2cf`.                                                                                            |
+| 97  | S24 follow-up 2   | `0e68fd8` records the local port and file lock errors in the prompt and log. Git cannot verify the process restart. The Windows instructions in `7eb8efe` belong to follow-up 3.                                       |
+| 108 | U12               | `2878505` added four catalog tests. `9885cac` added six routes, filter validation and parameterized queries. Log in `65ff3cf`.                                                                                         |
+| 118 | H18               | `27d8d44` added the VNPay return page, protected image loading, build and backend notes. `ab132a8` filled in the commit reference.                                                                                     |
+| 143 | U16               | `71ae58b` enabled `--deny-warnings`. Running `npm run lint --prefix client` on its sources in Docker reproduced the three warnings and exit 1 recorded in `00de1e7`.                                                   |
+
+Kept: All ten entries. Nine have a corresponding change in the repository. The local repair in S24 follow-up 2 was explicitly logged as having no code change.
+Changed: No factual discrepancy requiring a correction surfaced in this sample. The team filled in the S8 and S13 manual notes in `d13c22c` and the U12 and H18 notes in `7912da9`.
+Rejected: Counting the S24 documentation fix as proof that the local processes stopped. Only the original session could establish that.
+By hand: Hiếu confirmed that for H18 he reviewed the two oxlint fixes, checked the rebuilt `client/dist/` and proofread sections 5, 6, 8 and 10 of `BACKEND.md`.
+
+### 2026-12-27 — Prompt H26 — PA#5 I-4 — Document who controls release, data and external actions
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Draft section 6 of `HARNESS.md` for Hiếu to review. See Prompt H26 in `brief.md`.
+Commits: Section 6 and a separate prompt and log update on `chore/pa5-i4-human-gates`, starting from `c4e770d`.
+Checks run: Verified Sang’s PA#4 package review in `23f7daf` and the `/nop-bai/` ignore rule in `ae29c41`. Checked the seed, CI database, SMTP transport and VNPay URL against the cited records. `git check-ignore -v` matched `server/.env` and `marking.env`. A full-history filename search across local refs found neither file. `git diff c4e770d -- docs/api server/test mock` was empty.
+Kept: Documented submission checks, database resets, reminder delivery, sandbox payments and credential handling.
+Changed: Comparing S37 with the PA#5 checklist clarified which review had already taken place. Section 6.1 records the PA#4 review and describes the PA#5 ZIP check as planned.
+Rejected: Treating the default VNPay host as an enforced restriction. `server/src/config.js` accepts a `VNP_URL` override.
+By hand: Hiếu confirmed that he registered the sandbox account, kept the credential email and personally tested checkout. His deposit test exposed the return-page issue in H21.
+
+### 2026-12-27 — Prompt H27 — PA#5 I-5 — Document the team’s manual reviews
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain the decisions Sang, Huy and Hiếu kept for human review. See Prompt H27 in `brief.md`.
+Commits: Section 6.6 and a separate prompt and log update on `chore/pa5-i5-manual-review`, starting from `75a04ed`.
+Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the router in `c0ed032`. Checked Huy’s U3 follow-up 3 against the CSS in `4668b11` and his manual review note in `d13c22c`. Verified Hiếu’s browser review in H8 (`0003603`) and his instruction to leave the push to him in H9 (`11258c1`). `git diff 75a04ed -- docs/api server/test mock` was empty.
+Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
+Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
+Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
+By hand: (person to fill in)
+
+### 2026-12-27 — Prompt S39 — PA#5 S-5 — G3 — A preferred date in the past gets its own message
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-5 of `docs/pa5/PHAN-CONG.md`, refusing past dates with their own message as proposed there; full text in brief.md Prompt S39.
+Commits: dfc01a9 (contract), 0a63b60 (`server/vitest.config.js`), 36d9c11 (tests, red), 6bd08df (fix), plus the commit that adds this entry; branch `fix/pa5-preferred-date` from `chore/pa5-i1-i5` at a3383f5, because PR 40 is not merged yet
+Checks run: before the fix, 2 of 111 server tests failed, locally and in CI run 82 (Lint and Formatting green, Test server red): `0004-03-21` got the format message and a day already past got 201; after the fix, `npm test --prefix server` on a temporary PostgreSQL 17 as five parallel shards with one database each and `APP_NOW` empty: 18 + 25 + 21 + 19 + 28 = 111 of 111; `node scripts/contract-check.mjs` over all files of `docs/api/` and BACKEND.md: every example got its status and its fields; `npm run lint`, `npm run format:check`: exit 0; on `/chat` as Linh, 21/03/0004 shows "Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi" under the date and 28/10/2026 is sent; `git diff a3383f5 -- mock client`: empty.
+Kept: only `preferredDate` of `POST /api/conversations` is compared with today, in studio time from `APP_NOW`; today itself is accepted. No client change: the form already shows the server's message.
+Changed: The new rule would have made the suite depend on the real date (its bookings are in October 2026) whenever `APP_NOW` is not set, found on reading the test dates before writing the rule; `server/vitest.config.js` now fixes `APP_NOW` for the tests.
+Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
+By hand: (person to fill in)
+
 ### 2026-12-28 — Prompt U18 — PA#5 H-6 — Write HARNESS.md section 2 (The gates)
 
 Tool: Antigravity (Gemini 4 Neon)
@@ -1535,6 +1617,52 @@ Checks run: `git remote get-url origin`: `https://github.com/AnhSangNguyen0102/G
 Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `server/.env.example` variable notes, the exact 4 gate commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, and the GitHub Actions link; Section 7 (_What we would change_) single-paragraph draft grounded in verified GradStudio history, ready for Sang and Hiếu to review.
 Changed: none.
 Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-28 — Prompt S40 — PA#5 S-4, S-6 — G1 — Rules from four incidents, HARNESS.md sections 1 and 4, home page clip
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Go ahead with removing the `overflow-x: clip` of the home page, rebuilding `client/dist` and logging it together with S-4 and S-6 of `docs/pa5/PHAN-CONG.md`, done just before in the same session; see brief.md Prompt S40. Sang asked not to log the message that started S-4 and S-6, so it is not in brief.md.
+Commits: d15d486, a5881f5, 55aff01, af4baff (S-4, one rule each), a7ceb02 (HARNESS.md section 5 points at them), 063ff5b (S-6, sections 1 and 4), 381038d (home page and build), plus the commit that adds this entry; branch `docs/pa5-rules-timeline` from `dev` at cd0da00
+Checks run: the 14 commits of the section 4 table equal `git log --follow -- CLAUDE.md`, and each date equals the commit's; `wc -w CLAUDE.md`: 698; home page of the new build with the mock API: `scrollWidth` equals `clientWidth` at 360, 768, 1024 and 1280 px with the hero's `overflow-x` at `visible`; the new build differs from the old one only in that CSS rule and the file names; `npm run lint`, `npm run format:check`: exit 0; CI run 88 on 063ff5b: green; `git diff cd0da00 -- docs/api server mock`: empty.
+Kept: the four rules proposed by Hiếu in section 5, shortened for CLAUDE.md; section 1 follows the team tables of PA#2–PA#4 and the PA#5 task split.
+Changed: (1) `grep overflow` over `client/src`, run for the restored rule, found `overflow-x: clip` on `.page-home .hp-hero`, added in 2172e2b; removed. (2) The first draft of section 4 said Huy read the PA#4 rubric before the first line of server code, which the history does not show; reworded on re-reading.
+Rejected: none
+By hand: (person to fill in)
+
+### 2026-12-28 — PA#5 S-2 — none — Branch protection on main and dev
+
+Tool: none for the settings. Claude Code (Claude Opus 5.6) explained the steps, read the result back and wrote this entry.
+Asked for: S-2 of `docs/pa5/PHAN-CONG.md`: nobody, the assistant included, changes `main` or `dev` without a pull request and a green CI.
+Commits: the commit that adds this entry; the settings are on GitHub, not in the repository
+Checks run: public GitHub API, before: `protected: false` on both branches; after: `protected: true` on both, required status check `check` enforced for everyone, administrators included. On `dev`, two rulesets also require a pull request with one approval and block deletion and force pushes. The API does not show the approval setting of `main`: Sang read it on the settings page. Not tested: a direct push, or merging a pull request without an approval.
+Kept: merge commits stay allowed, so the history of each branch is kept.
+Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
+Rejected: "Require linear history", because it forbids merge commits.
+By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
+
+### 2026-12-28 — Prompt S41 — none — README.md for PA#5
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Update README.md with the points listed just before in the chat; full text in brief.md Prompt S41.
+Commits: 0104df2 (README.md), plus the commit that adds this entry; branch `docs/readme-pa5` from `docs/pa5-rules-timeline` at 953623a, because PR 42 is not merged yet
+Checks run: every local link opens an existing file; the commands equal those of CLAUDE.md and the CI workflow; on a clean clone with this README: the three install commands, `npm run format:check`, `npm run lint` and `npm run build --prefix client`: exit 0, no tracked file changed by the build, `npx vite preview` serves the page on port 4173. Not run: seed, server start and server tests on that clone, because Docker was off and there was no database.
+Kept: introduction and example story.
+Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
+Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
+By hand: (person to fill in)
+
+### 2026-12-28 — Prompt S42 — PA#5 S-3 — Fixes after Hiếu's review of PR 42
+
+**2026-12-28 — Correction.** The S40 entry says that the message that started S-4 and S-6 is not in brief.md. That broke `docs/rules/workflow.md`, which asks for every task word for word. The message now opens Prompt S40 in brief.md, and the request behind 3fcbc87 is a follow-up of Prompt S41. The S40 and S41 entries here stay as they were written.
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check and fix the points of Hiếu's review of PR 42, then add the missing prompts; full text in brief.md Prompt S42.
+Commits: 3fcbc87 (README.md as an overview of the project), f1ca159 and 0bb8258 (CLAUDE.md under 600 words, details in `docs/rules/engineering.md`), 5da229d (timeline row in HARNESS.md), b7714ff (first version of this entry), plus the commit that completes it; branch `docs/pa5-review-fixes` from `docs/readme-pa5`
+Checks run: `wc -w CLAUDE.md`: 598 (was 698); lines starting with "- Never": 20 before and after; the commits in section 4 of HARNESS.md equal `git log --follow -- CLAUDE.md`; every local link of README.md opens an existing file; `npm run lint`, `npm run format:check`: exit 0; `git diff 953623a -- docs/api server client mock`: empty.
+Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41, moved below the overview.
+Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first. (4) The first version put the missing prompts in one list under S42; Sang asked for each one in its own place, so brief.md now has them under S40 and S41, at the time they were sent. (5) Sang added context lines to S39–S41 in brief.md, marked as added later; the same edit had removed Prompt S42 and two pieces of the original text, seen in `git diff` before the commit and restored.
+Rejected: Editing the S40 entry: a correction is a new dated entry.
 By hand: (person to fill in)
 
 ### 2026-12-29 — Prompt U21 — PA#5 H-9 — Capture full-page checks/ci-runs.png from GitHub Actions

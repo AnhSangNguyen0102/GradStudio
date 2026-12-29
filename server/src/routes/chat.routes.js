@@ -1,5 +1,6 @@
 // docs/api/03-chat.md — conversations, messages, booking requests, proposals and the customer's answer (G3–G6).
 import express from 'express';
+import { config } from '../config.js';
 import { findPackageById } from '../data/catalog.repo.js';
 import {
   addTextMessage,
@@ -19,6 +20,7 @@ import {
   isValidDate,
   isValidTime,
   readDateAndSegments,
+  studioDate,
 } from '../lib/schedule-input.js';
 import { requireAuth } from '../middleware/auth.js';
 import { segmentLabel } from '../services/clash.js';
@@ -120,6 +122,8 @@ chatRouter.post('/', requireAuth, async (req, res, next) => {
     if (!shootType) fields.shootType = 'Vui lòng nhập loại chụp (2–100 ký tự)';
     if (!isValidDate(body.preferredDate)) {
       fields.preferredDate = 'Ngày chụp phải theo định dạng YYYY-MM-DD';
+    } else if (body.preferredDate < studioDate(config.appNow)) {
+      fields.preferredDate = 'Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi';
     }
     if (!isValidTime(body.preferredTime)) {
       fields.preferredTime = 'Vui lòng chọn khung giờ mong muốn (HH:MM)';

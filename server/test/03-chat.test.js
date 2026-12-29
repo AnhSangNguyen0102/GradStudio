@@ -299,3 +299,57 @@ describe('POST /api/conversations/:id/messages', () => {
     }
   });
 });
+
+describe('POST /api/conversations: preferredDate', () => {
+  const PAST = 'Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi';
+  const FORMAT = 'Ngày chụp phải theo định dạng YYYY-MM-DD';
+
+  function askFor(preferredDate) {
+    return request(app).post('/api/conversations').set('Authorization', `Bearer ${linh}`).send({
+      serviceId: 'srv-chan-dung',
+      shootType: 'Chân dung/CV',
+      preferredDate,
+      preferredTime: '10:00',
+      message: 'Mình muốn hỏi lịch chụp.',
+    });
+  }
+
+  async function expectRefused(date, message) {
+    const res = await askFor(date);
+    expect(res.status, date).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    expect(res.body.error.fields, date).toEqual({ preferredDate: message });
+  }
+
+  it('G3 a preferred date in the past is refused with its own message; today is accepted', async () => {
+    const before = idsOf(await listConversations(linh)).length;
+
+    for (const date of ['0004-03-21', '0099-03-21', '2025-10-24', '2026-10-22']) {
+      await expectRefused(date, PAST);
+    }
+    expect(idsOf(await listConversations(linh))).toHaveLength(before);
+
+    const today = await askFor('2026-10-23');
+    expect(today.status).toBe(201);
+    expect(today.body.conversation.preferredDate).toBe('2026-10-23');
+  });
+
+  it('G3 a preferred date that is not a real YYYY-MM-DD date keeps the format message', async () => {
+    for (const date of ['24-10-2026', '2026-02-30', '0004-02-30', '2026-13-01', '', 20261024]) {
+      await expectRefused(date, FORMAT);
+    }
+    expect((await askFor('2028-02-29')).status).toBe(201);
+  });
+
+  it('G3 "today" for the preferred date is the day in Vietnam, not in UTC', async () => {
+    const saved = process.env.APP_NOW;
+    try {
+      // 01:00 on 24 October in Vietnam, still 23 October in UTC.
+      process.env.APP_NOW = '2026-10-23T18:00:00Z';
+      await expectRefused('2026-10-23', PAST);
+      expect((await askFor('2026-10-24')).status).toBe(201);
+    } finally {
+      process.env.APP_NOW = saved;
+    }
+  });
+});

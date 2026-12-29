@@ -258,6 +258,42 @@ làm S-3 (rút gọn CLAUDE.md)
 
 Follow-up: Push nhánh
 
+## Prompt H23 — 2026-12-27 10:22
+
+Please review `docs/pa5/PHAN-CONG.md` and summarize my responsibilities for PA#5.
+
+Follow-up: Please explain what task I-2 requires and why the earlier changes to `AI-LOG.md` warrant a correction.
+
+Follow-up: Please append a dated correction to `AI-LOG.md` in accordance with the PA#5 rubric, preserving all existing entries.
+
+## Prompt H24 — 2026-12-27 10:29
+
+Please complete task I-1 as described in `docs/pa5/PHAN-CONG.md`.
+
+## Prompt H25 — 2026-12-27 10:37
+
+Please complete the I-3 audit and flag any questions or findings that would benefit from my own review.
+
+Follow-up: I confirm that I personally completed the three review steps recorded in the H18 “By hand” entry.
+
+## Prompt H26 — 2026-12-27 10:48
+
+Please draft the Human gates section for task I-4. I will review it afterwards.
+
+Follow-up: I registered the VNPay sandbox account myself and kept the email containing the credentials. I also tested the payment flow personally. That is how I found the problem that led to the payment return fix.
+
+## Prompt H27 — 2026-12-27 14:21
+
+Please complete task I-5 by documenting a decision we kept for human review, the reason for that decision and the corresponding AI log entry.
+
+Follow-up: Assess whether the example captures why I kept the push decision. I wanted to finish and test the work before sharing it, without disrupting teammates. Include concrete examples of Huy’s and Sang’s reviews as well.
+
+## Prompt S39 — 2026-12-27 16:03
+
+Làm S-5
+
+_Context (added later, not part of the prompt): S-5 in `docs/pa5/PHAN-CONG.md`, the `0004-03-21` date error Hiếu found in H22. The assistant had proposed refusing past dates with their own message._
+
 ## Prompt U18 — 2026-12-28 12:03
 
 Viết HARNESS.md mục 2 (The gates) — bảng từng gate, commit thêm, lần đỏ (run #62 ab132a8 → 07507e3, run #12 636c778 → 500693f, cùng lần đỏ H-4 → H-5) và khai rõ 2 chỗ nới lint trong fe892d0.
@@ -277,6 +313,34 @@ Rủi ro nhánh chưa merge với S-5 (36d9c11, 6bd08df, c820331):
 ## Prompt U20 — 2026-12-28 12:20
 
 làm tiếp H-7 (## 3. How to run them) và H-8 (## 7. What we would change) luôn
+
+## Prompt S40 — 2026-12-28 15:19
+
+Tôi vừa merged xong PR40, 41 tiến hành các công việc còn thiếu ("Không ghi log câu này)
+
+_Context (added later, not part of the prompt): the work left for Sang was S-4 (rules from the incidents) and S-6 (HARNESS.md sections 1 and 4)._
+
+Follow-up: Làm đi
+
+_Context (added later, not part of the prompt): yes to removing `overflow-x: clip` from the home page, rebuilding `client/dist` and logging S-4 and S-6._
+
+## Prompt S41 — 2026-12-28 16:01
+
+Sửa README đi
+
+_Context (added later, not part of the prompt): the assistant had listed what README.md lacked: new folders, gate commands, current roles._
+
+Follow-up: Tôi tưởng readme bên ngoài là tổng quan toàn bộ project chứ(không ghi log)
+
+## Prompt S42 — 2026-12-28 19:27
+
+(Screenshot of Hiếu's review of PR 42.) đây là đoạn review của Hiếu, check và rà lại các lỗi (không ghi log)
+
+Follow-up: Ghi bổ sung
+
+Follow-up: sửa lại cho hợp lý thay vì điền bổ sung bằng promt mới
+
+Follow-up: Khôi phục và push
 
 ## Prompt U21 — 2026-12-29 12:05
 
