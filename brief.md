@@ -351,3 +351,35 @@ lam H9
 ## Prompt U22 — 2026-12-29 12:10
 
 merge origin/dev vào docs/pa5-harness-huy
+
+## Prompt H28 — 2026-12-29 21:42
+
+Read through the project and tell me what I still need to do and how to do it.
+
+Follow-up: You can fetch or pull, but don't push, post comments or make any other changes on GitHub.
+
+## Prompt H29 — 2026-12-29 21:56
+
+Does I-6 mean testing the app with the real server? Set it up so I can run npm start in the server folder and npm run dev in the client folder. Are those the right commands?
+
+The .env file is missing. Please fill it in for me. Are email and payment the only settings I need to enter myself?
+
+Follow-up: Fill in what you can in .env and leave the rest blank. You can stop looking for the missing values.
+
+Follow-up: What do I need to do for each step from G1 to G11?
+
+(Screenshot of the G5 resource schedule attached.)
+
+Follow-up: How do I do G5? The table doesn't tell me where to click.
+
+(Screenshot of the previous G5 instructions attached.)
+
+Follow-up: I meant your instructions. You don't need to check the code. Just tell me what to do and where to click.
+
+Follow-up: Give me the same step-by-step instructions for G6 through G11, including which buttons to click.
+
+## Prompt H30 — 2026-12-29 22:47
+
+I finished the walkthrough. Everything went well overall, though I noticed one thing that could be better. Do we need to write a report? Go ahead and draft it for now, but don't commit it.
+
+Follow-up: Is the date and time input worth mentioning? I'm used to DD/MM/YYYY, but the field showed MM/DD/YYYY. When I tried to type 24 for the day, the 2 became 02 and the 4 went into the next field. I'd like to be able to clear the date and type it again easily. I liked that typing 15 set the hour to 3 PM, but new users might not know they can do that.
