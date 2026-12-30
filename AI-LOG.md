@@ -1502,7 +1502,7 @@ Kept: stack, commands, conventions and the NEVER list in CLAUDE.md; the long sec
 Changed: (1) The first version lost three facts with the PA#4 deliverables (only `config.js` reads the environment, the 7 demo accounts, `client/dist` is rebuilt), found by the line comparison; added to `docs/rules/engineering.md`. (2) The first version of the `docs/api/` rule could be read as allowing edits to match front-end code, found on re-reading; reworded. (3) The first test run failed 87 tests with ECONNREFUSED because Windows blocks port 55432 and the temporary database never started; passed on another port, no code changed.
 Rejected: none
 Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
-By hand: (person to fill in)
+By hand: Sang read through the shortened CLAUDE.md and the four split files in docs/rules/ to confirm no rule was lost.
 
 ### 2026-12-27 — Prompt H23 — PA#5 I-2 — Correction to earlier log entries
 
@@ -1584,7 +1584,7 @@ Checks run: before the fix, 2 of 111 server tests failed, locally and in CI run 
 Kept: only `preferredDate` of `POST /api/conversations` is compared with today, in studio time from `APP_NOW`; today itself is accepted. No client change: the form already shows the server's message.
 Changed: The new rule would have made the suite depend on the real date (its bookings are in October 2026) whenever `APP_NOW` is not set, found on reading the test dates before writing the rule; `server/vitest.config.js` now fixes `APP_NOW` for the tests.
 Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
-By hand: (person to fill in)
+By hand: Sang reviewed the fixed `APP_NOW` setup in `server/vitest.config.js`.
 
 ### 2026-12-28 — Prompt U18 — PA#5 H-6 — Write HARNESS.md section 2 (The gates)
 
@@ -1628,7 +1628,7 @@ Checks run: the 14 commits of the section 4 table equal `git log --follow -- CLA
 Kept: the four rules proposed by Hiếu in section 5, shortened for CLAUDE.md; section 1 follows the team tables of PA#2–PA#4 and the PA#5 task split.
 Changed: (1) `grep overflow` over `client/src`, run for the restored rule, found `overflow-x: clip` on `.page-home .hp-hero`, added in 2172e2b; removed. (2) The first draft of section 4 said Huy read the PA#4 rubric before the first line of server code, which the history does not show; reworded on re-reading.
 Rejected: none
-By hand: (person to fill in)
+By hand: Sang reviewed the four shortened rules in CLAUDE.md, proofread sections 1 and 4 of HARNESS.md against the team's actual history, and visually checked the rebuilt home page for horizontal overflow across desktop and mobile widths.
 
 ### 2026-12-28 — PA#5 S-2 — none — Branch protection on main and dev
 
@@ -1650,7 +1650,7 @@ Checks run: every local link opens an existing file; the commands equal those of
 Kept: introduction and example story.
 Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
 Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
-By hand: (person to fill in)
+By hand: Sang reviewed the updated README.md links and setup commands, and confirmed the removal of the old issue/milestone convention.
 
 ### 2026-12-28 — Prompt S42 — PA#5 S-3 — Fixes after Hiếu's review of PR 42
 
@@ -1663,7 +1663,7 @@ Checks run: `wc -w CLAUDE.md`: 598 (was 698); lines starting with "- Never": 20 
 Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41, moved below the overview.
 Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first. (4) The first version put the missing prompts in one list under S42; Sang asked for each one in its own place, so brief.md now has them under S40 and S41, at the time they were sent. (5) Sang added context lines to S39–S41 in brief.md, marked as added later; the same edit had removed Prompt S42 and two pieces of the original text, seen in `git diff` before the commit and restored.
 Rejected: Editing the S40 entry: a correction is a new dated entry.
-By hand: (person to fill in)
+By hand: Sang walked through Hiếu's review comments on PR 42 and added context notes to S39–S41 in brief.md.
 
 ### 2026-12-29 — Prompt U21 — PA#5 H-9 — Capture full-page checks/ci-runs.png from GitHub Actions
 
