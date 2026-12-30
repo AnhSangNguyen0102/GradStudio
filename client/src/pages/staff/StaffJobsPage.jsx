@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../../components/AppShell';
 import { EmptyState, ErrorState, LoadingState } from '../../components/StatePanel';
@@ -20,33 +20,46 @@ export default function StaffJobsPage() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [reloadCount, setReloadCount] = useState(0);
   const [uploadBookingId, setUploadBookingId] = useState('');
 
   useEffect(() => {
     document.title = 'Công việc của tôi – GradStudio';
   }, []);
 
-  const loadJobs = useCallback(async () => {
+  useEffect(() => {
+    let active = true;
+
+    async function fetchJobs() {
+      try {
+        const res = await apiRequest('/api/jobs');
+        if (!active) return;
+        const list = res?.jobs || [];
+        setJobs(list);
+        const bookedJob = list.find((j) => j.bookingStatus === 'BOOKED') || list[0];
+        if (bookedJob) {
+          setUploadBookingId((prev) => prev || bookedJob.bookingId);
+        }
+      } catch (err) {
+        if (!active) return;
+        setError(err?.message || 'Không thể tải danh sách công việc.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    fetchJobs();
+
+    return () => {
+      active = false;
+    };
+  }, [reloadCount]);
+
+  function handleRetry() {
     setLoading(true);
     setError(null);
-    try {
-      const res = await apiRequest('/api/jobs');
-      const list = res?.jobs || [];
-      setJobs(list);
-      const bookedJob = list.find((j) => j.bookingStatus === 'BOOKED') || list[0];
-      if (bookedJob) {
-        setUploadBookingId((prev) => prev || bookedJob.bookingId);
-      }
-    } catch (err) {
-      setError(err?.message || 'Không thể tải danh sách công việc.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadJobs();
-  }, [loadJobs]);
+    setReloadCount((c) => c + 1);
+  }
 
   function handleFilterChange(next) {
     const params = new URLSearchParams(searchParams);
@@ -82,7 +95,7 @@ export default function StaffJobsPage() {
         {loading ? (
           <LoadingState message="Đang tải danh sách công việc…" />
         ) : error ? (
-          <ErrorState message={error} onRetry={loadJobs} />
+          <ErrorState message={error} onRetry={handleRetry} />
         ) : (
           <>
             <section aria-labelledby="assigned-jobs-heading">

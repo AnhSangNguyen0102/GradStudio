@@ -1,521 +1,395 @@
-# brief.md – PA#3 prompts
+# brief.md – PA#4 prompts
 
-## Prompt S0 — 2026-11-30 21:50
+The PA#3 prompts (S0–S25, H1–H10, U1–U5) are kept in `docs/pa3/brief.md` (last version at commit b308b16); prompt numbers continue from there. Every prompt below was given to an assistant that also reads `CLAUDE.md` (the project rules: server stack, tests first, the NEVER list, how done is checked).
 
-Task: audit this repository against the PA#3 requirements. READ ONLY: do not create, edit, delete or commit anything.
+## Prompt U6 — 2026-12-16 09:26
 
-Read docs/pa3-rubric.md (the PA#3 rubric), brief.md (GradStudio brief), CLAUDE.md, README.md, client/ and any other top-level folders.
+(PA4-phan-cong.md attached: the team's PA#4 task split.)
 
-Report, as a checklist with "OK / MISSING / WRONG" and the file or line as evidence:
+doc file pa4-rubric, cho biet toi can lam gi(HUY)
 
-1. Git: current branch, whether feat/design-tokens is merged into dev, list of local and remote branches.
-2. client/: Vite + React present? React Router installed? Which routes exist? Does client/src/styles/tokens.css and client/src/components/ (Button, Field, StatusBadge, Card, Badge) exist?
-3. client/vite.config.js: does /api proxy go to http://localhost:3001 in BOTH server.proxy and preview.proxy?
-4. .gitignore: is dist/ ignored? (PA#3 requires client/dist to be committed.)
-5. Is there a mock/ folder, mock/server.mjs, mock/data/? Is there docs/api/?
-6. CLAUDE.md: does it still describe the old plan (Express on port 3000, Supabase, VNPay, Cloudinary)? List every rule that conflicts with PA#3.
-7. Files the rubric requires at submission (FRONTEND.md, brief.md for PA#3, AI-LOG.md with a "## PA#3" heading, SELF_ASSESSMENT_REPORT.md): which exist, which are missing.
-8. Anything in client/src that writes main-flow data directly into components (hard-coded packages, bookings, names).
+Follow-up: Khung sv thi vcit test truoc dung ko
 
-End with a short prioritised list of what must change before front-end work starts. Do not fix anything.
+Follow-up: ok, nho them vao brief, log va claud.md
 
-## Prompt S1 — 2026-11-30 22:04
+Follow-up: tao nhanh moi,nho them vao brief, log va claud.md
 
-Task: rewrite the project rules file CLAUDE.md for PA#3. Read docs/pa3-rubric.md first. Edit ONLY CLAUDE.md and AI-LOG.md.
+## Prompt U7 — 2026-12-16 09:44
 
-Keep from the current CLAUDE.md: the example story, the exact status names, the design and accessibility rules (360/768/1280, no sideways scroll, 44px tap targets, one `<h1>`, landmarks, visible labels, icon + text for status), the spacing scale, the AI-LOG format, the git workflow.
+S2 (thiếu JWT_SECRET):
+Viết test kiểm tra khi chạy server không có JWT_SECRET thì process phải thoát với mã lỗi kèm thông báo (kèm case có JWT_SECRET thì khởi động được).
+Chạy npm test thấy đỏ → commit test.
+Code kiểm tra JWT_SECRET trong server/src/config.js + thêm vào server/.env.example → chạy xanh → commit code.
+S3 (CORS từ CORS_ORIGIN):
+Viết test kiểm tra Origin: http://attacker.example không bị echo và không có *, đồng thời origin trong CORS_ORIGIN được phép → chạy đỏ → commit → code → commit.
 
-Replace everything about the old plan (Express on port 3000, Supabase, VNPay, Cloudinary, node-cron) with the PA#3 stack and rules:
+## Prompt U8 — 2026-12-16 09:48
 
-- Stack: React + Vite in client/, React Router with BrowserRouter, plain CSS using client/src/styles/tokens.css, no form library, no CSS framework. No new npm dependency without asking the team first.
-- API: docs/api/ is the contract and the only source of truth. Base path /api, header "Authorization: Bearer <token>".
-- Mock: mock/server.mjs, Node built-in modules only, port 3001 (PORT env), MOCK_MODE = normal | slow | error | empty, data in mock/data/.
-- The client calls only relative paths (/api/...). Vite proxies /api to http://localhost:3001 in server.proxy and preview.proxy.
+Cài bcryptjs + jsonwebtoken
 
-Add a "NEVER" list that every assistant on the team must follow:
+## Prompt U9 — 2026-12-16 10:34
 
-- Never call an endpoint that is not in docs/api/. If one is missing, STOP and say so; do not invent it.
-- Never edit docs/api/ or mock/ unless the task explicitly says so. Never change the contract or the mock to match front-end code.
-- Never write main-flow data (packages, prices, conversations, bookings, staff, photos, names) into components: it all comes from the API.
-- Never ship a data screen without loading, error-with-Retry, and empty states.
-- Never use absolute URLs like http://localhost:3001 in client code.
-- Never add demo controls (role switchers, "simulate" buttons). Changing role = sign out and sign in.
-- Never claim a check passed without pasting its real output.
+bắt đầu làm schema + npm run seed
 
-Add a "How done is checked" section: walk steps G1–G11 with the demo accounts; restart the mock in normal, slow, error and empty modes and reopen each data screen; open every route directly after sign-in and after a reload; check 360, 768 and 1280 px; run contract-check against a fresh mock; W3C checker on rendered HTML of main screens.
+## Prompt U10 — 2026-12-16 10:42
 
-Add a short "PA#3 deliverables" list (client/dist committed, mock/, docs/api/, FRONTEND.md, brief.md, AI-LOG.md "## PA#3", SELF_ASSESSMENT_REPORT.md).
+Làm 01-auth (JWT + S1): cập nhật docs/api/01-auth.md (thêm customer2, staff3 và JWT thay cho token-<userId>, ghi ## Changes, commit trước) → viết test đỏ cho 01-auth + S1 (' OR '1'='1, ; DROP TABLE users; --) + JWT (alg: none, hết hạn, sai secret, sửa payload, sai pass vs email không tồn tại trả cùng câu trả lời)
 
-Replace the old "## AI-LOG protocol" section of CLAUDE.md with the "AI-LOG and brief protocol" section that I paste at the end of this message, word for word.
+## Prompt U11 — 2026-12-16 10:59
 
-Reset brief.md for PA#3: replace its whole content with the heading "# brief.md – PA#3 prompts" (the PA#2 version stays in git history). Then, following the new protocol, add:
+làm 10-admin (S4 + phân quyền)
 
-- "## Prompt S0" with the audit request from earlier in this conversation, word for word if you can see it; otherwise write "(person to paste Prompt S0)".
-- "## Prompt S1" with this request, word for word.
+## Prompt U12 — 2026-12-17 08:55
 
-In AI-LOG.md: add a "## PA#3" heading at the end (keep every PA#2 entry above it untouched), then log Prompt S0 and Prompt S1 under it using the new entry format.
+viet 02-catalog (GET /api/services, /api/packages, /api/packages/:id, /api/extras, /api/samples, /api/reviews + S1 cho ?serviceId=),
 
-Commit: "docs: update CLAUDE.md rules for PA#3 (React + contract + mock)". Show me the full new CLAUDE.md.
+## Prompt U13 — 2026-12-17 09:08
 
-## AI-LOG and brief protocol (automatic – do this in EVERY task, without being asked)
+làm tiếp phần Front end (401 + hiện lỗi server)
 
-Prompt prefixes: S = Sang, H = Hiếu, U = Huy. Ask the person who they are if you do not know.
+## Prompt U14 — 2026-12-17 09:12
 
-At the START of every task:
+tạo luôn BACKEND.md
 
-1. Append the person's request WORD FOR WORD to the end of brief.md, under
-   `## Prompt <prefix><n> — <YYYY-MM-DD HH:MM>` (n = that person's last number + 1).
-   Do not summarise, translate or fix it. A follow-up inside the same task goes under the same prompt as `Follow-up:`.
-2. Run `git status`. If there are uncommitted changes you did not make, STOP and ask the person to commit them first, so your work is its own diff.
-3. Note the starting commit: `git rev-parse --short HEAD`.
+## Prompt H11 — 2026-12-17 14:36
 
-At the END of every task, BEFORE your final reply:
+Trên nền khung server Huy vừa merge vào `dev`, tách nhánh `feat/pa4-hieu-backend` và khai báo đầy đủ các biến môi trường cho phần của tôi (S5 uploads, R9 SMTP reminders, R8 VNPay sandbox với `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) vào `server/.env.example`, nối getter đọc tập trung trong `server/src/config.js` (không fallback secret), ignore `server/uploads/`, và cập nhật danh sách biến trong `BACKEND.md` mục 2.
 
-4. Run `git diff --stat <start>` and `git diff <start> -- docs/api mock`.
-   If docs/api/ or mock/ changed and the task did not explicitly ask for it, revert those changes and record it under Rejected.
-5. Append ONE entry at the end of AI-LOG.md, under the `## PA#3` heading (create the heading once if it is missing; never edit or reorder entries above it):
+## Prompt H12 — 2026-12-17 14:55
 
-```md
-### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
+Cập nhật hợp đồng API PA#4 phần của tôi (`docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md`) trước khi viết test và code:
 
-Tool: <tool and model>
-Asked for: <one sentence; full text in brief.md Prompt <prefix><n>>
-Commits: <short hashes of the commits made in this task>
-Checks run: <each check and its REAL result, e.g. "MOCK_MODE=empty on /khach/lich-chup: EmptyState shown", "git diff -- docs/api mock: empty">
-Kept: <what was delivered as written>
-Changed: <what was wrong, WHICH CHECK caught it (mock mode, mock request log, route opened directly, git diff -- docs/api mock, width, contract-check), and what was done>
-Rejected: <what was thrown away and why>
-By hand: (person to fill in)
-```
+- Đổi xác nhận thanh toán từ endpoint mock `/complete` sang `POST /api/payments/vnpay-return` kiểm tra chữ ký HMAC-SHA512 trên Return URL và so số tiền với số server tự tính từ booking (R3, R4, R8), bổ sung điều kiện R6 cho đợt 70% (job `SHOOT` đã `DONE` và đã chọn ≥ 1 ảnh), và giữ ví dụ từ chối chữ ký sai cho chạy hợp đồng tĩnh.
+- Thêm `GET /api/bookings/{bookingId}/photos/{photoId}/file` trả file ảnh có kiểm tra JWT & quyền sở hữu kèm quy định magic bytes, giới hạn 5 MB, `UPLOAD_DIR`, `X-Content-Type-Options: nosniff` (S4, S5).
+- Chỉnh ví dụ trong `06`, `08`, `09` để mỗi file chạy độc lập được trên seed sạch (và vẫn chạy tuần tự được từ `01` đến `10`), ghi đầy đủ `## Changes` và thêm ghi chú phối hợp cho phần seed / R6 của Sang.
 
-Rules for the log:
+## Prompt H13 — 2026-12-17 15:05
 
-- Changed/Rejected must be specific enough to find in the commits. Write "none" only when nothing went wrong, and then the "Checks run" line must list what was checked.
-- If the person rejects or corrects your output during the conversation, log it under Changed or Rejected with their reason.
-- Never write a check as passed unless you ran it in this session and saw its output. Never guess what the person did by hand.
-- Commit brief.md and AI-LOG.md together with the task's last commit.
+Cài `multer` (xử lý upload `multipart/form-data` cho S5) và `nodemailer` (gửi email nhắc lịch SMTP cho R9) trong `server/`, kiểm tra toàn bộ `server/node_modules` không có gói nào dùng install script (`preinstall`/`install`/`postinstall`), kiểm tra cài lại sạch với `npm ci --ignore-scripts --offline`, dựng container PostgreSQL 17 cục bộ (`postgres:17`) để chạy thử bộ test hiện có (`npm test`).
 
-## Prompt S2 — 2026-11-30 22:22
+## Prompt H14 — 2026-12-17 15:17
 
-Review of your CLAUDE.md found three mistakes. Fix them in CLAUDE.md only (plus brief.md and AI-LOG.md per the protocol):
+Triển khai `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) theo quy trình test đỏ trước rồi mới code:
 
-1. Error shape: the team contract uses "fields", not "details". Replace the error-shape line with:
-   One error shape for the whole API: {"error": {"code": "...", "message": "...", "fields": {"<field>": "<message>"}}}. "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field; "message" is Vietnamese and safe to show.
-2. Contract file names are numbered, because examples are sent in alphabetical order: 01-auth.md, 02-catalog.md, 03-chat.md, 04-schedule.md, 05-bookings.md, 06-payments.md, 07-reminders.md, 08-jobs.md, 09-photos.md, 10-admin.md. Replace "docs/api/auth.md, docs/api/bookings.md..." with this list.
-3. The preview command is wrong: vite has no --prefix option. Use: "cd client; npm run build; npx vite preview".
+- Viết helper fixture DB độc lập trong `server/test/helpers/fixtures.js` và bộ test đỏ `server/test/08-jobs.test.js` (kiểm tra S4 với `staff3` không đọc/sửa được job của `GS-1024`, nhân viên chỉ thấy job của mình, S1 chặn SQLi trên `?status=`, `?bookingId=`, `?staffId=`, validation 400, 404 và 409 khi booking không ở `BOOKED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/data/jobs.repo.js` (truy vấn có tham số `$1`, tính `selectedPhotoCount`/`previewPhotoCount`) và `server/src/routes/jobs.routes.js`, gắn vào `server/src/app.js`, giữ nguyên file test và hợp đồng.
 
-Also open the "AI-LOG and brief protocol" section and make sure the entry template is a fenced md code block with each field on its own line:
+## Prompt H15 — 2026-12-17 15:36
 
-### <YYYY-MM-DD> — Prompt <prefix><n> — <steps G…> — <short title>
+Triển khai `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) theo quy trình test đỏ trước rồi mới code:
 
-Tool / Asked for / Commits / Checks run / Kept / Changed / Rejected / By hand
-If it is broken or merged into one line, restore it exactly as in my previous message.
+- Viết bộ test đỏ `server/test/09-photos.test.js` kiểm tra S5 (chặn file > 5 MB và file HTML/PDF đổi đuôi `photo.jpg` gửi `image/jpeg` mà không lưu rác vào `UPLOAD_DIR`, nhận JPEG/PNG/WebP thật và khử đường dẫn `../../index.js`, phục vụ kèm `Content-Type: image/...` và `X-Content-Type-Options: nosniff`), S4 (`401` anonymous, `403` `customer2` và `staff3`), R5 (chỉ chủ booking chọn `1..maxSelectable` ảnh duy nhất thuộc booking), và R6 (`/receive` chặn thiếu 70% hoặc thiếu `finalFileUrl`, khóa sau `COMPLETED`), chạy đỏ rồi commit riêng.
+- Viết `server/src/lib/uploads.js`, `server/src/data/photos.repo.js`, `server/src/routes/photos.routes.js`, bổ sung `withTransaction` vào `server/src/db/pool.js` và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.
 
-Show me the diff of CLAUDE.md. Commit: "docs: fix error shape, contract file names and preview command in CLAUDE.md".
+## Prompt H16 — 2026-12-17 15:52
+
+Triển khai `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) và tác vụ gửi email nhắc lịch R9 qua SMTP (`npm run reminders`) theo quy trình test đỏ trước rồi mới code:
+
+- Viết bộ test đỏ `server/test/07-reminders.test.js` kiểm tra S4 (chủ sở hữu, quyền `admin`, chặn `staff`/`superadmin`), S1 (chặn SQLi trên `?bookingId=`), và R9 (dựng local SMTP sink bằng `node:net`, chạy `src/scripts/send-reminders.js` với `APP_NOW` để xác minh gửi email nêu booking/giờ/địa điểm, cập nhật `emailStatus: "Đã gửi"` trên `GET /api/reminders`, chạy lại không gửi trùng, bỏ qua booking `CANCELLED` và lịch chưa đến hạn), chạy đỏ rồi commit riêng.
+- Viết `server/src/data/reminders.repo.js`, `server/src/lib/mailer.js` (dùng `nodemailer` đọc `config.smtp`), `server/src/routes/reminders.routes.js`, `server/src/scripts/send-reminders.js`, thêm script `"reminders"` trong `server/package.json` và gắn router vào `server/src/app.js`.
+
+## Prompt H17 — 2026-12-17 16:00
+
+Triển khai `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) cùng helper kiểm tra trùng lịch dùng chung `server/src/lib/schedule.js` (ghi chú handoff cho Sang ở R1/R7) theo quy trình test đỏ trước rồi mới code:
+
+- Viết bộ test đỏ `server/test/06-payments.test.js` kiểm tra R3 (bỏ qua `amount`/`price` từ client), R4 (tái kiểm tra trùng nhân sự/phòng trên `busy_blocks` trong transaction khi xác nhận cọc: trống thì chuyển `BOOKED` + chèn `busy_blocks`, `jobs`, `reminders`; trùng thì trả `409 SLOT_CONFLICT` giữ nguyên `PENDING_DEPOSIT`), R6 (đợt 70% chỉ mở khi `SHOOT` job `DONE` và đã chọn ≥ 1 ảnh), R8 (chặn chữ ký giả / sửa `vnp_Amount` với `400 INVALID_SIGNATURE`, hủy trên VNPay giữ nguyên booking, callback gửi trùng 2 lần xử lý idempotent không nhân đôi dòng), S4 và S1; chạy đỏ rồi commit riêng.
+- Viết `server/src/lib/schedule.js`, `server/src/lib/vnpay.js` (ký & kiểm tra HMAC-SHA512 constant-time theo chuẩn VNPay sandbox), `server/src/data/payments.repo.js`, `server/src/routes/payments.routes.js`, và gắn router vào `server/src/app.js`; giữ nguyên file test và hợp đồng.
+
+## Prompt H18 — 2026-12-17 16:07
+
+Cập nhật phần giao diện front end tương ứng cho PA#4 và hoàn thiện các mục của tôi trong `BACKEND.md`:
+
+- Thêm trang `client/src/pages/customer/PaymentReturnPage.jsx` cho tuyến `/thanh-toan/ket-qua` trong `client/src/App.jsx` để chuyển tiếp tham số `vnp_*` lên `POST /api/payments/vnpay-return` và hiển thị lỗi rõ ràng từ server khi có sự cố chữ ký hoặc trùng lịch.
+- Cập nhật `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, `BookingGalleryPage.jsx` để chuyển hướng ngoài trình duyệt (`window.location.assign`) tới URL VNPay sandbox và hiển thị thông báo khi khách hủy giao dịch (`cancelled`).
+- Thêm `apiFetchBlob` trong `client/src/api/client.js` và `ProtectedPhotoImg` trong `BookingGalleryPage.jsx` để tải ảnh preview qua endpoint có JWT (`Authorization: Bearer <token>`) kèm dọn `URL.revokeObjectURL`.
+- Chạy `oxlint` và build lại `client/dist/`, sau đó điền đầy đủ bảng kiểm tra và hướng dẫn cho phần của tôi trong `BACKEND.md` (mục 5 cho R4–R6, R8, R9, S4 `06`–`09`, S5; mục 6 Uploads; mục 8 Payments & reminders; mục 10 trạng thái hiện tại).
+
+## Prompt H19 — 2026-12-17 16:28
+
+Sau khi tôi tự thêm khóa VNPay sandbox thật vào `server/.env` cục bộ, thêm tạm một nút thanh toán cọc 30% trên `BookingGalleryPage.jsx` để tôi tự bấm thử luồng VNPay trên trình duyệt trong lúc chờ nhánh `05-bookings` của Sang, đồng thời hướng dẫn tôi cách kiểm thử trực tiếp với máy chủ Express (`:3001`), bản preview front end (`:4173`) và PostgreSQL 17. Sau khi tôi tự kiểm thử thành công cả luồng VNPay sandbox thật (thẻ test NCB, quay về `/thanh-toan/ket-qua` xác thực chữ ký HMAC-SHA512) và S5 upload (nhận PNG thật, chặn HTML đổi đuôi `.png`), hãy hoàn nguyên thay đổi tạm ở `client/` và chỉ ghi nhận kết quả kiểm thử vào `AI-LOG.md`.
+
+## Prompt S26 — 2026-12-15 20:47
+
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Tuần vừa rồi chúng tôi đã làm xong PA3, bạn tổng hợp nó lại thành một khu vực cho đúng. Sau đó Bố cục lại dự án để chúng tôi thực hiện PA4 với các phần liên quan đến backend
+
+Follow-up (answers to the assistant's questions):
+
+- PA4-phan-cong.md: Chuyển vào docs/pa4/ (Recommended)
+- Nơi lưu PA3: docs/pa3/ (Recommended)
+- Nhánh gốc: Từ HEAD hiện tại (Recommended)
+- Mức server/: đặt tên là backend, frontend luôn thay vì server hay cái gì khác khó đọc
+
+Follow-up (after the assistant said the rubric requires `server/` and `client/`):
+
+- Tên thư mục: Giữ server/ và client/ (Recommended)
+- Mức server/: Chỉ khung thư mục (Recommended)
+
+## Prompt S27 — 2026-12-18 12:36
+
+Kiểm tra tiến độ dự án, kiểm tra độ hoàn thành công việc của các thành viên được giao nhiệm vụ trong file phân công của PA4
 
 Follow-up:
 
-Follow-up to Prompt S2: your AI-LOG entry for Prompt S2 says "Changed: none", which is wrong. This task existed because your Prompt S1 output had three mistakes. Rewrite ONLY the Changed and Commits lines of the Prompt S2 entry (do not touch any other entry):
-
-Changed: Prompt S1 wrote three mistakes into CLAUDE.md. (1) The error shape used "details", which conflicts with the team contract's per-field "fields" (needed for 400 field messages on forms). (2) Contract files were listed as auth.md / bookings.md instead of the numbered 01-auth.md … 10-admin.md that the grader's alphabetical example order needs. (3) The preview command "npx vite preview --prefix client" is invalid (vite has no --prefix). Caught by Sang reading the new CLAUDE.md against Prompt 2 and the vite CLI; fixed in commit bfed233.
-Commits: bfed233
-
-Add "Follow-up:" with this message under Prompt S2 in brief.md. Commit: "docs: correct AI-LOG entry for Prompt S2".
-
-## Prompt S3 — 2026-12-01 09:17
-
-Task: write docs/api/README.md, the entry point of the API contract for PA#3. Read docs/pa3-rubric.md section "The contract". Create ONLY docs/api/README.md and update AI-LOG.md.
-
-It must contain:
-
-1. Base path: /api. All requests and answers are JSON (Content-Type: application/json), except preview photo upload (multipart/form-data).
-2. Authentication: POST /api/auth/login returns a token. Every other protected request sends "Authorization: Bearer <token>". Tokens have the form "token-<userId>" (for example token-u-linh) so they survive a mock restart. Roles: customer, admin, staff, superadmin.
-3. One error shape for the whole API:
-   {"error": {"code": "VALIDATION_ERROR", "message": "Thông tin chưa hợp lệ", "fields": {"email": "Email không đúng định dạng"}}}
-   "fields" appears only on 400 VALIDATION_ERROR, one Vietnamese message per invalid field. "message" is Vietnamese and safe to show to users.
-4. Status codes used: 200, 201, 204, 400 (VALIDATION_ERROR), 401 (UNAUTHENTICATED: missing/unknown token), 403 (FORBIDDEN: wrong role or not your data), 404 (NOT_FOUND), 409 (CONFLICT, with a specific code such as SLOT_CONFLICT, PROPOSAL_NOT_ACCEPTED, INVALID_STATUS), 500 (SERVER_ERROR, used by MOCK_MODE=error).
-5. Mock modes (normal, slow, error, empty) and what each does, copied from the rubric.
-6. How examples are written: request block then answer block, both fenced as http; "Authorization: Bearer {{token:linh}}" with names from the Demo accounts table in FRONTEND.md; "…" means "anything". Files are sent in alphabetical order to a fresh mock, so they are numbered.
-7. The file list, in order, with owner:
-   01-auth.md (Sang), 02-catalog.md (Sang), 03-chat.md (Hiếu), 04-schedule.md (Hiếu), 05-bookings.md (Hiếu), 06-payments.md (Huy), 07-reminders.md (Huy), 08-jobs.md (Huy), 09-photos.md (Huy), 10-admin.md (Sang).
-8. An endpoint table with columns: Method | Path | Roles | File. Fill ONLY the rows for 01-auth, 02-catalog and 10-admin:
-   - POST /api/auth/login (public), GET /api/auth/me (all signed-in), POST /api/auth/logout (all signed-in)
-   - GET /api/services, GET /api/packages, GET /api/packages/{id}, GET /api/extras, GET /api/samples, GET /api/reviews (all public)
-   - GET /api/admin/accounts, POST /api/admin/accounts (superadmin); GET /api/settings (all signed-in), PUT /api/settings (superadmin)
-     Leave a clearly marked placeholder row for each teammate file ("TODO Hiếu: 03-chat.md …").
-9. A "## Changes" section at the end (empty for now).
-
-Commit: "docs(api): add contract README with auth, error shape and endpoint table".
-
-## Prompt S4 — 2026-12-01 09:23
-
-Task: write docs/api/01-auth.md following docs/api/README.md exactly. Create ONLY that file, add the auth rows' file names to the README table if needed, and update AI-LOG.md.
-
-Demo accounts (use exactly these; they will be copied into FRONTEND.md):
-| name in examples | role | email | password | user id |
-| linh | customer | linh@gradstudio.test | linh-demo | u-linh |
-| thao | admin | thao@gradstudio.test | thao-demo | u-thao |
-| mai | staff | mai@gradstudio.test | mai-demo | u-mai |
-| tuan | staff | tuan@gradstudio.test | tuan-demo | u-tuan |
-| superadmin | superadmin | superadmin@gradstudio.test | superadmin-demo | u-superadmin |
-User display names: Nguyễn Thùy Linh, Thảo, Mai, Tuấn, Superadmin.
-
-Endpoints:
-
-1. POST /api/auth/login – public. Body: email (string, required, email format, max 120), password (string, required, 6–64 chars). 200: {"token": "token-u-linh", "user": {"id", "name", "email", "role"}}. 400 VALIDATION_ERROR with fields. 401 INVALID_CREDENTIALS ("Email hoặc mật khẩu không đúng").
-2. GET /api/auth/me – any signed-in role. 200: {"user": {...}}. 401.
-3. POST /api/auth/logout – any signed-in role. 204 no body. 401.
-
-For each endpoint: who may call it, parameters, body fields with type/required/limits, success answer, every error answer, and at least one example (request + answer, both fenced as http). Include one 400 example and one 401 example for login. Use "Authorization: Bearer {{token:linh}}" in protected examples.
-
-Add "## Changes" (empty). Commit: "docs(api): add auth contract".
-
-## Prompt S5 — 2026-12-01 09:30
-
-Task: write docs/api/02-catalog.md and docs/api/10-admin.md following docs/api/README.md. Create ONLY these two files, fill their rows in the README endpoint table, update AI-LOG.md.
-
-02-catalog.md (all public, no token):
-
-- GET /api/services – the 3 services: Kỷ yếu lớp (from 350.000đ per person), Tốt nghiệp (from 1.800.000đ), Chân dung/CV (from 690.000đ); each with id, name, shortDescription, fromPrice (integer VND), priceUnit ("per_person" | "per_booking"), packageIds.
-- GET /api/packages?serviceId= – list. A package: id, serviceId, name, durationMinutes, editedPhotos, price (integer VND), includes (string[]), isPopular (boolean). Must include "Gói Tốt nghiệp Premium": 120 minutes, 30 edited photos, 1800000, isPopular true.
-- GET /api/packages/{id} – one package; 404 NOT_FOUND.
-- GET /api/extras – make-up, costume rental, etc.: id, name, price.
-- GET /api/samples?serviceId= – sample photos: id, serviceId, url, alt, credit {author, site, sourceUrl}.
-- GET /api/reviews – id, authorInitials, authorName, rating (1–5), text, serviceId, date. Reviews use initials only, never a real person's photo.
-- 400 when a query parameter is invalid (unknown serviceId format). Lists may be empty ([]) in MOCK_MODE=empty.
-
-10-admin.md:
-
-- GET /api/admin/accounts?role=admin|staff – superadmin only. List of {id, name, email, role, isActive}. 401, 403.
-- POST /api/admin/accounts – superadmin only. Body: name (string, required, 2–80), email (required, email, max 120, unique), role (required, "admin" | "staff"), password (required, 8–64). 201 with the account (no password). 400 with fields, 401, 403, 409 EMAIL_TAKEN.
-- GET /api/settings – any signed-in role. {"openingHours": [{"weekday": 1-7, "isClosed": boolean, "open": "08:00", "close": "18:00"}], "reminderHoursBefore": 24}.
-- PUT /api/settings – superadmin only. Same body. Rules: close after open when not closed; reminderHoursBefore integer 1–72. 200 with saved settings; 400 with fields (e.g. "openingHours.2.close"), 401, 403.
-
-Each endpoint: roles, params, body fields with limits, success, every error, at least one http example pair. Add "## Changes". Commit each file separately: "docs(api): add catalog contract", "docs(api): add admin accounts and settings contract".
-
-## Prompt H1 — 2026-12-01 18:24
-
-(Note: the original prompt was written in Vietnamese and translated to English here.)
-
-I just merged Sang's contract branch into dev. Please read through all the conventions in those files carefully and write the complete 3 API contract files for my part: docs/api/03-chat.md, docs/api/04-schedule.md, and docs/api/05-bookings.md covering steps G3, G4, G5, G6, and G10, and fill in the matching endpoints in the docs/api/README.md table to replace my 3 TODO rows. Make sure error codes, account/package/extra IDs, JSON wrapper style, and the example story (Linh, Thảo, Mai busy 08:00-12:00, Tuấn, Phòng B, GS-1024) all match, and leave GS-1024 in Chờ cọc 30% so Huy's 06-09 contracts can continue from there. Update brief.md and AI-LOG.md following the protocol in CLAUDE.md, and when you're done report any open questions or things I should pay attention to. Do not commit yet so I can review first.
-
-## Prompt U1 — 2026-12-01 21:20
-
-(Note: the original requests were written in Vietnamese for Huy's contract task and translated/grouped cleanly here.)
-
-Original Vietnamese requests:
-
-- "viết 4 file hợp đồng" (role assignment: `06-payments.md`, `07-reminders.md`, `08-jobs.md`, `09-photos.md` covering G7–G9: test payment gateway, customer reminders with email status, staff jobs, preview upload limits, gallery selection up to package limit 30, 70% remainder payment, and Nhận ảnh)
-- Shared `docs/api/README.md` and merged `origin/dev` conventions (`01-auth.md`–`05-bookings.md`, `10-admin.md`, `CLAUDE.md`)
-
-Task summary: Write Huy's four API contract files (`docs/api/06-payments.md`, `docs/api/07-reminders.md`, `docs/api/08-jobs.md`, `docs/api/09-photos.md`) following `docs/api/README.md` and `05-bookings.md`, replace the four `TODO Huy:` rows in `docs/api/README.md`, align error shape (`400 VALIDATION_ERROR` with `fields`, `401 UNAUTHENTICATED`, `409` status codes), enum status codes (`PENDING_DEPOSIT`, `BOOKED`, `COMPLETED`, `UNPAID`, `DEPOSIT_PAID`, `FULLY_PAID`, `PENDING`, `IN_PROGRESS`, `DONE`), upload limits (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), and seeded/created bookings (`GS-1023`, `GS-1024`) so `contract-check.mjs` executes top-to-bottom after `05-bookings.md`. Commit contracts before any `mock/` or `client/` code.
-
-## Prompt H2 — 2026-12-01 23:11
-
-(Note: the original prompt was written in Vietnamese and translated to English here.)
-
-Check the latest merged commits on dev to see what teammates have finished and what I can work on next. Since all ten API contracts are now merged, go ahead and build my assigned mock data files (conversations, staff busy schedule, clash-check results, and seeded bookings) in mock/data/ so they match docs/api/03-chat.md, 04-schedule.md, 05-bookings.md, and Huy's 06-09 contracts without overlapping with Sang's or Huy's mock files. Do not commit yet so I can review first.
-
-## Prompt U2 — 2026-12-02 08:58
-
-(Note: the original request was written in Vietnamese and translated to English here.)
-
-PR #10 (`06-09` contracts) and PR #11 (Hiếu's `mock/data/`) are merged into `dev`. Build Huy's assigned mock deliverables on a new branch from `origin/dev`: `mock/server.mjs` (Node built-in modules only, `PORT` 3001 default, 4 `MOCK_MODE`s `normal`/`slow`/`error`/`empty`, reading `Authorization: Bearer token-<userId>`, one-line request log, answering all endpoints in `docs/api/01-auth.md`–`10-admin.md`) and Huy's `mock/data/` files (`payments.json`, `reminders.json`, `jobs.json`, `photos.json`) without modifying Hiếu's seeded data files or `docs/api/`. Verify with `contract-check.mjs` and all 4 mock modes.
-
-## Prompt U3 — 2026-12-02 09:51
-
-(Note: the original request was written in Vietnamese and translated to English here.)
-
-Build Huy's assigned React front-end screens in `client/` for steps G7–G9 (`Lịch chụp của tôi` with 30% deposit payment and customer reminders, `/test-payment/:paymentId` test payment gateway route, `/nhan-vien` staff assigned jobs and preview photo upload with client-side MIME/5 MB validation, `/bookings/:bookingId/gallery` photo selection up to package limit, 70% remainder payment, and `Nhận ảnh`), update `client/vite.config.js` (`/api` proxy to `http://localhost:3001` for both `server` and `preview`), add shared `AuthContext` + `ProtectedRoute` + `/login` shell so G7–G9 run end-to-end, and document Huy's G7–G9 section in `FRONTEND.md`. Do not modify `docs/api/` or `mock/`. Verify with `oxlint`, `format:check`, `vite build`, `contract-check.mjs`, and Playwright E2E across `360`/`768`/`1280` px and all 4 mock modes.
-
-Follow-up: Port the PA#2 Screen 3 scrapbook layout (`pa2/lich-chup-cua-toi.html` & `pa2/assets/css/screen3.css` — 2-column spread with week calendar, vertical timeline, layered kraft/lined backing sheets, postage stamp, paperclip, status washi tape, polaroids, and enclosed pricing box) into `MyBookingsPage` while keeping all data dynamic from the API and 0 sideways scroll at 360/768/1280 px.
-
-Follow-up 2: Restyle the shared `AppShell` header (`.site-header` warm cream background `rgb(246, 238, 222)`, `Playfair Display` `.logo`, centered `.main-nav` with bottom-underlined `.nav-link.active`, brown `.avatar-circle` + `.user-name`, and `<details>` mobile dropdown menu with `>= 44px` tap targets) to match PA#2 `pa2/assets/css/style.css`.
-
-Follow-up 3: Restore shared utility classes (`.filter-tabs`, `.filter-tab`, `.page-intro__*`, `.booking-card__code`, `.booking-card__badges`, `.meta-item__*`, `.status-chip*`) in `client/src/styles/base.css` so `StaffJobsPage` (G8), `BookingGalleryPage` (G9), and `TestPaymentPage` keep their filter pill styling without coupling to `MyBookingsPage.css`, and ensure the gallery back link meets the `>= 44px` tap-target height.
-
-## Prompt S7 — 2026-12-02 09:32
-
-Read the project rules file (CLAUDE.md / rules) and the API contract files 01–10 first.
-
-Context: Huy's mock server was just merged into dev (commit 9fa501a, mock/server.mjs + mock/data/). We are on branch fix/mock-data-split.
-
-Task:
-
-1. Check mock/server.mjs for data that is hard-coded instead of loaded from mock/data/. At minimum, accounts, catalog and settings must move into mock/data/accounts.json, mock/data/catalog.json and mock/data/settings.json, loaded the same way as the existing data files. Report anything else that is hard-coded. Do not change any response shape.
-2. Start the mock server and exercise all 4 modes: normal, slow, error, empty. For each mode, list the endpoints you called and what came back.
-3. Run contract-check against the freshly started mock and report the result. If something fails, fix the mock (not the contracts), unless the contract itself is clearly wrong — then stop and tell me.
-4. Run npm run lint and npm run format:check and fix any issues in files you touched.
-5. Give me a short summary: what changed, what was verified, anything still open.
-   Commit with Conventional Commits messages and append an AI-LOG.md entry following the protocol in the rules file.
+Tạo nhánh mới
 
 Follow-up:
 
-1. S (Sang).
-2. Yes — create and check out fix/mock-data-split from dev (693912e).
-3. contract-check.mjs is in the course starter, outside this repo: D:\Web\ia5-starter\tools\contract-check.mjs
-   Read its header/usage first and tell me how it expects to be run (arguments, base URL, which docs folder it reads). Then run it from there against the freshly started mock (port 3001) using this repo's docs/api/. Do not copy it into the repo unless I ask. Do not modify it.
-   FRONTEND.md does not exist yet — that is expected, it is a later task. Ignore it for now.
+Push nhánh
 
-## Prompt S8 — 2026-12-02 10:05
+## Prompt S28 — 2026-12-18 12:43
 
-Read the project rules file (CLAUDE.md) first. I am S (Sang). We are on branch chore/pa3-config, just created from dev (e21c27b). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
+Tôi muốn kiểm tra tình trạng dự án hiện tại chạy thực tế có bị hỏng không
 
-Make these config fixes, one commit each (Conventional Commits):
+## Prompt S29 — 2026-12-18 12:48
 
-1. client/vite.config.js: change the dev proxy target from port 3000 to 3001 (the mock server), and add an identical preview.proxy so `vite preview` also reaches /api.
-2. .gitignore: stop ignoring dist/ so client/dist/ can be committed (keep node_modules etc. ignored).
-3. Delete the old server/ folder (Express, port 3000). Update the root package.json dev/lint scripts that still point to it so they run the client and the mock instead. Also update .github/workflows (CI currently has "Install (root, client, server)" and "Server tests" steps) so CI still passes without server/. Search the repo for any other reference to server/ or port 3000 and fix it.
-4. docs/DECISIONS.md: record the decision on the cancelled booking status — code CANCELLED, display text "Đã hủy" — as already used in contract 05-bookings.md. Follow the existing entry format.
-5. Line endings: add a .gitattributes with `* text=auto eol=lf` (plus binary rules for images/fonts), set "endOfLine": "lf" in .prettierrc if not already set, then renormalize the repo (git add --renormalize .) in its own commit. After this, npm run format:check must pass on Windows as well.
-6. Create a minimal FRONTEND.md containing only the team section and the "Demo accounts" table (same accounts as in docs/api/01-auth.md and mock/data/accounts.json, in the exact table format contract-check.mjs expects — read D:\Web\ia5-starter\tools\contract-check.mjs to confirm). Mark the other sections as TODO. Do not modify contract-check.mjs.
+Viết test R1, R2
 
-After the changes:
+## Prompt S30 — 2026-12-18 13:19
 
-- Start the mock fresh and run `node D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo .` directly on this repo; it must report 88/88.
-- Run the dev script, npm run lint and npm run format:check; show me they all pass.
-- Do not touch anything outside this list. Give me a short summary (commits, what was verified, anything still open) and append the AI-LOG.md entry.
+Viết code
 
 Follow-up:
 
-Small follow-up on branch chore/pa3-config:
-client/dist/ is no longer git-ignored, so oxlint now scans the built bundle (952 warnings). Make every lint and format tool ignore build output while keeping dist/ committable:
-
-- oxlint: add an ignore for dist (client/.oxlintrc.json ignorePatterns or --ignore-pattern in the client lint script).
-- eslint (root eslint.config.js) and Prettier (.prettierignore): make sure client/dist/** is ignored too.
-  Then run npm run lint (expect 0 warnings from dist) and npm run format:check, commit as `chore: ignore client/dist in lint and format tools`, and add a one-line note to the existing S8 AI-LOG entry.
-
-## Prompt S9 — 2026-12-02 10:33
-
-Read the project rules file (CLAUDE.md), the API contract files 01–10 in docs/api (especially 01-auth.md), FRONTEND.md, docs/DECISIONS.md, and the existing design tokens, components and Styleguide page in client/src. I am S (Sang). We are on branch feat/pa3-shared, just created from dev (391e940). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
-
-Task: build the shared React foundation. FIRST show me a short plan — files to create, and a routing table (path, screen G1–G11, page component, allowed roles, protected or not) — and wait for my OK before writing any code.
-
-Requirements:
-
-1. src/api/client.js: a single fetch wrapper using relative paths under /api, attaching `Authorization: Bearer <token>` when logged in, parsing the error format defined in the contracts, and turning 401 into a logout + redirect to login.
-2. AuthContext + useAuth() hook: login, logout, current user and role, token persisted so a page reload keeps the session.
-3. ProtectedRoute: if not logged in, redirect to /login and return to the original URL after login; if logged in with the wrong role, block access (redirect or 403 page — follow CLAUDE.md if it says which).
-4. Reusable state blocks: <Loading />, <ErrorState onRetry /> with a "Thử lại" button, <EmptyState />. Use the existing design tokens, no inline styles.
-5. Router with all routes for G1–G11 (placeholder pages are fine for now), so every route can be opened directly and survives reload (also with `vite preview`).
-6. Replace the current Home page (design-system showcase with inline styles) with an empty G1 placeholder; keep the Styleguide at its own route.
-
-After implementing: verify with npm run dev against the mock in normal and error mode, test direct URL + reload for a protected route (logged out, logged in, wrong role), run npm run lint and npm run format:check, then commit (Conventional Commits, small commits) and append the AI-LOG.md entry. Do not touch docs/api or mock/.
+Thêm giờ nghỉ trưa
 
 Follow-up:
 
-Plan is approved with these changes:
+Push nhánh
 
-1. Do not use one shared /bookings/:id page for three roles — different teammates own them and it would cause merge conflicts. Use role-specific routes instead:
-   - /lich-chup-cua-toi/:code — customer booking detail (G7)
-   - /staff/jobs/:jobId — staff job detail, status update, preview upload (G8)
-   - /admin/bookings/:code — admin booking detail, reschedule/cancel, photo link (G10)
-     Use the booking code (e.g. GS-1024) as the param wherever the contracts identify bookings by code.
-2. Create one placeholder component file per page, grouped by role (e.g. pages/public/, pages/customer/, pages/admin/, pages/staff/, pages/superadmin/), each rendering its own <h1> and a short "Đang xây dựng – G#" note. App.jsx imports them all now, so teammates later only edit their own page files, never App.jsx.
-3. Payment routes must match the contract exactly: take the test gateway path from gatewayUrl and the return path from returnPath in docs/api/06-payments.md / the mock responses. Do not invent /test-payment/:id if the contract uses a different path.
-4. Mark /chat as G3 + G6 (customer accepts/rejects proposals there) and /admin/tu-van as G4, G5, G6.
-5. Use the exact role values from docs/api/01-auth.md in allowed-roles checks and landing paths.
-6. Add the final routing table (path, G#, page file, roles, owner: Sang G1/G2/G11, Hiếu G3–G6/G10, Huy G7–G9) to FRONTEND.md section "4. Routes" so the team can see who owns which file.
+## Prompt S31 — 2026-12-21 20:19
 
-Go ahead and implement with these changes, then run the verification steps from my prompt.
+Bắt đầu viết test
 
-## Prompt S10 — 2026-12-02 10:59
+## Prompt S32 — 2026-12-21 20:24
 
-Read CLAUDE.md, FRONTEND.md (sections 3 and 4), docs/DECISIONS.md, the API contracts 01-auth.md, 02-catalog.md, 10-admin.md and any settings contract, the PA#2 static pages in pa2/ (index.html and its CSS), and the shared foundation in client/src. I am S (Sang). Log this prompt in brief.md and AI-LOG.md as required by CLAUDE.md.
-
-Task on branch feat/pa3-sang-screens: replace my placeholder pages with real screens (only my files from FRONTEND.md section 4, plus new CSS/components inside pages/public and pages/superadmin):
-
-- G1 / and /packages/:id (guest): real home page with services, packages, extras, samples and reviews from the catalog API; package detail page. Reuse the scrapbook look from the PA#2 index.html where it fits, using the existing design tokens. No photos of real people.
-- G2 /login: review the existing LoginPage against the contract and the brief (field labels, validation messages, API error display, role-based landing, return to the original URL, logout from AppShell) and finish anything missing.
-- G11 /superadmin/accounts and /superadmin/settings: list / create / update admin accounts and edit system settings (opening hours, reminder hours) as defined in the contracts, with field-level validation errors from the API.
-- AppShell: remove the "Styleguide" link from the main navigation for all roles (keep the /styleguide route reachable by URL only). This is the only shared-file change allowed.
-
-Rules for every screen:
-
-- Data only through src/api, never hard-coded.
-- Every data screen handles loading, error (with "Thử lại") and empty states using the shared StateBlocks.
-- Texts and status names exactly as in the contracts.
-- No sideways scroll at 360 / 768 / 1280 px; one <h1> per page; every input has a label; no inline styles.
-  One screen per commit (Conventional Commits). After each screen, test it against the mock in all 4 modes (normal, slow, error, empty) and tell me the result. Run npm run lint and npm run format:check before finishing. Do not touch docs/api or mock/. Append the AI-LOG.md entry at the end.
+Viết code luôn
 
 Follow-up:
 
-The current G1 HomePage does not match our PA#2 design. Port it faithfully instead of re-designing it.
+(Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
 
-1. First, read pa2/index.html and all CSS, font and image files it uses. Give me a short list of the visual differences between pa2/index.html and the current HomePage (layout per section, hero collage, fonts, paper texture/grain, washi tape, polaroids, torn edges, handwritten labels, header/menu, footer). Wait for my OK.
-2. Then port pa2/index.html to React section by section, keeping the same structure, class names where possible, the same CSS effects and the same visual order. Only change what React/data requires:
-   - Copy the PA#2 images, illustrations and self-hosted fonts (Playfair Display with Vietnamese subset, Caveat) into the client (client/public/assets/... or src/assets), so the same paths work; no photos of real people.
-   - Replace hard-coded services/packages/extras/samples/reviews with data from the catalog API, rendered into the same PA#2 markup. Keep loading/error/empty states using the shared StateBlocks, styled to fit the scrapbook look.
-   - Keep the photo-slot wrappers with fixed aspect-ratio from PA#2.
-3. Fonts and paper background are site-wide in PA#2: put the @font-face rules and base tokens in the global stylesheet (not inside HomePage.css) so every page gets them. You may restyle AppShell header/footer to match the PA#2 header, but keep its role-based links, user name and logout button working, and keep the no-JS-free mobile menu accessible.
-4. Check at 360 / 768 / 1280 px: no sideways scroll, one <h1>, labels on inputs, no inline styles. Compare side by side with pa2/index.html opened in the browser and tell me what is still different.
-   Run npm run lint and npm run format:check, commit (Conventional Commits) and update the S10 AI-LOG entry.
+## Prompt S33 — 2026-12-21 20:32
 
-## Prompt H3 — 2026-12-02 12:09
-
-(Note: the original prompt was written in Vietnamese and translated to English here.)
-
-I have installed the client dependencies with npm ci --prefix client. Let's start Phase 1 of my React screens: implement the customer chat and booking request page at /chat (client/src/pages/customer/CustomerChatPage.jsx) covering steps G3 (send booking request with shoot type, preferred date and time, extras, and message; view and reply in conversations) and G6 (review the studio's proposed schedule in chat and accept or decline it). Follow the API contracts (02-catalog.md and 03-chat.md), design tokens, accessibility rules, and all 4 mock modes, and leave the work ready for my review before committing.
-
-## Prompt H4 — 2026-12-02 13:07
-
-(Note: the original prompt was written in Vietnamese and translated to English here.)
-
-Proceed to Phase 2 of my React screens: implement the admin consultation, scheduling, and booking creation page at /admin/tu-van (client/src/pages/admin/AdminChatPage.jsx) covering steps G4 (conversation list with status filters, full wrapping of long customer names, open and reply), G5 (daily resource schedule for staff and rooms, clash check explaining conflicts and suggesting free slots in words and icons rather than colour alone, and proposing shoot times in chat), and G6 (keep the "Tạo booking" button disabled with a visible reason until the customer agrees, then create a booking linked to the conversation in status Chờ cọc 30%). Follow contracts 02-catalog.md, 03-chat.md, 04-schedule.md, and 05-bookings.md, design tokens, accessibility rules, and all 4 mock modes, and leave the changes ready for my review before committing.
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Đọc lại nội dung PA4, làm các việc còn dang dở
 
 Follow-up:
 
-(Note: the original follow-up was written in Vietnamese and translated to English here.)
+````text
+Permission granted for this exact command only, as one whole string: "cd /d/Web/GradStudio; python - <<'EOF'\ndef rd(f): return open(f,encoding='utf8',newline='').read()\nchat=rd('docs/api/03-chat.md'); f='docs/api/05-bookings.md'; s=rd(f)\ndef pair(req, tok):\n    i=chat.index('```http\\n'+req+'\\nAuthorization: Bearer {{token:'+tok+'}}')\n    while 'HTTP/1.1 20' not in chat[i:i+3000].split('```http\\n')[2][:20]:\n        i=chat.index('```http\\n'+req+'\\nAuthorization: Bearer {{token:'+tok+'}}', i+5)\n    end=chat.index('\\n```', chat.index('```http\\nHTTP/1.1', i))+4\n    return chat[i:end]\nprop=pair('POST /api/conversations/conv-linh-01/proposals','thao')\nagree=pair('PATCH /api/conversations/conv-linh-01/proposals/prop-linh-01','linh')\nh='#### 201 Created (Admin Thảo creates booking GS-1024 after Linh agreed)\\n'\nassert s.count(h)==1\ns=s.replace(h,'#### Setup for the next example (Admin Thảo proposes a time, Linh agrees; see `03-chat.md`)\\n\\n'+prop+'\\n\\n'+agree+'\\n\\n'+h)\ns=s.rstrip('\\n')+'\\n- 2026-12-21: The GS-1024 example first sends the proposal and Linh\\'s agreement. No endpoint, field or rule changed. Why: examples are sent file by file on a fresh seed, where GS-1024 can only be created after the customer agrees (R2).\\n'\nopen(f,'w',encoding='utf8',newline='').write(s)\nEOF\nnpx prettier --check docs/api/05-bookings.md; git diff --stat -- docs/api | cat; git diff -- docs/api | grep -E '^[+-]' | cut -c1-140". This does not approve any other command, any part of this one, or running it with added options such as turning off the sandbox, extra network access, or running in the background. You may now retry this exact command if you would like. This covers one run.
+````
 
-When previewing with npm run dev the page felt laggy at full width; skip the shared body SVG paper texture in base.css so we do not touch shared styles, and go ahead and apply the performance optimizations inside my chat pages as long as everything stays correct.
+## Prompt S34 — 2026-12-21 21:19
 
-## Prompt H5 — 2026-12-02 13:40
+(Screenshot attached: a question about R8 in the PA#4 Classroom comments and the lecturer's answer, both dated Dec 14.)
 
-(Note: the original prompt was written in Vietnamese and translated to English here.)
+đây là các bình luận, tôi vừa cập nhật lại AI-LOG, tiến hành cập nhật lại self report, và các việc cần thiết.
 
-Combine Phase 3 and the final verification pass into one review batch: implement the admin bookings list at /admin/bookings (client/src/pages/admin/AdminBookingsPage.jsx) and booking detail page at /admin/bookings/:code (client/src/pages/admin/AdminBookingDetailPage.jsx) for step G10 (list bookings with booking status and payment status, filters, reschedule with schedule clash re-check, cancel booking with reason, and attach final edited photo delivery link), then run full end-to-end verification across all four of my screens (G3-G6 and G10) covering all 4 mock modes, direct URLs + F5 reload, role protection, 360/768/1280 px viewports, rendered HTML5 validity, lint, format, and build, leaving the work uncommitted for my review.
+## Prompt S35 — 2026-12-22 11:20
 
-## Prompt H6 — 2026-12-02 14:06
-
-(Note: the original prompt was written in Vietnamese and translated to English here.)
-
-I want to double-check accessibility across my four screens by running an automated script (like Playwright's accessibility snapshot, or using Docker/local Chromium if needed) that outputs the accessibility trees to text files so I can inspect them. After reading through the generated accessibility report files and manually checking responsiveness across different viewport widths on each screen, please record this accessibility check task in brief.md and AI-LOG.md and update my By hand lines across Prompt H1 to H6 to accurately reflect what I reviewed myself (skimming notes and documents for contracts/mock data, and running the dev server to inspect each UI screen and its responsiveness myself, including reporting the lag on /admin/tu-van).
-
-## Prompt S11 — 2026-12-02 15:25
-
-Giao diện dự án (G1, g2, G11) của pa3 hiện tại bị sai khác so với giao diện của pa2. Hãy điều chỉnh lại cho đúng với pa2.
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end (1).pdf"
+Kiểm tra bài làm hiện tại của nhóm
 
 Follow-up:
 
-Cách A
+Sửa ba lỗi đầu
+
+## Prompt S36 — 2026-12-23 12:00
+
+Kiểm tra tình trạng code hiện tại với dự án, được thì push lên(nếu chưa push)
 
 Follow-up:
 
-Đồng ý, làm đi
-
-## Prompt S12 — 2026-12-02 15:46
-
-kéo hai cái branch của 2 đồng đội tôi từ gihub về và merge vào code hiện tại. chỉnh sửa các xung đột,...
-
-## Prompt S13 — 2026-12-02 16:03
-
-1. Bỏ hiển thị dịch vụ kèm theo trên homepage.
-2. Điều chỉnh lại mục 4 cho phù hợp, mục 4 này đang bị lỗi hiển thị (kích thước,....)
+Để sau
 
 Follow-up:
 
-Bỏ và làm tiếp
-
-## Prompt S14 — 2026-12-02 16:12
-
-Lấy các ảnh phù hợp và đưa vào dự án thay thế các mục còn trống trong các khung ảnh. Chọn ảnh phù hợp(tôi cho phép được dùng ảnh từ internet)
-
-## Prompt S15 — 2026-12-02 16:40
-
-ảnh chữ L bên kia là gì mà khong thay thế vậy
+Sửa luôn
 
 Follow-up:
 
-Thay bằng ảnh
+(Create PR button) Create a pull request for the changes in this session, ready for review (not a draft).
 
-## Prompt S16 — 2026-12-02 16:50
+## Prompt H20 — 2026-12-23 13:36
 
-thiết kế lại mục 3 và 4 giống như bản mẫu(ảnh được cung cấp) và mục đánh giá thì thêm nhiều đánh giá hơn và sẽ chuyển động sang ngang (2 đánh giá trên màn hình) lướt ngang
+Từ nhánh `feat/pa4-story-seed` của Sang, sửa hai lỗi trong phần nhắc lịch và upload ảnh mà Sang ghi nhận ở S35.
 
-## Prompt S17 — 2026-12-02 17:05
+- R9 — Kiểm tra lại trường hợp đặt nhắc trước 20 giờ. Với lịch chụp lúc 13:00 ngày 24/10, email phải gửi lúc 17:00 ngày 23/10 theo giờ Việt Nam, kể cả khi server chạy trên UTC.
+- S5 — Khi nhân viên gửi ảnh với dữ liệu multipart không hợp lệ, trả `400` theo mẫu lỗi của API và kiểm tra không có ảnh nào được lưu.
 
-tại phần 1 này, nhấn chọn được mục xem chi tiết, nhưng lại hiển thị biểu tượng "hình tròn đỏ gạch chéo)
+Viết test tái hiện từng lỗi trước khi sửa. Stage các thay đổi và đưa sẵn lệnh để tôi xem diff rồi tự quyết định việc commit. Chưa push hay mở PR.
 
-## Prompt S18 — 2026-12-02 17:15
+## Prompt H21 — 2026-12-23 14:13
 
-thiết kế lại giống một đoạn chat tự nhiên như hình ảnh được cung cấp
+Tôi thử cọc 30% cho GS-1021 bằng tài khoản Minh. VNPay trả về GradStudio, booking đã chuyển sang Đã đặt lịch nhưng trang kết quả vẫn đứng ở “Đang xác thực kết quả thanh toán với máy chủ…”. Lần trước tôi chạy bản preview, lần này chạy `npm run dev`.
 
-## Prompt S19 — 2026-12-02 17:15
+Sửa phần xử lý kết quả ở `PaymentReturnPage.jsx`. Giữ StrictMode và kiểm tra cả luồng cọc 30% lẫn thanh toán 70% để chắc mỗi lần quay về chỉ gửi một yêu cầu xác nhận. Nếu server từ chối thì hiện lý do cho khách.
 
-Read CLAUDE.md, FRONTEND.md, docs/api/ (all files), brief.md, AI-LOG.md and the PA#3 rubric I paste below. I am S (Sang). The deadline is TODAY 22:00, so this is an audit only: DO NOT change any code. Log this prompt in brief.md and AI-LOG.md.
+Lưu lại bài test Chrome đã dùng để tái hiện lỗi. Stage riêng file test để tôi review và tự commit.
 
-Audit the project on dev against the rubric and write checks/PA3-STATUS.md:
+## Prompt H22 — 2026-12-23 14:37
 
-1. Steps G1–G11: for each step, Done / Partial / Missing, with the route and file, and what exactly does not work. Also check the open remote branches (git branch -r, origin/feat/*) and say which unmerged branch contains work for which step.
-2. Run it like the graders: npm run build --prefix client, start node mock/server.mjs fresh, npx vite preview (in client/). Sign in through the /login screen as linh, thao, mai, tuan, superadmin; open every route in FRONTEND.md section 4 directly (and after reload) at 360 / 768 / 1280 px. Report blank screens, horizontal scroll, tap targets under 44 px at 360 px, missing <h1>, skipped heading levels, inputs without labels.
-3. Restart the mock in slow, error and empty modes and open the data screens: report any screen with no loading state, no error+Retry, an error instead of an empty message, or repeated requests in the mock log.
-4. Forms (sign-in, chat message, booking request, clash check, booking form, preview upload, photo choice, booking change, file link, admin account, settings): visible labels, per-field messages tied with aria-describedby, API 400 field errors shown on fields, values kept after error, no double submit, upload type/size check from the contract.
-5. Contract & mock: run D:\Web\ia5-starter\tools\contract-check.mjs --base http://localhost:3001 --repo . on a fresh mock; compare the mock request log during your walk with the README endpoint table (any request not in the contract); check every docs/api file has a "## Changes" section; check with git log that each docs/api file was committed before the first client code that calls it.
-6. Fix-these list from the brief: demo controls, links to #, photos of real people, chat box covering content at 360 px, cut-off labels, clash shown by colour only, the "giữ lịch" early promise, status names, one story (Linh, Thảo, Mai, Tuấn, Phòng B, GS-1024, 1.800.000đ / 540.000đ / 1.260.000đ).
-7. Hand-in files: FRONTEND.md sections 1–7 as the rubric lists them; CLAUDE.md updated for React and the contract with a never list; brief.md; AI-LOG.md has a "## PA#3" heading; SELF_ASSESSMENT_REPORT.md exists; git log authors (user.name/email) per member.
-   End with: an estimated score per rubric criterion (1–9) with a one-line reason, and a PRIORITIZED fix list (most points for least time first), each item with the file, the owner (Sang G1/G2/G11 + shared, Hiếu G3–G6/G10, Huy G7–G9) and an estimate in minutes. Commit only checks/PA3-STATUS.md and the logs.
+Ở `/chat`, tôi nhập ngày chụp `03/21/0004` thì form báo sai định dạng `YYYY-MM-DD`. Kiểm tra xem lỗi nằm ở form hay API. Nếu thuộc phần `03-chat` của Sang thì ghi lại cách tái hiện trong AI-LOG như ở S35 để Sang xem, chưa sửa code.
 
-Extra checks for this audit:
+## Prompt S37 — 2026-12-23 16:30
 
-- mock/data/catalog.json changed in a recent commit: show the commit, who made it and why; check whether docs/api examples still pass and whether a "## Changes" line exists for it.
-- There are now two API layers: client/src/api/client.js and client/src/lib/api.js. List which pages use which. Report any request that does not send Authorization: Bearer from the AuthContext token, does not use relative /api paths, or does not handle 401 the same way.
-- There are now two state components: StateBlocks and StatePanel. Report which pages use which and whether both give loading / error with Retry / empty.
-- AppShell was changed by a teammate: check role-based links, sign-out, mobile menu and 44 px tap targets at 360 px.
-- client/dist is already committed: it must be rebuilt after the last change before hand-in (just note it).
-  <paste the full text of the PA#3 rubric here>
+@"C:\Users\Admin\Downloads\PA4-rubric-express-back-end.pdf"
+Kiểm tra các công việc của PA4, tổng hợp tài liệu cần thiết để cho tôi nộp
 
-Follow-up:
+## Prompt U15 — 2026-12-26 10:42
 
-1. The full rubric is in D:\Web\PA3-rubric.md (outside the repo). Read it from there; do not copy it into the repo.
-2. Audit the code at dev a90ffa0. I have already created branch chore/pa3-status from dev (a90ffa0) — check it out and work there (switch to chore/pa3-status-2 if that is the branch name I give you). Commit only checks/PA3-STATUS.md, brief.md and AI-LOG.md on that branch; I will merge it.
-3. Leave .claude/ untracked and do not commit it. (We will add it to .gitignore later.)
-   The deadline is 22:00 today: keep the audit to what the rubric scores, and put the prioritized fix list (points per minute, owner, file) at the top of the report.
+@[/home/lehuy9742/Downloads/PHAN-CONG.md]
+PA5 keu lam gi
 
-## Prompt H7 — 2026-12-02 16:48
+Follow-up: ok
 
-(Note: the original prompt was written in Vietnamese and translated to English here.)
+## Prompt U16 — 2026-12-26 11:12
 
-After pulling the newly merged dev branch (PR #19 with teammates' UI screens and the PA#2 theme updates), pick the highest-priority remaining task for my part and complete it first: fix the broken post-merge G6-to-G7 handoff link in client/src/pages/customer/CustomerChatPage.jsx (which pointed to the unbuilt /lich-chup-cua-toi/:code placeholder instead of /lich-chup-cua-toi) and re-verify all four of my screens (G3-G6, G10) across 360/768/1280 px, mock modes, and W3C HTML5 validation on the merged codebase, leaving changes uncommitted for my review.
+làm tiếp H-4 (oxlint --deny-warnings → push riêng để CI đỏ
 
-## Prompt H8 — 2026-12-02 17:01
+## Prompt U17 — 2026-12-26 11:20
 
-(Note: the original prompt was written in Vietnamese and translated to English here.)
+àm tiếp H-5 (sửa 3 cảnh báo set-state-in-effect không tắt luật + build lại client/dist)
 
-Proceed to complete the final remaining item for my part on the same branch (fix/pa3-hieu-g6-link): update FRONTEND.md for steps G3-G6 and G10 by listing all API endpoints called by my four screens (/chat, /admin/tu-van, /admin/bookings, and /admin/bookings/GS-1023 with real fresh-mock booking IDs and notes matching Huy's G7-G9 section), leaving changes uncommitted for my review.
+## Prompt S38 — 2026-12-26 20:29
 
-## Prompt H9 — 2026-12-02 17:17
+làm S-3 (rút gọn CLAUDE.md)
 
-(Note: the original prompt was written in Vietnamese and translated to English here.)
+Follow-up: Push nhánh
 
-I just ran git fetch and my PR branch has merge conflicts with origin/dev. Please inspect what changed on origin/dev, pull/merge origin/dev into my branch to resolve all conflicts cleanly (without running git push), and log this merge task in brief.md and AI-LOG.md.
+## Prompt H23 — 2026-12-27 10:22
 
-## Prompt H10 — 2026-12-02 18:14
+Please review `docs/pa5/PHAN-CONG.md` and summarize my responsibilities for PA#5.
 
-(Note: the original prompt was written in Vietnamese and translated to English here.)
+Follow-up: Please explain what task I-2 requires and why the earlier changes to `AI-LOG.md` warrant a correction.
 
-After merging the previous PR into dev and fetching origin/dev, fix item P5 from checks/PA3-STATUS.md for my admin forms on a new branch: link the schedule segment inputs in AdminChatPage.jsx (`seg-*`) and AdminBookingDetailPage.jsx (`rseg-*`) to their segments validation error blocks via aria-describedby, prevent DeliveryLinkFormCard (and RescheduleFormCard) from remounting and clearing inline success messages after save, verify the fixes, and log the task in brief.md and AI-LOG.md.
+Follow-up: Please append a dated correction to `AI-LOG.md` in accordance with the PA#5 rubric, preserving all existing entries.
 
-## Prompt S20 — 2026-12-02 20:10
+## Prompt H24 — 2026-12-27 10:29
 
-Read CLAUDE.md, docs/api (bookings, payments, reminders, jobs, photos), docs/DECISIONS.md, FRONTEND.md section 4 and checks/PA3-STATUS.md items P1 and P3. I am S (Sang), doing Huy's P1/P3 because of the 22:00 deadline — say so in the AI-LOG entry. Do not edit docs/api/ or mock/. Time limit: about 25 minutes.
+Please complete task I-1 as described in `docs/pa5/PHAN-CONG.md`.
 
-P1 (do first, own commit): in client/src/pages/customer/MyBookingsPage.jsx remove the wording "Đã xác nhận" (brief Fix these: status names); use only Chờ cọc 30% (may show as "Đã thống nhất lịch · Chờ cọc 30%"), Đã đặt lịch, Hoàn thành, Đã hủy; CANCELLED bookings must show "Đã hủy" instead of falling through to Đã đặt lịch; add CANCELLED to FILTER_OPTIONS.
+## Prompt H25 — 2026-12-27 10:37
 
-P3 (one commit per page): replace the placeholders on /lich-chup-cua-toi/:code (CustomerBookingDetailPage.jsx) and /staff/jobs/:jobId (StaffJobDetailPage.jsx) with real screens by REUSING the existing booking card from MyBookingsPage and job card from StaffJobsPage (extract them into components in the same folders, no copy-paste). Booking detail: package, agreed times, price, 30% deposit, remainder, status, payment action, reminders with e-mail status. Job detail: when, where, what, status update, preview upload. 404 → a clear message with a link back. Loading / error with Retry / empty with the shared state components.
-If P3 cannot be finished cleanly, STOP after P1 and tell me — I will remove the two routes instead.
+Please complete the I-3 audit and flag any questions or findings that would benefit from my own review.
 
-Check: /lich-chup-cua-toi and /lich-chup-cua-toi/GS-1023 as linh, /staff/jobs and a seeded job id as tuan — directly and after reload, at 360/768/1280, in normal, error and empty modes. Run npm run lint and npm run format:check. git diff dev -- docs/api mock must be empty. Log it under ## PA#3.
+Follow-up: I confirm that I personally completed the three review steps recorded in the H18 “By hand” entry.
 
-## Prompt S21 — 2026-12-02 20:41
+## Prompt H26 — 2026-12-27 10:48
 
-Read D:\Web\PA3-rubric.md ("What FRONTEND.md must contain" and criterion 7), checks/PA3-STATUS.md, FRONTEND.md, docs/api/, docs/DECISIONS.md, CLAUDE.md and the page code in client/src. I am S (Sang). Deadline 22:00 — max 15 minutes. One commit each:
+Please draft the Human gates section for task I-4. I will review it afterwards.
 
-1. FRONTEND.md section 4 Routes: one row per route with the path as the browser shows it using ids the mock starts with (/packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi/GS-1023, /admin/bookings/GS-1023, /bookings/GS-1023/gallery, /staff/jobs/job-1023-shoot, /test-payment/<id> marked "after G7"), the role, steps G1–G11 and the endpoints each page calls (read them from the code). Keep the owner column.
-2. FRONTEND.md sections 2 (node mock/server.mjs with PORT/MOCK_MODE; in client/: npm ci, npm run dev; npm run build, npx vite preview), 5 (product owner decisions from DECISIONS.md with links — "link: TODO" if missing, never invent URLs), 6 (libraries from client/package.json, one line why each). Leave section 7 as is.
-3. "## Changes" at the end of every docs/api/*.md that lacks it; add lines for 35e675d (accounts/catalog/settings moved into mock/data, no response change) in the related files and f31382f (six reviews rev-03..rev-08, Prompt S16, initials only) in 02-catalog.md. Change nothing else in docs/api/.
-4. CLAUDE.md: check against rubric criterion 7 (stack, never list, how done is checked); add only what is missing.
-5. .gitignore: add .claude/.
-   Do not edit client/ code or mock/. Commit and log it under ## PA#3.
+Follow-up: I registered the VNPay sandbox account myself and kept the email containing the credentials. I also tested the payment flow personally. That is how I found the problem that led to the payment return fix.
 
-## Prompt S22 — 2026-12-02 20:49
+## Prompt H27 — 2026-12-27 14:21
 
-(The rubric text pasted with this prompt is the PA#3 rubric in D:\Web\PA3-rubric.md; it is not repeated here.)
+Please complete task I-5 by documenting a decision we kept for human review, the reason for that decision and the corresponding AI log entry.
 
-đây là nội dung pa3 yêu cầu. hãy kiểm tra dự án hiện tại và bổ sung hoàn tất các mục còn thiếu/chưa hoàn thiện. Đảm bảo mức điểm tối thiểu đạt được là 90.
+Follow-up: Assess whether the example captures why I kept the push decision. I wanted to finish and test the work before sharing it, without disrupting teammates. Include concrete examples of Huy’s and Sang’s reviews as well.
 
-## Prompt S23 — 2026-12-02 21:14
+## Prompt S39 — 2026-12-27 16:03
 
-Hỗ trợ điền các nội dung này vào AI-LOG giúp tôi
+Làm S-5
 
-Prompt S0 — Audit repository against PA#3 requirementsBy hand: Read the 8-item audit checklist and used it to prioritize the PA#3 setup tasks.Prompt S1 — Update CLAUDE.md rules for PA#3By hand: Read the updated CLAUDE.md against Prompt 2 and the vite CLI, which caught the three issues fixed in Prompt S2.Prompt S2 — Fix error shape, contract file list and preview command in CLAUDE.mdBy hand: Caught the three mistakes in CLAUDE.md myself (details vs fields, numbered contract files, invalid vite --prefix flag) and verified commit bfed233.Prompt S3 — Write docs/api/README.md contract entry pointBy hand: Reviewed docs/api/README.md (auth, error shape, mock modes, and endpoint table) before committing.Prompt S4 — Write docs/api/01-auth.md auth contractBy hand: Checked the 5 demo accounts and 3 auth endpoints in docs/api/01-auth.md against README.md before committing.Prompt S5 — Write docs/api/02-catalog.md and docs/api/10-admin.mdBy hand: Skimmed 02-catalog.md and 10-admin.md to verify package prices, illustration-only sample paths, and opening hours before committing.Prompt U1 — Write API contracts 06-payments, 07-reminders, 08-jobs, 09-photos (Huy)By hand: Reviewed the aligned contracts (06–09) and README.md rows against origin/dev before opening the PR.Prompt U2 (2026-12-01) — Revert brief.md back to origin/dev state (Huy)By hand: Decided to revert brief.md to origin/dev to record Prompt U1 cleanly; verified git diff.Prompt U3 (2026-12-01) — Record Prompt U1 cleanly in brief.md (Huy)By hand: Reviewed the cleaned-up Prompt U1 entry in brief.md before committing.Prompt U4 — Escape literal `<h1>` in brief.md for Markdown preview (Huy)By hand: Spotted the broken heading size in VS Code Markdown Preview and confirmed the fix after wrapping `<h1>` in backticks.Prompt U5 — Format contracts 06, 08, 09 with Prettier for CI (Huy)By hand: Checked the GitHub Actions CI failure log and verified CI passed after pushing the formatted files.Prompt U2 (2026-12-02) — Build mock/server.mjs and mock/data (Huy)By hand: Reviewed the contract-check.mjs results (88/88 PASS) and mock mode outputs before committing and opening the PR.Prompt U3 (2026-12-02) — Build React UI for G7–G9, auth/proxy shell, and FRONTEND.md (Huy)By hand: Opened the G7–G9 screens in the browser to inspect the layout and flows before approving the commit.Prompt S6 — Check current PA#3 progressBy hand: Reviewed the progress and branch status reports; decided not to push chore/progress-log-s6 yet.Prompt U3 (Follow-up) — Port PA#2 scrapbook design into MyBookingsPage (Huy)By hand: Compared /lich-chup-cua-toi in the browser against PA#2 Screen 3 to verify the scrapbook layout and dynamic data.Prompt U3 (Follow-up 2) — Restyle AppShell header to match PA#2 (Huy)By hand: Checked the restyled header in the browser at desktop and mobile widths against PA#2.Prompt U3 (Follow-up 3) — Restore shared filter-tab and status styles in base.css (Huy)By hand: Spotted the unstyled filter buttons on /nhan-vien in the browser, shared a screenshot with the assistant, and verified the fix.Prompt S8 — Fix PA#3 Vite proxy, gitignore, CI, decisions, LF line endings, and minimal FRONTEND.mdBy hand: Reviewed the config commits on chore/pa3-config and confirmed npm run dev, npm run lint, and contract-check.mjs passed.Prompt S10 — Implement Sang's public and superadmin screensBy hand: Opened /, /packages/pkg-tot-nghiep-premium, /login, /superadmin/accounts, and /superadmin/settings in the browser to check the UI and forms.Prompt S11 — Restore the PA#2 look on home, sign-in and superadmin screensBy hand: Chose option A to commit the earlier brief.md follow-up first, then compared the rebuilt home, login, and superadmin screens in the browser against PA#2 screenshots.Prompt S12 — Merge Hiếu's and Huy's branches into feat/pa3-sang-screensBy hand: Reviewed the merge conflict resolution (keeping shared PR #17 files and moving Huy's pages into the role directories) and checked the merged app in the browser.Prompt S13 — Remove extras from the home page and fix the samples sectionBy hand: Spotted the broken "Minh họa mẫu" layout on / in the browser, approved reverting the accidental gradstudio dependency in client/package.json, and verified the fixed polaroid grid.Prompt S14 — Fill the empty image framesBy hand: Approved switching from Unsplash to Wikimedia Commons, reviewed the proposed image list before download, and checked the rendered images on /.Prompt S15 — Photo in the hero collage centre frameBy hand: Chose option 2 (photo in the centre frame with "L" kept as a corner tag) and checked the updated hero collage on /.Prompt S16 — Redesign samples and reviews, review carouselBy hand: Provided the mock-up for sections 03 and 04, then checked the redesigned polaroids and review carousel on / in the browser.Prompt S17 — Pointer cursor on "Xem chi tiết"By hand: Spotted the not-allowed cursor when hovering "Xem chi tiết" on / in the browser and verified it changed to a pointer cursor after the fix.Prompt S18 — Customer chat as a natural chat windowBy hand: Provided the chat mock-up and visually checked the redesigned /chat window in the browser.Prompt S19 — Pre-submission audit on dev (a90ffa0) against PA#3 rubricBy hand: Read checks/PA3-STATUS.md and used the prioritized P0–P7 list to assign and complete the remaining pre-submission fixes.Prompt S21 — FRONTEND.md routes/run/decisions/libraries, contract Changes, .gitignoreBy hand: Reviewed the updated FRONTEND.md sections, docs/api/ Changes entries, and .gitignore diff before committing.Prompt S22 — Pre-hand-in check against the PA#3 rubric, last fixes and self-assessment
-By hand: Reviewed SELF_ASSESSMENT_REPORT.md and AI-LOG.md, and filled in the remaining By hand: lines before final hand-in.
+_Context (added later, not part of the prompt): S-5 in `docs/pa5/PHAN-CONG.md`, the `0004-03-21` date error Hiếu found in H22. The assistant had proposed refusing past dates with their own message._
+
+## Prompt U18 — 2026-12-28 12:03
+
+Viết HARNESS.md mục 2 (The gates) — bảng từng gate, commit thêm, lần đỏ (run #62 ab132a8 → 07507e3, run #12 636c778 → 500693f, cùng lần đỏ H-4 → H-5) và khai rõ 2 chỗ nới lint trong fe892d0.
+
+## Prompt U19 — 2026-12-28 12:13
+
+Lệch phiên bản oxlint và vite:
+Bảng đang ghi oxlint@1.90.0 và vite@8.3.6 (lấy từ ^ trong client/package.json), nhưng bản cài thật trong client/package-lock.json là oxlint@1.93.0 và vite@8.3.8. Nên sửa lại cho khớp lockfile (hoặc bỏ số patch).
+Sót nhỏ về lịch sử file config:
+Commit 0dc00e0 ngoài eslint.config.js và .prettierignore còn thêm ignore dist vào client/.oxlintrc.json — nên nhắc đủ cả 3 file.
+Quy tắc LF endings (endOfLine: "lf") được thêm ở 4e970ed (2026-12-02), không phải có sẵn từ feac88b (2026-11-14).
+Gate Client build chưa từng đỏ trên CI:
+Rubric ghi "For every gate, The gates names a run or commit where it went red". Ghi thẳng "Has not gone red on CI yet" là trung thực (rất tốt, tuyệt đối không bịa), nhưng nên thêm 1 câu ngắn phân biệt: 3 gate bắt buộc của rubric (Formatter, Linter, Tests) đều đã đỏ thật trên CI, còn Client build là bước kiểm tra đóng gói bổ sung (các lỗi cú pháp đã bị linter/build cục bộ chặn trước khi push).
+Rủi ro nhánh chưa merge với S-5 (36d9c11, 6bd08df, c820331):
+3 commit đỏ → xanh của gate Server tests hiện nằm trên nhánh origin/fix/pa5-preferred-date của Sang, chưa merge vào dev. Nhớ nhắc Sang merge nhánh đó vào dev → main trước khi gắn tag final.
+
+## Prompt U20 — 2026-12-28 12:20
+
+làm tiếp H-7 (## 3. How to run them) và H-8 (## 7. What we would change) luôn
+
+## Prompt S40 — 2026-12-28 15:19
+
+Tôi vừa merged xong PR40, 41 tiến hành các công việc còn thiếu ("Không ghi log câu này)
+
+_Context (added later, not part of the prompt): the work left for Sang was S-4 (rules from the incidents) and S-6 (HARNESS.md sections 1 and 4)._
+
+Follow-up: Làm đi
+
+_Context (added later, not part of the prompt): yes to removing `overflow-x: clip` from the home page, rebuilding `client/dist` and logging S-4 and S-6._
+
+## Prompt S41 — 2026-12-28 16:01
+
+Sửa README đi
+
+_Context (added later, not part of the prompt): the assistant had listed what README.md lacked: new folders, gate commands, current roles._
+
+Follow-up: Tôi tưởng readme bên ngoài là tổng quan toàn bộ project chứ(không ghi log)
+
+## Prompt S42 — 2026-12-28 19:27
+
+(Screenshot of Hiếu's review of PR 42.) đây là đoạn review của Hiếu, check và rà lại các lỗi (không ghi log)
+
+Follow-up: Ghi bổ sung
+
+Follow-up: sửa lại cho hợp lý thay vì điền bổ sung bằng promt mới
+
+Follow-up: Khôi phục và push
+
+## Prompt U21 — 2026-12-29 12:05
+
+(Three cropped GitHub Actions snippets attached: red runs #62, #73/#74, and #82.)
+
+lam H9
+
+## Prompt U22 — 2026-12-29 12:10
+
+merge origin/dev vào docs/pa5-harness-huy
+
+## Prompt H28 — 2026-12-29 21:42
+
+Read through the project and tell me what I still need to do and how to do it.
+
+Follow-up: You can fetch or pull, but don't push, post comments or make any other changes on GitHub.
+
+## Prompt H29 — 2026-12-29 21:56
+
+Does I-6 mean testing the app with the real server? Set it up so I can run npm start in the server folder and npm run dev in the client folder. Are those the right commands?
+
+The .env file is missing. Please fill it in for me. Are email and payment the only settings I need to enter myself?
+
+Follow-up: Fill in what you can in .env and leave the rest blank. You can stop looking for the missing values.
+
+Follow-up: What do I need to do for each step from G1 to G11?
+
+(Screenshot of the G5 resource schedule attached.)
+
+Follow-up: How do I do G5? The table doesn't tell me where to click.
+
+(Screenshot of the previous G5 instructions attached.)
+
+Follow-up: I meant your instructions. You don't need to check the code. Just tell me what to do and where to click.
+
+Follow-up: Give me the same step-by-step instructions for G6 through G11, including which buttons to click.
+
+## Prompt H30 — 2026-12-29 22:47
+
+I finished the walkthrough. Everything went well overall, though I noticed one thing that could be better. Do we need to write a report? Go ahead and draft it for now, but don't commit it.
+
+Follow-up: Is the date and time input worth mentioning? I'm used to DD/MM/YYYY, but the field showed MM/DD/YYYY. When I tried to type 24 for the day, the 2 became 02 and the 4 went into the next field. I'd like to be able to clear the date and type it again easily. I liked that typing 15 set the hour to 3 PM, but new users might not know they can do that.
+
+## Prompt H31 — 2026-12-29 23:32
+
+Please finish the last item in section 6 of HARNESS.md. Explain who merges dev into main and what branch protection requires. Refer to S-2 in AI-LOG.md.
+
+## Prompt S43 — 2026-12-30 14:23
+
+Tôi vừa cập nhật các mục By hand trong ai-log, check lại, và làm S-7
+
+Follow-up: Không, giữ như vậy

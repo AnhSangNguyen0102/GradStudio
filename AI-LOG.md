@@ -176,8 +176,8 @@ By hand: visual verification of Figma inspector values for W 280 Fill, H 34 Hug,
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: fix W3C HTML validator error "Element hr not allowed as child of element dl in this context" inside the pricing breakdown box, and append a new entry to AI-LOG.md without modifying earlier entries.
 Kept: exact visual divider appearance between "Giá gói" and "Cọc 30%".
-Changed: removed the invalid <hr> element from inside <dl class="pricing-list">; replaced it with a CSS border-bottom and padding-bottom on .pricing-row--package.
-Rejected: using <hr> directly as a child of <dl> (violates HTML5 content model).
+Changed: removed the invalid `<hr>` element from inside `<dl class="pricing-list">`; replaced it with a CSS border-bottom and padding-bottom on .pricing-row--package.
+Rejected: using `<hr>` directly as a child of `<dl>` (violates HTML5 content model).
 By hand: verification with W3C validator rules for dl element content model.
 
 ## 2026-11-11 — Rename CSS file to screen3.css (screen3.css)
@@ -247,7 +247,7 @@ By hand: verified against user reference screenshots (media_1794368992943_a17b6b
 
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: redesign right column ("CHI TIẾT LỊCH CHỤP" / .booking-card) on lich-chup-cua-toi.html according to reference image 1 (layered paper, postage stamp with radial-gradient teeth, metallic paperclip, status washi tape, serif title, graduation cap sticker & doodle stars, photo cluster with 2 overlapping polaroids & vintage camera sticker, darker kraft info scrap with ruled dividers, left curved dashed arrow doodle), harmonize timeline card with cream paper & washi tape, resolve broken "tốt nghiệp" diacritics via NFC and font fallback, and keep 100% data intact.
-Kept: exact booking data (GS-1024, Chờ cọc 30%, 1.800.000đ, 540.000đ, 1.260.000đ, times, notes, disabled button), semantic <article> and <dl>, timeline events, mobile-first responsive structure, 0 W3C errors, full functionality without JS.
+Kept: exact booking data (GS-1024, Chờ cọc 30%, 1.800.000đ, 540.000đ, 1.260.000đ, times, notes, disabled button), semantic `<article>` and `<dl>`, timeline events, mobile-first responsive structure, 0 W3C errors, full functionality without JS.
 Changed: removed Georgia font override in screen3.css to restore Playfair Display and system serif fallback with full Vietnamese diacritic support (resolving "tố´t nghiệp" diacritic splitting); normalized all text to Unicode NFC; removed git conflict marker; restructured .booking-card with .card-backing-kraft and .card-backing-lined peeking behind, main cream paper sheet with torn edges (clip-path polygon); added postage stamp with radial-gradient teeth and metallic paperclip; styled status washi tape rotated -2deg; set 2-line large serif title with sketch cap & stars; added photo cluster with 2 overlapping polaroids (pastel SVGs, no real people) and vintage camera sticker with thick white border; placed booking details on darker kraft scrap with ruled dividers; added hand-drawn dashed curved arrow on left margin; synced .timeline-card with textured cream paper and washi tape; added responsive rules hiding decorative stamp/arrow and stacking photos on mobile (<768px), collapsing to 1 column (<1024px) with overflow-x: clip.
 Rejected: using real people photos, using external JS/frameworks, deleting copy or prices.
 By hand: verified W3C balance, checked NFC normalization, verified 0 horizontal scroll across 360px, 768px, 1024px, 1440px.
@@ -311,7 +311,7 @@ By hand: đã kiểm tra lại toàn bộ danh sách mục log trước và sau 
 Tool: Antigravity, Gemini 3.8 Flash
 Asked for: sửa các lỗi Nu Html Checker (validator.w3.org/nu) trên cả 3 file index.html, admin-tu-van.html, lich-chup-cua-toi.html gồm thêm role="group" cho div có aria-label, xoá role="list" trên ul/ol, và xoá aria-disabled="true" thừa trên button disabled.
 Kept: toàn bộ nội dung chữ, class, cấu trúc bố cục, CSS, thuộc tính disabled và aria-describedby trên các nút vô hiệu hoá.
-Changed: thêm role="group" cho <div class="user-profile"> có aria-label trên index.html và lich-chup-cua-toi.html; chuẩn hoá khối profile trên admin-tu-van.html thành div có role="group"; xoá bỏ thuộc tính role="list" trên 4 thẻ <ul> và 1 thẻ <ol> trong index.html; xoá thuộc tính aria-disabled="true" trên 3 nút <button class="btn btn-stamp"> trong index.html.
+Changed: thêm role="group" cho `<div class="user-profile">` có aria-label trên index.html và lich-chup-cua-toi.html; chuẩn hoá khối profile trên admin-tu-van.html thành div có role="group"; xoá bỏ thuộc tính role="list" trên 4 thẻ `<ul>` và 1 thẻ `<ol>` trong index.html; xoá thuộc tính aria-disabled="true" trên 3 nút `<button class="btn btn-stamp">` trong index.html.
 Rejected: không đổi nội dung chữ hay CSS, không xoá disabled và aria-describedby của các nút chức năng.
 By hand: none.
 
@@ -754,8 +754,8 @@ By hand: Read through all four exported accessibility report `.txt` files and ch
 Tool: Claude Code (Claude Opus 5.5)
 Asked for: Make the PA#3 G1, G2 and G11 screens match the PA#2 design; full text in brief.md Prompt S11
 Commits: 78ea6f2 (uncommitted S10 follow-up in brief.md, committed as found before starting, Sang chose option A), bfcdee8, 5a9cad8, 504e54e, and the final commit with client/dist, brief.md and AI-LOG.md
-Checks run: side-by-side with pa2/screenshots/index-1280.png and admin-tu-van-1280.png in the browser pane: header, hero collage, kraft service cards, stepped process notes match; scrollWidth vs innerWidth in iframes at 360/768/1024/1280 on /: no sideways scroll, one h1 each; mock on PORT=3005 + temporary Vite config (scratchpad, proxy to 3005) for /, /packages/pkg-tot-nghiep-premium, /superadmin/accounts, /superadmin/settings: MOCK_MODE=normal data shown (3 service cards, 3 accounts, 7 hour rows), slow loading block shown first, error ErrorState with Retry on all 4, empty EmptyState on all 4 (home: services, extras, samples, reviews); tap targets at 360 px: no standalone link/button under 44 px on the 5 routes after the checkbox fix; sign-out from header (1280) and from <details> menu (360): localStorage cleared, back on /login; node scripts/check-contrast.js: 19/19 pairs pass with caramel accent (cream on #8B5A2B 5.11:1); npm run lint: no errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 78ea6f2 -- docs/api mock: empty; git diff 78ea6f2 -- pa2: empty. Not run: W3C validator, contract-check.
-Kept: PA#2 header/footer in AppShell (logo, centre nav with active underline, avatar + name, <details> menu on phones) keeping role links, user name and sign-out; pa2/assets/css/style.css ported to client/src/styles/pa2-scrapbook.css with the same class names, scoped .pa2 (shell) / .page-home (home) so .btn and .container on other screens are untouched; HomePage rebuilt on the pa2/index.html markup (HomeDecor.jsx holds the converted decorative SVG) with catalog data rendered into the kraft cards; extras, samples and reviews (not in PA#2) drawn as lined note, taped polaroids and paper notes; pa2-studio.css (from admin-tu-van.css) applied to package detail, login and both superadmin pages; accent token changed from terracotta #A6461F to PA#2 caramel #8B5A2B (Styleguide text updated).
+Checks run: side-by-side with pa2/screenshots/index-1280.png and admin-tu-van-1280.png in the browser pane: header, hero collage, kraft service cards, stepped process notes match; scrollWidth vs innerWidth in iframes at 360/768/1024/1280 on /: no sideways scroll, one h1 each; mock on PORT=3005 + temporary Vite config (scratchpad, proxy to 3005) for /, /packages/pkg-tot-nghiep-premium, /superadmin/accounts, /superadmin/settings: MOCK_MODE=normal data shown (3 service cards, 3 accounts, 7 hour rows), slow loading block shown first, error ErrorState with Retry on all 4, empty EmptyState on all 4 (home: services, extras, samples, reviews); tap targets at 360 px: no standalone link/button under 44 px on the 5 routes after the checkbox fix; sign-out from header (1280) and from `<details>` menu (360): localStorage cleared, back on /login; node scripts/check-contrast.js: 19/19 pairs pass with caramel accent (cream on #8B5A2B 5.11:1); npm run lint: no errors; npm run format:check: "All matched files use Prettier code style!"; npm run build: built OK; git diff 78ea6f2 -- docs/api mock: empty; git diff 78ea6f2 -- pa2: empty. Not run: W3C validator, contract-check.
+Kept: PA#2 header/footer in AppShell (logo, centre nav with active underline, avatar + name, `<details>` menu on phones) keeping role links, user name and sign-out; pa2/assets/css/style.css ported to client/src/styles/pa2-scrapbook.css with the same class names, scoped .pa2 (shell) / .page-home (home) so .btn and .container on other screens are untouched; HomePage rebuilt on the pa2/index.html markup (HomeDecor.jsx holds the converted decorative SVG) with catalog data rendered into the kraft cards; extras, samples and reviews (not in PA#2) drawn as lined note, taped polaroids and paper notes; pa2-studio.css (from admin-tu-van.css) applied to package detail, login and both superadmin pages; accent token changed from terracotta #A6461F to PA#2 caramel #8B5A2B (Styleguide text updated).
 Changed: (1) handwriting text fell back to Comic Sans because Caveat is not self-hosted (seen in the browser screenshot of the hero caption); --font-hand fallback changed to Playfair Display, as the PA#2 screenshot shows. (2) /packages/:id had no h1 while loading, on error and empty (caught by the MOCK_MODE=error iframe check, h1: 0); added a "Chi tiết gói chụp" h1 for those states. (3) "Nghỉ cả ngày" checkboxes were 20 px at 360 px (tap-target check); now 44 x 44 px as PA#2 .choice input. (4) Superadmin accounts subtitle showed literal backticks around admin/staff; removed. (5) npm run format:check failed on brief.md line 340 (indent of the S10 follow-up list item); prettier --write applied, whitespace only.
 Rejected: Porting the PA#2 "03 Chat với studio" section onto the home page (chat is G3 and needs sign-in; the hero keeps the "Chat với studio" link to /chat). Package filter chips from the previous HomePage (not in PA#2; packages are now listed inside their service card).
 By hand: Chose option A to commit the earlier brief.md follow-up first, then compared the rebuilt home, login, and superadmin screens in the browser against PA#2 screenshots.
@@ -908,7 +908,7 @@ By hand: Viewed `/lich-chup-cua-toi/GS-1023` in the browser at 1280 px, which ca
 Tool: Claude Code (Claude Opus 5.5)
 Asked for: Bring FRONTEND.md sections 2, 4, 5, 6 in line with the PA#3 rubric, fill missing `## Changes` in docs/api, check CLAUDE.md against criterion 7, ignore .claude/; full text in brief.md Prompt S21
 Commits: 8ef760c (routes), cc810b6 (sections 2, 5, 6), 94104e4 (docs/api Changes), ea706e5 (.gitignore), and the final commit with brief.md and AI-LOG.md
-Checks run: endpoints per page extracted from client/src (api.get/post/put/patch and apiRequest calls, plus variable paths read by hand: /packages/{id}, /admin/accounts?role=, /settings, /bookings?status=, /reminders?bookingId=, /jobs/{id}, /auth/me); route roles read from App.jsx allowedRoles; ids checked in mock/data and mock/server.mjs (job-1023-shoot exists; payment ids are pay-{num}-{phase}-{attempt}, so pay-1024-deposit-1 exists only after G7); docs/api: 11 files had the heading, 7 (01–05, 10, README) had nothing under it; histories from git log -- docs/api/<file>; git diff -- docs/api: 19 insertions, 0 deletions; CLAUDE.md grep for the criterion-7 items (docs/api as source, STOP and say so, never edit docs/api or mock, relative /api, no data in components, loading/error/empty, no new dependency, BrowserRouter / no form library / no CSS framework, PA#2 semantic and responsive rules, G1–G11, four mock modes, routes opened directly, 360/768/1280, contract-check, W3C): all present; npx prettier --check FRONTEND.md docs/api: "All matched files use Prettier code style!"; git diff 945009d -- mock client: empty.
+Checks run: endpoints per page extracted from client/src (api.get/post/put/patch and apiRequest calls, plus variable paths read by hand: /packages/{id}, /admin/accounts?role=, /settings, /bookings?status=, /reminders?bookingId=, /jobs/{id}, /auth/me); route roles read from App.jsx allowedRoles; ids checked in mock/data and mock/server.mjs (job-1023-shoot exists; payment ids are pay-{num}-{phase}-{attempt}, so pay-1024-deposit-1 exists only after G7); docs/api: 11 files had the heading, 7 (01–05, 10, README) had nothing under it; histories from `git log -- docs/api/<file>`; git diff -- docs/api: 19 insertions, 0 deletions; CLAUDE.md grep for the criterion-7 items (docs/api as source, STOP and say so, never edit docs/api or mock, relative /api, no data in components, loading/error/empty, no new dependency, BrowserRouter / no form library / no CSS framework, PA#2 semantic and responsive rules, G1–G11, four mock modes, routes opened directly, 360/768/1280, contract-check, W3C): all present; npx prettier --check FRONTEND.md docs/api: "All matched files use Prettier code style!"; git diff 945009d -- mock client: empty.
 Kept: FRONTEND.md section 4 as one table, one row per route as the browser shows it (/packages/pkg-tot-nghiep-premium, /lich-chup-cua-toi/GS-1023, /admin/bookings/GS-1023, /bookings/GS-1023/gallery, /staff/jobs/job-1023-shoot, /test-payment/pay-1024-deposit-1 marked after G7), with role, steps, endpoints from the code, page file and owner; section 2 with PORT/MOCK_MODE, npm ci, npm run dev, npm run build, npx vite preview; section 5 from DECISIONS.md with "link: TODO" (no product-owner answer recorded, no URL invented); section 6 one line per package in client/package.json; section 7 unchanged; `## Changes` entries in 01-auth, 02-catalog, 03-chat, 04-schedule, 05-bookings, 10-admin, README including 35e675d and f31382f; `.claude/` in .gitignore.
 Changed: (1) Every docs/api file already had a `## Changes` heading, so "lacks it" was read as "heading with no entries" (7 files); 06–09 already had entries and were left alone. (2) The two per-member endpoint tables in FRONTEND.md section 4 were merged into the single routes table so each route has one row.
 Rejected: Editing CLAUDE.md — nothing required by criterion 7 is missing.
@@ -935,3 +935,825 @@ Kept: the 30 notes as given, word for word, each in the entry it names.
 Changed: in brief.md the pasted `<h1>` is wrapped in backticks, as decided in Prompt U4, so the Markdown preview does not render it as a heading.
 Rejected: none. The 4 By hand lines above `## PA#3` (2026-11-14 to 2026-11-16 entries) were not in the list and were left as they are.
 By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 — G1–G11 (opened only) — Start the project and report current progress
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Check and start the project and report current progress; full text in brief.md Prompt S24.
+Commits: none (start 2bff7af; no code change)
+Checks run: `git diff --stat dev origin/dev`: empty (local `dev` is 2 merge commits behind, same files); `npm run lint`: 0 errors, 4 `react(set-state-in-effect)` warnings; `npm run format:check`: all files pass (before this entry); `vite build` into a temp folder compared with `client/dist`: identical; `contract-check.mjs` on a fresh mock (port 3002): "88/88 examples answered as written; 0 FAIL line(s)", README 40/40; mock on 3001 and client dev server on 5173 started; 16 route/role combinations (signed out, linh, thao, tuan, superadmin; session set through `POST /api/auth/login`) opened directly at 360 and 1100 px in normal mode: each shows its `<h1>`, no alert, no sideways scroll; linh on `/admin/bookings` gets the 403 page, signed out on `/lich-chup-cua-toi` goes to `/login`. Home page `/` measured at 13+ widths from 360 to 1440. Not run: G1–G11 walk through the buttons, slow/error/empty modes, W3C checker.
+Kept: project left running on the mock (3001) and the client (5173).
+Changed: none in code. Found, not fixed: `/` scrolls sideways by up to 34 px from 1024 px to about 1280 px wide (0 at 1296 and above); caught by a screenshot and `scrollWidth - clientWidth`; cause `.samples-decor--flowers-right` with `right: calc(var(--space-48) * -1)` in `client/src/pages/public/HomePage.css:191` (commit 6809632).
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up — G1 — Stop the home page scrolling sideways
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Fix the sideways scroll found in Prompt S24; full text in brief.md Prompt S24, Follow-up.
+Commits: 024e383, plus the commit that adds this entry
+Checks run: `/` on the dev server at 360, 768, 900, 1023, 1024, 1100, 1200, 1250, 1280, 1296, 1320, 1366, 1440 px: `scrollWidth - clientWidth` = 0 everywhere, and `scrollTo(500, 0)` leaves `scrollX` at 0; with the new rule switched off in the same run it was 33 px at 1024–1200, 16 at 1250, 1 at 1280; screenshots at 1100 px before and after: decorations look the same; review carousel still moves after "Đánh giá tiếp theo"; `npm run lint`: 0 errors, the same 4 warnings; `npm run format:check`: all files pass; `npm run build`: built, new CSS in `client/dist` contains the rule; `git diff 2bff7af -- docs/api mock`: empty. The rebuilt `client/dist` itself was not opened in the browser.
+Kept: `overflow-x: clip` on `.page-home .samples-reviews` in `client/src/pages/public/HomePage.css`, `client/dist` rebuilt.
+Changed: the first width measurement after the fix loaded 14 frames at once and read some before their data arrived (`.samples-reviews` was null); re-run waiting for the sample and review cards, in groups of 4–5.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 2 — none — Repair the local run after EADDRINUSE and EPERM
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Solve the errors in a pasted PowerShell session that ran FRONTEND.md section 2; see brief.md Prompt S24.
+Commits: none when this entry was written (no code change)
+Checks run: after stopping the two servers started in Prompt S24, nothing listened on 3001 or 5173; `npm ci` in `client/`: "added 28 packages", 0 vulnerabilities; mock and Vite started: `GET http://localhost:5173/` 200 and `GET http://localhost:5173/api/services` 200 through the proxy; both stopped, ports free again.
+Kept: `client/node_modules` reinstalled.
+Changed: the assistant's servers were left running after Prompt S24; they held port 3001 and locked the rolldown file, so `npm ci` stopped halfway and removed `vite`. Both were stopped before the reinstall.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 3 — none — FRONTEND.md section 2: run steps that work on Windows
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Rewrite FRONTEND.md section 2 as proposed in Follow-up 2 (separate terminals, PowerShell commands) and commit it with the logs; see brief.md Prompt S24.
+Commits: 7eb8efe, plus the commit that adds this entry and the Follow-up 2 entry
+Checks run: in Windows PowerShell, `node mock/server.mjs` + `npm run dev`: `/` 200 and `/api/services` 200 (187 ms) on port 5173; `$env:MOCK_MODE='slow'; node mock/server.mjs` + `npx vite preview`: `/` 200 and `/api/services` 200 (2035 ms) on port 4173; ports free afterwards; `npx prettier --check` on the three files: pass; `git diff 2bff7af -- docs/api mock`: empty. The bash/zsh variant was not run.
+Kept: one block per terminal, separate PowerShell and bash commands for `MOCK_MODE`, notes on `EPERM` and `EADDRINUSE`.
+Changed: the old single block mixed both terminals and bash-only `MOCK_MODE=slow node …` lines, which failed when pasted into PowerShell (the person's terminal output).
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S24 Follow-up 4 — G1 — Home page error state and missing section 03
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Explain the error card on the home page and the missing section 03; see brief.md Prompt S24.
+Commits: only the commit that adds this entry (no code change)
+Checks run: listening ports: Vite on 5173, nothing on 3001; `GET http://localhost:3001/api/services`: no connection; `GET http://localhost:5173/api/services` and `/api/samples`: 502 from the proxy; `HomePage.jsx` read: sections 03 and 04 are rendered only when the catalog has loaded.
+Kept: none, the mock was not running; the person was given the command to start it.
+Changed: none.
+Rejected: none.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 — G1 — Home page redesign after four mock-up images
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Change the interface to match the attached mock-ups; see brief.md Prompt S25.
+Commits: 2172e2b, plus the commit that adds this entry
+Checks run: built `client/dist` served with a small static server + fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium`, `/khong-ton-tai` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360; as linh, thao, tuan and superadmin: home at 360/1024/1280 and the landing page at 1024: 0 sideways scroll, the account menu lists the role's links and "Đăng xuất"; MOCK_MODE=error: sections 01, 03, 04 each show an alert with "Thử lại"; empty: each shows its empty message; slow: three loading messages, then 3 service cards and 8 reviews; review arrows move one page and wrap at both ends (1280 px), and move at 360 px; `npm run lint`: 0 errors, the same 4 warnings; `npm run format:check`: pass; `git diff dev -- docs/api mock pa2`: empty. Not run: W3C checker, "Thử lại" after the API recovers, G1–G11 walk. After the last browser check only the unused photos and their FRONTEND.md credits were removed, and dist was rebuilt.
+Kept: terracotta accent (the #a6461f of docs/DESIGN.md) on the home page only; new header (four section links, "Đặt lịch ngay", account menu), hero collage, service cards, review cards with dots, call-to-action band, footer; sections 03 and 04 stay visible with their own state when the API fails.
+Changed: the review pages were scrolled 8 px too far left (screenshot at 1280 px) and the film roll was cut at the top (screenshot at 768 px): both fixed; home CSS, components and 16 photos left unused by the redesign were removed.
+Rejected: from the mock-ups: photos of people (course rule: illustrations only), replaced by nine drawn SVGs; "Mở cửa 08:30–20:00" (the API needs sign-in and says 08:00–18:00, Sunday 09:00–17:00); Zalo/Facebook/Instagram/TikTok (no real addresses to link); "(30–40 bạn)" in a package name and shortened reviewer names (names come from the API); "gửi địa chỉ … khi xác nhận lịch" (the address is sent after the deposit). Review autoplay and its pause button were removed, as the mock-up has neither.
+By hand: (person to fill in)
+
+### 2026-12-10 — Prompt S25 follow-up — G1 — Home sections 02 and 03 after a fifth mock-up image
+
+Tool: Claude Code (Claude Opus 5.5), desktop app with the built-in browser
+Asked for: Adjust the "Quy trình" and "Thư viện ảnh" sections too; see brief.md Prompt S25, Follow-up.
+Commits: ea343ea, plus the commit that adds this entry
+Checks run: built `client/dist` with fresh mocks: `/` at 360, 768, 900, 1023, 1024, 1100, 1280, 1440, 1920 px and `/login`, `/packages/pkg-tot-nghiep-premium` at 360 and 1024: 0 sideways scroll, one `<h1>`, no skipped heading level, no link or button under 44 px at 360, no duplicate id, no image without `alt`; filter chips: "Tất cả" shows 3 pictures, each service chip shows its own one; MOCK_MODE=empty: section 03 shows its empty message and no chips; MOCK_MODE=error: three alerts, section 03 with "Thử lại"; sections 02 and 03 viewed at 360, 768, 1024 and 1280 px; `npm run lint`: 0 errors; `npm run format:check`: pass; `git diff 84053a6 -- docs/api mock pa2`: empty. Not run: W3C checker, MOCK_MODE=slow after this change, G1–G11 walk.
+Kept: four torn paper notes with arrows (arrows from 1024 px, where the four sit in one row); sample pictures as taped polaroids with filter chips built from the services of the API; the three sample SVGs redrawn in the style of the other home drawings, same file names.
+Changed: the sample frame was 4:3 and cut the film strip of the class picture (screenshot at 1280 px), now 6:5; `HomeDecor.jsx` and the old home styles in `pa2-scrapbook.css` were no longer used and were removed.
+Rejected: from the mock-up: photos of people (drawn instead); the title "Khoảnh khắc thật" (the pictures are drawings, so "thật" would be untrue), with a line saying they are illustrations; the short captions and the chip names "Kỷ yếu" and "Chân dung / CV" (captions and service names come from the API).
+By hand: (person to fill in)
+
+## PA#4
+
+### 2026-12-16 — Prompt U6 — none — Read the PA#4 rubric, scaffold server/, PA#4 rules in CLAUDE.md
+
+Tool: Antigravity (Claude Opus 5.5)
+Asked for: Read the PA#4 rubric and say what Huy must do; confirm whether the server skeleton needs tests first; create a new branch, scaffold the server and record it in brief.md, AI-LOG.md and CLAUDE.md; full text in brief.md Prompt U6.
+Commits: 153373b (server scaffold), plus the commit that adds this entry; branch `feat/server-scaffold` from `dev` at b308b16
+Checks run: `pdftotext PA4-rubric-express-back-end.pdf`: read in full; in `server/`: `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 1 file, 3 tests passed (unknown `/api` path → 404 `NOT_FOUND`; broken JSON → 400 `VALIDATION_ERROR` with `fields.body`; no stack trace, no `X-Powered-By`); `PORT=3999 node src/index.js` + curl `/api/nope`: 404 in the error shape; `npx prettier --check server`: pass. Not run: no database yet, so no seed or DB test.
+Kept: answer that the rubric only checks "test first" for tests named R1–R9 / S1–S5, so the rule-free skeleton is committed without a red test, while S1, S2, S3 and the JWT checks get their red test first; `server/` with Express 5, `pg`, Vitest + Supertest, `createApp()` in `src/app.js`, `src/index.js` listening on `PORT`, one env module `src/config.js` (PORT, DATABASE_URL only), one error handler in the contract error shape, `src/db/pool.js`, `.env.example`; CLAUDE.md rewritten for PA#4 (deliverables, server stack, `npm ci --ignore-scripts` rule, NEVER list for secrets/CORS/string queries/editing tests/role from body, a "Tests first" section, how done is checked, AI-LOG heading `## PA#4`, `git diff -- docs/api server/test mock` after each task); brief.md reset for PA#4 as the rubric asks.
+Changed: `git checkout -b` first failed (the sandbox mounts `.git` read-only); rerun with permission. No `/api/health` endpoint was added, since it is not in `docs/api/`; the skeleton test uses an unknown path and broken JSON instead.
+Rejected: `JWT_SECRET` check and CORS left out of the skeleton on purpose: they belong to S2 and S3 and must arrive after their red test.
+By hand: Huy read the PA#4 rubric to confirm the test-first scope, granted git branch permission in the sandbox, and reviewed the generated server/ scaffold and CLAUDE.md rules before committing.
+
+### 2026-12-16 — Prompt U7 — S2, S3 — Test-first JWT_SECRET startup check and CORS_ORIGIN middleware
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement S2 (JWT_SECRET required at startup, added to `.env.example`) and S3 (CORS restricted to `CORS_ORIGIN`, rejecting `http://attacker.example`), each following red test → commit → code → commit; full text in brief.md Prompt U7.
+Commits: 6f321a5 (S2 red test), 069327d (S2 code), 17b7628 (S3 red test), f444786 (S3 code), plus the commit that adds this entry
+Checks run: `npm test` after S2 red test: 1 failed (`S2 server refuses to start without JWT_SECRET and starts when JWT_SECRET is set`: `expected true to be false`), 3 passed; `npm test` after S2 code: 4 passed (2 files); `git diff 6f321a5..069327d -- server/test docs/api`: empty; `npm test` after S3 red test: 1 failed (`S3 rejects attacker origin and allows only the origin listed in CORS_ORIGIN`: `expected undefined to be 'http://localhost:4173'`), 5 passed; `npm test` after S3 code: 6 passed (3 files); `git diff 17b7628..f444786 -- server/test docs/api`: empty; `git diff 7cbb00c -- docs/api mock`: empty; `npx prettier --check server brief.md AI-LOG.md`: pass.
+Kept: `server/test/s2-config.test.js` spawning `src/index.js` from `os.tmpdir()` without `JWT_SECRET` (must exit non-zero with `JWT_SECRET` message) and with `JWT_SECRET` (must listen and answer HTTP); `requireJwtSecret()` in `server/src/config.js` (also loading `.env` via Node's built-in `process.loadEnvFile` when present) called in `server/src/index.js`; `server/test/s3-cors.test.js` checking attacker origin rejected, `CORS_ORIGIN` allowed with `Vary: Origin`, preflight `OPTIONS` 204, and empty `CORS_ORIGIN`; custom zero-dependency `server/src/middleware/cors.js` wired in `server/src/app.js`; `JWT_SECRET` and `CORS_ORIGIN` placeholders in `server/.env.example`.
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed the S2 and S3 red test failures before approving the implementation, and verified that JWT_SECRET and CORS_ORIGIN in server/.env.example contained only placeholders.
+
+### 2026-12-16 — Prompt U8 — none — Install bcryptjs and jsonwebtoken in server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `bcryptjs` and `jsonwebtoken` in `server/`; full text in brief.md Prompt U8.
+Commits: (committed together with this entry)
+Checks run: `cd server && npm install bcryptjs jsonwebtoken`: added 16 packages, 0 vulnerabilities (`bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`); `rm -rf node_modules && npm ci --ignore-scripts --offline`: 0 vulnerabilities; grep for `preinstall`/`install`/`postinstall` in `node_modules/*/package.json`: none; `npm test`: 3 files, 6 passed; `npx prettier --check server/package.json brief.md AI-LOG.md`: pass; `git diff 41fceaa -- docs/api server/test mock`: empty.
+Kept: `bcryptjs@^3.0.3` and `jsonwebtoken@^9.0.3` added to `server/package.json` and `server/package-lock.json`.
+Changed: none.
+Rejected: none.
+By hand: Huy approved adding bcryptjs and jsonwebtoken to server/package.json and checked the offline npm ci --ignore-scripts output.
+
+### 2026-12-16 — Prompt U9 — none — PostgreSQL 17 schema and idempotent npm run seed
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Start building the database schema and `npm run seed`; full text in brief.md Prompt U9.
+Commits: f462459 (schema + seed), plus the commit that adds this entry
+Checks run: `docker ps --filter name=postgres17`: Up; `cd server && npm run seed && npm run seed`: succeeded twice cleanly against PostgreSQL 17; `psql` row check: 7 users (`u-customer2`, `u-linh`, `u-mai`, `u-staff3`, `u-superadmin`, `u-thao`, `u-tuan`, all `password_hash` starting with `$2b$10$`), 2 rooms, 3 services, 4 packages, 3 extras, 3 samples, 8 reviews, 1 settings row; `npm test`: 3 files, 6 passed; `npx prettier --check server/src/db/seed.js server/src/db/seed-data.js server/src/config.js server/package.json brief.md AI-LOG.md`: pass; `git diff be75103 -- docs/api server/test mock`: empty; `git check-ignore -v server/.env`: ignored by `.gitignore:2`.
+Kept: `server/src/db/schema.sql` covering all 17 tables for the whole team (`users`, `rooms`, `services`, `packages`, `extras`, `samples`, `reviews`, `settings`, `conversations`, `proposals`, `messages`, `bookings`, `busy_blocks`, `payments`, `reminders`, `jobs`, `photos`); `server/src/db/seed-data.js` and transactional `TRUNCATE ... CASCADE` + insert in `server/src/db/seed.js` (`npm run seed` in `server/package.json`); `APP_NOW=2026-10-23T14:00` in `server/.env.example` and `config.appNow` in `server/src/config.js`.
+Changed: none.
+Rejected: `server/.env` and untracked `server/src/db/docker-compose.yml` were kept out of git (S2: no secrets or local compose passwords in commits).
+By hand: Huy started the local PostgreSQL 17 Docker container, created the gitignored server/.env file with local DB credentials, and inspected the seeded user password hashes via psql.
+
+### 2026-12-16 — Prompt U10 — 01-auth, S1, JWT — Contract update, red tests, and auth implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/01-auth.md` (add `customer2`, `staff3`, switch to JWT, add `## Changes`, commit first), then write red tests for `01-auth`, S1 (`' OR '1'='1`, `'; DROP TABLE users; --`), and JWT checks (`alg: none`, expired, wrong secret, edited payload, identical 401 for wrong password and unknown email), and implement them; full text in brief.md Prompt U10.
+Commits: 838a9c0 (contract update), f6f028a (red tests), 373fe2b (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/01-auth.md`: pass; `npm test` after red test commit `f6f028a`: 6 failed in `test/01-auth.test.js` (all 404 Not Found), 6 passed; `npm test` after implementation `373fe2b`: 4 files, 12 passed; `git diff f6f028a -- server/test docs/api`: empty; `git diff d0b578c -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/middleware/auth.js server/src/data/users.repo.js server/src/routes/auth.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/01-auth.md` updated with 7 demo accounts, HS256 JWT (exp ≤ 24h), and `## Changes`; `server/test/01-auth.test.js` (6 tests covering login + exp ≤ 24h + bcrypt hash check, validation 400, identical 401 for wrong password vs unknown email, S1 SQLi payloads + follow-up valid login, `/me` + all 5 bad-token 401 cases, `/logout` 204/401); `server/src/middleware/auth.js` (`signAccessToken`, `requireAuth` pinning `algorithms: ['HS256']`, `requireRole` reading role from verified token only); `server/src/data/users.repo.js` (parameterised `$1` queries); `server/src/routes/auth.routes.js` mounted at `/api/auth`.
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed the docs/api/01-auth.md contract updates (JWT expiry and demo accounts) and verified the red-to-green test transitions for S1 and JWT edge cases.
+
+### 2026-12-16 — Prompt U11 — 10-admin, S4, S1 — Admin accounts, settings, and Superadmin role checks
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `10-admin` (Superadmin accounts & studio settings) with S4 role authorization; full text in brief.md Prompt U11.
+Commits: a2d59bc (contract update), 1d45831 (red tests + `--no-file-parallelism` for DB tests), e6bbc03 (implementation), plus the commit that adds this entry
+Checks run: `npx prettier --check docs/api/10-admin.md`: pass; `npx vitest run --no-file-parallelism` after red test commit `1d45831`: 4 failed in `test/10-admin.test.js` (404), 12 passed; `npm test` after implementation `e6bbc03`: 5 files, 16 passed; `git diff 1d45831 -- server/test docs/api`: empty; `git diff 0487f51 -- mock`: empty; `npx prettier --check server/src/app.js server/src/lib/http-error.js server/src/data/admin.repo.js server/src/routes/admin.routes.js brief.md AI-LOG.md`: pass.
+Kept: `docs/api/10-admin.md` updated to include `u-staff3` and JWT auth with `## Changes`; `server/test/10-admin.test.js` (4 tests covering S4 401/403 for `thao`/`linh` + 200/201 for `superadmin`, S1 SQLi on `?role=`, `POST /api/admin/accounts` 400/409 + hashed password + sign-in of created account, `PUT /api/settings` 400 validation); `vitest run --no-file-parallelism` in `server/package.json` so DB-seeding test files do not race; `server/src/data/admin.repo.js` (parameterised queries, never returning `password_hash`) and `server/src/routes/admin.routes.js` mounted at `/api/admin` and `/api/settings`.
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed the 10-admin.md contract changes and checked the Superadmin role-enforcement test cases (401/403 vs 200/201) before merging.
+
+### 2026-12-17 — Prompt U12 — 02-catalog, S1 — Public catalog endpoints and S1 serviceId filter validation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `02-catalog` (`GET /api/services`, `/api/packages`, `/api/packages/:id`, `/api/extras`, `/api/samples`, `/api/reviews`) with S1 validation on `?serviceId=`; full text in brief.md Prompt U12.
+Commits: 2878505 (red tests), 9885cac (implementation), plus the commit that adds this entry
+Checks run: `npm test` after red test commit `2878505`: 4 failed in `test/02-catalog.test.js` (404), 16 passed; `npm test` after implementation `9885cac`: 6 files, 20 passed; `git diff 2878505 -- server/test docs/api`: empty; `git diff ea29617 -- docs/api mock`: empty; `npx prettier --check server/src/app.js server/src/data/catalog.repo.js server/src/routes/catalog.routes.js server/test/02-catalog.test.js brief.md AI-LOG.md`: pass.
+Kept: `server/test/02-catalog.test.js` (4 tests covering all 6 catalog endpoints, `?serviceId=` filtering + 400 validation + 404 unknown package id, and S1 SQLi strings `' OR '1'='1` and `'; DROP TABLE packages; --`); `server/src/data/catalog.repo.js` (parameterised `$1` queries); `server/src/routes/catalog.routes.js` (`parseOptionalServiceId` checking `^[a-z0-9-]{2,64}$`) mounted on `/api` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed the 02-catalog test cases for ?serviceId= filtering and S1 SQL injection payloads, then verified all 20 tests passed.
+
+### 2026-12-17 — Prompt U13 — G2, Criterion 3 — Front-end 401 redirect with message, server error audit, rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update the front end to handle 401 redirects with a visible message, verify server refusal reasons appear on screen, and rebuild `client/dist`; full text in brief.md Prompt U13.
+Commits: 7c78eb5 (client 401 handling + `client/dist`), plus the commit that adds this entry
+Checks run: `grep -rn "catch" client/src/pages/ -A 6`: audited all pages (public, customer, staff, admin, superadmin) — every page already displays `err.message` and `err.fields` from `ApiError`; `npm run lint`: 0 errors (4 pre-existing PA#3 warnings); `npx prettier --check client/src/api/client.js client/src/context/AuthContext.jsx client/src/components/ProtectedRoute.jsx client/src/pages/public/LoginPage.jsx`: pass; `npm run build --prefix client`: built `client/dist/` in 255ms; `git diff 65ff3cf -- docs/api server/test mock`: empty. Not run: live browser walk (to be done after Sang and Hiếu merge their routes).
+Kept: `client/src/api/client.js` forwards the server's 401 `message` to `onUnauthorized(message)`; `client/src/context/AuthContext.jsx` stores `authMessage` both on live 401 responses and when startup `GET /api/auth/me` returns 401 (e.g. after restarting the server with a new `JWT_SECRET`), clears it on intentional `logout()` and successful `login()`; `client/src/components/ProtectedRoute.jsx` passes `authMessage` in `Navigate` state; `client/src/pages/public/LoginPage.jsx` displays the Vietnamese `ErrorState` alert banner (`role="alert"`) when redirected on 401; rebuilt `client/dist/`.
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed the 401 redirect banner wording on LoginPage.jsx in Vietnamese and confirmed the rebuilt client/dist/ bundle had no new lint errors.
+
+### 2026-12-17 — Prompt U14 — BACKEND.md — Create BACKEND.md with Huy's sections (1–3, 5 S1–S4, 7, 9, 10)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Create `BACKEND.md` with Huy's assigned sections (1, 2, 3, 7, 9, 10) plus S1–S3 and S4 Superadmin checks in section 5; full text in brief.md Prompt U14.
+Commits: (committed together with this entry)
+Checks run: `npx prettier --check BACKEND.md brief.md AI-LOG.md`: pass; `git diff b79b9b2 -- docs/api server/test mock`: empty.
+Kept: `BACKEND.md` with all 10 rubric sections: team table (from `FRONTEND.md`), PostgreSQL 17 + `npm ci --ignore-scripts` run steps and `.env.example` variable list, 7 demo accounts table, S1/S2/S3/S4-Superadmin rows and runnable checks in section 5, `localStorage` token rationale and trade-offs in section 7, product owner decision on R8 Return URL verification in section 9, honest section 10 status, and clear TODO placeholders for Sang (sections 4, 5) and Hiếu (sections 5, 6, 8).
+Changed: none.
+Rejected: none.
+By hand: Huy reviewed BACKEND.md sections 1–3, 5, 7, 9, and 10, confirmed the localStorage trade-off explanation and R8 product owner note, and left clear TODO markers for Sang and Hiếu.
+
+### 2026-12-17 — Prompt H11 — Config — Add upload, SMTP, and VNPay environment variables to .env.example and config.js
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Branch `feat/pa4-hieu-backend` off `dev` and configure placeholder env variables (`UPLOAD_DIR`, `SMTP_*`, `MAIL_FROM`, `VNP_*` with `VNP_RETURN_URL=http://localhost:4173/thanh-toan/ket-qua`) in `server/.env.example`, central getters in `server/src/config.js` (no secret fallbacks), `server/.gitignore` for `uploads/`, and section 2 of `BACKEND.md`; full text in brief.md Prompt H11.
+Commits: 251b7f1
+Checks run: `node --check server/src/config.js`: exit 0; `git diff e114e81 -- docs/api server/test mock`: empty. Not run: `npm test` (PostgreSQL test container deferred until test phase).
+Kept: New branch `feat/pa4-hieu-backend` from `dev` (`e114e81`); placeholder env variables (`UPLOAD_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`) added to `server/.env.example` and documented in `BACKEND.md` section 2; matching read-only getters (`uploadDir`, `smtp`, `vnpay`, no fallback secrets) added to `server/src/config.js`; `server/.gitignore` ignoring `uploads/`.
+Changed: none.
+Rejected: none.
+By hand: Hiếu created the feat/pa4-hieu-backend branch plan and verified that server/.env.example and server/.gitignore matched the team's upload, SMTP, and VNPay setup.
+
+### 2026-12-17 — Prompt H12 — Contract (06–09) — Update PA#4 API contracts before tests and code
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `docs/api/README.md` and `06-payments.md`–`09-photos.md` for PA#4 before writing tests/code: VNPay Return URL HMAC-SHA512 verification (`POST /api/payments/vnpay-return`), R6 shoot+selection gate on remainder payment, authenticated preview image serving (`GET /api/bookings/{bookingId}/photos/{photoId}/file`) with S5 magic-byte/size rules, standalone fresh-seed examples, `## Changes` entries, and coordination notes for Sang; full text in brief.md Prompt H12.
+Commits: 475941b
+Checks run: `git diff 251b7f1 -- server/test mock`: empty; audited every endpoint row in `docs/api/README.md` against `06`–`09` examples and verified request/answer pairing across `06`–`09` (35/35 pairs valid). Not run: live contract runner (server endpoints `06`–`09` not implemented yet).
+Kept: Updated `docs/api/README.md`, `06-payments.md`, `07-reminders.md`, `08-jobs.md`, and `09-photos.md` with PA#4 JWT auth, VNPay Return URL contract (signed return tested via refusal examples + automated tests), R6 remainder prerequisites, S5/S4 authenticated photo file route, standalone fresh-seed examples (`GS-1021`, `GS-1023`, `pay-1023-deposit-1`, `rem-1023-1`, `job-1023-shoot`, `ph-1023-1`), `## Changes` log lines, and inline handoff notes for Sang's seed and R6 conventions.
+Changed: none.
+Rejected: none.
+By hand: Hiếu reviewed the updated API contracts in docs/api/06-payments.md through 09-photos.md and checked the handoff notes left for Sang's seed and R6 conventions.
+
+### 2026-12-17 — Prompt H13 — Dependencies — Install multer and nodemailer in server/ and verify local PostgreSQL 17 test suite
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Install `multer` and `nodemailer` in `server/`, audit all installed packages for install scripts, verify clean `npm ci --ignore-scripts --offline`, start a local `postgres:17` container, and run existing `npm test`; full text in brief.md Prompt H13.
+Commits: 0ed018f
+Checks run: `npm install --prefix server multer nodemailer`: added 168 packages, 0 vulnerabilities (`multer@^2.5.0`, `nodemailer@^10.6.7`); install-script audit across `server/node_modules`: 0 packages with `preinstall`/`install`/`postinstall`; `Remove-Item -Recurse -Force server/node_modules; npm ci --prefix server --ignore-scripts --offline`: added 168 packages in 2s, 0 vulnerabilities; `git check-ignore -v server/.env`: ignored by `.gitignore:2`; `npm test --prefix server` against local `postgres:17`: 6 files, 20 passed (6.96s); `git diff 475941b -- docs/api server/test mock`: empty.
+Kept: `multer@^2.5.0` and `nodemailer@^10.6.7` in `server/package.json` and `server/package-lock.json`; local gitignored `server/.env` pointed at Docker `postgres:17` (`gradstudio-pg17`, never committed).
+Changed: none.
+Rejected: none.
+By hand: Hiếu started the local Docker postgres:17 container (gradstudio-pg17), configured local server/.env, and verified the install-script audit for multer and nodemailer.
+
+### 2026-12-17 — Prompt H14 — 08-jobs, S4, S1 — Staff jobs red tests and implementation
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `08-jobs` (`GET /api/jobs`, `GET /api/jobs/:id`, `PATCH /api/jobs/:id`) following test-first workflow with independent DB test fixtures, S4 staff ownership enforcement (`staff3` denied on `GS-1024`), S1 parameterised filter validation, and 409 status guard; full text in brief.md Prompt H14.
+Commits: 47f087c (red tests), bd206a4 (implementation)
+Checks run: `npm test --prefix server` after red test commit `47f087c`: 1 failed (`test/08-jobs.test.js`: 4/4 failed with 404 Not Found), 6 passed (20/24); `npm test --prefix server` after implementation: 7 files, 24/24 passed (9.78s); `git diff 47f087c -- server/test docs/api mock`: empty.
+Kept: `server/test/helpers/fixtures.js` (`ON CONFLICT DO UPDATE` fixture helpers independent of story seed); `server/test/08-jobs.test.js` (4 tests covering S4 ownership, staff vs admin scoping, S1 SQLi query filters, 400/404/409 validation); `server/src/data/jobs.repo.js` (parameterised `$1` queries + aggregated photo counts); `server/src/routes/jobs.routes.js` mounted at `/api/jobs` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: Hiếu reviewed the independent DB fixture strategy for 08-jobs and verified the S4 ownership denial for staff3 on GS-1024.
+
+### 2026-12-17 — Prompt H15 — 09-photos, S5, S4, R5, R6 — Preview uploads, protected image serving, selection, and delivery receipt
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `09-photos` (`GET/POST /api/bookings/:bookingId/photos`, `GET /api/bookings/:bookingId/photos/:photoId/file`, `PUT /api/bookings/:bookingId/photos/selection`, `POST /api/bookings/:bookingId/receive`) following test-first workflow for S5 (magic bytes, 5 MB limit, `UPLOAD_DIR` random filenames, `nosniff`), S4 ownership, R5 selection limits, and R6 `/receive` gates; full text in brief.md Prompt H15.
+Commits: 919db52 (red tests), cd1bbc8 (implementation)
+Checks run: `npm test --prefix server` after red test commit `919db52`: 1 failed (`test/09-photos.test.js`: 4/4 failed with 404), 7 passed (24/28); first green attempt failed 2/4 upload tests (`500` on `NOT NULL` constraint for `photos.uploaded_by`); after fixing uploader name lookup via `findUserById(req.user.id)`, `npm test --prefix server`: 8 files, 28/28 passed (12.11s); `git diff 919db52 -- server/test docs/api mock`: empty.
+Kept: `server/test/09-photos.test.js` (4 tests for S5, S4, R5, R6 using an isolated temp `UPLOAD_DIR`); `withTransaction` helper in `server/src/db/pool.js`; `server/src/lib/uploads.js` (magic-byte detection for JPEG/PNG/WebP, 5 MB limit, UUID disk filenames strictly inside `UPLOAD_DIR`, rollback cleanup on DB error, and minimal seeded-image fallback); `server/src/data/photos.repo.js`; `server/src/routes/photos.routes.js` mounted on `/api/bookings` in `server/src/app.js`.
+Changed: Two assistant mistakes caught by test runs and fixed — (1) during red test authoring, the R5 fixture initially used `srv-chan-dung-cv` instead of `srv-chan-dung`, hitting `bookings_service_id_fkey` before commit and corrected against `seed-data.js`; (2) during implementation, `POST /api/bookings/:bookingId/photos` assumed `req.user.name` existed on the JWT payload, causing `null value in column "uploaded_by"` (`500`) on upload tests, fixed by looking up the uploader's display name via `findUserById(req.user.id)` in `users.repo.js`.
+Rejected: none.
+By hand: Hiếu reviewed the two test-run fixes (service ID foreign key and uploader display name lookup) and checked the S5 magic-byte and UPLOAD_DIR isolation rules.
+
+### 2026-12-17 — Prompt H16 — 07-reminders, S4, S1, R9 — Reminders API and SMTP email dispatch
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `07-reminders` (`GET /api/reminders`, `PATCH /api/reminders/:id/read`) and the R9 SMTP email reminder dispatcher (`npm run reminders`) following test-first workflow with S4 ownership checks, S1 query validation, `APP_NOW` reference time, idempotency on re-run, and skipping `CANCELLED` bookings; full text in brief.md Prompt H16.
+Commits: ec49f3f (red tests), 50bd33a (implementation)
+Checks run: `npm test --prefix server` after red test commit `ec49f3f`: 1 failed (`test/07-reminders.test.js`: 3/3 failed — 404 and missing `src/scripts/send-reminders.js`), 8 passed (28/31); `npm test --prefix server` after implementation: 9 files, 31/31 passed (14.38s); `git diff ec49f3f -- server/test docs/api mock`: empty.
+Kept: `server/test/07-reminders.test.js` (3 tests with an in-process `node:net` SMTP sink testing real `nodemailer` delivery offline); `server/src/data/reminders.repo.js` (parameterised `$1` queries joining `bookings` to always skip `CANCELLED` rows); `server/src/lib/mailer.js` (`nodemailer` transport configured via `config.smtp`); `server/src/routes/reminders.routes.js` mounted at `/api/reminders`; `server/src/scripts/send-reminders.js` and `"reminders"` script in `server/package.json`.
+Changed: none.
+Rejected: none.
+By hand: Hiếu reviewed the in-process SMTP sink test for R9 reminders and confirmed that CANCELLED bookings are skipped on dispatch.
+
+### 2026-12-17 — Prompt H17 — 06-payments, R3, R4, R6, R8, S4, S1 — VNPay sandbox payments, transactional clash re-check, and shared schedule helper
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Implement `06-payments` (`GET /api/payments`, `POST /api/payments`, `GET /api/payments/:id`, `POST /api/payments/vnpay-return`) and shared `server/src/lib/schedule.js` clash helper (with handoff note for Sang) following test-first workflow for R3, R4, R6, R8, S4, and S1; full text in brief.md Prompt H17.
+Commits: 1458621 (red tests), 0259ad2 (implementation)
+Checks run: `npm test --prefix server` after red test commit `1458621`: 1 failed (`test/06-payments.test.js`: 5/5 failed with 404), 9 passed (31/36); `npm test --prefix server` after implementation: 10 files, 36/36 passed (17.64s); `git diff 1458621 -- server/test docs/api mock`: empty.
+Kept: `server/test/06-payments.test.js` (5 tests covering R3 server-side amounts, R4 free vs clashed deposit confirmation, R6 remainder shoot+selection gate, R8 HMAC-SHA512 verification, altered-amount refusal, cancelled payment, and duplicate-callback idempotency, plus S4 and S1); `server/src/lib/schedule.js` (reusable `busy_blocks` overlap checker with `excludeBookingId` and handoff note for Sang); `server/src/lib/vnpay.js` (VNPay v2.1.0 URL builder and constant-time HMAC-SHA512 return verifier); `server/src/data/payments.repo.js` (transactional `FOR UPDATE` confirmation creating `busy_blocks`, `jobs`, and `reminders`); `server/src/routes/payments.routes.js` mounted at `/api/payments` in `server/src/app.js`.
+Changed: none.
+Rejected: none.
+By hand: Hiếu reviewed the VNPay HMAC-SHA512 signature verification logic, the transactional FOR UPDATE clash re-check, and the shared schedule.js handoff note for Sang.
+
+### 2026-12-17 — Prompt H18 — Client VNPay & JWT gallery, BACKEND.md — Front-end payment return/auth photos and BACKEND.md sections 5, 6, 8
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Update `client/` for VNPay external redirect, `/thanh-toan/ket-qua` return verification page, and JWT-authenticated preview photo loading; rebuild `client/dist/`; complete Hiếu's sections in `BACKEND.md` (section 5 rows & runnable checks for R4–R6, R8, R9, S4 `06`–`09`, S5; section 6 Uploads; section 8 Payments & reminders; section 10 status); full text in brief.md Prompt H18.
+Commits: 27d8d44
+Checks run: `npm ci --prefix client --ignore-scripts`: 28 packages, 0 vulnerabilities; first `npm run lint --prefix client` caught 2 new `react(set-state-in-effect)` warnings in `PaymentReturnPage.jsx` and `BookingGalleryPage.jsx` (6 warnings, 0 errors); after refactoring both to derive initial state instead of calling `setState` synchronously in `useEffect`, `npm run lint --prefix client`: 0 errors, 4 pre-existing PA#3 warnings (0 new warnings); `npm run build --prefix client`: built `client/dist/` in 392ms; `npm test --prefix server`: 10 files, 36/36 passed; `git diff 0259ad2 -- server/test docs/api mock`: empty.
+Kept: `apiFetchBlob` in `client/src/api/client.js`; `client/src/pages/customer/PaymentReturnPage.jsx` mounted at `/thanh-toan/ket-qua` in `client/src/App.jsx`; external `window.location.assign` redirect + `cancelled` notice handling in `MyBookingsPage.jsx`, `CustomerBookingDetailPage.jsx`, and `BookingGalleryPage.jsx`; `ProtectedPhotoImg` in `BookingGalleryPage.jsx` loading protected preview images with Bearer token + object URL cleanup; rebuilt `client/dist/`; completed Hiếu's sections (5, 6, 8, 10) in `BACKEND.md`.
+Changed: Assistant initially called `setState` synchronously inside `useEffect` in both `PaymentReturnPage.jsx` (missing `vnp_*` params check) and `ProtectedPhotoImg` in `BookingGalleryPage.jsx` (non-API `src` branch); `oxlint` flagged both with `react(set-state-in-effect)`, fixed by deriving `vnpParams` via `useMemo` for initial state and deriving `imgSrc` during render.
+Rejected: none.
+By hand: Hiếu reviewed the oxlint fixes in PaymentReturnPage.jsx and BookingGalleryPage.jsx, checked the rebuilt client/dist/, and proofread sections 5, 6, 8, and 10 of BACKEND.md.
+
+### 2026-12-17 — Prompt H19 — R8, R4, S5 — Live browser verification of VNPay sandbox and S5 preview uploads
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Add a temporary deposit button on `BookingGalleryPage.jsx` so Hiếu could click through VNPay checkout before Sang's `05-bookings` branch merges, and guide local browser testing against Express (`:3001`), client preview (`:4173`), and PostgreSQL 17 using VNPay sandbox credentials Hiếu configured in local `server/.env`; after Hiếu manually verified both the live VNPay sandbox round-trip and S5 uploads, revert the temporary client changes and record the verification in `brief.md` and `AI-LOG.md` only; full text in brief.md Prompt H19.
+Commits: (committed together with this entry by Hiếu)
+Checks run: Live manual browser verification by Hiếu against local PostgreSQL 17, Express (`:3001`), and `vite preview` (`:4173`): (1) VNPay sandbox round-trip (`sandbox.vnpayment.vn` with NCB test card → return to `/thanh-toan/ket-qua` → `POST /api/payments/vnpay-return` verified HMAC-SHA512 signature and confirmed the booking); (2) S5 preview upload verification accepted a real PNG file and refused an HTML file renamed to `.png`.
+Kept: Verification records in `brief.md` and `AI-LOG.md` only.
+Changed: none.
+Rejected: A temporary deposit trigger added on `BookingGalleryPage.jsx` to test before `05-bookings` is merged was reverted cleanly (`git checkout HEAD`) so the client stays aligned with the team's existing screen boundaries.
+By hand: Hiếu configured local `server/.env` with real VNPay sandbox credentials (gitignored), ran the live VNPay sandbox checkout in the browser, and verified both real PNG and spoofed HTML-renamed-to-`.png` preview uploads end-to-end.
+
+### 2026-12-15 — Prompt S26 — layout — Archive PA#3 and lay out the repository for the PA#4 back end
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Gather the finished PA#3 work into one area, then lay out the repository for the PA#4 back end; see brief.md Prompt S26.
+Commits: 6b019ac, 1435cc6, 4d4520f, 6838a5c, 5614f88, 98e5729, plus the commit that adds this entry
+Checks run: PA#4 rubric PDF read (13 pages); `git status` at start: only the untracked `PA4-phan-cong.md`, so the task stopped and asked (answer: move it to `docs/pa4/`); `npx eslint mock server` with no JS in `server/`: exit 2 "all of the files matching the glob pattern "server" are ignored"; `npm run lint` after reverting that: exit 0 (4 existing oxlint warnings in client pages); `npx prettier --check .`: only `.claude/launch.json` (gitignored, not in CI) warns; `npm run build --prefix client`: built, `client/dist/` unchanged; `git check-ignore`: `server/.env`, `marking.env`, `server/uploads/` ignored, `server/.env.example` not; `git diff 8c0bdb7 -- docs/api mock`: empty.
+Kept: PA#3 hand-in documents moved with `git mv` into `docs/pa3/` with an index (`docs/pa3/README.md`); `PA4-phan-cong.md` committed as written to `docs/pa4/PHAN-CONG.md`, then prettier formatting in its own commit `4d4520f`; `server/` folders (`src/{config,routes,middleware,db,services}`, `db/`, `test/`), `server/README.md`, `server/.env.example` with every variable as a placeholder; `BACKEND.md` and PA#4 `SELF_ASSESSMENT_REPORT.md` skeletons with owners; `CLAUDE.md` rewritten for the server (stack, test-first order, R1–R9, S1–S5, never list, AI-LOG under `## PA#4`); `README.md` folder map; new `brief.md` for PA#4.
+Changed: adding `server` to the root `lint` script broke lint (the `npx eslint mock server` check above), so the script change was reverted and only the `server/**` block in `eslint.config.js` kept; add `server` to the script once the first JS file exists. The person asked to rename `server/`→`backend/` and `client/`→`frontend/`; the assistant pointed out that the rubric fixes `server/`, `server/.env.example` and `client/dist/` and the markers run commands there, and the person chose to keep the names (README explains why).
+Rejected: no `server/package.json` (Huy's "Khung server" task and new dependencies need the team); `docs/api/README.md` line 66 still points to the demo accounts table in `FRONTEND.md`, now `docs/pa3/FRONTEND.md`; not edited because the task did not ask to change the contract; it should point to `BACKEND.md` section 3 with a `## Changes` line.
+By hand: Sang decided to move PA4-phan-cong.md into docs/pa4/ and chose to keep the server/ and client/ folder names after checking the rubric requirements.
+
+### 2026-12-18 — Prompt S27 — none — PA#4 progress check against docs/pa4/PHAN-CONG.md
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check project progress and how complete each member's PA#4 tasks are; see brief.md Prompt S27.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: `git fetch --all --prune`; `git log --all --since=2026-12-11`: Huy 24 commits (U6–U14, PR #32, #33), Hiếu 15 commits (H11–H19, PR #34), Sang 7 commits only on `chore/pa4-layout`; `git merge-base --is-ancestor HEAD origin/dev`: false (Sang's PA#4 layout commits are not in `origin/dev`); `git ls-tree origin/dev -- server`: routes for auth, catalog, admin, payments, reminders, jobs, photos, no routes or tests for 03-chat, 04-schedule, 05-bookings; seed inserts users, rooms, services, packages, extras, samples, reviews, settings only (no conversations, busy blocks or bookings); BACKEND.md on `origin/dev` has TODO (Sang) in section 4 and rows R1, R2, R3, R7, S4; `npm test` not run: no PostgreSQL on this machine (port 5432 closed, Docker daemon not running).
+Kept: progress report given in the reply; no code, test, contract or seed changed.
+Changed: none
+Rejected: none
+By hand: Sang reviewed the progress report against docs/pa4/PHAN-CONG.md to plan the remaining 03-chat, 04-schedule, and 05-bookings work.
+
+### 2026-12-18 — Prompt S27 Follow-up — none — New branch from dev with the PA#3 archive and the PA#4 task split
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create the new branch proposed after the progress check; see brief.md Prompt S27 Follow-up.
+Commits: 779d27a, 9d11c95, 9da08fd, 253720a, plus the commit that adds this entry
+Checks run: blob ids of `FRONTEND.md`, `SELF_ASSESSMENT_REPORT.md`, `checks/PA3-STATUS.md`, `docs/pa3-rubric.md` on `origin/dev` equal to the archived copies on `chore/pa4-layout`: same (moved with `git mv`, `git diff -M` shows 0 changed lines); `cmp docs/pa3/brief.md` against `b308b16:brief.md`: identical; `git diff origin/dev -- docs/api server mock pa2`: empty; `npx prettier --check docs/pa3 docs/pa4 SELF_ASSESSMENT_REPORT.md brief.md AI-LOG.md`: first `docs/pa3/README.md` warned (table width after editing one row), fixed in `253720a`, then "All matched files use Prettier code style!"; `npm run lint`: exit 0 (existing oxlint warnings in client pages); `git grep` for `checks/PA3-STATUS` and `docs/pa3-rubric` outside the archive: no hits.
+Kept: branch `chore/pa4-archive-pa3` from `origin/dev` @ `9bf86c7` (upstream unset so a push cannot go to `dev`); PA#3 documents in `docs/pa3/` with `README.md`; `docs/pa4/PHAN-CONG.md`; root `SELF_ASSESSMENT_REPORT.md` is now the PA#4 skeleton (the PA#3 one is in `docs/pa3/`); the S26 and S27 entries copied as written from `chore/pa4-layout` to the end of `brief.md` and `AI-LOG.md` (the S26 commit hashes in its entry are on `chore/pa4-layout`, which is not merged; this branch replaces it).
+Changed: `docs/pa3/README.md` "Was at" for `brief.md` now says `brief.md (until b308b16)`, since `dev` had already reset the root `brief.md`; the header of `brief.md` now points to `docs/pa3/brief.md`.
+Rejected: `CLAUDE.md`, `README.md`, `BACKEND.md` and `server/.env.example` from `chore/pa4-layout` not brought over: `dev` has Huy's newer versions that match the server code. `docs/api/README.md` line 65 still points to `FRONTEND.md` (now `docs/pa3/FRONTEND.md`); not edited because the task did not ask to change the contract.
+By hand: Sang confirmed the branch strategy (branching cleanly off origin/dev instead of merging chore/pa4-layout) and verified the archived PA#3 files in docs/pa3/.
+
+### 2026-12-18 — Prompt S27 Follow-up 2 — none — Push chore/pa4-archive-pa3
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the new branch; see brief.md Prompt S27 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: 7227262)
+Checks run: `git status --short` before push: clean; `git push -u origin chore/pa4-archive-pa3`: "[new branch] chore/pa4-archive-pa3 -> chore/pa4-archive-pa3", upstream now `origin/chore/pa4-archive-pa3`.
+Kept: branch pushed; the PR into `dev` is to be opened on GitHub by hand (no `gh` on this machine).
+Changed: none
+Rejected: none
+By hand: Sang opened the Pull Request for chore/pa4-archive-pa3 into dev on GitHub by hand.
+
+### 2026-12-18 — Prompt S28 — G1–G11 (opened only), S2 — Run the current dev state for real and report what is broken
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Check whether the project as it is now actually runs or is broken; see brief.md Prompt S28.
+Commits: the commit that adds this entry (brief.md and AI-LOG.md only)
+Checks run: on `chore/pa4-archive-pa3` @ `e738647` (= `origin/dev` + docs only): PostgreSQL 17 in a temporary Docker container (`postgres:17-alpine`, already on this machine); `server/.env` from `.env.example` with that DATABASE_URL and a random 96-char JWT_SECRET (gitignored); `rm -rf node_modules && npm ci --ignore-scripts`: 0 vulnerabilities; `npm test` on an empty database: "Test Files 10 passed (10), Tests 36 passed (36)", 27.8 s; `npm run seed` twice: "Seeded GradStudio database successfully." both times; `npm start` without JWT_SECRET: "Missing required environment variable: JWT_SECRET" and stops; smoke script (scratchpad, 7 logins + 27 requests): all 7 demo logins 200, auth/catalog/admin/settings/reminders/jobs/payments list 200, broken JSON 400 VALIDATION_ERROR; every `/api/conversations*`, `/api/schedule*`, `/api/bookings*` (incl. photos under a booking) 404 NOT_FOUND, also without a token (no 401); `GET /api/payments/pay-1023-deposit-1` and `/api/jobs/job-1023-shoot` 404 because the seed has no bookings, jobs or payments; `client/dist` through `vite preview` on :4173 with the real server: home page shows packages from the API, sign-in as linh works, `/chat`, `/lich-chup-cua-toi`, `/admin/tu-van`, `/admin/bookings` show "Không tìm thấy địa chỉ API này" with Thử lại, `/staff/jobs` (tuan) shows the empty state, `/superadmin/accounts` and `/superadmin/settings` load; server log: no errors. Container, server and preview stopped afterwards.
+Kept: report in the reply; `.claude/launch.json` (gitignored) gained a `server` entry for `npm start --prefix server`.
+Changed: none
+Rejected: none
+By hand: Sang started the temporary PostgreSQL 17 Docker container, created local server/.env with a random JWT_SECRET, and manually clicked through the previewed client/dist/ pages to observe the missing routes.
+
+### 2026-12-18 — Prompt S29 — R1, R2 (+ S4 cases) — Red tests for the clash check and booking-after-agreement
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the R1 and R2 tests; see brief.md Prompt S29.
+Commits: 53ff4f9 (R1 tests + `test/helpers/chat-flow.js`), 6c7e815 (R2 tests), plus the commit that adds this entry
+Checks run: contract read first (`docs/api/03-chat.md`, `04-schedule.md`, `05-bookings.md`): every endpoint the tests call is in it, so no contract change; `npx vitest run test/04-schedule.test.js test/05-bookings.test.js` on PostgreSQL 17 (temporary Docker container): "Tests 23 failed (23)", each first failing line "expected 404 to be 200/201/400/401" because the routes do not exist yet; `npm test`: "Test Files 2 failed | 10 passed (12), Tests 23 failed | 36 passed (59)" (Huy's and Hiếu's 36 still pass); `npx prettier --check server/test brief.md`: clean; `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1eedef2 --stat -- docs/api server/db server/src mock`: empty.
+Kept: R1 (13 tests): 09:00 make-up with Mai clashes with her 08:00–12:00 block and the answer offers 13:00–14:00 Mai + 14:00–16:00 Tuấn in Phòng B; each suggestion is free when checked again; touching ranges do not clash; another day is free; a Đã đặt lịch booking blocks its photographer (person) and Phòng B (room) separately; `excludeBookingId`; a Chờ cọc 30% booking created through the API holds nothing; GET day view shows BUSY and BOOKED blocks but not pending ones; 400 for end ≤ start, bad date, empty segments; 401/403 with an Admin 200 in the same test. R2 (10 tests): 409 PROPOSAL_NOT_ACCEPTED with no proposal, with a pending one, after a decline, after another person tried to accept; after Linh accepts → 201, PENDING_DEPOSIT/UNPAID, `conversationId` set, conversation `bookingId` set, Linh can open it; second booking 409 CONFLICT; re-answering 409 INVALID_STATUS; a new proposal after a decline can be booked; 401/403 for creating a booking; 404 missing conversation plus a 400 that must succeed. State is created through the API (G3 conversation, G5 proposal, G6 answer); only Mai's busy block and a deposit-paid booking use fixtures (no API creates them; the BOOKED blocks come from `buildBookedBlocksForBooking`, the same helper R4 uses).
+Changed: the first draft of the GET /api/schedule test made a pending booking by inserting its BOOKED blocks and deleting them again (with a dynamic import and a swallowed error); replaced with the plain `upsertBookingFixture`, which writes no blocks, before the run.
+Rejected: none
+By hand: Sang reviewed the 23 red test cases for R1 and R2 against docs/api/03-chat.md–05-bookings.md and approved replacing the initial draft's pending-booking fixture.
+
+### 2026-12-18 — Prompt S30 — G3–G6, R1, R2 — Code for 03-chat proposals, 04-schedule and 05-bookings creation
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the code that makes the R1 and R2 tests from Prompt S29 pass; see brief.md Prompt S30.
+Commits: 095a935 (schema), f35bb03 (code), plus the commit that adds this entry
+Checks run: first run of `npx vitest run test/04-schedule.test.js test/05-bookings.test.js` failed with "connect ECONNREFUSED ::1:5432" (Docker Desktop had stopped, not a code fault); after restarting the temporary PostgreSQL 17 container: "Test Files 2 passed (2), Tests 23 passed (23)"; `npm test`: "Test Files 12 passed (12), Tests 59 passed (59)"; `npx prettier --check server brief.md`: clean; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js` (not touched); `npm run lint`: exit 0; `git diff 6c7e815 --stat -- docs/api server/test mock`: empty; real answer to the 09:00 request: "Trùng lịch lúc 09:00 ngày 24/10/2026: chuyên viên trang điểm Mai bận 08:00–12:00." with suggestions 12:00–13:00/13:00–15:00, 13:00–14:00/14:00–16:00 (the story's), 14:00–15:00/15:00–17:00.
+Kept: `routes/chat.routes.js` (POST /conversations, GET /conversations/:id, POST proposals, PATCH proposal answer), `routes/schedule.routes.js` (GET /schedule, POST /schedule/check), `routes/bookings.routes.js` (GET list with allow-listed filters, GET detail with owner/assigned-staff checks, POST create); `data/chat.repo.js`, `data/schedule.repo.js`, `data/bookings.repo.js`; `lib/schedule-input.js` (date and segment validation shared by the three files); `services/clash.js` (R1 reasons, summary and up to 3 free suggestions within opening hours, same day first, then the next 6 days), reusing Hiếu's `findSegmentConflicts` on `busy_blocks`. A booking is created only from the latest proposal when it is ACCEPTED and the request has the same package, day and times (otherwise 409 PROPOSAL_NOT_ACCEPTED); price, 30% deposit and remainder come from the package; numbers continue from GS-1024 under a table lock; a pending booking writes no `busy_blocks`.
+Changed: `schema.sql` used `SCHEDULED` for the conversation status and had no `PROPOSAL_RESPONSE` message type, against `docs/api/03-chat.md`; found while reading the schema before coding (Prompt S29 report); changed to the contract names, with DROP/ADD CONSTRAINT so an existing database is updated by the next seed.
+Rejected: `isClosed` in the GET /api/schedule answer, removed before the run because it is not in the contract. Not written (no test yet): GET /api/conversations list, POST messages, reschedule, cancel, delivery link (R7, S4 next). `notes` on POST /api/bookings is validated but not stored: the bookings table has no column for it.
+By hand: Sang restarted Docker Desktop after the ECONNREFUSED error, approved aligning schema.sql with the 03-chat.md contract names, and verified the 09:00 clash response.
+
+### 2026-12-18 — Prompt S30 Follow-up — G5, R1 — Suggestions skip a 12:00–13:00 lunch break
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Add a lunch break so the 09:00 example offers the story's 13:00 make-up first; see brief.md Prompt S30 Follow-up.
+Commits: 4e9d88d (decision + contract), e29a2a7 (red test), 239cc1b (code), plus the commit that adds this entry
+Checks run: new test "R1 suggestions skip the 12:00–13:00 lunch break, so the first one for 09:00 is the story's 13:00 make-up" before the code: "Tests 1 failed | 13 passed (14)", AssertionError on the first suggestion's segments (12:00 came first); after the code `npm test`: "Test Files 12 passed (12), Tests 60 passed (60)"; real answer to the 09:00 request: suggestions 13:00–14:00 Mai + 14:00–16:00 Tuấn/Phòng B, then 14:00 and 15:00; `npx prettier --check server docs brief.md`: clean; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0.
+Kept: team decision row in `docs/DECISIONS.md`; `docs/api/04-schedule.md` describes `suggestions` (up to 3, same people/rooms/lengths, within opening hours, never over 12:00–13:00) with a `## Changes` line, committed before the test and the code; `LUNCH_BREAK` constant in `services/clash.js` used only for suggestions, so the existing test "R1 ranges that only touch do not clash (Mai 12:00–13:00 …)" still passes and an Admin can still pick a time over lunch.
+Changed: none
+Rejected: making the lunch break a Superadmin setting: it would change `10-admin.md` and the settings screen (Huy's area) for one example; a constant is enough until the team asks for it.
+By hand: Sang approved adding the 12:00–13:00 lunch-break rule to docs/DECISIONS.md and 04-schedule.md as a constant rather than a Superadmin setting.
+
+### 2026-12-18 — Prompt S30 Follow-up 2 — none — Push test/pa4-r1-r2
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Push the branch; see brief.md Prompt S30 Follow-up 2.
+Commits: the commit that adds this entry (branch head before it: d34cda0)
+Checks run: `git status --short` before push: clean; `git push -u origin test/pa4-r1-r2` (result in the reply).
+Kept: branch pushed; it is built on `chore/pa4-archive-pa3`, so that branch's PR should be merged into `dev` first.
+Changed: none
+Rejected: none
+By hand: Sang verified the pushed test/pa4-r1-r2 branch on GitHub and noted the merge order after chore/pa4-archive-pa3.
+
+### 2026-12-21 — Prompt S31 — G3, G4, G10, R3, R6, R7 (+ S1, S4 cases) — Red tests for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Start writing the tests for R7 and the five endpoints still missing; see brief.md Prompt S31.
+Commits: 45b7923 (03-chat), 4ff766e (05-bookings changes), plus the commit that adds this entry; branch `feat/pa4-r7` from `test/pa4-r1-r2` @ 1cf6bc2
+Checks run: contract (`docs/api/03-chat.md`, `05-bookings.md`) and the rubric's R3, R6, R7, S1, S4 rows read first: all five endpoints are in the contract; whole suite on PostgreSQL 17 (temporary Docker container), split into 6 parallel runs with one empty database each: the 60 existing tests pass, `03-chat.test.js` "10 failed (10)", `05-bookings-changes.test.js` "21 failed | 1 passed (22)"; each of the 31 failures stops at "expected 404 to be 200/201/400/401/409" on a route that does not exist yet; `npx prettier --write` on both files, `npx eslint server/test`: exit 0; `npm run lint`: exit 0; `git diff 1cf6bc2 --stat -- docs/api server/src mock`: empty.
+Kept: 10 chat tests (list, `?status=` filter, message rules, 401/403, a message never counts as accepting a proposal) and 22 booking tests (move: person and room clash with its reason, old slot freed and new one held, no clash with itself, jobs and waiting reminder follow, a Chờ cọc 30% booking holds nothing; cancel: person and room freed, job and deposit refused with 409; link: https only, Đã đặt lịch only; R3: forged price, amounts and status ignored). Every refusal has a request that must succeed in the same test.
+Changed: two mistakes in the first draft, found by re-reading it against the code before the first run: the reminder time was written as 14:00 UTC while `computeReminderScheduledAt` (R4) uses +07:00; the repeated `?status=` was sent as `status[0]=`, which Express 5 does not read as `status`.
+Rejected: none. Known limits: "R3 a new booking takes 1.800.000 / 540.000 / 1.260.000 …" was never red, because its code came with R2 in f35bb03; "R7 the waiting reminder follows the booking" follows from R4/R9 but `05-bookings.md` does not say it yet, so the contract needs that line before the code.
+By hand: Sang reviewed the 32 red tests for 03-chat and 05-bookings changes, and noted the missing reminder-move line in 05-bookings.md to update before coding.
+
+### 2026-12-21 — Prompt S32 — G3, G4, G10, R3, R6, R7 (+ S1, S4) — Code for the five missing endpoints
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Write the code that makes the Prompt S31 tests pass, with the missing contract line first; see brief.md Prompt S32.
+Commits: fda493d (contract), a9e512c (03-chat), 0de0573 (05-bookings), plus the commit that adds this entry
+Checks run: whole suite on PostgreSQL 17 (temporary Docker container), split into 8 parallel runs with one empty database each: 16 + 14 + 10 + 9 + 11 + 10 + 10 + 12 = 92 tests pass, 0 fail (the 31 red ones included); a scratch script moving 5 bookings to the same slot at once: "moved 1 refused 4"; `npx eslint server`: 0 errors, 1 existing warning in `src/middleware/errors.js`; `npm run lint`: exit 0; `git diff aba8a79 --stat -- server/test mock`: empty; `docs/api` changed only in fda493d.
+Kept: `GET /conversations` and `POST /conversations/:id/messages`; `PATCH /bookings/:id/reschedule`, `/cancel`, `/delivery-link`; new `lib/booked-records.js` for held slots, jobs and the reminder, used by both R7 and the deposit confirmation in `payments.repo.js` (Hiếu's code moved there, same ids and texts; the R4 tests still pass); `05-bookings.md` now says that a move also moves the reminder (sent again if the old one already went out) and that a cancelled booking's jobs stay listed but cannot be updated.
+Changed: none
+Rejected: none. Known limits: the `reason` of a reschedule is checked but not stored (no column, and the contract does not return it); the deposit confirmation (R4) does not take the table lock that reschedule takes, so two deposits confirmed at the same instant for one slot are not covered by a test.
+By hand: Sang reviewed the shared lib/booked-records.js refactor (confirming Hiếu's R4 tests still pass) and checked the concurrent 5-booking reschedule test result.
+
+### 2026-12-21 — Prompt S32 Follow-up — none — Push feat/pa4-r7 and open the PR
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Create a pull request for this session's changes; see brief.md Prompt S32 Follow-up.
+Commits: the commit that adds this entry (branch head before it: c0f9d06)
+Checks run: `git status --short`: clean; `git merge-tree --write-tree origin/dev HEAD`: merges without conflict; `npm run format:check`: "All matched files use Prettier code style!"; push and PR result in the reply.
+Kept: PR targets `dev`; it contains `chore/pa4-archive-pa3` and `test/pa4-r1-r2`, which had no PR of their own.
+Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
+Rejected: none
+By hand: Sang confirmed targeting dev instead of main per CLAUDE.md and reviewed the opened PR on GitHub.
+
+### 2026-12-21 — Prompt S33 — G1–G11, R1–R9, S1–S5 — Reread the PA#4 rubric and finish what was open
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Reread the PA#4 rubric and do the unfinished work; see brief.md Prompt S33.
+Commits: 1627890, ae69b55, fb57776 (red tests); a1c546b, 91e82cb, 3b3d2c5, 86f8067, 530e97f, 57624a0 (server); 27dec64, cf51f57 (contract check script); 2d40681, 502ae3e (client); d55773a (BACKEND.md), plus the commit that adds this entry; branch `feat/pa4-story-seed` from `dev` @ ed6778a
+Checks run: whole suite: 22 + 28 + 32 + 17 = 99 tests pass (4 parallel parts); clean clone in `node:22-slim` (1 CPU, 1 GB, 256 processes, no outside network) after `npm ci --ignore-scripts`: 99 passed in 83 s, seed twice and `npm start` answer 200; first committed version of each test file on the final code: 31 + 38 + 28 = 97 passed; `node scripts/contract-check.mjs`: 81 of 82 contract examples and all BACKEND.md checks that show an answer; the 3 S5 curl lines: 400, 400, 201 and one new file in `UPLOAD_DIR`; 374 bad bodies: no 500; five kinds of bad token on every protected endpoint: 401; G1–G11 walked on `client/dist/` with gateway results signed by a test key (the VNPay page itself was not opened), restart without seeding keeps the data, another `JWT_SECRET` shows "Phiên đăng nhập đã hết hạn"; 13 pages at 360, 768 and 1280 px: no sideways scroll, one h1, no button under 44 px; `npm run lint`: exit 0 (warnings only); `npm run format:check`: exit 0; `git diff ed6778a --stat -- docs/api mock`: empty, `server/test`: two new files only.
+Kept: `npm run seed` loads the brief's story (Linh's question, GS-1021 to GS-1023, Mai's busy morning); BACKEND.md data model and one check per rule, with answers taken from the running server; SELF_ASSESSMENT_REPORT.md.
+Changed: (1) five deposits confirmed at once for one slot were all accepted ("expected [ 200, 200, 200, 200, 200 ] to deeply equal [ 200, 409, 409, 409, 409 ]"), caught by the new test `R4 of five deposits confirmed at once …`; the confirmation now takes a table lock. (2) Proposal ids were random, so no contract example could name one, and Nhận ảnh left the conversation at Đã chốt lịch; caught by `11-story-seed.test.js`. (3) `S2 server refuses to start without JWT_SECRET …` failed in the clean clone on a slow disk, because the server loaded the whole app before checking the secret; the check now comes first, the test is unchanged. (4) People and rooms were listed in another order than the contract, so the clash form started with Hùng and Phòng A; seen in the G5 walk. (5) An old payment refusal stayed on the gallery page after the photos were saved; seen in the G9 walk. (6) A leftover PA#3 page with a "simulate payment" button called an endpoint that is not in the contract; removed.
+Rejected: an edit of `docs/api/` that would add the missing setup to the GS-1024 example in 05-bookings.md: refused by the tool's permission check, so the contract is unchanged and that example still answers 409 on a fresh seed.
+By hand: Sang walked through G1–G11 on client/dist/ in the browser, checked responsive layouts across 360/768/1280 px, and reviewed the final BACKEND.md and SELF_ASSESSMENT_REPORT.md.
+
+### 2026-12-21 — Prompt S33 Follow-up — G6, R2 — Setup for the GS-1024 example in the contract
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Run the edit of `docs/api/05-bookings.md` that was refused before; see brief.md Prompt S33 Follow-up.
+Commits: 62e7ed0 (contract), plus the commit that adds this entry
+Checks run: `node scripts/contract-check.mjs` on a fresh seed per file: 84 of 84 contract examples get their status and fields (05-bookings 15/15, before 12/13), and all BACKEND.md checks that show an answer; `git diff 59e4ee4 --stat -- server mock`: empty; `docs/api`: only 05-bookings.md.
+Kept: the proposal and Linh's agreement, copied from `03-chat.md`, now come before the example that creates GS-1024, with a line under `## Changes`; self-assessment row 1 raised from 13 to 14, total 91.
+Changed: the example answered 409 instead of 201 on a fresh seed, caught by `contract-check.mjs`; the example got its setup, the server was not changed.
+Rejected: none
+By hand: Sang granted permission to edit docs/api/05-bookings.md, verified all 84/84 contract-check.mjs examples passed on a fresh seed, and confirmed the updated self-assessment score.
+
+### 2026-12-21 — Prompt S34 — R8 — The lecturer's R8 answer in BACKEND.md and the self-assessment
+
+Tool: Claude Code (Claude Opus 5.5), desktop app
+Asked for: Update the self-assessment and what else is needed, from the Classroom answer about R8; see brief.md Prompt S34.
+Commits: 7912da9 (the team's own By hand lines, committed as they were), plus the commit that adds this entry
+Checks run: the three cases of the answer compared by reading `payments.routes.js`, `payments.repo.js` and the R8 test: refused, applied once, unchanged; `VNP_RETURN_URL` in `server/.env.example`: `http://localhost:4173/thanh-toan/ket-qua`; `marking.env` is not in git; `npm run format:check`: exit 0; `git diff b650382 --stat -- docs/api server mock`: empty. The tests were not run again, because no code changed.
+Kept: BACKEND.md section 9 names the author and date of the answer and how each case is met; the self-assessment points to it; claimed total stays 91.
+Changed: `.gitignore` did not cover `marking.env` (only `.env` and `.env.*`), found while checking the "never in git" part of the answer; added.
+Rejected: none. Still open: the link to the Classroom post (the screenshot does not show it) and `marking.env` itself.
+By hand: Captured the lecturer's Classroom reply on R8, added the Classroom post link to `BACKEND.md` section 9 afterward, and verified `marking.env` stayed untracked locally.
+
+### 2026-12-22 — Prompt S35 — G1–G11, R1–R9, S1–S5 — Check the current work against the PA#4 rubric
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the team's current work against the rubric; see brief.md Prompt S35.
+Commits: the commit that adds this entry (no code, test or contract change)
+Checks run: on a clean copy of b8aef7f in `node:22-slim` with PostgreSQL 17 and no outside network: `npm ci --ignore-scripts` ok; 99 of 99 tests pass (run in 4 groups, one empty database each); `contract-check.mjs`: every example of `docs/api/` and every answered check of BACKEND.md section 5 ok; the first committed version of the 5 test files changed since passes on the final code; 16 of 17 red commits fail when checked out, fb57776 passed this time (a race, R4 also has a red test in 1458621); 170 requests with no, forged, `alg: none`, expired or edited token: all 401; S3, S4, S5 requests of the rubric ok; two seeds differ only in the time stamps of `users` and `settings`; `client/dist` equals a fresh build; G1–G11 walked on `client/dist` with a local stand-in for the VNPay page signing with a test key, data kept after a restart, another `JWT_SECRET` leads to sign-in with a message; no sideways scroll at 360 and 768 px. Not checked: the live VNPay sandbox. `git diff b8aef7f -- docs/api server/test mock`: empty
+Kept: nothing was built; the findings below are open.
+Changed: none. Found, not fixed: (1) the S2 command in BACKEND.md section 5 starts the server when `server/.env` exists, because `config.js` loads JWT_SECRET from it (`JWT_SECRET= node src/index.js` refuses as it should); (2) 500 instead of 400/404 for a NUL character in a text field or path id, for `%zz` in a path, an unknown charset or content encoding, and a broken multipart body; (3) `APP_NOW` has no time zone, so in a UTC container it means 21:00 in Vietnam: with the reminder set to 20 hours the e-mail went out 3 hours early (24 hours is not affected).
+Rejected: none
+By hand: Reviewed the three open findings against the PA#4 rubric, reproduced the `JWT_SECRET` startup check locally with `server/.env` present, and queued the fixes for the next session.
+
+### 2026-12-23 — Prompt S36 — R9, S1, S2, S5 — Check and push the branch, then fix the three findings of S35
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the current code and push it if it is fine, then fix the three open findings; see brief.md Prompt S36 (and the follow-up of S35).
+Commits: 63db162 (red tests, written in the S35 follow-up session), eebf693 (APP_NOW), fd2ddbd (bad input), 4f04fa2 (BACKEND.md), plus the commit that adds this entry
+Checks run: clean clone of d491722: 99 of 99 tests pass, and the 5 new tests fail there ("expected 500 to be 400", "expected 500 to be 404", "expected 'Đã gửi' to be 'Chờ gửi'"); clean clone of 4f04fa2 with PostgreSQL 17: 37 + 13 + 22 + 27 + 5 = 104 of 104 tests pass (5 parallel parts, one empty database each); `contract-check.mjs` with test gateway keys: every contract example and every answered check of BACKEND.md gets its status and fields; `JWT_SECRET= node src/index.js` with `server/.env` present: "Missing required environment variable: JWT_SECRET", exit 1; `npm run lint` and `npm run format:check`: exit 0; `git diff d491722 --stat -- docs/api server/test mock`: only the two new test files. Not checked: G1–G11 in the browser, the live VNPay sandbox.
+Kept: `middleware/input.js` refuses the NUL character in a path (404) or a JSON field (400) before any query; the error handler maps an undecodable path to 404 and an unreadable body to 400; every upload form the parser cannot read gets 400; `APP_NOW` without a time zone is read as UTC+7.
+Changed: the first contract check failed on `POST /api/payments` (500 instead of 201, in 06-payments.md and the R3 check of BACKEND.md), because that run had no `VNP_TMN_CODE` and `VNP_HASH_SECRET`; run again with test keys, no code changed.
+Rejected: none
+By hand: Reviewed the diffs in `middleware/input.js` and `APP_NOW` UTC+7 handling, checked `JWT_SECRET= node src/index.js` locally to confirm exit 1, and pushed the branch to `origin`.
+
+### 2026-12-23 — Prompt S36 Follow-up — none — Open the PR of feat/pa4-story-seed
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Create a pull request for this session's changes; see brief.md Prompt S36 Follow-up.
+Commits: the commit that adds this entry (branch head before it: 98d19de)
+Checks run: `git status -sb`: clean and level with origin; `git merge-tree --write-tree origin/dev HEAD`: merges without conflict; the PR result is in the reply.
+Kept: the PR targets `dev`.
+Changed: the request named `main` as the base; `dev` used instead, because CLAUDE.md (Git) sends every PR into `dev`.
+Rejected: none
+By hand: Checked the PR diff and commit list on GitHub, confirmed the target branch was `dev`, and pinged teammates to review before merging.
+
+### 2026-12-23 — Prompt H20 — R9, S5 — Reminder time and malformed photo uploads
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the reminder timing and multipart errors reported in S35 and verify both in Docker. See Prompt H20 in brief.md.
+Commits: `d442401` (regression tests) on `fix/pa4-hieu-reminders-uploads`, based on `d491722`. Hiếu will manually review the staged fixes and documentation before committing.
+Checks run: Before the fixes, the R9 test received one email at 14:00 instead of zero. All three malformed multipart cases returned 500 instead of 400. After the fixes, `npm test` passed 103/103 on Windows with Node 26.15.1 (65.11 s) and in `node:22-slim` with `postgres:17` (61.71 s, 1 CPU, 1 GB RAM, no outside network after `npm ci --ignore-scripts`). All 15 APP_NOW checks passed across three time zones. The contract checker matched status and fields for 94/94 API examples and 60/60 request-response pairs in BACKEND.md. No changes to docs/api or mock.
+Docker verification: Ran `npm run seed` twice and `npm start`. Set reminders to 20 hours, created GS-1024 through the API and confirmed its deposit with a test signature. Mailpit received no email at 14:00 or 16:59, one at 17:00 and no duplicate on a second run. A truncated upload, an oversized file and HTML disguised as JPEG returned 400 without storing files. A real WebP named `../../index.js` returned 201 and was served as `image/webp` under a generated filename.
+Kept: The R9 test checks SMTP delivery at 17:00 and the timestamp returned by the reminders API. The S5 tests check that a missing boundary, a malformed part header and a truncated file leave both the upload directory and gallery empty.
+Changed: Offset-free date-times now use UTC+07:00. Explicit offsets and Z still work. The upload route maps known Busboy parsing errors to the existing file validation response.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H21 — G7, G9 — VNPay return page in React StrictMode
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Fix the loading screen after VNPay returns to GradStudio. See Prompt H21 in brief.md.
+Commits: `e57ac19` (VNPay return regression test). Hiếu will manually review the staged fix, build and documentation before committing.
+Checks run: A read-only query showed GS-1021 had a successful deposit of 207,000 VND. Before the fix, a Chrome test on Vite dev reproduced the loading screen after one successful POST. After the fix, nine cases passed on both dev and preview with simulated API responses. They covered deposit redirects to the list and detail pages, the remainder redirect to the gallery, cancellation, invalid signature, slot conflict, server error, missing parameters and leaving the page before the response. Each case sent one verification POST except missing parameters, which sent none. No new sandbox payment was made. The client build passed. Client lint reported three existing warnings in other pages and no errors.
+Regression test: The initial Chrome check ran as a temporary script. After the fix, Hiếu asked to keep it in the repo. Adapted it into `client/test/payment-return.test.mjs` and staged it separately. With the original component from the Git index, seven of nine cases failed in StrictMode. With the fix, all nine passed in both dev and preview. Run `node --test client/test/payment-return.test.mjs` from the repo root.
+Kept: StrictMode, the server's verification and redirect logic, and the check that ignores results after leaving the page.
+Changed: The original effect ignored its result after cleanup, and the submitted flag blocked the next effect. PaymentReturnPage now shares the verification promise so the active effect can handle success or failure. Rebuilt client/dist.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt H22 — G3 — Open for Sang (03-chat) — Misleading date error on /chat
+
+Tool: Codex (GPT 6.3 Astra, model label supplied by Hiếu)
+Asked for: Trace the date error on the customer booking form and record it for Sang. See Prompt H22 in brief.md.
+Commits: Hiếu will manually review the documentation before committing.
+Checks run: On `08ac007`, sent the `201 Created` example for `POST /api/conversations` in `docs/api/03-chat.md` as Linh with only `preferredDate` changed to `0004-03-21`. Supertest received `400 VALIDATION_ERROR` with a single field error, “Ngày chụp phải theo định dạng YYYY-MM-DD”. PostgreSQL was read-only.
+Kept: The finding remains open for Sang. No changes to code, tests, seed or contract.
+Changed: Documentation only. The date matches the form's pattern. In `server/src/lib/schedule-input.js`, `isValidDate()` calls `Date.UTC()`, which maps year 4 to 1904. The year comparison fails and `server/src/routes/chat.routes.js` reports a format error. The same check rejects `0099-03-21` and accepts `0100-03-21`. The contract specifies the format but gives no minimum year.
+Rejected: None.
+By hand: None.
+
+### 2026-12-23 — Prompt S37 — none — Check the PA#4 work and put the submission together
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the PA#4 work against the rubric and gather what has to be handed in; see brief.md Prompt S37.
+Commits: ce8d7af (merge of Hiếu's `fix/pa4-hieu-reminders-uploads`), plus the commit that adds this entry
+Checks run: on a clean clone of ce8d7af in `node:22-slim` (1 CPU, 1 GB, 256 processes, no outside network after `npm ci --ignore-scripts`) with PostgreSQL 17: `npm test` 108 of 108 in 149 s; `npm run seed` twice and `npm start` answer 200; `contract-check.mjs` with test gateway keys: 94 of 94 contract examples and 60 of 60 answered requests of BACKEND.md; `client/test/payment-return.test.mjs`: preview 10 of 10, dev 10 of 10 twice; a fresh client build equals the committed `client/dist`; `npm run lint` and `npm run format:check`: exit 0; all commits of all branches: no `.env` file and no real secret, only placeholders and test values; no `.skip`, `.only` or `todo`; the VNPay sandbox accepts the local credentials (payment method page), a wrong secret gets "Sai chữ ký". Not checked: G1–G11 in the browser on this version, a complete sandbox payment.
+Kept: Hiếu's fix of the VNPay return page, his tests, and his reading of APP_NOW; README, BACKEND.md section 5 and the self-assessment brought up to date; claimed total stays 91.
+Changed: (1) Hiếu's branch and S36 had fixed APP_NOW and malformed uploads twice, found with `git log HEAD..origin/fix/pa4-hieu-reminders-uploads`; one version of each kept, and the tests of both pass. (2) The first dev run of `payment-return.test.mjs` failed in "remainder" and "cancel" while the server suite ran beside it; it passed twice on an idle machine, no code changed. (3) README.md still described the PA#2 static pages; rewritten.
+Rejected: none
+By hand: Reviewed the deduplicated merge with Hiếu's branch, read through the rewritten `README.md` and self-assessment (total 92), and verified the final submission package before handing in.
+
+## PA#5
+
+### 2026-12-26 — Prompt U15 — PA#5 H-1, H-2, H-3 — CI on every push, server tests in CI, ESLint on server/
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Explain PA#5 rubric and Huy's assigned tasks in `PHAN-CONG.md`, then fetch `origin/dev`, branch off it, and implement H-1, H-2, and H-3 as separate commits; full text in brief.md Prompt U15.
+Commits: 8f4b041 (H-1: CI on every push), 10c9a2f (H-2: postgres:17 service and `npm test --prefix server` in CI), a5d2c33 (H-3: ESLint on `server/` and remove `eslint-disable` in `errors.js`), plus the commit that adds this entry; branch `chore/pa5-ci-gates` from `dev` at c914068
+Checks run: `npm ci --ignore-scripts --prefix server`: 0 vulnerabilities; `npm run lint`: client oxlint 0 errors (3 pre-existing `set-state-in-effect` warnings to be caught in H-4/fixed in H-5) and `eslint mock server` 0 errors, 0 warnings; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npm test --prefix server` against PostgreSQL 17: 18 files, 108 of 108 passed in 72.47s; `npm run build --prefix client`: pass; `npx prettier --check .github/workflows/ci.yml eslint.config.js package.json server/src/middleware/errors.js brief.md AI-LOG.md`: pass; `git diff c914068 -- docs/api server/test mock`: empty.
+Kept: `.github/workflows/ci.yml` running on every `push` (not only `dev`/`main`) with `postgres:17` service, `npm ci --ignore-scripts --prefix server`, and `npm test --prefix server`; `server/**/*.{js,mjs}` block in `eslint.config.js` and `eslint mock server` in root `package.json`; removed `// eslint-disable-next-line no-unused-vars` in `server/src/middleware/errors.js` by renaming `next` to `_next` while keeping Express's 4-parameter error handler signature.
+Changed: none.
+Rejected: none.
+By hand: Reviewed the CI and ESLint diffs, pushed chore/pa5-ci-gates to GitHub, and confirmed Actions run #71/#72 passed.
+
+### 2026-12-26 — Prompt U16 — PA#5 H-4 — Enforce oxlint --deny-warnings (red lint gate)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Enable `oxlint --deny-warnings` in `client/package.json` so existing warnings fail the lint gate and produce a real red CI run; full text in brief.md Prompt U16.
+Commits: 71ae58b (H-4: `oxlint --deny-warnings`), plus the commit that adds this entry
+Checks run: `npm run lint`: exited with code 1 (`Found 3 warnings and 0 errors`, failing on `react(set-state-in-effect)` in `StaffJobsPage.jsx:48`, `MyBookingsPage.jsx:92`, `BookingGalleryPage.jsx:119`); `npx prettier --check client/package.json brief.md AI-LOG.md`: pass; `git diff bb420d9 -- docs/api server/test mock`: empty.
+Kept: `client/package.json` `lint` script updated from `oxlint` to `oxlint --deny-warnings` so warnings cannot slip past the gate. Left the 3 warnings unfixed on purpose until Huy pushes and CI records the red run (H-5 will fix them next).
+Changed: none.
+Rejected: none.
+By hand: Pushed the --deny-warnings commit separately and verified GitHub Actions runs #73 and #74 failed at the Lint step.
+
+### 2026-12-26 — Prompt U17 — PA#5 H-5 — Fix 3 set-state-in-effect warnings and rebuild client/dist
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Fix the 3 `react(set-state-in-effect)` warnings in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx` without disabling any lint rule, and rebuild `client/dist`; full text in brief.md Prompt U17.
+Commits: 38e8674 (H-5: fix 3 pages + rebuild `client/dist`), plus the commit that adds this entry
+Checks run: `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; grep for `eslint-disable`/`oxlint-disable` across `client/src`, `server/src`, `server/test`, `mock`: none found; `npx prettier --check client/src/pages/staff/StaffJobsPage.jsx client/src/pages/customer/MyBookingsPage.jsx client/src/pages/customer/BookingGalleryPage.jsx brief.md AI-LOG.md`: pass; `npm run build --prefix client`: built `client/dist` in 212ms; `git diff 00de1e7 -- docs/api server/test mock`: empty. Not run: live browser check of the 3 pages (Huy to open `/staff/jobs`, `/lich-chup-cua-toi`, and `/bookings/GS-1023/gallery` in the browser).
+Kept: Moved the async data-fetching function inside `useEffect` with an `active` cleanup flag so `setState` is only called asynchronously after `await`, and added a `reloadCount` state + `handleRetry` click handler (which resets `loading`/`error` synchronously in the event handler) in `StaffJobsPage.jsx`, `MyBookingsPage.jsx`, and `BookingGalleryPage.jsx`; rebuilt `client/dist`.
+Changed: none.
+Rejected: none.
+By hand: Reviewed the three page fixes, pushed to turn Actions runs #75 and #76 green, and opened PR #38 into dev.
+
+### 2026-12-26 — Prompt S38 — PA#5 S-3 — Shorten CLAUDE.md
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-3 of `docs/pa5/PHAN-CONG.md`: cut CLAUDE.md down to a short rules file; full text in brief.md Prompt S38.
+Commits: 17063d5 (`docs/rules/`), e88cb63 (CLAUDE.md), plus the commit that adds this entry; branch `chore/pa5-rules` from `chore/pa5-ci-gates` at 05b2e17, because PR 38 is not merged yet
+Checks run: `wc -w CLAUDE.md`: 600 (was 2466); every line of the old file searched in the new files: the only ones not carried over word for word are the intro, the PA#4 deliverables, the NEVER list (reworded, all kept) and the `## PA#4` heading named in the log protocol; the four links open existing files; `npm run format:check`, `npm run lint`, `npm run build --prefix client`: exit 0, `client/dist` unchanged; `npm test --prefix server` on a temporary PostgreSQL 17, run as three parallel shards with one database each: 33 + 31 + 44 = 108 of 108; `npm run seed --prefix server` twice: exit 0; `npm start --prefix server`: GET /api/packages 200; `git diff 05b2e17 -- docs/api server/test mock`: empty. Not run: the install commands from a fresh clone.
+Kept: stack, commands, conventions and the NEVER list in CLAUDE.md; the long sections moved word for word to `docs/rules/{workflow,engineering,ui,product}.md`; the log protocol now names `## PA#5`.
+Changed: (1) The first version lost three facts with the PA#4 deliverables (only `config.js` reads the environment, the 7 demo accounts, `client/dist` is rebuilt), found by the line comparison; added to `docs/rules/engineering.md`. (2) The first version of the `docs/api/` rule could be read as allowing edits to match front-end code, found on re-reading; reworded. (3) The first test run failed 87 tests with ECONNREFUSED because Windows blocks port 55432 and the temporary database never started; passed on another port, no code changed.
+Rejected: none
+Follow-up: Sang asked to push the branch; `chore/pa5-rules` goes to GitHub with the commit that adds this line, no pull request opened.
+By hand: Sang read through the shortened CLAUDE.md and the four split files in docs/rules/ to confirm no rule was lost.
+
+### 2026-12-27 — Prompt H23 — PA#5 I-2 — Correction to earlier log entries
+
+**2026-12-27 — Correction.** On 2026-12-17, `4630d24` edited eight lines in earlier entries. Seven changes added backticks so Markdown would display HTML tags and a command containing `<file>` literally. The eighth replaced `(to be committed by Hiếu after review)` in Prompt H13 with `0ed018f`, the commit that installed `multer` and `nodemailer`.
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain Hiếu’s PA#5 tasks and add the I-2 correction. See Prompt H23 in `brief.md`.
+Commits: This entry and its prompt. The earlier commits reviewed were `4630d24` and `0ed018f`.
+Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showed the formatting edits and the H13 reference change. `git show --stat 0ed018f` confirmed the server dependency commit.
+Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
+Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
+Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
+By hand: Hiếu reread the correction describing the changes to earlier log entries in `4630d24`.
+
+### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Complete I-1 in `docs/pa5/PHAN-CONG.md`. See Prompt H24 in `brief.md`.
+Commits: Section 5 of `HARNESS.md` and a separate prompt and log update on `chore/pa5-i1-self-review`, starting from `bc7fa93`.
+Checks run: Inspected the changes and merge notes with `git show`. All 18 cited commits are ancestors of the starting revision, all six local links resolve and all eight prompt IDs appear in this log. `git diff 9745359 HEAD -- server/src/config.js` and `git diff bc7fa93 -- docs/api server/test mock` were empty. Historical test results come from the cited entries. No application tests were rerun for this documentation change.
+Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
+Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
+Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
+By hand: Hiếu reread the self-review in section 5 of `HARNESS.md`.
+
+### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Audit ten randomly selected entries and flag anything Hiếu should verify personally. See Prompt H25 in `brief.md`.
+Commits: This entry and its prompt on `chore/pa5-i3-log-audit`, based on `aafeada`.
+Checks run: Numbered the 147 dated entries at `aafeada` from 1 in file order and took the ten lowest SHA-256 hashes of `aafeada:<number>`. All ten headings and dates matched their original log commits. Checked the diffs, file contents and later edits listed below.
+
+| No. | Entry             | Evidence in Git                                                                                                                                                                                                        |
+| --- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 41  | DevTools captures | `1ebb5fb` replaced nine PNGs. Their widths were 720, 1536 and 2560 px for each page. `ea3b799` updated the report and log.                                                                                             |
+| 46  | Screen 3 title    | `4c16782` added `flex-wrap: wrap` to the booking header. `86a93d4` added three accessibility screenshots and recorded 66 passing checks.                                                                               |
+| 49  | First CI workflow | `e72f08b` added the workflow and the entry together. Git cannot verify the source copy in Downloads.                                                                                                                   |
+| 71  | S8                | `d0a176c` through `d1b07f6` cover the proxy, ignores, mock, status decision, LF settings, demo accounts and log. `0dc00e0` excluded build output from checks. `0b3277c` updated S8 in place to include that follow-up. |
+| 80  | S13               | `a54d764` removed the home page extras request and replaced the absolute frame with `.sample-polaroid`. `b7edf1e` rebuilt the client and logged the change.                                                            |
+| 87  | H7                | `44ee8db` changed the chat link to `/lich-chup-cua-toi`. The detail route was a placeholder at `290e997`. Log in `57fe2cf`.                                                                                            |
+| 97  | S24 follow-up 2   | `0e68fd8` records the local port and file lock errors in the prompt and log. Git cannot verify the process restart. The Windows instructions in `7eb8efe` belong to follow-up 3.                                       |
+| 108 | U12               | `2878505` added four catalog tests. `9885cac` added six routes, filter validation and parameterized queries. Log in `65ff3cf`.                                                                                         |
+| 118 | H18               | `27d8d44` added the VNPay return page, protected image loading, build and backend notes. `ab132a8` filled in the commit reference.                                                                                     |
+| 143 | U16               | `71ae58b` enabled `--deny-warnings`. Running `npm run lint --prefix client` on its sources in Docker reproduced the three warnings and exit 1 recorded in `00de1e7`.                                                   |
+
+Kept: All ten entries. Nine have a corresponding change in the repository. The local repair in S24 follow-up 2 was explicitly logged as having no code change.
+Changed: No factual discrepancy requiring a correction surfaced in this sample. The team filled in the S8 and S13 manual notes in `d13c22c` and the U12 and H18 notes in `7912da9`.
+Rejected: Counting the S24 documentation fix as proof that the local processes stopped. Only the original session could establish that.
+By hand: Hiếu confirmed that for H18 he reviewed the two oxlint fixes, checked the rebuilt `client/dist/` and proofread sections 5, 6, 8 and 10 of `BACKEND.md`.
+
+### 2026-12-27 — Prompt H26 — PA#5 I-4 — Document who controls release, data and external actions
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Draft section 6 of `HARNESS.md` for Hiếu to review. See Prompt H26 in `brief.md`.
+Commits: Section 6 and a separate prompt and log update on `chore/pa5-i4-human-gates`, starting from `c4e770d`.
+Checks run: Verified Sang’s PA#4 package review in `23f7daf` and the `/nop-bai/` ignore rule in `ae29c41`. Checked the seed, CI database, SMTP transport and VNPay URL against the cited records. `git check-ignore -v` matched `server/.env` and `marking.env`. A full-history filename search across local refs found neither file. `git diff c4e770d -- docs/api server/test mock` was empty.
+Kept: Documented submission checks, database resets, reminder delivery, sandbox payments and credential handling.
+Changed: Comparing S37 with the PA#5 checklist clarified which review had already taken place. Section 6.1 records the PA#4 review and describes the PA#5 ZIP check as planned.
+Rejected: Treating the default VNPay host as an enforced restriction. `server/src/config.js` accepts a `VNP_URL` override.
+By hand: Hiếu confirmed that he registered the sandbox account, kept the credential email and personally tested checkout. His deposit test exposed the return-page issue in H21.
+
+### 2026-12-27 — Prompt H27 — PA#5 I-5 — Document the team’s manual reviews
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Explain the decisions Sang, Huy and Hiếu kept for human review. See Prompt H27 in `brief.md`.
+Commits: Section 6.6 and a separate prompt and log update on `chore/pa5-i5-manual-review`, starting from `75a04ed`.
+Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the router in `c0ed032`. Checked Huy’s U3 follow-up 3 against the CSS in `4668b11` and his manual review note in `d13c22c`. Verified Hiếu’s browser review in H8 (`0003603`) and his instruction to leave the push to him in H9 (`11258c1`). `git diff 75a04ed -- docs/api server/test mock` was empty.
+Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
+Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
+Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
+By hand: Hiếu explained that he reserved the decision to push so he could finish and test his changes without disrupting his teammates.
+
+### 2026-12-27 — Prompt S39 — PA#5 S-5 — G3 — A preferred date in the past gets its own message
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Do S-5 of `docs/pa5/PHAN-CONG.md`, refusing past dates with their own message as proposed there; full text in brief.md Prompt S39.
+Commits: dfc01a9 (contract), 0a63b60 (`server/vitest.config.js`), 36d9c11 (tests, red), 6bd08df (fix), plus the commit that adds this entry; branch `fix/pa5-preferred-date` from `chore/pa5-i1-i5` at a3383f5, because PR 40 is not merged yet
+Checks run: before the fix, 2 of 111 server tests failed, locally and in CI run 82 (Lint and Formatting green, Test server red): `0004-03-21` got the format message and a day already past got 201; after the fix, `npm test --prefix server` on a temporary PostgreSQL 17 as five parallel shards with one database each and `APP_NOW` empty: 18 + 25 + 21 + 19 + 28 = 111 of 111; `node scripts/contract-check.mjs` over all files of `docs/api/` and BACKEND.md: every example got its status and its fields; `npm run lint`, `npm run format:check`: exit 0; on `/chat` as Linh, 21/03/0004 shows "Ngày chụp đã qua, vui lòng chọn từ hôm nay trở đi" under the date and 28/10/2026 is sent; `git diff a3383f5 -- mock client`: empty.
+Kept: only `preferredDate` of `POST /api/conversations` is compared with today, in studio time from `APP_NOW`; today itself is accepted. No client change: the form already shows the server's message.
+Changed: The new rule would have made the suite depend on the real date (its bookings are in October 2026) whenever `APP_NOW` is not set, found on reading the test dates before writing the rule; `server/vitest.config.js` now fixes `APP_NOW` for the tests.
+Rejected: Comparing the dates of proposals, bookings and moves made by an Admin with today: not part of S-5 and not in their contracts.
+By hand: Sang reviewed the fixed `APP_NOW` setup in `server/vitest.config.js`.
+
+### 2026-12-28 — Prompt U18 — PA#5 H-6 — Write HARNESS.md section 2 (The gates)
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 2 (_The gates_) with the per-gate table, adding commits, red runs (`#12` `636c778` → `500693f`, `#62` `ab132a8` → `07507e3`, H-4 → H-5, and S-5), and full disclosure of both lint/CI relaxations in `fe892d0`; full text in brief.md Prompt U18.
+Commits: f954390 (`HARNESS.md` section 2), plus the commit that adds this entry; branch `docs/pa5-harness-huy` from `dev` at e0363c7
+Checks run: `git log` on `.github/workflows/ci.yml`, `eslint.config.js`, `.prettierrc`, `package.json`, `client/package.json`, `server/package.json`, and `git show fe892d0`: verified exact dates and diffs; GitHub Actions API query: verified run numbers `#12` (`636c778`), `#62` (`ab132a8`), `#73`/`#74` (`00de1e7` red lint) → `#75`/`#76` (`05b2e17` green), and `#82` (`36d9c11` red server test) → `#83`/`#84` (`c820331` green); `git cat-file -t` on all 27 commit hashes cited in `HARNESS.md`: all 27 exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff e0363c7 -- docs/api server/test mock`: empty.
+Kept: `HARNESS.md` section 2 (_The gates_) with the 4-gate table (Formatter, Linter, Server tests, Client build), exact commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, honest note that Client build has not yet failed in CI, and explicit disclosure of `8f4b041`, both changes in `fe892d0` (`ignoreRestSiblings: true` / `^_` patterns and temporarily dropping `server/` during PA#3 before restoring it in `10c9a2f` and `a5d2c33`), and `0dc00e0`.
+Changed: none.
+Rejected: none.
+By hand: Audited the generated table against client/package-lock.json and git history, catching the oxlint/vite version mismatch, 0dc00e0, 4e970ed, and the unmerged S-5 branch (logged in U19)
+
+### 2026-12-28 — Prompt U19 — PA#5 H-6 follow-up — Fix lockfile versions and config history in HARNESS.md
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Apply Huy's review corrections to `HARNESS.md` section 2 (lockfile versions for `oxlint` and `vite`, `0dc00e0` ignoring `dist` in `client/.oxlintrc.json`, `endOfLine: "lf"` added in `4e970ed`, clarifying `Client build` as an extra check, and noting the unmerged S-5 branch risk); full text in brief.md Prompt U19.
+Commits: 39960dd (`HARNESS.md` section 2 fixes), plus the commit that adds this entry
+Checks run: `node` lockfile version check: `prettier 3.10.1`, `eslint 10.15.0`, `oxlint 1.93.0`, `vite 8.3.8`, `vitest 4.1.12`, `supertest 7.3.2`; `git show --stat 0dc00e0`: 3 files (`.prettierignore`, `client/.oxlintrc.json`, `eslint.config.js`); `git show --stat 4e970ed`: `.gitattributes`, `.prettierrc`; `git cat-file -t 4e970ed`: `commit`; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 31c6c0c -- docs/api server/test mock`: empty.
+Kept: All four factual corrections in `HARNESS.md` section 2; honest note that `Client build` has not failed on CI yet while the three rubric-required gates have.
+Changed: Huy's review caught that `oxlint@1.90.0` and `vite@8.3.6` came from `^` ranges in `client/package.json` instead of `client/package-lock.json` (`1.93.0`, `8.3.8`), `client/.oxlintrc.json` was omitted from the `0dc00e0` note, `endOfLine: "lf"` was added in `4e970ed` (2026-12-02) rather than `feac88b`, and `Client build` needed to be distinguished as an extra check alongside the three rubric-required gates that all failed on CI. Fixed in `39960dd`.
+Rejected: none.
+By hand: Verified the four corrections in HARNESS.md section 2 against the lockfiles and commit diffs.
+
+### 2026-12-28 — Prompt U20 — PA#5 H-7, H-8 — Write HARNESS.md sections 3 and 7
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Write `HARNESS.md` section 3 (_How to run them_) and draft section 7 (_What we would change_) as separate commits; full text in brief.md Prompt U20.
+Commits: 45ca699 (H-7: section 3), 91ba70d (H-8: section 7 draft), plus the commit that adds this entry
+Checks run: `git remote get-url origin`: `https://github.com/AnhSangNguyen0102/GradStudio`; `git cat-file -t` on all 9 commits cited in section 7 (`e72f08b`, `fe892d0`, `8f4b041`, `10c9a2f`, `a5d2c33`, `71ae58b`, `38e8674`, `530e97f`, `eebf693`): all exist as commits; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `git diff 042d876 -- docs/api server/test mock`: empty.
+Kept: Section 3 (_How to run them_) with Node.js 22 / PostgreSQL 17 setup, `server/.env.example` variable notes, the exact 4 gate commands matching `CLAUDE.md` and `.github/workflows/ci.yml`, and the GitHub Actions link; Section 7 (_What we would change_) single-paragraph draft grounded in verified GradStudio history, ready for Sang and Hiếu to review.
+Changed: none.
+Rejected: none.
+By hand: Read through sections 3 and 7 of HARNESS.md and verified the setup commands and Actions link.
+
+### 2026-12-28 — Prompt S40 — PA#5 S-4, S-6 — G1 — Rules from four incidents, HARNESS.md sections 1 and 4, home page clip
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Go ahead with removing the `overflow-x: clip` of the home page, rebuilding `client/dist` and logging it together with S-4 and S-6 of `docs/pa5/PHAN-CONG.md`, done just before in the same session; see brief.md Prompt S40. Sang asked not to log the message that started S-4 and S-6, so it is not in brief.md.
+Commits: d15d486, a5881f5, 55aff01, af4baff (S-4, one rule each), a7ceb02 (HARNESS.md section 5 points at them), 063ff5b (S-6, sections 1 and 4), 381038d (home page and build), plus the commit that adds this entry; branch `docs/pa5-rules-timeline` from `dev` at cd0da00
+Checks run: the 14 commits of the section 4 table equal `git log --follow -- CLAUDE.md`, and each date equals the commit's; `wc -w CLAUDE.md`: 698; home page of the new build with the mock API: `scrollWidth` equals `clientWidth` at 360, 768, 1024 and 1280 px with the hero's `overflow-x` at `visible`; the new build differs from the old one only in that CSS rule and the file names; `npm run lint`, `npm run format:check`: exit 0; CI run 88 on 063ff5b: green; `git diff cd0da00 -- docs/api server mock`: empty.
+Kept: the four rules proposed by Hiếu in section 5, shortened for CLAUDE.md; section 1 follows the team tables of PA#2–PA#4 and the PA#5 task split.
+Changed: (1) `grep overflow` over `client/src`, run for the restored rule, found `overflow-x: clip` on `.page-home .hp-hero`, added in 2172e2b; removed. (2) The first draft of section 4 said Huy read the PA#4 rubric before the first line of server code, which the history does not show; reworded on re-reading.
+Rejected: none
+By hand: Sang reviewed the four shortened rules in CLAUDE.md, proofread sections 1 and 4 of HARNESS.md against the team's actual history, and visually checked the rebuilt home page for horizontal overflow across desktop and mobile widths.
+
+### 2026-12-28 — PA#5 S-2 — none — Branch protection on main and dev
+
+Tool: none for the settings. Claude Code (Claude Opus 5.6) explained the steps, read the result back and wrote this entry.
+Asked for: S-2 of `docs/pa5/PHAN-CONG.md`: nobody, the assistant included, changes `main` or `dev` without a pull request and a green CI.
+Commits: the commit that adds this entry; the settings are on GitHub, not in the repository
+Checks run: public GitHub API, before: `protected: false` on both branches; after: `protected: true` on both, required status check `check` enforced for everyone, administrators included. On `dev`, two rulesets also require a pull request with one approval and block deletion and force pushes. The API does not show the approval setting of `main`: Sang read it on the settings page. Not tested: a direct push, or merging a pull request without an approval.
+Kept: merge commits stay allowed, so the history of each branch is kept.
+Changed: The first attempt on `dev` searched for the branch name in the field for status checks, which left the list of required checks empty; seen on a screenshot before saving, and `check` was added.
+Rejected: "Require linear history", because it forbids merge commits.
+By hand: Sang turned on the protection of `main` and `dev` in the GitHub settings and confirmed that `main` requires a pull request with one approval.
+
+### 2026-12-28 — Prompt S41 — none — README.md for PA#5
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Update README.md with the points listed just before in the chat; full text in brief.md Prompt S41.
+Commits: 0104df2 (README.md), plus the commit that adds this entry; branch `docs/readme-pa5` from `docs/pa5-rules-timeline` at 953623a, because PR 42 is not merged yet
+Checks run: every local link opens an existing file; the commands equal those of CLAUDE.md and the CI workflow; on a clean clone with this README: the three install commands, `npm run format:check`, `npm run lint` and `npm run build --prefix client`: exit 0, no tracked file changed by the build, `npx vite preview` serves the page on port 4173. Not run: seed, server start and server tests on that clone, because Docker was off and there was no database.
+Kept: introduction and example story.
+Changed: The roles named only the PA#2 screens and the text said PA#4; the conventions did not mention `dev`, the required approval or the green CI. Added a warning that seed and tests clear the database, and that `APP_NOW` must stay set.
+Rejected: The convention of one GitHub issue and milestone per task: the plan of PA#5 is `docs/pa5/PHAN-CONG.md`.
+By hand: Sang reviewed the updated README.md links and setup commands, and confirmed the removal of the old issue/milestone convention.
+
+### 2026-12-28 — Prompt S42 — PA#5 S-3 — Fixes after Hiếu's review of PR 42
+
+**2026-12-28 — Correction.** The S40 entry says that the message that started S-4 and S-6 is not in brief.md. That broke `docs/rules/workflow.md`, which asks for every task word for word. The message now opens Prompt S40 in brief.md, and the request behind 3fcbc87 is a follow-up of Prompt S41. The S40 and S41 entries here stay as they were written.
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check and fix the points of Hiếu's review of PR 42, then add the missing prompts; full text in brief.md Prompt S42.
+Commits: 3fcbc87 (README.md as an overview of the project), f1ca159 and 0bb8258 (CLAUDE.md under 600 words, details in `docs/rules/engineering.md`), 5da229d (timeline row in HARNESS.md), b7714ff (first version of this entry), plus the commit that completes it; branch `docs/pa5-review-fixes` from `docs/readme-pa5`
+Checks run: `wc -w CLAUDE.md`: 598 (was 698); lines starting with "- Never": 20 before and after; the commits in section 4 of HARNESS.md equal `git log --follow -- CLAUDE.md`; every local link of README.md opens an existing file; `npm run lint`, `npm run format:check`: exit 0; `git diff 953623a -- docs/api server client mock`: empty.
+Kept: every rule of CLAUDE.md; the run steps and team rules of the README of S41, moved below the overview.
+Changed: (1) Hiếu's review of PR 42 found the missing prompt of S40; the assistant had followed the request not to log without saying that it conflicts with workflow.md. (2) The same review found CLAUDE.md at 698 words, over the 600 of S-3, after the four rules of S-4; shortened. (3) Sang found that the README of S41 described how to run and work on the project, not what it is; rewritten with the product, the roles, the main flow, the stack and the milestones first. (4) The first version put the missing prompts in one list under S42; Sang asked for each one in its own place, so brief.md now has them under S40 and S41, at the time they were sent. (5) Sang added context lines to S39–S41 in brief.md, marked as added later; the same edit had removed Prompt S42 and two pieces of the original text, seen in `git diff` before the commit and restored.
+Rejected: Editing the S40 entry: a correction is a new dated entry.
+By hand: Sang walked through Hiếu's review comments on PR 42 and added context notes to S39–S41 in brief.md.
+
+### 2026-12-29 — Prompt U21 — PA#5 H-9 — Capture full-page checks/ci-runs.png from GitHub Actions
+
+Tool: Antigravity (Gemini 4 Neon) with built-in browser subagent
+Asked for: Complete H-9 (`checks/ci-runs.png`); three cropped red-only snippets (`#62`, `#73/#74`, `#82`) were attached; full text in brief.md Prompt U21.
+Commits: 3759e66 (`checks/ci-runs.png`), plus the commit that adds this entry
+Checks run: GitHub Actions API `?per_page=25&page=2` verified runs `#76`..`#52` span PA#5 (`#76..#71`), PA#4 (`#70..#58`), and PA#3 (`#57..#52`); inspected `checks/ci-runs.png` (`570×1024`, 193 KB) visually to confirm the Actions header (`101 workflow runs`), pagination page 2, and both red-to-green pairs (`#73/#74` → `#75/#76` and `#62` → `#63`) are present and legible; `npx prettier --check brief.md AI-LOG.md`: pass; `git diff 6d3cfb6 -- docs/api server/test mock`: empty.
+Kept: `checks/ci-runs.png` captured from `https://github.com/AnhSangNguyen0102/GradStudio/actions?page=2` in one viewport (`1280×2300` expanded, saved by the host at `570×1024`).
+Changed: none.
+Rejected: The three individual cropped red-only snippets (`#62`, `#73/#74`, `#82`) uploaded in the prompt were not used as `checks/ci-runs.png`, because the PA#5 rubric requires the repository's Actions page showing multiple milestones and at least one red run followed by the commit that turned it green; captured the full Actions page 2 instead.
+By hand: Opened checks/ci-runs.png to confirm the Actions header, PA#3–PA#5 runs, and both red-to-green pairs (#62→#63, #73/#74→#75/#76) are readable.
+
+### 2026-12-29 — Prompt U22 — PA#5 — Merge origin/dev into docs/pa5-harness-huy
+
+Tool: Antigravity (Gemini 4 Neon)
+Asked for: Merge `origin/dev` into `docs/pa5-harness-huy` so all 7 sections of `HARNESS.md`, `AI-LOG.md`, and `brief.md` are combined cleanly; full text in brief.md Prompt U22.
+Commits: ff7b0dd (merge commit), plus the commit that adds this entry
+Checks run: `git fetch origin --prune`: `origin/dev` updated to `2e9cbba` (PRs #40–#43, sections 1, 4, 5, 6 of `HARNESS.md` and no `checks/ci-runs.png`); `HARNESS.md` heading check: all 7 sections (`## 1. Team` through `## 7. What we would change`) present in order; conflict-marker grep on `HARNESS.md`, `brief.md`, `AI-LOG.md`: none; `brief.md` added 13/13 prompts and `AI-LOG.md` added 14/14 entries verbatim in chronological order; `npx prettier --check HARNESS.md brief.md AI-LOG.md`: pass; `npm run lint`: `oxlint --deny-warnings` `Found 0 warnings and 0 errors` (46 files) and `eslint mock server` 0 errors; `npm run build --prefix client`: built `client/dist` in 260ms matching `origin/dev`; `ls -lh checks/ci-runs.png`: 193 KB intact.
+Kept: Complete 7-section `HARNESS.md` combining Sang's sections (1, 4), Huy's sections (2, 3, 7), and Hiếu's sections (5, 6); all `AI-LOG.md` and `brief.md` entries preserved verbatim in chronological order; `checks/ci-runs.png` intact.
+Changed: none.
+Rejected: none.
+By hand: Checked the merged 7-section HARNESS.md, pushed docs/pa5-harness-huy, and opened the PR into dev.
+
+### 2026-12-29 — Prompt H28 — PA#5 G1–G11 — Review Hiếu’s remaining work
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Identify Hiếu’s remaining tasks and how to carry them out, keeping GitHub read-only. See Prompt H28 in `brief.md`.
+Commits: None. Reviewed `abbf8da` on `dev`. Prepared this entry and the prompt together in a separate local copy.
+Checks run: On the committed tree in Node 22.24.0 with an isolated PostgreSQL 17.12 database, Prettier reported “All matched files use Prettier code style!”, lint reported “Found 0 warnings and 0 errors.” and exited 0, Vitest reported “111 passed (111)” across 18 files, and Vite reported “built in 183ms”. The rebuilt `client/dist` matched the committed files. With dummy gateway keys, `scripts/contract-check.mjs` reported “Every example got its status and its fields.” (95 API examples and 60 BACKEND requests, with notes on values, extra fields and ordering). On Windows with Edge, the simulated payment-return tests reported “pass 10” and “fail 0” in both preview and StrictMode. `git diff abbf8da -- docs/api server/test mock` was empty.
+Kept: A local checklist for the live I-6 walkthrough, the outstanding H23, H24 and H27 manual notes, and Hiếu’s review of the submission ZIP.
+Changed: The initial Docker copy used an invalid destination path. Retried with the correct container name and ran the checks without modifying project files in the original checkout.
+Rejected: Counting simulated payment responses or earlier sandbox checks as evidence of both live payments on the submission version. No live sandbox checkout, full G1–G11 walkthrough, final ZIP inspection or GitHub write was performed.
+By hand: Hiếu kept control of GitHub writes and requested a read-only review.
+
+### 2026-12-29 — Prompt H29 — PA#5 I-6 — Set up the local demo
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Set up local services for I-6, leave unavailable credentials blank and explain the browser steps. See Prompt H29 in `brief.md`.
+Commits: None. Local setup on `abbf8da`. Prompt and log prepared together in a separate copy.
+Checks run: Verified that the new PostgreSQL 17 database had zero public tables before seeding. Output included “Seeded GradStudio database successfully.” and “SMTP verify: true”. With `npm start` in server and `npm run dev` in client, all seven demo accounts signed in and read protected resources through the Vite proxy. The schedule check returned “G5 morning clash: true afternoon clash: false”. The reminder command reported zero due, sent and failed on the fresh seed. After stopping the two test processes, ports 3001 and 5173 were free. `git check-ignore -v server/.env` matched the repository rule. `git diff abbf8da -- docs/api server/test mock` was empty.
+Kept: Local PostgreSQL storage, Mailpit for development mail, the seeded demo data, installed dependencies and ignored local settings. The live sandbox walkthrough followed in H30.
+Changed: The example return URL uses the preview port. Set the local callback to port 5173 to match the requested Vite dev command and the customer’s browser session. Hiếu pointed out that the G5 timetable omitted where to click. Replaced it with directions from the resource schedule to the proposal form and gave click-by-click instructions for G6–G11.
+Rejected: Continuing to look for credentials after Hiếu asked to leave unknown fields empty. The assistant made no VNPay transaction or GitHub write.
+By hand: Hiếu identified the missing navigation steps in G5 and requested the same level of detail for G6–G11.
+
+### 2026-12-29 — Prompt H30 — PA#5 I-6, G1–G11 — Manual walkthrough with VNPay sandbox
+
+Tool: Codex (GPT-6.3 Astra) for the written record and read-only checks. Hiếu operated the browser.
+Asked for: Record the walkthrough and leave the draft uncommitted. See Prompt H30 in `brief.md`.
+Commits: None. The local checkout was at `abbf8da` on `dev`. No `final` tag existed at the time.
+
+**Result.** Hiếu completed G1–G11 and reported that the flow worked overall. For GS-1024, the two successful VNPay sandbox payments totalled 1,800,000 VND. The customer confirmed receipt, closing the booking and the conversation. One usability issue remains open.
+
+**Date and time entry.** In Hiếu’s G5 screenshot, the date field showed 10/24/2026 while the schedule directly below showed 24/10/2026. Hiếu expected to type the day first. Typing 2 set the month to 02, and pressing 4 moved him to the next field. This made the date hard to enter and correct by hand. He liked that typing 15 in the hour field selected 3 PM, but first-time users may miss this shortcut.
+
+Checks run: Compared the walkthrough with local PostgreSQL records in read-only transactions and counted matching messages in Mailpit. Times are local to Vietnam on 29 December. The requested shoot date was 24 October 2026 in the demo scenario.
+
+| Step                          | Evidence from this run                                                                                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1–G2 · Catalogue and sign-in | Hiếu reported completing the walkthrough. During setup (H29), the catalogue endpoints returned HTTP 200 and all seven demo accounts signed in through the Vite proxy.                                          |
+| G3–G6 · Request and agreement | Linh requested 09:00. The schedule check in H29 found a morning clash and a free afternoon. The conversation records Thảo’s reply, an accepted proposal and booking GS-1024 for the Premium package.           |
+| G7 · Deposit and reminder     | The local payment records show a cancelled sandbox deposit attempt at 22:24, then a successful 540,000 VND deposit at 22:25. The reminder was marked read and sent. Mailpit contained one message for GS-1024. |
+| G8 · Staff work               | Mai’s makeup job from 13:00 to 14:00 and Tuấn’s shoot in Room B from 14:00 to 16:00 were both marked `DONE`. The gallery contained three previews.                                                             |
+| G9–G10 · Balance and delivery | Two previews were selected. The 1,260,000 VND balance succeeded at 22:32. A delivery link was present, payment was `FULLY_PAID`, the booking was `COMPLETED` and the conversation was `DONE`.                  |
+| G10 · Schedule changes        | A separate booking, GS-1022, moved from 08:00–11:00 to 13:00–16:00 on 27 October. After cancellation it had no remaining entries in `busy_blocks`.                                                             |
+| G11 · Administration          | A second active admin account was created at 22:43. The last settings update was at 22:45. Monday hours were 08:00–18:00 and reminders were set to 24 hours in advance.                                        |
+
+Kept: Hiếu’s browser results and the supporting local records. The database and Mailpit were left intact.
+Changed: Hiếu clarified the issue after the first draft. The G5 screenshot and his typing example explain the mismatch. The G3, G5 and G10 forms use native date and time inputs. We recorded the behavior he saw in his browser.
+Rejected: Treating the input difficulty as evidence that the wrong date was saved. GS-1024 retained the intended date of 24 October 2026. This run predates the submission tag.
+By hand: Hiếu followed the G1–G11 steps, including the sandbox checkout, and reported the outcome. The assistant did not enter payment details or repeat the transactions.
+
+### 2026-12-29 — Prompt H31 — PA#5 I-4 — Merging dev into main
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Document who merges `dev` into `main` and which checks apply. See Prompt H31 in `brief.md`.
+Commits: Local changes based on `b08bda0`.
+Checks run: GitHub lists PR #28 as merged from `dev` into `main` at `d6cd6e4`. Git names Sang as the author. Checked S-7 in `docs/pa5/PHAN-CONG.md`, S-2 in `953623a` and the `check` job in `.github/workflows/ci.yml`. Both section links matched their headings. `git diff b08bda0 -- docs/api server/test mock` was empty.
+Kept: Section 6.7 names Sang as responsible for the PA#5 merge and cites his record of the branch protection settings.
+Changed: The I-4 checklist included the merge into `main`, which section 6 had omitted. Added the pull request, approval and CI requirements.
+Rejected: None. No push or merge was attempted.
+By hand: Hiếu pointed out that section 6 still needed to cover the merge into `main`.
+
+### 2026-12-30 — Prompt S43 — PA#5 S-7 — Self-assessment, By hand lines and gates on a fresh clone
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the By hand lines Sang had just written, then do S-7 of `docs/pa5/PHAN-CONG.md`; full text in brief.md Prompt S43.
+Commits: df0917c (By hand lines of S38–S42), b693c7f (README.md), f4dcc3d (PA#4 report moved to `docs/pa4/`), 13935a6 (SELF_ASSESSMENT_REPORT.md), 78e58b8 (`checks/gates-final.txt`), plus the commit that adds this entry; branch `docs/pa5-s7` from `dev` at 403b096
+Checks run: on a fresh clone of 13935a6 with a new PostgreSQL 17, following HARNESS.md section 3: `npm run format:check`, `npm run lint`, `npm test --prefix server` (111 of 111) and `npm run build --prefix client`: exit 0, no tracked file changed; every commit named in HARNESS.md and in the self-assessment is in the history; `diff` of the AI-LOG.md of the PA#4 zip with this one: no line removed or changed; the VNPay code and key of `marking.env` searched with `git log --all -S`: in no commit; `git diff 403b096 -- docs/api server client mock`: empty.
+Kept: the By hand lines of S40, and the parts of S38, S39, S41 and S42 that agree with the log.
+Changed: README.md said the Superadmin creates Admin accounts only; Hiếu's review of PR 43 found it, and `docs/api/10-admin.md` accepts admin and staff.
+Rejected: Parts of the new By hand lines that the entries themselves give to the assistant or contradict: finding the `docs/api/` wording and pushing the branch (S38), the browser test with 21/03/0004 and 28/10/2026 (S39), the check on a clean clone (S41), rewriting README.md and the check that no prompt text was lost (S42). New lines for H23, H24 and H27 were not used either: Hiếu had already filled them in `b08bda0`.
+By hand: Sang wrote the first version of the By hand lines for S38–S42 and, shown the parts listed under Rejected, confirmed leaving them out.

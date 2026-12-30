@@ -1,8 +1,8 @@
 # 07 — Reminders (`/api/reminders`)
 
-See [README.md](./README.md) for the base path (`/api`), bearer token format (`token-<userId>`), shared error shape, status codes, and mock modes.
+See [README.md](./README.md) for the base path (`/api`), JWT bearer authentication (`Authorization: Bearer <token>`), shared error shape, and status codes.
 
-Covers PA#3 main-flow step **G7**: customer reminders listed in their account, each showing when it goes out (`scheduledAt`), its channels (`["in_app", "email"]`), and the email status reported by the API (`"Đã gửi"`, `"Chờ gửi"`, `"Gửi lỗi"`).
+Covers main-flow step **G7** and rule **R9**: customer reminders listed in their account, each showing when it goes out (`scheduledAt`), its channels (`["in_app", "email"]`), and the email status reported by the API (`"Đã gửi"`, `"Chờ gửi"`, `"Gửi lỗi"`). Reminder e-mails are dispatched over SMTP (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`) via `npm run reminders` using `APP_NOW` as the reference current time; re-running never sends duplicates, and reminders for `CANCELLED` bookings are never sent.
 
 ---
 
@@ -167,3 +167,4 @@ Content-Type: application/json
 
 - 2026-12-01: Initial contract for PA#3 customer reminders (`07-reminders.md`).
 - 2026-12-01: Aligned `rem-1023-1` seeded booking (`GS-1023`) and `401 UNAUTHENTICATED` with `README.md` and `05-bookings.md`.
+- 2026-12-17: PA#4 update — documented JWT auth and R9 SMTP dispatch (`npm run reminders`, idempotency, skipping `CANCELLED` bookings). Existing examples already rely only on seeded `rem-1023-1` and run standalone on a fresh seed.

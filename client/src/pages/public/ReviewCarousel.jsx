@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-const AUTOPLAY_MS = 5000;
-const TAPES = ['review-card__tape--pink', 'review-card__tape--kraft', 'review-card__tape--sage'];
-const TILTS = ['review-card--tilt-left', 'review-card--tilt-right'];
+const TAPES = ['sage', 'clay', 'kraft'];
+const STARS = [1, 2, 3, 4, 5];
 
 function useMediaQuery(query) {
   const subscribe = useCallback(
@@ -27,57 +26,42 @@ function formatDate(iso) {
 }
 
 /**
- * G1 reviews: horizontal carousel of taped paper cards (initials only).
- * Two cards per view from 768 px, one on phones. Slides every 5 s, with a visible
- * Pause/Play button (WCAG 2.2.2), Previous/Next buttons, pause on hover or focus,
- * and no autoplay when the user prefers reduced motion. The viewport has
- * overflow: hidden (no scrollbar of its own); slides move with scrollTo.
- * @param {{ reviews: Array<{ id: string, authorInitials: string, authorName: string, rating: number, text: string, date: string }> }} props
+ * G1 reviews: taped paper cards (initials only), two per page from 768 px, one on phones.
+ * Moves only when the reader presses an arrow, so no pause button is needed (WCAG 2.2.2).
+ * The viewport has overflow: hidden (no scrollbar of its own); pages move with scrollTo.
+ * @param {{
+ *   reviews: Array<{ id: string, authorInitials: string, authorName: string, rating: number, text: string, serviceId: string, date: string }>,
+ *   serviceNames: Record<string, string>,
+ * }} props
  */
-export function ReviewCarousel({ reviews }) {
+export function ReviewCarousel({ reviews, serviceNames }) {
   const twoUp = useMediaQuery('(min-width: 768px)');
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const perView = twoUp ? 2 : 1;
-  const positions = Math.max(1, reviews.length - perView + 1);
+  const pages = Math.ceil(reviews.length / perView);
 
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
+  const [first, setFirst] = useState(0);
   const viewportRef = useRef(null);
   const slideRefs = useRef([]);
 
-  const current = Math.min(index, positions - 1);
-  const autoplay = !paused && !interacting && !reducedMotion && positions > 1;
+  const page = Math.min(Math.floor(first / perView), pages - 1);
+  const start = page * perView;
+  const end = Math.min(start + perView, reviews.length);
 
-  const goTo = useCallback(
-    (next) => {
-      setIndex(((next % positions) + positions) % positions);
-    },
-    [positions],
-  );
+  function goTo(next) {
+    setFirst(((next + pages) % pages) * perView);
+  }
 
-  // Move the viewport to the first visible card.
+  // Move the viewport to the first card of the page.
   useEffect(() => {
     const viewport = viewportRef.current;
-    const slide = slideRefs.current[current];
+    const slide = slideRefs.current[start];
     if (!viewport || !slide) return;
     viewport.scrollTo({
-      left: slide.offsetLeft - viewport.offsetLeft - viewport.clientLeft,
+      left: slide.offsetLeft - slideRefs.current[0].offsetLeft,
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
-  }, [current, perView, reducedMotion]);
-
-  useEffect(() => {
-    if (!autoplay) return undefined;
-    const timer = window.setInterval(() => {
-      setIndex((i) => (Math.min(i, positions - 1) + 1) % positions);
-    }, AUTOPLAY_MS);
-    return () => window.clearInterval(timer);
-  }, [autoplay, positions]);
-
-  const first = current + 1;
-  const last = Math.min(current + perView, reviews.length);
-  const rangeLabel = first === last ? `${first}` : `${first}–${last}`;
+  }, [start, perView, reducedMotion]);
 
   return (
     <div
@@ -85,84 +69,73 @@ export function ReviewCarousel({ reviews }) {
       role="region"
       aria-roledescription="băng chuyền"
       aria-label="Đánh giá của khách hàng"
-      onMouseEnter={() => setInteracting(true)}
-      onMouseLeave={() => setInteracting(false)}
-      onFocus={() => setInteracting(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
-      }}
     >
       <div className="review-carousel__viewport" ref={viewportRef}>
-        <ul className="review-carousel__track" aria-live={autoplay ? 'off' : 'polite'}>
-          {reviews.map((review, i) => {
-            const visible = i >= current && i < current + perView;
-            return (
-              <li
-                key={review.id}
-                ref={(el) => {
-                  slideRefs.current[i] = el;
-                }}
-                className={`review-card ${TILTS[i % TILTS.length]}`}
-                aria-label={`Đánh giá ${i + 1} trên ${reviews.length}`}
-                aria-hidden={visible ? undefined : 'true'}
-              >
-                <span
-                  className={`review-card__tape ${TAPES[i % TAPES.length]}`}
-                  aria-hidden="true"
-                />
-                <div className="review-card__author">
-                  <span className="review-card__avatar" aria-hidden="true">
-                    {review.authorInitials}
-                  </span>
-                  <div>
-                    <p className="review-card__name">{review.authorName}</p>
-                    <p className="review-card__meta">
-                      <span aria-hidden="true">★ </span>Đánh giá {review.rating}/5 ·{' '}
-                      <time dateTime={review.date}>{formatDate(review.date)}</time>
-                    </p>
-                  </div>
+        <ul className="review-carousel__track">
+          {reviews.map((review, i) => (
+            <li
+              key={review.id}
+              ref={(el) => {
+                slideRefs.current[i] = el;
+              }}
+              className="review-card"
+              aria-hidden={i >= start && i < end ? undefined : 'true'}
+            >
+              <span className={`hp-tape hp-tape--${TAPES[i % TAPES.length]}`} aria-hidden="true" />
+              <div className="review-card__author">
+                <span className="review-card__avatar" aria-hidden="true">
+                  {review.authorInitials}
+                </span>
+                <div>
+                  <p className="review-card__name">{review.authorName}</p>
+                  {serviceNames[review.serviceId] ? (
+                    <p className="review-card__service">{serviceNames[review.serviceId]}</p>
+                  ) : null}
                 </div>
-                <p className="review-card__text">{review.text}</p>
-              </li>
-            );
-          })}
+              </div>
+              <p className="review-card__meta">
+                <span className="visually-hidden">Đánh giá {review.rating}/5 sao, ngày </span>
+                <span className="review-card__stars" aria-hidden="true">
+                  {STARS.map((n) => (
+                    <svg key={n} viewBox="0 0 24 24" className={n <= review.rating ? 'is-on' : ''}>
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </span>
+                <time dateTime={review.date}>{formatDate(review.date)}</time>
+              </p>
+              <p className="review-card__text">{review.text}</p>
+            </li>
+          ))}
         </ul>
       </div>
 
-      {positions > 1 ? (
+      {pages > 1 ? (
         <div className="review-carousel__controls">
           <button
             type="button"
             className="review-carousel__btn"
-            onClick={() => goTo(current - 1)}
+            onClick={() => goTo(page - 1)}
             aria-label="Đánh giá trước"
           >
             <span aria-hidden="true">←</span>
-            <span className="review-carousel__btn-text">Trước</span>
           </button>
-          <p className="review-carousel__status">
-            Đánh giá {rangeLabel} / {reviews.length}
+          <p className="visually-hidden" aria-live="polite">
+            Đánh giá {end - start > 1 ? `${start + 1}–${end}` : end} trên {reviews.length}
           </p>
+          <span className="review-carousel__dots" aria-hidden="true">
+            {Array.from({ length: pages }, (_, i) => (
+              <span key={i} className={i === page ? 'is-current' : ''} />
+            ))}
+          </span>
           <button
             type="button"
             className="review-carousel__btn"
-            onClick={() => goTo(current + 1)}
+            onClick={() => goTo(page + 1)}
             aria-label="Đánh giá tiếp theo"
           >
-            <span className="review-carousel__btn-text">Sau</span>
             <span aria-hidden="true">→</span>
           </button>
-          {reducedMotion ? null : (
-            <button
-              type="button"
-              className="review-carousel__btn review-carousel__btn--pause"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-            >
-              <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
-              <span>{paused ? 'Tiếp tục tự chạy' : 'Tạm dừng'}</span>
-            </button>
-          )}
         </div>
       ) : null}
     </div>

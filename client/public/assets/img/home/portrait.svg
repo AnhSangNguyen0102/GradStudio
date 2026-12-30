@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<!-- GradStudio illustration: drawn characters, no real person -->
+<defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dbc4"/><stop offset="1" stop-color="#cfb997"/></linearGradient></defs><rect width="640" height="400" fill="url(#w)"/><g fill="#fff6e2" opacity=".45"><polygon points="38.4,0 128,0 281.6,400 192,400"/><polygon points="160,0 198.4,0 352,400 313.6,400"/></g><g transform="translate(320 160) scale(0.95)">
+<path d="M-58 -20 Q-82 60 -76 150 Q-70 200 -40 206 L44 206 Q74 198 78 148 Q82 60 58 -20 Q30 -76 0 -76 Q-32 -76 -58 -20 Z" fill="#2e2019"/>
+<path d="M-30 92 Q-112 104 -140 176 L-160 420 L160 420 L140 176 Q112 104 30 92 Z" fill="#f4e7da"/><path d="M-30 60 L-32 96 Q0 140 32 96 L30 60 Z" fill="#e5b896"/><path d="M-46 92 Q0 160 46 92" stroke="#dcc4ad" stroke-width="5" fill="none"/><path d="M-96 220 L-104 420 M96 220 L104 420" stroke="#e2ceba" stroke-width="4"/>
+
+<ellipse cx="-50" cy="6" rx="8" ry="13" fill="#e5b896"/><ellipse cx="50" cy="6" rx="8" ry="13" fill="#e5b896"/>
+<path d="M-50 -14 Q-52 66 0 74 Q52 66 50 -14 Q40 -62 0 -62 Q-40 -62 -50 -14 Z" fill="#f2cfb3"/>
+<g stroke="#2e2019" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M-33 -10 Q-22 -17 -11 -11"/><path d="M11 -11 Q22 -17 33 -10"/><path d="M-30 8 Q-21 -1 -12 8"/><path d="M12 8 Q21 -1 30 8"/></g>
+<path d="M-2 12 Q-6 24 2 25" stroke="#e5b896" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#e58f78" opacity=".38"><circle cx="-31" cy="26" r="9"/><circle cx="31" cy="26" r="9"/></g>
+<path d="M-17 37 Q0 58 17 37 Q0 42 -17 37 Z" fill="#b5483c"/><path d="M-13 38.5 Q0 46 13 38.5 Q0 42 -13 38.5 Z" fill="#fff"/>
+<path d="M4 -70 Q-58 -66 -60 14 Q-62 70 -72 118 Q-46 96 -46 30 Q-44 -22 4 -50 Z" fill="#2e2019"/><path d="M-2 -70 Q58 -66 60 14 Q62 70 72 118 Q46 96 46 30 Q44 -22 -2 -50 Z" fill="#2e2019"/><path d="M-54 -6 Q-46 -46 -10 -58 M54 -6 Q46 -46 12 -58" stroke="#46322a" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+
+</g>
+</svg>

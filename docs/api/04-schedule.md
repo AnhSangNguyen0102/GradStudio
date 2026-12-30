@@ -141,6 +141,7 @@ Check whether a proposed date, staff members, and room have any clash, and retur
   - `summary` (string) — clear Vietnamese sentence shown on screen (never relying on colour alone).
   - `conflicts` (array) — empty when `!hasClash`; each item explains the resource, requested range, busy range, and Vietnamese `reason`.
   - `suggestions` (array) — alternative free slots with human-readable `label`, `date`, and ready-to-apply `segments` when `hasClash` is `true`; empty when `!hasClash`.
+    - Up to 3 slots with the same staff, rooms and lengths, moved within the day's opening hours (that day first, then the following days), earliest first. No suggested segment overlaps the studio lunch break **12:00–13:00** (`docs/DECISIONS.md`), so for the 09:00 example the first suggestion is make-up 13:00–14:00 with Mai and shoot 14:00–16:00 with Tuấn in Phòng B. The lunch break only shapes suggestions: a time the Admin sends over lunch is checked like any other.
 - **Error responses:**
   - `400` `VALIDATION_ERROR` — invalid `date`, empty `segments`, or `endTime <= startTime` (`fields`).
   - `401` `UNAUTHENTICATED` — missing or unknown token.
@@ -299,3 +300,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-12-01: Initial schedule and clash-check contract (bb4e068). Why: G5 clash check for time, people and room.
+- 2026-12-18: `suggestions` described: up to 3, same people/rooms/lengths, within opening hours, never over the 12:00–13:00 lunch break. Why: the brief's 09:00 example must offer 13:00–14:00 first (team decision in `docs/DECISIONS.md`).

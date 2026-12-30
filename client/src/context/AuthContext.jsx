@@ -41,6 +41,7 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(initial.token);
   const [user, setUser] = useState(initial.user);
   const [isLoading, setIsLoading] = useState(Boolean(initial.token));
+  const [authMessage, setAuthMessage] = useState('');
 
   const tokenRef = useRef(token);
   const locationRef = useRef(location);
@@ -60,14 +61,23 @@ export function AuthProvider({ children }) {
     writeStoredAuth(null, null);
   }, []);
 
-  const handleUnauthorized = useCallback(() => {
-    clearSession();
-    const cur = locationRef.current;
-    if (cur.pathname !== '/login') {
-      const from = `${cur.pathname}${cur.search}${cur.hash}`;
-      navigate('/login', { replace: true, state: { from } });
-    }
-  }, [clearSession, navigate]);
+  const clearAuthMessage = useCallback(() => {
+    setAuthMessage('');
+  }, []);
+
+  const handleUnauthorized = useCallback(
+    (message) => {
+      const notice = message || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+      clearSession();
+      setAuthMessage(notice);
+      const cur = locationRef.current;
+      if (cur.pathname !== '/login') {
+        const from = `${cur.pathname}${cur.search}${cur.hash}`;
+        navigate('/login', { replace: true, state: { from, authMessage: notice } });
+      }
+    },
+    [clearSession, navigate],
+  );
 
   useEffect(() => {
     registerAuthHandlers({
@@ -96,7 +106,9 @@ export function AuthProvider({ children }) {
         // Clear session only when token is rejected; keep cached user on 500/network so
         // protected pages still render and offer Retry in MOCK_MODE=error.
         if (err instanceof ApiError && err.status === 401) {
+          const notice = err.message || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
           clearSession();
+          setAuthMessage(notice);
         }
       })
       .finally(() => {
@@ -113,6 +125,7 @@ export function AuthProvider({ children }) {
     tokenRef.current = data.token;
     setToken(data.token);
     setUser(data.user);
+    setAuthMessage('');
     writeStoredAuth(data.token, data.user);
     return data;
   }, []);
@@ -127,6 +140,7 @@ export function AuthProvider({ children }) {
     } finally {
       tokenRef.current = null;
       writeStoredAuth(null, null);
+      setAuthMessage('');
       startTransition(() => {
         navigate('/login', { replace: true, state: null });
         setToken(null);
@@ -142,6 +156,8 @@ export function AuthProvider({ children }) {
         token,
         isAuthenticated: Boolean(token && user),
         isLoading,
+        authMessage,
+        clearAuthMessage,
         login,
         logout,
         getLandingPath,

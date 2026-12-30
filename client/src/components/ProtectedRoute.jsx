@@ -11,7 +11,7 @@ import { ForbiddenPage } from '../pages/ForbiddenPage';
  * @param {{ allowedRoles?: string[], children: React.ReactNode }} props
  */
 export function ProtectedRoute({ allowedRoles, children }) {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading, authMessage } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -25,7 +25,7 @@ export function ProtectedRoute({ allowedRoles, children }) {
 
   if (!isAuthenticated) {
     const from = `${location.pathname}${location.search}${location.hash}`;
-    return <Navigate to="/login" replace state={{ from }} />;
+    return <Navigate to="/login" replace state={{ from, authMessage: authMessage || undefined }} />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {

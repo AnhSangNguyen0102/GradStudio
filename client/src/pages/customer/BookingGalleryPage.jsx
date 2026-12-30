@@ -1,11 +1,41 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AppShell } from '../../components/AppShell';
 import { BannerNotice, EmptyState, ErrorState, LoadingState } from '../../components/StatePanel';
 import { Button, Card, StatusBadge } from '../../components';
 import { useAuth } from '../../context/useAuth';
+import { apiFetchBlob } from '../../api/client';
 import { apiRequest, formatVnd, PAYMENT_STATUS_LABELS, roleHomePath } from '../../lib/api';
 import './BookingGalleryPage.css';
+
+function ProtectedPhotoImg({ src, alt, className }) {
+  const isProtectedApi = typeof src === 'string' && src.startsWith('/api/');
+  const [blobUrl, setBlobUrl] = useState('');
+
+  useEffect(() => {
+    if (!isProtectedApi) return undefined;
+
+    const controller = new AbortController();
+    let objectUrl = '';
+
+    apiFetchBlob(src, { signal: controller.signal })
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob);
+        setBlobUrl(objectUrl);
+      })
+      .catch(() => {
+        // Ignore abort or load errors; alt text stays visible.
+      });
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [isProtectedApi, src]);
+
+  const imgSrc = isProtectedApi ? blobUrl || undefined : src;
+  return <img src={imgSrc} alt={alt} className={className} />;
+}
 
 export default function BookingGalleryPage() {
   // Route is /bookings/:code/gallery; the booking code is the booking id (e.g. GS-1024).
@@ -22,6 +52,7 @@ export default function BookingGalleryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
+  const [reloadCount, setReloadCount] = useState(0);
 
   const [paymentNotice, setPaymentNotice] = useState(null);
   const [selectionError, setSelectionError] = useState('');
@@ -35,56 +66,73 @@ export default function BookingGalleryPage() {
     document.title = `Gallery ${bookingId || ''} – GradStudio`;
   }, [bookingId]);
 
-  const loadGallery = useCallback(async () => {
+  useEffect(() => {
+    let active = true;
+
+    async function fetchGallery() {
+      try {
+        const data = await apiRequest(`/api/bookings/${encodeURIComponent(bookingId)}/photos`);
+        if (!active) return;
+        setGallery(data);
+        const initialSelected = (data?.photos || []).filter((p) => p.selected).map((p) => p.id);
+        setSelectedIds(initialSelected);
+
+        if (paymentIdParam) {
+          try {
+            const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
+            if (!active) return;
+            const p = pRes?.payment;
+            if (p?.status === 'succeeded') {
+              setPaymentNotice({
+                variant: 'success',
+                title: 'Thanh toán 70% còn lại thành công',
+                message: `Đã thanh toán ${formatVnd(p.amount)} cho ${p.bookingId}.`,
+              });
+            } else if (p?.status === 'failed' || p?.status === 'cancelled') {
+              setPaymentNotice({
+                variant: 'error',
+                title:
+                  p.status === 'cancelled'
+                    ? 'Đã hủy thanh toán 70% còn lại'
+                    : 'Thanh toán 70% chưa thành công',
+                message: `${p.failureReason || 'Giao dịch chưa hoàn tất.'} Bạn có thể thử thanh toán lại.`,
+              });
+            }
+          } catch {
+            if (!active) return;
+            if (paymentFlag === 'failed') {
+              setPaymentNotice({
+                variant: 'error',
+                title: 'Thanh toán chưa thành công',
+                message: 'Giao dịch thất bại. Vui lòng thử lại.',
+              });
+            }
+          }
+        } else {
+          setPaymentNotice(null);
+        }
+      } catch (err) {
+        if (!active) return;
+        if (err?.status === 404) setNotFound(true);
+        setError(err?.message || 'Không thể tải gallery ảnh.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    fetchGallery();
+
+    return () => {
+      active = false;
+    };
+  }, [bookingId, paymentFlag, paymentIdParam, reloadCount]);
+
+  function handleRetry() {
     setLoading(true);
     setError(null);
     setNotFound(false);
-    try {
-      const data = await apiRequest(`/api/bookings/${encodeURIComponent(bookingId)}/photos`);
-      setGallery(data);
-      const initialSelected = (data?.photos || []).filter((p) => p.selected).map((p) => p.id);
-      setSelectedIds(initialSelected);
-
-      if (paymentIdParam) {
-        try {
-          const pRes = await apiRequest(`/api/payments/${encodeURIComponent(paymentIdParam)}`);
-          const p = pRes?.payment;
-          if (p?.status === 'succeeded') {
-            setPaymentNotice({
-              variant: 'success',
-              title: 'Thanh toán 70% còn lại thành công',
-              message: `Đã thanh toán ${formatVnd(p.amount)} cho ${p.bookingId}.`,
-            });
-          } else if (p?.status === 'failed') {
-            setPaymentNotice({
-              variant: 'error',
-              title: 'Thanh toán 70% chưa thành công',
-              message: `${p.failureReason || 'Giao dịch thất bại.'} Bạn có thể thử thanh toán lại.`,
-            });
-          }
-        } catch {
-          if (paymentFlag === 'failed') {
-            setPaymentNotice({
-              variant: 'error',
-              title: 'Thanh toán chưa thành công',
-              message: 'Giao dịch thất bại. Vui lòng thử lại.',
-            });
-          }
-        }
-      } else {
-        setPaymentNotice(null);
-      }
-    } catch (err) {
-      if (err?.status === 404) setNotFound(true);
-      setError(err?.message || 'Không thể tải gallery ảnh.');
-    } finally {
-      setLoading(false);
-    }
-  }, [bookingId, paymentFlag, paymentIdParam]);
-
-  useEffect(() => {
-    loadGallery();
-  }, [loadGallery]);
+    setReloadCount((c) => c + 1);
+  }
 
   const isCustomer = user?.role === 'customer';
   const canEditSelection = Boolean(
@@ -112,6 +160,7 @@ export default function BookingGalleryPage() {
     if (savingSelection || !gallery) return;
     setSelectionError('');
     setSelectionSuccess('');
+    setReceiveError('');
 
     if (selectedIds.length === 0) {
       setSelectionError('Vui lòng chọn ít nhất 1 ảnh để chỉnh sửa.');
@@ -163,7 +212,12 @@ export default function BookingGalleryPage() {
           returnPath: `/bookings/${gallery.bookingId}/gallery`,
         },
       });
-      navigate(res.payment.gatewayUrl);
+      const url = res.payment.gatewayUrl;
+      if (/^https?:\/\//i.test(url)) {
+        window.location.assign(url);
+      } else {
+        navigate(url);
+      }
     } catch (err) {
       setReceiveError(err?.message || 'Không thể khởi tạo thanh toán 70% còn lại.');
       setPayingRemainder(false);
@@ -240,7 +294,7 @@ export default function BookingGalleryPage() {
             </Link>
           </Card>
         ) : error ? (
-          <ErrorState message={error} onRetry={loadGallery} />
+          <ErrorState message={error} onRetry={handleRetry} />
         ) : gallery ? (
           <>
             <Card variant="paper" as="section" aria-labelledby="gallery-summary-heading">
@@ -285,7 +339,7 @@ export default function BookingGalleryPage() {
                       const checkId = `photo-pick-${photo.id}`;
                       return (
                         <Card key={photo.id} variant="polaroid" as="article">
-                          <img
+                          <ProtectedPhotoImg
                             src={photo.url}
                             alt={photo.caption || `Ảnh preview ${photo.filename}`}
                             className="photo-card__img"

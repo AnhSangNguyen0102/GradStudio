@@ -1,15 +1,17 @@
 # 01 — Authentication (`/api/auth`)
 
-See [README.md](./README.md) for the base path (`/api`), token format (`token-<userId>`), shared error shape, status codes, and mock modes.
+See [README.md](./README.md) for the base path (`/api`), shared error shape, and status codes. In PA#4, `POST /api/auth/login` returns a JWT signed with `JWT_SECRET` (HS256, `exp` at most 24 hours ahead); passwords are stored hashed with `bcryptjs` and the user's role is always read from the verified token.
 
 ## Demo accounts
 
 | Name in examples | Role         | Display name     | Email                        | Password          | User ID        |
 | ---------------- | ------------ | ---------------- | ---------------------------- | ----------------- | -------------- |
 | `linh`           | `customer`   | Nguyễn Thùy Linh | `linh@gradstudio.test`       | `linh-demo`       | `u-linh`       |
+| `customer2`      | `customer`   | Trần Bảo Minh    | `customer2@gradstudio.test`  | `customer2-demo`  | `u-customer2`  |
 | `thao`           | `admin`      | Thảo             | `thao@gradstudio.test`       | `thao-demo`       | `u-thao`       |
 | `mai`            | `staff`      | Mai              | `mai@gradstudio.test`        | `mai-demo`        | `u-mai`        |
 | `tuan`           | `staff`      | Tuấn             | `tuan@gradstudio.test`       | `tuan-demo`       | `u-tuan`       |
+| `staff3`         | `staff`      | Hùng             | `staff3@gradstudio.test`     | `staff3-demo`     | `u-staff3`     |
 | `superadmin`     | `superadmin` | Superadmin       | `superadmin@gradstudio.test` | `superadmin-demo` | `u-superadmin` |
 
 ---
@@ -31,7 +33,7 @@ Sign in with email and password and receive a bearer token and user profile.
 
 ```json
 {
-  "token": "token-u-linh",
+  "token": "<jwt>",
   "user": {
     "id": "u-linh",
     "name": "Nguyễn Thùy Linh",
@@ -43,8 +45,7 @@ Sign in with email and password and receive a bearer token and user profile.
 
 - **Error responses:**
   - `400` `VALIDATION_ERROR` — missing or invalid `email` or `password`; `fields` contains one Vietnamese message per invalid field.
-  - `401` `INVALID_CREDENTIALS` — email or password does not match any account (`"Email hoặc mật khẩu không đúng"`).
-  - Note: under `MOCK_MODE=error`, `POST /api/auth/login` still works normally (sign-in is exempt from `MOCK_MODE=error` per the PA#3 mock rules).
+  - `401` `INVALID_CREDENTIALS` — email or password does not match any account (`"Email hoặc mật khẩu không đúng"`). A wrong password and an unknown email return the exact same status, code, and message.
 
 ### Examples
 
@@ -61,7 +62,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"token": "token-u-linh", "user": {"id": "u-linh", "name": "Nguyễn Thùy Linh", "email": "linh@gradstudio.test", "role": "customer"}}
+{"token": "<jwt>", "user": {"id": "u-linh", "name": "Nguyễn Thùy Linh", "email": "linh@gradstudio.test", "role": "customer"}}
 ```
 
 #### 400 VALIDATION_ERROR
@@ -119,8 +120,8 @@ Return the profile of the currently authenticated user.
 ```
 
 - **Error responses:**
-  - `401` `UNAUTHENTICATED` — missing `Authorization` header, malformed bearer prefix, or unknown token.
-  - `500` `SERVER_ERROR` — returned when `MOCK_MODE=error`.
+  - `401` `UNAUTHENTICATED` — missing `Authorization` header, malformed bearer prefix, token signed with another secret, `alg: none`, expired token, or token with an edited payload.
+  - `500` `SERVER_ERROR` — unexpected server error.
 
 ### Example
 
@@ -140,15 +141,15 @@ Content-Type: application/json
 
 ## `POST /api/auth/logout`
 
-Sign out the current user. In PA#3, deterministic demo tokens (`token-<userId>`) remain accepted by the mock so subsequent `{{token:...}}` requests across contract files continue to work; the client clears its stored user and token from state.
+Sign out the current user. The server verifies the JWT and returns `204 No Content`; the client clears its stored user and token.
 
 - **Who may call:** any signed-in role (`customer`, `admin`, `staff`, `superadmin`). Requires `Authorization: Bearer <token>`.
 - **Path / query parameters:** none.
 - **Request body:** none.
 - **Success response (`204 No Content`):** empty body.
 - **Error responses:**
-  - `401` `UNAUTHENTICATED` — missing `Authorization` header, malformed bearer prefix, or unknown token.
-  - `500` `SERVER_ERROR` — returned when `MOCK_MODE=error`.
+  - `401` `UNAUTHENTICATED` — missing `Authorization` header, malformed bearer prefix, or invalid/expired JWT.
+  - `500` `SERVER_ERROR` — unexpected server error.
 
 ### Example
 
@@ -165,3 +166,4 @@ HTTP/1.1 204 No Content
 
 - 2026-12-01: Initial auth contract — login, current user, logout and the demo accounts (13d64d3). Why: G2 sign-in with demo accounts.
 - 2026-12-02: Demo accounts moved from `mock/server.mjs` into `mock/data/accounts.json` (35e675d). No request or response change. Why: all initial story data lives in `mock/data/`.
+- 2026-12-16: Added PA#4 demo accounts `customer2` (`u-customer2`) and `staff3` (`u-staff3`), and switched bearer tokens from PA#3 `token-<userId>` to signed JWTs (HS256, `exp` ≤ 24h) verified with `JWT_SECRET`; documented identical 401 response for wrong password and unknown email. Why: PA#4 rubric demo accounts and JWT sign-in requirements.

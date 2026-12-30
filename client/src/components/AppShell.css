@@ -12,6 +12,10 @@
 /* Home page: real paper texture with a torn left edge, as body.page-home in PA#2.
    Scrolls with the page (no fixed layer). */
 .app-shell--home {
+  /* S25 mock-ups: terracotta accent from docs/DESIGN.md (4.9:1 and up on the paper), home page only */
+  --color-primary: #a6461f;
+  --color-primary-hover: #8a3a19;
+  --color-primary-light: #f9e9df;
   background-color: #f3ead6;
   background-image: url('/assets/img/paper-bg.webp');
   background-size: 100% auto;
@@ -34,9 +38,102 @@
   padding-bottom: 0;
 }
 
-.app-shell--home .site-header,
+.app-shell--home .site-header {
+  background-color: #fbf0e9;
+}
+
 .app-shell--home .site-footer {
   background-color: transparent;
+}
+
+.app-shell--home .main-nav {
+  gap: var(--space-8);
+}
+
+.app-shell--home .nav-link {
+  font-weight: 500;
+}
+
+/* Dot between two links, as in the mock-up */
+.app-shell--home .nav-link + .nav-link::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: #b9a08a;
+}
+
+.header-cta {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  font-weight: 600;
+  color: #fffdf9;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.header-cta:hover {
+  color: #fffdf9;
+  background-color: var(--color-primary-hover);
+}
+
+.header-cta:focus-visible,
+.account-menu summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.header-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Account menu behind the avatar (home header) */
+.account-menu {
+  position: relative;
+}
+
+.account-menu summary {
+  list-style: none;
+  display: flex;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.account-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-shell--home .avatar-circle {
+  background-color: var(--color-brand);
+}
+
+.account-menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: 120;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.account-menu__name {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
 }
 
 /* "Studio" tag after the logo, from the PA#2 admin header */
@@ -51,6 +148,17 @@
   border-radius: var(--radius-xs);
   margin-left: var(--space-8);
   letter-spacing: 0;
+}
+
+/* Home header and every footer: the pink pill of the S25 mock-ups */
+.app-shell--home .logo-badge,
+.footer-logo .logo-badge {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: #8a3a19;
+  background-color: #f6ddd0;
+  border: none;
+  border-radius: var(--radius-full);
 }
 
 .pa2 .user-name {
@@ -105,7 +213,51 @@
 .pa2 .footer-logo {
   font-family: var(--font-heading);
   font-size: 1.5rem;
+  font-weight: 600;
   color: var(--color-text);
+  display: flex;
+  align-items: center;
+}
+
+.pa2 .footer-copy {
+  margin-bottom: 0;
+}
+
+/* Footer: logo, address, copyright in one row when there is room */
+@media (min-width: 768px) {
+  .pa2 .footer-container {
+    flex-direction: row;
+    gap: var(--space-24);
+    text-align: left;
+  }
+
+  .pa2 .footer-logo {
+    padding-right: var(--space-24);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .pa2 .footer-copy--end {
+    margin-left: auto;
+  }
+}
+
+/* Home header below 1024 px: the section links, sign in and account links are in the menu */
+@media (max-width: 1023px) {
+  .app-shell--home .main-nav,
+  .app-shell--home .account-menu,
+  .app-shell--home .header-auth-btn {
+    display: none;
+  }
+
+  .app-shell--home .mobile-menu-details {
+    display: block;
+  }
+}
+
+@media (max-width: 479px) {
+  .header-cta {
+    display: none;
+  }
 }
 
 /* Phones: the header only has room for the logo, the avatar and the menu;
@@ -115,7 +267,7 @@
     display: none;
   }
 
-  .logo-badge {
+  .site-header .logo-badge {
     display: none;
   }
 }

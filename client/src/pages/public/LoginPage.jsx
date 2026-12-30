@@ -9,10 +9,12 @@ import './LoginPage.css';
  * G2 Sign-in page using POST /api/auth/login and returning to the original route.
  */
 export function LoginPage() {
-  const { isAuthenticated, isLoading, user, login, getLandingPath } = useAuth();
+  const { isAuthenticated, isLoading, user, authMessage, clearAuthMessage, login, getLandingPath } =
+    useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
+  const sessionMessage = location.state?.authMessage || authMessage;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -80,6 +82,7 @@ export function LoginPage() {
     setSubmitting(true);
     setFieldErrors({});
     setSubmitError('');
+    clearAuthMessage();
 
     try {
       const data = await login({ email: email.trim(), password });
@@ -115,6 +118,8 @@ export function LoginPage() {
 
           {submitError ? (
             <ErrorState title="Đăng nhập chưa thành công" message={submitError} />
+          ) : sessionMessage ? (
+            <ErrorState title="Phiên đăng nhập đã hết hạn" message={sessionMessage} />
           ) : null}
 
           <form onSubmit={handleSubmit} noValidate className="login-form">

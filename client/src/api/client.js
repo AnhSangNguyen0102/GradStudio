@@ -19,7 +19,7 @@ let authHandlers = {
 
 /**
  * Connect AuthContext token lookup and 401 logout/redirect handler to the API client.
- * @param {{ getToken?: () => string | null, onUnauthorized?: () => void }} handlers
+ * @param {{ getToken?: () => string | null, onUnauthorized?: (message?: string) => void }} handlers
  */
 export function registerAuthHandlers(handlers) {
   authHandlers = {
@@ -119,7 +119,7 @@ export async function apiFetch(path, options = {}) {
     const fields = response.status === 400 && errObj?.fields ? errObj.fields : null;
 
     if (response.status === 401 && !skipAuthRedirect) {
-      authHandlers.onUnauthorized();
+      authHandlers.onUnauthorized(message);
     }
 
     throw new ApiError(message, {
@@ -130,6 +130,39 @@ export async function apiFetch(path, options = {}) {
   }
 
   return data;
+}
+
+export async function apiFetchBlob(path, options = {}) {
+  const { skipAuthRedirect = false, signal } = options;
+  const url = normalizeApiPath(path);
+  const headers = {};
+  const token = authHandlers.getToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  let response;
+  try {
+    response = await fetch(url, { method: 'GET', headers, signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    throw new ApiError('Không thể tải tệp từ máy chủ. Vui lòng thử lại.', {
+      status: 0,
+      code: 'NETWORK_ERROR',
+    });
+  }
+
+  if (!response.ok) {
+    if (response.status === 401 && !skipAuthRedirect) {
+      authHandlers.onUnauthorized('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+    }
+    throw new ApiError('Không thể tải ảnh preview.', {
+      status: response.status,
+      code: response.status === 401 ? 'UNAUTHENTICATED' : 'SERVER_ERROR',
+    });
+  }
+
+  return response.blob();
 }
 
 export const api = {
