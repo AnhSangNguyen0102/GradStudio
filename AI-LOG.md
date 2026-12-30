@@ -1756,4 +1756,4 @@ Checks run: on a fresh clone of 13935a6 with a new PostgreSQL 17, following HARN
 Kept: the By hand lines of S40, and the parts of S38, S39, S41 and S42 that agree with the log.
 Changed: README.md said the Superadmin creates Admin accounts only; Hiếu's review of PR 43 found it, and `docs/api/10-admin.md` accepts admin and staff.
 Rejected: Parts of the new By hand lines that the entries themselves give to the assistant or contradict: finding the `docs/api/` wording and pushing the branch (S38), the browser test with 21/03/0004 and 28/10/2026 (S39), the check on a clean clone (S41), rewriting README.md and the check that no prompt text was lost (S42). New lines for H23, H24 and H27 were not used either: Hiếu had already filled them in `b08bda0`.
-By hand: (person to fill in)
+By hand: Sang wrote the first version of the By hand lines for S38–S42 and, shown the parts listed under Rejected, confirmed leaving them out.
