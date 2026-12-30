@@ -14,7 +14,7 @@ GradStudio là website cho một studio chụp ảnh tốt nghiệp và chân du
 | Khách hàng     | Gửi yêu cầu và chat với studio, trả lời giờ được đề xuất, đặt cọc, xem lịch chụp và nhắc lịch, chọn ảnh, trả phần còn lại, nhận ảnh |
 | Admin          | Trả lời hội thoại, kiểm tra trùng lịch, đề xuất giờ, tạo, đổi hoặc huỷ booking, gắn link file cuối                                  |
 | Nhân viên      | Xem việc được giao, cập nhật trạng thái, tải ảnh xem trước lên                                                                      |
-| Superadmin     | Tạo tài khoản Admin, đặt giờ mở cửa và thời điểm nhắc lịch                                                                          |
+| Superadmin     | Tạo tài khoản Admin và nhân viên, đặt giờ mở cửa và thời điểm nhắc lịch                                                             |
 
 ## Luồng chính
 
