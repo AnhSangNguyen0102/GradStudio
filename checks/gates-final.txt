@@ -1,0 +1,64 @@
+Output of the four gate commands of HARNESS.md section 3, run on a fresh clone.
+Commit: 13935a6 (docs/pa5-s7). Date: 2026-12-30 14:28 (UTC+7). Node v22.16.0, PostgreSQL 17 (postgres:17), Windows 11.
+server/.env: copied from server/.env.example, DATABASE_URL and JWT_SECRET set for this run.
+The folder of the clone is written as <clone>; nothing else is edited.
+
+$ npm run format:check
+
+> gradstudio@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit code: 0
+
+$ npm run lint
+
+> gradstudio@1.0.0 lint
+> npm run lint --prefix client && eslint mock server
+
+
+> client@0.0.0 lint
+> oxlint --deny-warnings
+
+exit code: 0
+
+$ npm test --prefix server
+
+> gradstudio-server@1.0.0 test
+> vitest run --no-file-parallelism
+
+
+ RUN  v4.1.12 <clone>/server
+
+
+ Test Files  18 passed (18)
+      Tests  111 passed (111)
+   Start at  14:26:47
+   Duration  81.05s (transform 586ms, setup 0ms, import 5.71s, tests 72.06s, environment 2ms)
+
+exit code: 0
+
+$ npm run build --prefix client
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 92 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.46 kB │ gzip:   0.29 kB
+dist/assets/playfair-display-vietnamese-wght-normal-DQ2yjD0Y.woff2    8.84 kB
+dist/assets/playfair-display-vietnamese-wght-italic-MV214wRY.woff2    9.49 kB
+dist/assets/playfair-display-latin-ext-wght-normal-CR05oQ3b.woff2    20.31 kB
+dist/assets/playfair-display-latin-ext-wght-italic-CQ1QqPi_.woff2    23.08 kB
+dist/assets/playfair-display-latin-wght-normal-BGlevZWC.woff2        38.37 kB
+dist/assets/playfair-display-latin-wght-italic-C5iWh5y6.woff2        38.74 kB
+dist/assets/index-DCT81i3i.css                                      116.37 kB │ gzip:  18.00 kB
+dist/assets/index-BTp-t98T.js                                       496.98 kB │ gzip: 136.82 kB
+
+✓ built in 248ms
+exit code: 0
+
