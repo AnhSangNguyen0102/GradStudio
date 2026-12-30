@@ -194,6 +194,12 @@ Hiếu registered the VNPay sandbox account himself and kept the email containin
 
 **Hiếu decided when a change was ready to push.** His practice was to finish the change, run the app and test it locally before sharing it. He avoided pushing directly to a teammate’s working branch so he would not interrupt their work. In H8 he tried the chat and booking screens himself (`0003603`). When the chat changes conflicted, he asked the assistant to resolve them locally, reviewed its summary and kept `git push` for himself. The **Rejected** line in [H9](AI-LOG.md#2026-12-02--prompt-h9--g3-g6--merge-origindev-pr-20-and-resolve-conflicts) records that limit (`11258c1`).
 
+### 6.7 Merging `dev` into `main`
+
+Sang is responsible for merging `dev` into `main` before tagging the PA#5 submission ([S-7](docs/pa5/PHAN-CONG.md#2-phân-công)). Git records an earlier merge by Sang in [PR #28](https://github.com/AnhSangNguyen0102/GradStudio/pull/28) (`d6cd6e4`).
+
+On 28 December, Sang enabled branch protection on `main` and `dev`. As recorded in [S-2](AI-LOG.md#2026-12-28--pa5-s-2--none--branch-protection-on-main-and-dev) (`953623a`), GitHub blocks direct pushes to `main`. The pull request needs one approval and a passing [`check` job](.github/workflows/ci.yml). The CI requirement also applies to administrators.
+
 ## 7. What we would change
 
 On our next project, the first gate we would set up is CI running the full test suite and strict linting (`--deny-warnings`) on every branch push from day one. In GradStudio, CI initially triggered on `push` only for `dev` and `main` (`e72f08b`), dropped `server/` from ESLint and CI during PA#3 (`fe892d0`), and let `oxlint` warnings pass silently until PA#5 (`8f4b041`, `10c9a2f`, `a5d2c33`, `71ae58b`). Because of that, feature branches only received automatic formatting checks on CI while three `react(set-state-in-effect)` warnings sat unnoticed across PA#3–PA#4 (`38e8674`), and backend bugs such as the R4 concurrency race (`530e97f`) and the UTC `APP_NOW` reminder bug (`eebf693`) surfaced only when someone ran tests manually or during a container audit. Running both tests and zero-warning linting automatically on every push from the very first commit catches assistant mistakes on the exact commit that introduces them instead of letting them compound across milestones.

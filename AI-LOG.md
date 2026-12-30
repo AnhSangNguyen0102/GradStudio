@@ -1515,7 +1515,7 @@ Checks run: `git diff --word-diff=porcelain 4630d24^ 4630d24 -- AI-LOG.md` showe
 Kept: Appended the correction after S38, preserving the order of the existing PA#5 entries.
 Changed: The word diff showed that the formatting edits also covered a command containing `<file>`. Added that detail to the draft and counted the affected lines.
 Rejected: The description in `docs/pa5/PHAN-CONG.md` that only HTML formatting changed, because the H13 line also recorded a commit hash.
-By hand: (person to fill in)
+By hand: Hiếu reread the correction describing the changes to earlier log entries in `4630d24`.
 
 ### 2026-12-27 — Prompt H24 — PA#5 I-1 — Trace five incidents for the self-review
 
@@ -1526,7 +1526,7 @@ Checks run: Inspected the changes and merge notes with `git show`. All 18 cited 
 Kept: Five incidents across PA#2–PA#4, with the checks that caught them, the fixes and the status of each rule. The suggested rules are ready for Sang to review in S-4.
 Changed: The assignment listed only `eebf693` for R9. The merge message in `ce8d7af` and the config diff showed that both branches fixed it and the team kept `9745359`. Section 5.5 traces both versions.
 Rejected: Treating the R4 failure as deterministic. S33 recorded five successful responses, but S35 saw the same test pass on `fb57776`.
-By hand: (person to fill in)
+By hand: Hiếu reread the self-review in section 5 of `HARNESS.md`.
 
 ### 2026-12-27 — Prompt H25 — PA#5 I-3 — Check ten log entries against Git
 
@@ -1573,7 +1573,7 @@ Checks run: Compared Sang’s S9 request and rejected plan (`8c13e7d`) with the 
 Kept: Section 6.6 covers the routing decision, visual inspection and the decision to publish a change.
 Changed: Hiếu clarified that he wanted to finish and test the work before sharing it. The first draft focused too narrowly on the booking link and omitted Sang’s and Huy’s reviews.
 Rejected: Attributing the conflict resolution itself to Hiếu. H9 credits the assistant with the merge and records that Hiếu reviewed the summary and reserved the push.
-By hand: (person to fill in)
+By hand: Hiếu explained that he reserved the decision to push so he could finish and test his changes without disrupting his teammates.
 
 ### 2026-12-27 — Prompt S39 — PA#5 S-5 — G3 — A preferred date in the past gets its own message
 
@@ -1686,3 +1686,63 @@ Kept: Complete 7-section `HARNESS.md` combining Sang's sections (1, 4), Huy's se
 Changed: none.
 Rejected: none.
 By hand: Checked the merged 7-section HARNESS.md, pushed docs/pa5-harness-huy, and opened the PR into dev.
+
+### 2026-12-29 — Prompt H28 — PA#5 G1–G11 — Review Hiếu’s remaining work
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Identify Hiếu’s remaining tasks and how to carry them out, keeping GitHub read-only. See Prompt H28 in `brief.md`.
+Commits: None. Reviewed `abbf8da` on `dev`. Prepared this entry and the prompt together in a separate local copy.
+Checks run: On the committed tree in Node 22.24.0 with an isolated PostgreSQL 17.12 database, Prettier reported “All matched files use Prettier code style!”, lint reported “Found 0 warnings and 0 errors.” and exited 0, Vitest reported “111 passed (111)” across 18 files, and Vite reported “built in 183ms”. The rebuilt `client/dist` matched the committed files. With dummy gateway keys, `scripts/contract-check.mjs` reported “Every example got its status and its fields.” (95 API examples and 60 BACKEND requests, with notes on values, extra fields and ordering). On Windows with Edge, the simulated payment-return tests reported “pass 10” and “fail 0” in both preview and StrictMode. `git diff abbf8da -- docs/api server/test mock` was empty.
+Kept: A local checklist for the live I-6 walkthrough, the outstanding H23, H24 and H27 manual notes, and Hiếu’s review of the submission ZIP.
+Changed: The initial Docker copy used an invalid destination path. Retried with the correct container name and ran the checks without modifying project files in the original checkout.
+Rejected: Counting simulated payment responses or earlier sandbox checks as evidence of both live payments on the submission version. No live sandbox checkout, full G1–G11 walkthrough, final ZIP inspection or GitHub write was performed.
+By hand: Hiếu kept control of GitHub writes and requested a read-only review.
+
+### 2026-12-29 — Prompt H29 — PA#5 I-6 — Set up the local demo
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Set up local services for I-6, leave unavailable credentials blank and explain the browser steps. See Prompt H29 in `brief.md`.
+Commits: None. Local setup on `abbf8da`. Prompt and log prepared together in a separate copy.
+Checks run: Verified that the new PostgreSQL 17 database had zero public tables before seeding. Output included “Seeded GradStudio database successfully.” and “SMTP verify: true”. With `npm start` in server and `npm run dev` in client, all seven demo accounts signed in and read protected resources through the Vite proxy. The schedule check returned “G5 morning clash: true afternoon clash: false”. The reminder command reported zero due, sent and failed on the fresh seed. After stopping the two test processes, ports 3001 and 5173 were free. `git check-ignore -v server/.env` matched the repository rule. `git diff abbf8da -- docs/api server/test mock` was empty.
+Kept: Local PostgreSQL storage, Mailpit for development mail, the seeded demo data, installed dependencies and ignored local settings. The live sandbox walkthrough followed in H30.
+Changed: The example return URL uses the preview port. Set the local callback to port 5173 to match the requested Vite dev command and the customer’s browser session. Hiếu pointed out that the G5 timetable omitted where to click. Replaced it with directions from the resource schedule to the proposal form and gave click-by-click instructions for G6–G11.
+Rejected: Continuing to look for credentials after Hiếu asked to leave unknown fields empty. The assistant made no VNPay transaction or GitHub write.
+By hand: Hiếu identified the missing navigation steps in G5 and requested the same level of detail for G6–G11.
+
+### 2026-12-29 — Prompt H30 — PA#5 I-6, G1–G11 — Manual walkthrough with VNPay sandbox
+
+Tool: Codex (GPT-6.3 Astra) for the written record and read-only checks. Hiếu operated the browser.
+Asked for: Record the walkthrough and leave the draft uncommitted. See Prompt H30 in `brief.md`.
+Commits: None. The local checkout was at `abbf8da` on `dev`. No `final` tag existed at the time.
+
+**Result.** Hiếu completed G1–G11 and reported that the flow worked overall. For GS-1024, the two successful VNPay sandbox payments totalled 1,800,000 VND. The customer confirmed receipt, closing the booking and the conversation. One usability issue remains open.
+
+**Date and time entry.** In Hiếu’s G5 screenshot, the date field showed 10/24/2026 while the schedule directly below showed 24/10/2026. Hiếu expected to type the day first. Typing 2 set the month to 02, and pressing 4 moved him to the next field. This made the date hard to enter and correct by hand. He liked that typing 15 in the hour field selected 3 PM, but first-time users may miss this shortcut.
+
+Checks run: Compared the walkthrough with local PostgreSQL records in read-only transactions and counted matching messages in Mailpit. Times are local to Vietnam on 29 December. The requested shoot date was 24 October 2026 in the demo scenario.
+
+| Step                          | Evidence from this run                                                                                                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1–G2 · Catalogue and sign-in | Hiếu reported completing the walkthrough. During setup (H29), the catalogue endpoints returned HTTP 200 and all seven demo accounts signed in through the Vite proxy.                                          |
+| G3–G6 · Request and agreement | Linh requested 09:00. The schedule check in H29 found a morning clash and a free afternoon. The conversation records Thảo’s reply, an accepted proposal and booking GS-1024 for the Premium package.           |
+| G7 · Deposit and reminder     | The local payment records show a cancelled sandbox deposit attempt at 22:24, then a successful 540,000 VND deposit at 22:25. The reminder was marked read and sent. Mailpit contained one message for GS-1024. |
+| G8 · Staff work               | Mai’s makeup job from 13:00 to 14:00 and Tuấn’s shoot in Room B from 14:00 to 16:00 were both marked `DONE`. The gallery contained three previews.                                                             |
+| G9–G10 · Balance and delivery | Two previews were selected. The 1,260,000 VND balance succeeded at 22:32. A delivery link was present, payment was `FULLY_PAID`, the booking was `COMPLETED` and the conversation was `DONE`.                  |
+| G10 · Schedule changes        | A separate booking, GS-1022, moved from 08:00–11:00 to 13:00–16:00 on 27 October. After cancellation it had no remaining entries in `busy_blocks`.                                                             |
+| G11 · Administration          | A second active admin account was created at 22:43. The last settings update was at 22:45. Monday hours were 08:00–18:00 and reminders were set to 24 hours in advance.                                        |
+
+Kept: Hiếu’s browser results and the supporting local records. The database and Mailpit were left intact.
+Changed: Hiếu clarified the issue after the first draft. The G5 screenshot and his typing example explain the mismatch. The G3, G5 and G10 forms use native date and time inputs. We recorded the behavior he saw in his browser.
+Rejected: Treating the input difficulty as evidence that the wrong date was saved. GS-1024 retained the intended date of 24 October 2026. This run predates the submission tag.
+By hand: Hiếu followed the G1–G11 steps, including the sandbox checkout, and reported the outcome. The assistant did not enter payment details or repeat the transactions.
+
+### 2026-12-29 — Prompt H31 — PA#5 I-4 — Merging dev into main
+
+Tool: Codex (GPT-6.3 Astra)
+Asked for: Document who merges `dev` into `main` and which checks apply. See Prompt H31 in `brief.md`.
+Commits: Local changes based on `b08bda0`.
+Checks run: GitHub lists PR #28 as merged from `dev` into `main` at `d6cd6e4`. Git names Sang as the author. Checked S-7 in `docs/pa5/PHAN-CONG.md`, S-2 in `953623a` and the `check` job in `.github/workflows/ci.yml`. Both section links matched their headings. `git diff b08bda0 -- docs/api server/test mock` was empty.
+Kept: Section 6.7 names Sang as responsible for the PA#5 merge and cites his record of the branch protection settings.
+Changed: The I-4 checklist included the merge into `main`, which section 6 had omitted. Added the pull request, approval and CI requirements.
+Rejected: None. No push or merge was attempted.
+By hand: Hiếu pointed out that section 6 still needed to cover the merge into `main`.
