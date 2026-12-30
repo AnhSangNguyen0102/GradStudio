@@ -387,3 +387,7 @@ Follow-up: Is the date and time input worth mentioning? I'm used to DD/MM/YYYY, 
 ## Prompt H31 — 2026-12-29 23:32
 
 Please finish the last item in section 6 of HARNESS.md. Explain who merges dev into main and what branch protection requires. Refer to S-2 in AI-LOG.md.
+
+## Prompt S43 — 2026-12-30 14:23
+
+Tôi vừa cập nhật các mục By hand trong ai-log, check lại, và làm S-7

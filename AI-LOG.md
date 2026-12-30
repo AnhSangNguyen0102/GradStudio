@@ -1746,3 +1746,14 @@ Kept: Section 6.7 names Sang as responsible for the PA#5 merge and cites his rec
 Changed: The I-4 checklist included the merge into `main`, which section 6 had omitted. Added the pull request, approval and CI requirements.
 Rejected: None. No push or merge was attempted.
 By hand: Hiếu pointed out that section 6 still needed to cover the merge into `main`.
+
+### 2026-12-30 — Prompt S43 — PA#5 S-7 — Self-assessment, By hand lines and gates on a fresh clone
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Check the By hand lines Sang had just written, then do S-7 of `docs/pa5/PHAN-CONG.md`; full text in brief.md Prompt S43.
+Commits: df0917c (By hand lines of S38–S42), b693c7f (README.md), f4dcc3d (PA#4 report moved to `docs/pa4/`), 13935a6 (SELF_ASSESSMENT_REPORT.md), 78e58b8 (`checks/gates-final.txt`), plus the commit that adds this entry; branch `docs/pa5-s7` from `dev` at 403b096
+Checks run: on a fresh clone of 13935a6 with a new PostgreSQL 17, following HARNESS.md section 3: `npm run format:check`, `npm run lint`, `npm test --prefix server` (111 of 111) and `npm run build --prefix client`: exit 0, no tracked file changed; every commit named in HARNESS.md and in the self-assessment is in the history; `diff` of the AI-LOG.md of the PA#4 zip with this one: no line removed or changed; the VNPay code and key of `marking.env` searched with `git log --all -S`: in no commit; `git diff 403b096 -- docs/api server client mock`: empty.
+Kept: the By hand lines of S40, and the parts of S38, S39, S41 and S42 that agree with the log.
+Changed: README.md said the Superadmin creates Admin accounts only; Hiếu's review of PR 43 found it, and `docs/api/10-admin.md` accepts admin and staff.
+Rejected: Parts of the new By hand lines that the entries themselves give to the assistant or contradict: finding the `docs/api/` wording and pushing the branch (S38), the browser test with 21/03/0004 and 28/10/2026 (S39), the check on a clean clone (S41), rewriting README.md and the check that no prompt text was lost (S42). New lines for H23, H24 and H27 were not used either: Hiếu had already filled them in `b08bda0`.
+By hand: (person to fill in)
