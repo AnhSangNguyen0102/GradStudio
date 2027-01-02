@@ -3,7 +3,7 @@
 - **Nộp bài:** Thứ Ba **05/01/2027, 22:00**, một bạn nộp. Nhóm tự đặt hạn: **xong lúc 18:00**.
 - **Demo và vấn đáp:** Thứ Năm **07/01/2027** trên Google Meet. Nhóm của thầy Lộc từ 9:00, nhóm của thầy Quý từ 13:30. Xem giờ và link trên Classroom, vào trước ít nhất 15 phút.
 
-**Sang chuẩn bị và nộp bài; Hiếu và Huy demo.** Ngày 07/01 Sang có lịch học ở trường, chỉ tham gia phần vấn đáp và mạng có thể yếu. Buổi demo phải chạy trọn vẹn mà không cần Sang.
+**Sang chuẩn bị và nộp bài; Hiếu và Huy demo.**
 
 ## 1. Tóm tắt PA#6
 
@@ -45,7 +45,7 @@
 
 Làm theo thứ tự này. Chỉ S-8 được bỏ nếu thiếu thời gian.
 
-- **S-1.** Xem Classroom: giám khảo, giờ, link Meet, mẫu tự chấm chính thức. **Email thầy ngay** về việc trùng lịch học, xem mục 9.
+- **S-1.** Xem Classroom: giám khảo, giờ, link Meet, mẫu tự chấm chính thức. **Email thầy ngay** về việc trùng lịch học.
 - **S-2.** Đi hết F1–F11 trên máy mình theo mục 4, gồm một lần cọc và một lần trả 70% trên VNPay sandbox. Ghi lại điểm tự chấm từng dòng.
 - **S-3.** Viết `docs/pa6/KICH-BAN-DEMO.md`: từng bước bấm gì, ở cửa sổ nào, nói gì; kèm **lời trình bày W1–W3 cho Huy**. Xong trong **03/01**.
 - **S-4.** Quay video luồng chính, tối đa 4 phút.
@@ -73,7 +73,7 @@ Làm theo thứ tự này. Chỉ S-8 được bỏ nếu thiếu thời gian.
 
 ### Cả ba
 
-- **Ôn vấn đáp** theo mục 6. Không ai được trả lời thay người khác.
+- **Ôn vấn đáp** theo mục 6.
 - **Chốt tỉ lệ đóng góp** trước tối 04/01. Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Rubric không nói rõ tỉ lệ tính riêng PA#6 hay cả dự án; giám khảo đối chiếu với lịch sử commit, log và câu trả lời. Số commit hiện tại, không kể merge: Sang 195, Hiếu 74, Huy 62. Số commit không nói hết khối lượng.
 
 ## 4. Kiểm tra từng tính năng (60 điểm)
@@ -129,12 +129,6 @@ Làm theo thứ tự này. Chỉ S-8 được bỏ nếu thiếu thời gian.
 
 ## 6. Ôn vấn đáp
 
-Mỗi bạn bị hỏi về commit của mình, code của bạn khác và code do AI viết. Trả lời đủ ba ý: **code làm gì, vì sao cần, kiểm tra bằng gì**. Không biết thì nói "em chưa biết" rồi mở code tìm; vậy vẫn có điểm, đoán bừa thì không.
-
-1. Tự xem commit của mình: `git log --author="<tên hoặc email>" --no-merges`.
-2. Đọc chéo: **Sang** đọc thanh toán, ảnh (Hiếu) và đăng nhập (Huy); **Hiếu** đọc trùng lịch, booking (Sang) và đăng nhập (Huy); **Huy** đọc trùng lịch, booking (Sang) và thanh toán (Hiếu).
-3. Trả lời được các câu sau mà không mở AI:
-
 | Câu hỏi                                        | Code                                                                 | Test                                                             |
 | ---------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Cọc 30% tính ở đâu?                            | `server/src/data/bookings.repo.js:160`                               | R3 trong `05-bookings-changes.test.js`                           |
@@ -160,41 +154,7 @@ Cả hai buổi tập, **Hiếu và Huy tự chạy, Sang chỉ xem và góp ý*
 
 Từ trưa 04/01 chỉ sửa lỗi làm hỏng luồng chính. Sửa code sau khi quay video thì xem video còn đúng không; sửa sau khi nộp làm đổi điểm tự chấm thì báo giám khảo ở đầu buổi.
 
-## 8. Checklist ngày demo
-
-**Hiếu và Huy**
-
-- [ ] `git status` sạch, `git log -1` đúng commit đã push, CI của commit đó xanh
-- [ ] Database đã seed; server, client và Mailpit đang chạy; `APP_NOW=2026-10-23T14:00`
-- [ ] 4 profile Chrome đã đăng nhập: Linh, Thảo, Tuấn, Superadmin
-- [ ] Ảnh preview và thông tin thẻ test VNPay để sẵn; đóng mọi file có khoá, vì phải chia sẻ **toàn màn hình**
-- [ ] Huy mở sẵn slide và các tab bằng chứng; máy dự phòng chạy cùng commit (chỉ có 3 phút để chuyển máy)
-
-**Sang, ở trường**
-
-- [ ] Mang laptop, sạc, tai nghe có micro; repo đã ở đúng commit demo và mở sẵn trong editor, không cần mạng để xem code
-- [ ] Có 4G phát từ điện thoại làm mạng chính hoặc dự phòng; chọn trước chỗ yên tĩnh, sóng tốt
-- [ ] Đóng mọi thứ dùng mạng khác; chỉ xem video của người khác khi cần
-- [ ] Rớt mạng: vào lại ngay, nhắn Hiếu hoặc Huy báo giám khảo
-
-**Cả ba**
-
-- [ ] Vào Meet sớm ít nhất 15 phút, có thẻ sinh viên, camera, micro; đã tắt trợ lý AI
-
-## 9. Sang vắng phần demo
-
-Rubric yêu cầu **mọi thành viên** dùng máy riêng, bật camera và micro, đưa thẻ sinh viên đầu buổi và chia sẻ toàn màn hình khi được hỏi. Vắng không có lý do được chấp nhận là mức E, tức 0 điểm. Rubric nêu ví dụ lý do là bệnh có giấy và trùng lịch thi; **trùng lịch học không có trong ví dụ**, nên phải hỏi thầy trước.
-
-Email cần nói:
-
-1. Ngày 07/01 Sang có lịch học ở trường, từ mấy giờ đến mấy giờ.
-2. Xin một trong các cách: xếp nhóm vào giờ Sang rảnh; cho Sang chỉ vào phần vấn đáp; hoặc cho Sang vấn đáp bù.
-3. Mạng ở trường có thể yếu: nếu không bật được camera khi chia sẻ màn hình thì làm thế nào.
-
-Chưa có trả lời thì coi như Sang **phải có mặt từ đầu buổi**.
-
-## 10. Cần nhóm chốt
+## 8. Cần nhóm chốt
 
 1. Hiếu chạy demo, Huy trình bày và làm máy dự phòng: hai bạn có đồng ý không?
 2. Tỉ lệ đóng góp của từng người.
-3. W1 dùng lỗi ngày chụp (S39) hay lỗi trang VNPay (H21)? S39 có bằng chứng CI, nhưng là việc của Sang nên Huy phải nắm kỹ. H21 là việc của Hiếu; nếu chọn thì Hiếu trình bày.
