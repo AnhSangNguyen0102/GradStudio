@@ -1770,3 +1770,14 @@ Kept: the split follows the parts each member built in PA#3–PA#5; the names, t
 Changed: none.
 Rejected: Proposing shares of the work for the self-assessment: the three members decide them.
 By hand: (person to fill in)
+
+### 2027-01-02 — Prompt S44 Follow-up — none — PA#6 plan led by Sang
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Change the task split so that Sang prepares PA#6 alone; full text in brief.md Prompt S44.
+Commits: 0643ccc (`docs/pa6/PHAN-CONG.md`), plus the commit that adds this entry; same branch, from c5b9516
+Checks run: `npx prettier --check` on the three changed files; `git diff c5b9516 -- docs/api server/test mock`: empty. Not run: server tests, lint, client build, the app.
+Kept: the summary, the evidence tables, the oral questions and the demo checklist of the first version.
+Changed: the three-way split of f184b0c: Sang wants to prepare PA#6 alone. Hiếu and Huy keep the PR reviews, their own part of the self-assessment, the oral, the rehearsal and the backup computer.
+Rejected: none.
+By hand: (person to fill in)

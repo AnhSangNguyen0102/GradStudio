@@ -398,3 +398,5 @@ Follow-up: Không, giữ như vậy
 
 @"C:\Users\Admin\Downloads\PA6-rubric-final-demo-and-oral.pdf" @"C:\Users\Admin\Downloads\PA6-SELF_ASSESSMENT_REPORT-template-cq2024-31.md"
 Đây là nội dung PA6, hãy tóm gọn các việc cần làm cho PA6 cho nhóm của tôi, cũng như tạo file phân công các công việc cần thiết
+
+Follow-up: Sửa kế hoạch
