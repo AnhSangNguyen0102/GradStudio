@@ -3,7 +3,7 @@
 - **Nộp bài:** Thứ Ba **05/01/2027, 22:00**, một bạn nộp. Nhóm tự đặt hạn: **xong lúc 18:00**.
 - **Demo và vấn đáp:** Thứ Năm **07/01/2027** trên Google Meet. Nhóm của thầy Lộc từ 9:00, nhóm của thầy Quý từ 13:30. Xem giờ và link trên Classroom, vào trước ít nhất 15 phút.
 
-**Sang phụ trách toàn bộ phần chuẩn bị.** Hiếu và Huy giữ các việc không ai làm thay được, xem mục 3.
+**Sang chuẩn bị và nộp bài; Hiếu và Huy demo.** Ngày 07/01 Sang có lịch học ở trường, chỉ tham gia phần vấn đáp và mạng có thể yếu. Buổi demo phải chạy trọn vẹn mà không cần Sang.
 
 ## 1. Tóm tắt PA#6
 
@@ -41,31 +41,40 @@
 
 ## 3. Phân công
 
-### Sang – Toàn bộ phần chuẩn bị
+### Sang – Chuẩn bị và nộp bài (xong trước ngày demo)
 
 Làm theo thứ tự này. Chỉ S-8 được bỏ nếu thiếu thời gian.
 
-- **S-1.** Xem Classroom: giám khảo, giờ, link Meet, và mẫu tự chấm chính thức.
-- **S-2.** Chuẩn bị máy demo: PostgreSQL, Mailpit, khoá VNPay, 4 profile Chrome. Dùng `npx vite preview` ở cổng 4173, khớp với `VNP_RETURN_URL` mặc định.
-- **S-3.** Đi hết F1–F11 theo mục 4, gồm một lần cọc và một lần trả 70% trên VNPay sandbox. Ghi lại điểm tự chấm từng dòng.
-- **S-4.** Viết kịch bản demo 6 phút vào `docs/pa6/KICH-BAN-DEMO.md`, rồi quay video tối đa 4 phút.
+- **S-1.** Xem Classroom: giám khảo, giờ, link Meet, mẫu tự chấm chính thức. **Email thầy ngay** về việc trùng lịch học, xem mục 9.
+- **S-2.** Đi hết F1–F11 trên máy mình theo mục 4, gồm một lần cọc và một lần trả 70% trên VNPay sandbox. Ghi lại điểm tự chấm từng dòng.
+- **S-3.** Viết `docs/pa6/KICH-BAN-DEMO.md`: từng bước bấm gì, ở cửa sổ nào, nói gì; kèm **lời trình bày W1–W3 cho Huy**. Xong trong **03/01**.
+- **S-4.** Quay video luồng chính, tối đa 4 phút.
 - **S-5.** Làm slide. Sơ đồ gồm: React → API Express → PostgreSQL, JWT và 4 vai trò, VNPay sandbox, SMTP. Slide 3 phải khớp mục 4 của bản tự chấm. Trước đó đọc bài hỏi product owner trên Facebook: có quyết định nào đổi phạm vi thì ghi vào `docs/DECISIONS.md` kèm link.
-- **S-6.** Điền bản tự chấm, mở sẵn bằng chứng W1–W4 theo mục 5, xuất PDF, xem bảng có bị vỡ không.
+- **S-6.** Điền bản tự chấm, xuất PDF, xem bảng có bị vỡ không.
 - **S-7.** Merge `dev` → `main`, chờ CI xanh, gửi hash của commit demo cho Hiếu và Huy, nộp bài. Đổi "current milestone" trong `docs/rules/workflow.md` sang `## PA#6`, commit riêng.
 - **S-8.** _Nếu còn thời gian:_ bước CI làm đỏ PR sửa hoặc xoá test đã có, trừ khi PR ghi rõ lý do; thêm test mới vẫn được. Chưa xong vào **tối 03/01** thì bỏ.
 
-### Hiếu và Huy – Không ai làm thay được
+### Hiếu – Chạy demo
+
+- **I-1.** Dùng **máy Hiếu làm máy demo**: Hiếu đã đi hết G1–G11 với VNPay thật (Prompt H30). Chuẩn bị PostgreSQL, Mailpit, 4 profile Chrome; chạy `npx vite preview` ở cổng 4173, khớp với `VNP_RETURN_URL` mặc định.
+- **I-2.** Mở đầu bằng `git log -1`, `git status`; chạy luồng chính và các tính năng khác trong 6 phút. Giám khảo hỏi thêm tính năng nào thì mở tính năng đó.
+- **I-3.** Trình bày W4, vì Hiếu là người đăng ký VNPay sandbox và giữ khoá.
+
+### Huy – Slide, quy trình, máy dự phòng
+
+- **H-1.** Trình bày slide (1 phút) và W1–W3 (khoảng 3 phút), mở bằng chứng trên máy mình.
+- **H-2.** Chạy sẵn app ở cùng commit trên **máy dự phòng**, có khoá VNPay (gửi riêng, không qua git).
+- **H-3.** Báo giám khảo ở đầu buổi: Sang đang ở trường, và các dòng tự chấm đã đổi sau khi nộp, nếu có.
+
+### Hiếu và Huy – Trước ngày demo
 
 - **Duyệt PR** của Sang trong ngày: `main` và `dev` cần một người khác duyệt. Mỗi PR chỉ cần một bạn.
 - **Viết phần mình đã làm** kèm commit cụ thể, gửi Sang trước **trưa 04/01**; đọc bản tự chấm và xác nhận đồng ý trước **trưa 05/01**.
-- **Ôn vấn đáp** theo mục 6.
-- **Tham gia buổi tập tối 06/01** và buổi demo 07/01: máy riêng, camera, micro, thẻ sinh viên, repo ở đúng commit demo. Vắng không có lý do được chấp nhận là 0 điểm.
-- **Huy:** chạy sẵn app ở cùng commit để làm máy dự phòng.
-- **Hiếu:** kể lại cho Sang việc tự đăng ký VNPay sandbox và giữ khoá (W4.2).
 
-### Cả ba – Chốt tỉ lệ đóng góp trước tối 04/01
+### Cả ba
 
-Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Rubric không nói rõ tỉ lệ tính riêng PA#6 hay cả dự án; giám khảo đối chiếu với lịch sử commit, log và câu trả lời. Số commit hiện tại, không kể merge: Sang 195, Hiếu 74, Huy 62. Số commit không nói hết khối lượng.
+- **Ôn vấn đáp** theo mục 6. Không ai được trả lời thay người khác.
+- **Chốt tỉ lệ đóng góp** trước tối 04/01. Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Rubric không nói rõ tỉ lệ tính riêng PA#6 hay cả dự án; giám khảo đối chiếu với lịch sử commit, log và câu trả lời. Số commit hiện tại, không kể merge: Sang 195, Hiếu 74, Huy 62. Số commit không nói hết khối lượng.
 
 ## 4. Kiểm tra từng tính năng (60 điểm)
 
@@ -91,18 +100,18 @@ Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Rubr
 
 ## 5. Bằng chứng quy trình dùng AI (40 điểm)
 
-Mở sẵn các tab này. Các commit và run dưới đây đã được đối chiếu với repo.
+**Huy trình bày W1–W3, Hiếu trình bày W4.** Mở sẵn các tab này. Các commit và run dưới đây đã được đối chiếu với repo.
 
 **W1 – Một thay đổi thật (16 điểm).** Đề xuất: **lỗi ngày chụp trong quá khứ (S-5 của PA#5, Prompt S39)**, vì có đủ hợp đồng, test đỏ, bản sửa và CI đỏ rồi xanh.
 
-| Dòng     | Điểm | Mở cái gì                                                                                                                                                                                                                  |
-| -------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| W1.1     | 4    | S-5 trong `docs/pa5/PHAN-CONG.md` (mục tiêu, thứ tự, khi nào xong), NEVER về test trong `CLAUDE.md`. **Điểm yếu:** prompt chỉ là "Làm S-5", và S-5 chỉ nêu `schedule-input.js`, không có danh sách file được sửa           |
-| W1.2     | 2    | `36d9c11` (test đỏ), rồi `git diff 36d9c11 6bd08df`                                                                                                                                                                        |
-| W1.3     | 4    | CI đỏ [run 82](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/52085506790) → xanh [run 83](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/52085885617)                                         |
-| W1.4     | 4    | `0a63b60`: cố định `APP_NOW` cho test để bộ test không phụ thuộc ngày thật. Rejected: không mở rộng luật sang đề xuất và booking của Admin. **Điểm yếu:** theo log, cả hai do trợ lý nêu, Sang duyệt lại; nói đúng như vậy |
-| W1.5     | 2    | Mục S39 trong `AI-LOG.md`                                                                                                                                                                                                  |
-| Dự phòng |      | Lỗi trang VNPay đứng mãi (H21): `e57ac19` → `08ac007`. Prompt rõ ràng hơn, nhưng không có CI và dòng Rejected để trống                                                                                                     |
+| Dòng     | Điểm | Mở cái gì                                                                                                                                                                                                                      |
+| -------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| W1.1     | 4    | S-5 trong `docs/pa5/PHAN-CONG.md` (mục tiêu, thứ tự, khi nào xong), NEVER về test trong `CLAUDE.md`. **Điểm yếu:** prompt chỉ là "Làm S-5", và S-5 chỉ nêu `schedule-input.js`, không có danh sách file được sửa               |
+| W1.2     | 2    | `36d9c11` (test đỏ), rồi `git diff 36d9c11 6bd08df`                                                                                                                                                                            |
+| W1.3     | 4    | CI đỏ [run 82](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/52085506790) → xanh [run 83](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/52085885617)                                             |
+| W1.4     | 4    | `0a63b60`: cố định `APP_NOW` cho test để bộ test không phụ thuộc ngày thật. Rejected: không mở rộng luật sang đề xuất và booking của Admin. **Điểm yếu:** theo log, cả hai do trợ lý nêu, Sang duyệt lại; Huy nói đúng như vậy |
+| W1.5     | 2    | Mục S39 trong `AI-LOG.md`                                                                                                                                                                                                      |
+| Dự phòng |      | Lỗi trang VNPay đứng mãi (H21): `e57ac19` → `08ac007`. Prompt rõ ràng hơn, nhưng không có CI và dòng Rejected để trống                                                                                                         |
 
 **W2–W4 (24 điểm):**
 
@@ -116,7 +125,7 @@ Mở sẵn các tab này. Các commit và run dưới đây đã được đối
 | W3.3 | 2    | "Never call an endpoint that is not in `docs/api/`" (có từ `0dc672f`) → mục S10 của `AI-LOG.md`, dòng Rejected: không làm chức năng sửa tài khoản Admin vì hợp đồng không có                                                                                                                        |
 | W4.1 | 2    | Mục S33 trong `AI-LOG.md`, Changed (1) → `530e97f`                                                                                                                                                                                                                                                  |
 | W4.2 | 2    | `HARNESS.md` mục 6.4 và 6.5: Hiếu tự đăng ký VNPay sandbox, tự giữ khoá, tự thanh toán                                                                                                                                                                                                              |
-| W4.3 | 2    | Mục `Tool: none` S-2 (`953623a`): Sang tự bật branch protection. Nói rõ vì sao tự làm                                                                                                                                                                                                               |
+| W4.3 | 2    | Mục `Tool: none` S-2 (`953623a`): Sang tự bật branch protection. Sang ghi lý do vào kịch bản cho Hiếu                                                                                                                                                                                               |
 
 ## 6. Ôn vấn đáp
 
@@ -138,28 +147,54 @@ Mỗi bạn bị hỏi về commit của mình, code của bạn khác và code 
 
 ## 7. Lịch
 
-| Ngày     | Sang                                                | Hiếu và Huy                                            |
-| -------- | --------------------------------------------------- | ------------------------------------------------------ |
-| T7 02/01 | S-1, S-2                                            | Bắt đầu đọc code theo mục 6                            |
-| CN 03/01 | S-3, S-4 kịch bản, S-5 nháp; S-8 nếu kịp            | Duyệt PR; viết phần mình đã làm                        |
-| T2 04/01 | S-4 video, S-5 xong, S-6 nháp; merge `dev` → `main` | Gửi phần mình trước trưa; duyệt PR; cả nhóm chốt tỉ lệ |
-| T3 05/01 | S-6 xong, S-7, **nộp trước 18:00**                  | Đọc và đồng ý bản tự chấm trước trưa                   |
-| T4 06/01 | **Tập cả nhóm buổi tối, chạy từ máy tắt**, hỏi chéo | Tập cùng; Huy chạy thử máy dự phòng                    |
-| T5 07/01 | Seed, mở sẵn app, 4 cửa sổ và các tab bằng chứng    | Vào Meet sớm 15 phút; Huy mở sẵn app trên máy dự phòng |
+| Ngày     | Sang                                          | Hiếu                            | Huy                                      |
+| -------- | --------------------------------------------- | ------------------------------- | ---------------------------------------- |
+| T7 02/01 | S-1 và **email thầy**; S-2                    | I-1                             | Bắt đầu đọc code theo mục 6              |
+| CN 03/01 | S-3 xong; S-5 nháp; S-8 nếu kịp               | I-1 xong; viết phần mình đã làm | H-2; viết phần mình đã làm               |
+| T2 04/01 | S-4, S-5 xong, S-6 nháp; merge `dev` → `main` | **Tập lần 1 buổi tối**          | **Tập lần 1 buổi tối**                   |
+| T3 05/01 | S-6 xong, S-7, **nộp trước 18:00**            | Đồng ý bản tự chấm trước trưa   | Đồng ý bản tự chấm trước trưa            |
+| T4 06/01 | Thử Meet ở trường; tối hỏi chéo vấn đáp       | **Tập lần 2, chạy từ máy tắt**  | **Tập lần 2**, thử đổi sang máy dự phòng |
+| T5 07/01 | Vấn đáp từ trường                             | Demo                            | Slide, W1–W3, máy dự phòng               |
+
+Cả hai buổi tập, **Hiếu và Huy tự chạy, Sang chỉ xem và góp ý**. Nếu phải nhờ Sang thì chỗ đó chưa sẵn sàng.
 
 Từ trưa 04/01 chỉ sửa lỗi làm hỏng luồng chính. Sửa code sau khi quay video thì xem video còn đúng không; sửa sau khi nộp làm đổi điểm tự chấm thì báo giám khảo ở đầu buổi.
 
 ## 8. Checklist ngày demo
 
+**Hiếu và Huy**
+
 - [ ] `git status` sạch, `git log -1` đúng commit đã push, CI của commit đó xanh
 - [ ] Database đã seed; server, client và Mailpit đang chạy; `APP_NOW=2026-10-23T14:00`
 - [ ] 4 profile Chrome đã đăng nhập: Linh, Thảo, Tuấn, Superadmin
 - [ ] Ảnh preview và thông tin thẻ test VNPay để sẵn; đóng mọi file có khoá, vì phải chia sẻ **toàn màn hình**
-- [ ] Cả ba đã tắt trợ lý AI, cầm thẻ sinh viên, bật camera và micro
-- [ ] Máy dự phòng chạy cùng commit (chỉ có 3 phút để chuyển máy)
+- [ ] Huy mở sẵn slide và các tab bằng chứng; máy dự phòng chạy cùng commit (chỉ có 3 phút để chuyển máy)
 
-## 9. Cần nhóm chốt
+**Sang, ở trường**
 
-1. Huy làm máy dự phòng: được không? Máy Huy cần khoá VNPay; gửi riêng, không qua git.
+- [ ] Mang laptop, sạc, tai nghe có micro; repo đã ở đúng commit demo và mở sẵn trong editor, không cần mạng để xem code
+- [ ] Có 4G phát từ điện thoại làm mạng chính hoặc dự phòng; chọn trước chỗ yên tĩnh, sóng tốt
+- [ ] Đóng mọi thứ dùng mạng khác; chỉ xem video của người khác khi cần
+- [ ] Rớt mạng: vào lại ngay, nhắn Hiếu hoặc Huy báo giám khảo
+
+**Cả ba**
+
+- [ ] Vào Meet sớm ít nhất 15 phút, có thẻ sinh viên, camera, micro; đã tắt trợ lý AI
+
+## 9. Sang vắng phần demo
+
+Rubric yêu cầu **mọi thành viên** dùng máy riêng, bật camera và micro, đưa thẻ sinh viên đầu buổi và chia sẻ toàn màn hình khi được hỏi. Vắng không có lý do được chấp nhận là mức E, tức 0 điểm. Rubric nêu ví dụ lý do là bệnh có giấy và trùng lịch thi; **trùng lịch học không có trong ví dụ**, nên phải hỏi thầy trước.
+
+Email cần nói:
+
+1. Ngày 07/01 Sang có lịch học ở trường, từ mấy giờ đến mấy giờ.
+2. Xin một trong các cách: xếp nhóm vào giờ Sang rảnh; cho Sang chỉ vào phần vấn đáp; hoặc cho Sang vấn đáp bù.
+3. Mạng ở trường có thể yếu: nếu không bật được camera khi chia sẻ màn hình thì làm thế nào.
+
+Chưa có trả lời thì coi như Sang **phải có mặt từ đầu buổi**.
+
+## 10. Cần nhóm chốt
+
+1. Hiếu chạy demo, Huy trình bày và làm máy dự phòng: hai bạn có đồng ý không?
 2. Tỉ lệ đóng góp của từng người.
-3. W1 dùng lỗi ngày chụp (S39) hay lỗi trang VNPay (H21)? Nếu chọn H21 thì Hiếu nên trình bày.
+3. W1 dùng lỗi ngày chụp (S39) hay lỗi trang VNPay (H21)? S39 có bằng chứng CI, nhưng là việc của Sang nên Huy phải nắm kỹ. H21 là việc của Hiếu; nếu chọn thì Hiếu trình bày.
