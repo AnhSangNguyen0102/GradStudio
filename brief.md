@@ -393,3 +393,10 @@ Please finish the last item in section 6 of HARNESS.md. Explain who merges dev i
 Tôi vừa cập nhật các mục By hand trong ai-log, check lại, và làm S-7
 
 Follow-up: Không, giữ như vậy
+
+## Prompt S44 — 2027-01-02 16:17
+
+@"C:\Users\Admin\Downloads\PA6-rubric-final-demo-and-oral.pdf" @"C:\Users\Admin\Downloads\PA6-SELF_ASSESSMENT_REPORT-template-cq2024-31.md"
+Đây là nội dung PA6, hãy tóm gọn các việc cần làm cho PA6 cho nhóm của tôi, cũng như tạo file phân công các công việc cần thiết
+
+Follow-up: Sửa kế hoạch

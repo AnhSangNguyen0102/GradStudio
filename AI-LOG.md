@@ -1757,3 +1757,27 @@ Kept: the By hand lines of S40, and the parts of S38, S39, S41 and S42 that agre
 Changed: README.md said the Superadmin creates Admin accounts only; Hiếu's review of PR 43 found it, and `docs/api/10-admin.md` accepts admin and staff.
 Rejected: Parts of the new By hand lines that the entries themselves give to the assistant or contradict: finding the `docs/api/` wording and pushing the branch (S38), the browser test with 21/03/0004 and 28/10/2026 (S39), the check on a clean clone (S41), rewriting README.md and the check that no prompt text was lost (S42). New lines for H23, H24 and H27 were not used either: Hiếu had already filled them in `b08bda0`.
 By hand: Sang wrote the first version of the By hand lines for S38–S42 and, shown the parts listed under Rejected, confirmed leaving them out.
+
+## PA#6
+
+### 2027-01-02 — Prompt S44 — none — PA#6 summary and task split
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Summarise the work of PA#6 and write the task split for the team; full text in brief.md Prompt S44.
+Commits: f184b0c (`docs/pa6/PHAN-CONG.md`), plus the commit that adds this entry; branch `docs/pa6-phan-cong` from `dev` at 1f31896
+Checks run: PA#6 rubric read (10 pages); public GitHub API: runs 62, 73, 74 and 82 failed, runs 63, 75, 76, 83, 84 and 117 passed, on the commits named in the plan; code lines and test names of section 6 looked up in the files; `npx prettier --check` on the three changed files; `git diff 1f31896 -- docs/api server/test mock`: empty. Not run: server tests, lint, client build, the app.
+Kept: the split follows the parts each member built in PA#3–PA#5; the names, the demo computer and the change for W1 are proposals for the team.
+Changed: none.
+Rejected: Proposing shares of the work for the self-assessment: the three members decide them.
+By hand: (person to fill in)
+
+### 2027-01-02 — Prompt S44 Follow-up — none — PA#6 plan led by Sang
+
+Tool: Claude Code (Claude Opus 5.6), desktop app
+Asked for: Change the task split so that Sang prepares PA#6 alone; full text in brief.md Prompt S44.
+Commits: 0643ccc (`docs/pa6/PHAN-CONG.md`), plus the commit that adds this entry; same branch, from c5b9516
+Checks run: `npx prettier --check` on the three changed files; `git diff c5b9516 -- docs/api server/test mock`: empty. Not run: server tests, lint, client build, the app.
+Kept: the summary, the evidence tables, the oral questions and the demo checklist of the first version.
+Changed: the three-way split of f184b0c: Sang wants to prepare PA#6 alone. Hiếu and Huy keep the PR reviews, their own part of the self-assessment, the oral, the rehearsal and the backup computer.
+Rejected: none.
+By hand: (person to fill in)
