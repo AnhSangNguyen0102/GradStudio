@@ -3,7 +3,7 @@
 - **Nộp bài:** Thứ Ba **05/01/2027, 22:00**, một bạn nộp. Nhóm tự đặt hạn: **xong lúc 18:00**.
 - **Demo và vấn đáp:** Thứ Năm **07/01/2027** trên Google Meet. Nhóm của thầy Lộc từ 9:00, nhóm của thầy Quý từ 13:30. Xem giờ và link trên Classroom, vào trước ít nhất 15 phút.
 
-Tên bạn phụ trách trong file này là **đề xuất**, nhóm đổi thoải mái trước tối 02/01.
+**Sang phụ trách toàn bộ phần chuẩn bị.** Hiếu và Huy giữ các việc không ai làm thay được, xem mục 3.
 
 ## 1. Tóm tắt PA#6
 
@@ -34,59 +34,56 @@ Tên bạn phụ trách trong file này là **đề xuất**, nhóm đổi tho�
 
 1. **Chưa có file nào trong 3 file phải nộp.** `SELF_ASSESSMENT_REPORT.md` ở thư mục gốc là của PA#5.
 2. **Các cửa sổ cùng một profile Chrome dùng chung phiên đăng nhập**, vì token nằm trong `localStorage` (`client/src/context/AuthContext.jsx`). Muốn mỗi vai trò một cửa sổ thì phải tạo **4 profile Chrome**: Linh, Thảo, Tuấn, Superadmin.
-3. **Chống sửa test (W2.3):** hiện có quy tắc và lệnh `git diff` ghi trong log, nhưng CI chưa kiểm tra. Nên thêm một bước CI (H-1).
+3. **Chống sửa test (W2.3):** hiện có quy tắc và lệnh `git diff` ghi trong log, nhưng CI chưa kiểm tra. Thêm một bước CI nếu còn thời gian (S-8).
 4. **Ô ngày hiện tháng trước ngày** (Prompt H30). Không mất điểm theo rubric, nhưng dễ gõ sai lúc demo. Thử đặt ngôn ngữ Chrome là Tiếng Việt; không sửa code sát giờ.
 5. `docs/DECISIONS.md` chưa có câu trả lời nào của product owner. Nếu đúng là không dùng, slide 1 ghi rõ như vậy.
 6. Mẫu tự chấm đang có ghi ở đầu file là **"ĐỀ XUẤT, chưa phát"**. So với bản trên Classroom trước khi điền.
 
 ## 3. Phân công
 
-### Hiếu – Demo và video
+### Sang – Toàn bộ phần chuẩn bị
 
-- **I-1.** Chuẩn bị máy demo (Hiếu đã chạy VNPay thật trên máy mình): PostgreSQL, Mailpit, khoá VNPay, 4 profile Chrome. Dùng `npx vite preview` ở cổng 4173, khớp với `VNP_RETURN_URL` mặc định.
-- **I-2.** Viết kịch bản demo 6 phút vào `docs/pa6/KICH-BAN-DEMO.md`, dựa trên mục 4.
-- **I-3.** Quay video luồng chính, tối đa 4 phút, trên đúng bản sẽ demo.
-- **I-4.** Kiểm tra F7, F8, F9 và chuẩn bị bằng chứng W4.
+Làm theo thứ tự này. Chỉ S-8 được bỏ nếu thiếu thời gian.
 
-### Huy – Slide, CI, máy dự phòng
+- **S-1.** Xem Classroom: giám khảo, giờ, link Meet, và mẫu tự chấm chính thức.
+- **S-2.** Chuẩn bị máy demo: PostgreSQL, Mailpit, khoá VNPay, 4 profile Chrome. Dùng `npx vite preview` ở cổng 4173, khớp với `VNP_RETURN_URL` mặc định.
+- **S-3.** Đi hết F1–F11 theo mục 4, gồm một lần cọc và một lần trả 70% trên VNPay sandbox. Ghi lại điểm tự chấm từng dòng.
+- **S-4.** Viết kịch bản demo 6 phút vào `docs/pa6/KICH-BAN-DEMO.md`, rồi quay video tối đa 4 phút.
+- **S-5.** Làm slide. Sơ đồ gồm: React → API Express → PostgreSQL, JWT và 4 vai trò, VNPay sandbox, SMTP. Slide 3 phải khớp mục 4 của bản tự chấm. Trước đó đọc bài hỏi product owner trên Facebook: có quyết định nào đổi phạm vi thì ghi vào `docs/DECISIONS.md` kèm link.
+- **S-6.** Điền bản tự chấm, mở sẵn bằng chứng W1–W4 theo mục 5, xuất PDF, xem bảng có bị vỡ không.
+- **S-7.** Merge `dev` → `main`, chờ CI xanh, gửi hash của commit demo cho Hiếu và Huy, nộp bài. Đổi "current milestone" trong `docs/rules/workflow.md` sang `## PA#6`, commit riêng.
+- **S-8.** _Nếu còn thời gian:_ bước CI làm đỏ PR sửa hoặc xoá test đã có, trừ khi PR ghi rõ lý do; thêm test mới vẫn được. Chưa xong vào **tối 03/01** thì bỏ.
 
-- **H-1.** Thêm bước CI: PR sửa hoặc xoá test đã có thì CI đỏ, trừ khi PR ghi rõ lý do; thêm test mới vẫn được. Làm qua PR, xong trước **tối 03/01**. Không kịp thì bỏ, dùng bằng chứng đang có.
-- **H-2.** Làm slide. Sơ đồ gồm: React → API Express → PostgreSQL, JWT và 4 vai trò, VNPay sandbox, SMTP. Slide 3 phải khớp mục 4 của bản tự chấm.
-- **H-3.** Đọc bài hỏi product owner trên Facebook: có quyết định nào đổi phạm vi không? Có thì ghi vào `docs/DECISIONS.md` kèm link.
-- **H-4.** Dựng máy dự phòng từ bản clone sạch, chạy cùng commit với máy demo.
-- **H-5.** Kiểm tra F1, F2, F11 và chuẩn bị bằng chứng W2.
+### Hiếu và Huy – Không ai làm thay được
 
-### Sang – Tự chấm, quy trình, nộp bài
+- **Duyệt PR** của Sang trong ngày: `main` và `dev` cần một người khác duyệt. Mỗi PR chỉ cần một bạn.
+- **Viết phần mình đã làm** kèm commit cụ thể, gửi Sang trước **trưa 04/01**; đọc bản tự chấm và xác nhận đồng ý trước **trưa 05/01**.
+- **Ôn vấn đáp** theo mục 6.
+- **Tham gia buổi tập tối 06/01** và buổi demo 07/01: máy riêng, camera, micro, thẻ sinh viên, repo ở đúng commit demo. Vắng không có lý do được chấp nhận là 0 điểm.
+- **Huy:** chạy sẵn app ở cùng commit để làm máy dự phòng.
+- **Hiếu:** kể lại cho Sang việc tự đăng ký VNPay sandbox và giữ khoá (W4.2).
 
-- **S-1.** Điền bản tự chấm theo mẫu, gom điểm F và W từ cả nhóm, xuất PDF, xem lại bảng có bị vỡ không.
-- **S-2.** Chuẩn bị bằng chứng W1 và W3; dẫn phần trình bày quy trình 4 phút.
-- **S-3.** Kiểm tra F3, F4, F5, F6, F10.
-- **S-4.** Đổi "current milestone" trong `docs/rules/workflow.md` sang `## PA#6`, commit riêng.
-- **S-5.** Merge `dev` → `main`, chờ CI xanh, nhắn hash của commit demo cho cả nhóm, nộp bài.
+### Cả ba – Chốt tỉ lệ đóng góp trước tối 04/01
 
-### Cả ba
-
-- **Chốt tỉ lệ đóng góp** trước tối 04/01. Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Giám khảo đối chiếu với lịch sử commit; hiện tại, không kể merge: Sang 195, Hiếu 74, Huy 62. Số commit không nói hết khối lượng, nên mỗi bạn tự viết phần mình đã làm kèm commit cụ thể.
-- Đọc code theo mục 6 và tập hỏi chéo.
-- Chuẩn bị thẻ sinh viên, camera, micro; repo trên máy mình ở đúng commit demo.
+Lệch không quá 5 điểm so với 33,3% được tính là chia đều. Rubric không nói rõ tỉ lệ tính riêng PA#6 hay cả dự án; giám khảo đối chiếu với lịch sử commit, log và câu trả lời. Số commit hiện tại, không kể merge: Sang 195, Hiếu 74, Huy 62. Số commit không nói hết khối lượng.
 
 ## 4. Kiểm tra từng tính năng (60 điểm)
 
 **Đủ điểm** khi chạy qua API thật, trong cửa sổ của đúng vai trò, và tải lại trang dữ liệu vẫn còn. Thiếu một phần, hoặc phải thử lại mới chạy: nửa điểm. Luật chỉ chặn ở giao diện mà API không chặn: cũng nửa điểm.
 
-| #   | Tính năng            | Điểm | Ai   | Nhớ cho giám khảo thấy                                                                                    |
-| --- | -------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------- |
-| F1  | Trang chủ, catalogue | 3    | Huy  | Dịch vụ, giá, ảnh mẫu, đánh giá. **Dịch vụ thêm chỉ có ở trang chi tiết gói**, phải bấm vào               |
-| F2  | Đăng nhập, vai trò   | 6    | Huy  | 4 vai trò vào đúng trang; đăng xuất; mở trang cần đăng nhập → đăng nhập → quay lại                        |
-| F3  | Hỏi studio           | 5    | Sang | Linh gửi yêu cầu có loại chụp, ngày giờ, dịch vụ thêm; thấy trong hội thoại                               |
-| F4  | Hội thoại            | 4    | Sang | Danh sách có trạng thái; Thảo mở và trả lời                                                               |
-| F5  | Kiểm tra trùng lịch  | 8    | Sang | 09:00 ngày 24/10: báo Mai bận 08:00–12:00, gợi ý 13:00; đề xuất giờ trong chat                            |
-| F6  | Đồng ý, tạo booking  | 7    | Sang | "Tạo booking" bị khoá kèm lý do → Linh đồng ý → tạo được, Chờ cọc 30%                                     |
-| F7  | Lịch chụp, đặt cọc   | 7    | Hiếu | Huỷ thanh toán: vẫn Chờ cọc 30% kèm thông báo; trả thành công: Đã đặt lịch; nhắc lịch và trạng thái email |
-| F8  | Việc của nhân viên   | 5    | Hiếu | Tuấn thấy giờ, phòng, việc; tải ảnh preview; đổi trạng thái                                               |
-| F9  | Chọn ảnh, hoàn thành | 6    | Hiếu | Chọn ảnh, trả 70%, Nhận ảnh → Hoàn thành. Giới hạn 30 ảnh: chỉ test R5 nếu bị hỏi                         |
-| F10 | Quản lý booking      | 6    | Sang | Đổi lịch GS-1022 có kiểm tra trùng, huỷ booking, thêm link file cuối                                      |
-| F11 | Tài khoản và cài đặt | 3    | Huy  | Tạo Admin; sửa giờ mở cửa và giờ gửi nhắc lịch; tải lại vẫn còn                                           |
+| #   | Tính năng            | Điểm | Nhớ cho giám khảo thấy                                                                                    |
+| --- | -------------------- | ---- | --------------------------------------------------------------------------------------------------------- |
+| F1  | Trang chủ, catalogue | 3    | Dịch vụ, giá, ảnh mẫu, đánh giá. **Dịch vụ thêm chỉ có ở trang chi tiết gói**, phải bấm vào               |
+| F2  | Đăng nhập, vai trò   | 6    | 4 vai trò vào đúng trang; đăng xuất; mở trang cần đăng nhập → đăng nhập → quay lại                        |
+| F3  | Hỏi studio           | 5    | Linh gửi yêu cầu có loại chụp, ngày giờ, dịch vụ thêm; thấy trong hội thoại                               |
+| F4  | Hội thoại            | 4    | Danh sách có trạng thái; Thảo mở và trả lời                                                               |
+| F5  | Kiểm tra trùng lịch  | 8    | 09:00 ngày 24/10: báo Mai bận 08:00–12:00, gợi ý 13:00; đề xuất giờ trong chat                            |
+| F6  | Đồng ý, tạo booking  | 7    | "Tạo booking" bị khoá kèm lý do → Linh đồng ý → tạo được, Chờ cọc 30%                                     |
+| F7  | Lịch chụp, đặt cọc   | 7    | Huỷ thanh toán: vẫn Chờ cọc 30% kèm thông báo; trả thành công: Đã đặt lịch; nhắc lịch và trạng thái email |
+| F8  | Việc của nhân viên   | 5    | Tuấn thấy giờ, phòng, việc; tải ảnh preview; đổi trạng thái                                               |
+| F9  | Chọn ảnh, hoàn thành | 6    | Chọn ảnh, trả 70%, Nhận ảnh → Hoàn thành. Giới hạn 30 ảnh: chỉ test R5 nếu bị hỏi                         |
+| F10 | Quản lý booking      | 6    | Đổi lịch GS-1022 có kiểm tra trùng, huỷ booking, thêm link file cuối                                      |
+| F11 | Tài khoản và cài đặt | 3    | Tạo Admin; sửa giờ mở cửa và giờ gửi nhắc lịch; tải lại vẫn còn                                           |
 
 **Thứ tự cần nhớ:** nút trả 70% chỉ mở khi Tuấn đã chuyển việc chụp sang hoàn thành **và** Linh đã chọn ít nhất 1 ảnh. Nhận ảnh cần đã trả đủ và có link file cuối.
 
@@ -109,17 +106,17 @@ Mở sẵn các tab này. Các commit và run dưới đây đã được đối
 
 **W2–W4 (24 điểm):**
 
-| Dòng | Điểm | Ai   | Mở cái gì                                                                                                                                                                                                                                                                                           |
-| ---- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| W2.1 | 4    | Huy  | CI run của **đúng commit demo**. Có commit mới thì thay link run 117                                                                                                                                                                                                                                |
-| W2.2 | 4    | Huy  | Lint đỏ [run 73](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/51895582184) → sửa ở `38e8674` → xanh [run 75](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/51896142182). Ví dụ thứ hai: 5 lượt cọc cùng lúc, test đỏ `fb57776` → `530e97f` (đỏ ở máy, không phải CI) |
-| W2.3 | 4    | Huy  | Bước CI của H-1; `docs/rules/workflow.md` bước 4; dòng `git diff … server/test` trong `AI-LOG.md`                                                                                                                                                                                                   |
-| W3.1 | 2    | Sang | `CLAUDE.md` và `docs/rules/`                                                                                                                                                                                                                                                                        |
-| W3.2 | 2    | Sang | `a5881f5`: quy tắc khoá nhân viên và phòng, thêm sau sự cố 5.3 trong `HARNESS.md`                                                                                                                                                                                                                   |
-| W3.3 | 2    | Sang | "Never call an endpoint that is not in `docs/api/`" (có từ `0dc672f`) → mục S10 của `AI-LOG.md`, dòng Rejected: không làm chức năng sửa tài khoản Admin vì hợp đồng không có                                                                                                                        |
-| W4.1 | 2    | Hiếu | Mục S33 trong `AI-LOG.md`, Changed (1) → `530e97f`                                                                                                                                                                                                                                                  |
-| W4.2 | 2    | Hiếu | `HARNESS.md` mục 6.4 và 6.5: Hiếu tự đăng ký VNPay sandbox, tự giữ khoá, tự thanh toán                                                                                                                                                                                                              |
-| W4.3 | 2    | Hiếu | Mục `Tool: none` S-2 (`953623a`): Sang tự bật branch protection. Hỏi Sang lý do để nói cho đúng                                                                                                                                                                                                     |
+| Dòng | Điểm | Mở cái gì                                                                                                                                                                                                                                                                                           |
+| ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W2.1 | 4    | CI run của **đúng commit demo**. Có commit mới thì thay link run 117                                                                                                                                                                                                                                |
+| W2.2 | 4    | Lint đỏ [run 73](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/51895582184) → sửa ở `38e8674` → xanh [run 75](https://github.com/AnhSangNguyen0102/GradStudio/actions/runs/51896142182). Ví dụ thứ hai: 5 lượt cọc cùng lúc, test đỏ `fb57776` → `530e97f` (đỏ ở máy, không phải CI) |
+| W2.3 | 4    | Bước CI của S-8 nếu có; `docs/rules/workflow.md` bước 4; dòng `git diff … server/test` trong `AI-LOG.md`                                                                                                                                                                                            |
+| W3.1 | 2    | `CLAUDE.md` và `docs/rules/`                                                                                                                                                                                                                                                                        |
+| W3.2 | 2    | `a5881f5`: quy tắc khoá nhân viên và phòng, thêm sau sự cố 5.3 trong `HARNESS.md`                                                                                                                                                                                                                   |
+| W3.3 | 2    | "Never call an endpoint that is not in `docs/api/`" (có từ `0dc672f`) → mục S10 của `AI-LOG.md`, dòng Rejected: không làm chức năng sửa tài khoản Admin vì hợp đồng không có                                                                                                                        |
+| W4.1 | 2    | Mục S33 trong `AI-LOG.md`, Changed (1) → `530e97f`                                                                                                                                                                                                                                                  |
+| W4.2 | 2    | `HARNESS.md` mục 6.4 và 6.5: Hiếu tự đăng ký VNPay sandbox, tự giữ khoá, tự thanh toán                                                                                                                                                                                                              |
+| W4.3 | 2    | Mục `Tool: none` S-2 (`953623a`): Sang tự bật branch protection. Nói rõ vì sao tự làm                                                                                                                                                                                                               |
 
 ## 6. Ôn vấn đáp
 
@@ -141,14 +138,14 @@ Mỗi bạn bị hỏi về commit của mình, code của bạn khác và code 
 
 ## 7. Lịch
 
-| Ngày     | Hiếu                               | Huy                          | Sang                                               |
-| -------- | ---------------------------------- | ---------------------------- | -------------------------------------------------- |
-| T7 02/01 | I-1                                | H-1, H-3                     | S-4; xem Classroom: giám khảo, giờ, mẫu tự chấm    |
-| CN 03/01 | I-2, I-4                           | Xong H-1; H-5; H-2 nháp      | S-2, S-3                                           |
-| T2 04/01 | **Tập lần 1, cả nhóm**; I-3        | H-4; H-2 xong                | S-1 nháp; merge `dev` → `main`. Cả nhóm chốt tỉ lệ |
-| T3 05/01 | Xem lại 3 file trước khi nộp       | Xem lại 3 file trước khi nộp | S-1 xong, S-5, **nộp trước 18:00**                 |
-| T4 06/01 | **Tập lần 2 từ máy tắt**, hỏi chéo | Chạy thử máy dự phòng        | Tập phần quy trình 4 phút                          |
-| T5 07/01 | Seed, mở sẵn app và 4 cửa sổ       | Mở sẵn app trên máy dự phòng | Mở sẵn tab bằng chứng; kiểm tra commit demo        |
+| Ngày     | Sang                                                | Hiếu và Huy                                            |
+| -------- | --------------------------------------------------- | ------------------------------------------------------ |
+| T7 02/01 | S-1, S-2                                            | Bắt đầu đọc code theo mục 6                            |
+| CN 03/01 | S-3, S-4 kịch bản, S-5 nháp; S-8 nếu kịp            | Duyệt PR; viết phần mình đã làm                        |
+| T2 04/01 | S-4 video, S-5 xong, S-6 nháp; merge `dev` → `main` | Gửi phần mình trước trưa; duyệt PR; cả nhóm chốt tỉ lệ |
+| T3 05/01 | S-6 xong, S-7, **nộp trước 18:00**                  | Đọc và đồng ý bản tự chấm trước trưa                   |
+| T4 06/01 | **Tập cả nhóm buổi tối, chạy từ máy tắt**, hỏi chéo | Tập cùng; Huy chạy thử máy dự phòng                    |
+| T5 07/01 | Seed, mở sẵn app, 4 cửa sổ và các tab bằng chứng    | Vào Meet sớm 15 phút; Huy mở sẵn app trên máy dự phòng |
 
 Từ trưa 04/01 chỉ sửa lỗi làm hỏng luồng chính. Sửa code sau khi quay video thì xem video còn đúng không; sửa sau khi nộp làm đổi điểm tự chấm thì báo giám khảo ở đầu buổi.
 
@@ -163,6 +160,6 @@ Từ trưa 04/01 chỉ sửa lỗi làm hỏng luồng chính. Sửa code sau kh
 
 ## 9. Cần nhóm chốt
 
-1. Máy demo là máy Hiếu, máy dự phòng là máy Huy: được không? Máy Huy cũng cần khoá VNPay; gửi riêng, không qua git.
+1. Huy làm máy dự phòng: được không? Máy Huy cần khoá VNPay; gửi riêng, không qua git.
 2. Tỉ lệ đóng góp của từng người.
-3. W1 dùng lỗi ngày chụp (S39) hay lỗi trang VNPay (H21)?
+3. W1 dùng lỗi ngày chụp (S39) hay lỗi trang VNPay (H21)? Nếu chọn H21 thì Hiếu nên trình bày.
